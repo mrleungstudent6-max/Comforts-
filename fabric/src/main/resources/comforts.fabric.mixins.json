@@ -4,6 +4,7 @@
   "package": "com.illusivesoulworks.comforts.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "MixinMappedRegistry",
     "MixinPlayer",
     "MixinServerLevel"
   ],

@@ -1,7 +1,7 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
         mavenCentral()
+        gradlePluginPortal()
         exclusiveContent {
             forRepository {
                 maven {
@@ -41,3 +41,10 @@ rootProject.name = "${mod_id}"
 include("common")
 include("fabric")
 include("neoforge")
+
+// SpectreLib has no upstream release for this Minecraft version, so a ported copy is built from source.
+// Mod metadata lives in spectrelib/*/gradle.properties, game and loader versions come from the root project.
+['common', 'fabric', 'neoforge'].each {
+    include("spectrelib-${it}")
+    project(":spectrelib-${it}").projectDir = file("spectrelib/${it}")
+}

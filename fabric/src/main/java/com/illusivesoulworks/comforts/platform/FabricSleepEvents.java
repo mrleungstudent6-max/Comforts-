@@ -17,7 +17,7 @@
 
 package com.illusivesoulworks.comforts.platform;
 
-import com.illusivesoulworks.comforts.common.ComfortsComponents;
+import com.illusivesoulworks.comforts.common.ComfortsAttachments;
 import com.illusivesoulworks.comforts.common.capability.ISleepData;
 import com.illusivesoulworks.comforts.common.network.SPacketAutoSleep;
 import com.illusivesoulworks.comforts.common.network.SPacketPlaceBag;
@@ -44,7 +44,7 @@ public class FabricSleepEvents implements ISleepEvents {
 
   @Override
   public Optional<? extends ISleepData> getSleepData(Player player) {
-    return ComfortsComponents.SLEEP_TRACKER.maybeGet(player);
+    return Optional.of(player.getAttachedOrCreate(ComfortsAttachments.SLEEP_DATA));
   }
 
   @Override

@@ -17,6 +17,7 @@
 
 package com.illusivesoulworks.comforts;
 
+import com.illusivesoulworks.comforts.common.ComfortsAttachments;
 import com.illusivesoulworks.comforts.common.ComfortsEvents;
 import com.illusivesoulworks.comforts.common.ComfortsRegistry;
 import com.illusivesoulworks.comforts.common.block.BaseComfortsBlock;
@@ -44,6 +45,7 @@ public class ComfortsFabricMod implements ModInitializer {
   @Override
   public void onInitialize() {
     ComfortsCommonMod.init();
+    ComfortsAttachments.init();
     EntitySleepEvents.ALLOW_SLEEPING.register(
         (player, sleepingPos) -> ComfortsEvents.onSleep(player));
     EntitySleepEvents.ALLOW_BED.register((entity, sleepingPos, state, vanillaResult) -> {

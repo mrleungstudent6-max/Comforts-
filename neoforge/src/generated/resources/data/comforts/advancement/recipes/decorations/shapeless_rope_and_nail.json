@@ -7,11 +7,7 @@
           "type": "comforts:hammock_enabled"
         },
         {
-          "type": "neoforge:not",
-          "value": {
-            "type": "neoforge:tag_empty",
-            "tag": "c:ropes"
-          }
+          "type": "comforts:ropes_tag_has_items"
         }
       ]
     }
@@ -30,7 +26,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "comforts:shapeless_rope_and_nail"
+        "recipes": "comforts:shapeless_rope_and_nail"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

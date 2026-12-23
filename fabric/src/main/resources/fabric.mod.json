@@ -15,9 +15,6 @@
   "icon": "${mod_id}_icon.png",
   "environment": "*",
   "entrypoints": {
-    "fabric-datagen": [
-      "com.illusivesoulworks.comforts.data.ComfortsDataGenerator"
-    ],
     "main": [
       "com.illusivesoulworks.comforts.ComfortsFabricMod"
     ],
@@ -26,14 +23,6 @@
     ],
     "spectrelib-config": [
       "com.illusivesoulworks.comforts.ComfortsConfigInitializer"
-    ],
-    "cardinal-components-entity": [
-      "com.illusivesoulworks.comforts.common.ComfortsComponents"
-    ]
-  },
-  "custom": {
-    "cardinal-components": [
-      "comforts:sleep_tracker"
     ]
   },
   "mixins": [
