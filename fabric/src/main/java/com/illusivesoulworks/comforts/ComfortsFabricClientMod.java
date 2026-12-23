@@ -24,6 +24,7 @@ import com.illusivesoulworks.comforts.client.renderer.SleepingBagBlockEntityRend
 import com.illusivesoulworks.comforts.common.ComfortsRegistry;
 import com.illusivesoulworks.comforts.common.network.SPacketAutoSleep;
 import com.illusivesoulworks.comforts.common.network.SPacketPlaceBag;
+import com.illusivesoulworks.comforts.common.registry.RegistryObject;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -31,13 +32,18 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BedRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -58,10 +64,8 @@ public class ComfortsFabricClientMod implements ClientModInitializer {
         HammockBlockEntityRenderer::createHeadLayer);
     ModelLayerRegistry.registerModelLayer(BaseComfortsBlockEntityRenderer.HAMMOCK_FOOT,
         HammockBlockEntityRenderer::createFootLayer);
-    BlockEntityRenderers.register(ComfortsRegistry.SLEEPING_BAG_BLOCK_ENTITY.get(),
-        SleepingBagBlockEntityRenderer::new);
-    BlockEntityRenderers.register(ComfortsRegistry.HAMMOCK_BLOCK_ENTITY.get(),
-        HammockBlockEntityRenderer::new);
+    registerRenderer(ComfortsRegistry.SLEEPING_BAG_BLOCK_ENTITY, SleepingBagBlockEntityRenderer::new);
+    registerRenderer(ComfortsRegistry.HAMMOCK_BLOCK_ENTITY, HammockBlockEntityRenderer::new);
 ClientTickEvents.END_CLIENT_TICK.register(client -> {
 
       if (client.player != null) {
@@ -101,5 +105,11 @@ ClientTickEvents.END_CLIENT_TICK.register(client -> {
             }
           }
         });
+  }
+
+  // Block entity renderers are matched to their block entity types by registry name
+  private static <T extends BlockEntity> void registerRenderer(
+      RegistryObject<BlockEntityType<T>> type, BlockEntityRendererProvider<T, BedRenderState> renderer) {
+    Registry.register(BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, type.getId(), renderer);
   }
 }

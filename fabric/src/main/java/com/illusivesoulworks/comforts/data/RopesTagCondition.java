@@ -4,10 +4,8 @@ import com.illusivesoulworks.comforts.ComfortsConstants;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
@@ -27,19 +25,16 @@ public record RopesTagCondition() implements ResourceCondition {
     return TYPE;
   }
 
-  @Override
-  public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfoLookup) {
+  // Tags are not bound yet when conditions are evaluated, so their contents are recorded while the
+  // tag reload is being prepared
+  private static volatile boolean hasRopes = false;
 
-    if (registryInfoLookup == null) {
-      return false;
-    }
-    return registryInfoLookup
-        .lookup(BuiltInRegistries.ITEM.key())
-        .map(registry ->
-                 registry.getter()
-                     .get(ConventionalItemTags.ROPES)
-                     .map(ropes -> ropes.isBound() && ropes.size() > 0)
-                     .orElse(false))
-        .orElse(false);
+  public static void setHasRopes(boolean value) {
+    hasRopes = value;
+  }
+
+  @Override
+  public boolean test(HolderGetter.@Nullable Provider registries) {
+    return hasRopes;
   }
 }

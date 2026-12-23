@@ -118,7 +118,7 @@ public class ComfortsEvents {
   public static ClockTimeMarker getMarkerFromOverworldClock(Level level, ResourceKey<ClockTimeMarker> marker) {
     try {
       Holder<WorldClock> worldClock = level.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-      ServerClockManager.ClockInstance clockInstance = ((AccessorServerClockManager) level.clockManager()).callGetInstance(worldClock);
+      ServerClockManager.ServerClockInstance clockInstance = ((AccessorServerClockManager) level.clockManager()).callGetInstance(worldClock);
       Map<ResourceKey<ClockTimeMarker>, ClockTimeMarker> clocks = ((AccessorClockInstance) clockInstance).getTimeMarkers();
 
       if (marker == ClockTimeMarkers.WAKE_UP_FROM_SLEEP && clocks.get(ComfortsRegistry.WAKE_UP_FROM_SLEEP).ticks() > 0) {
@@ -184,8 +184,9 @@ public class ComfortsEvents {
                   level.removeBlock(blockpos, false);
                   player.sendSystemMessage(
                       Component.translatable("item.comforts.sleeping_bag.broke"));
-                  level.playSound(null, bedPos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS,
-                                  1.0F, 1.0F);
+                  SoundEvents.WOOL.breakSound().ifPresent(
+                      sound -> level.playSound(null, bedPos, sound.value(), SoundSource.BLOCKS,
+                                               1.0F, 1.0F));
                   player.clearSleepingPos();
                 }
               }

@@ -29,9 +29,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -50,7 +50,7 @@ public class SleepingBagBlock extends BaseComfortsBlock {
         Block.Properties.of()
             .ignitedByLava()
             .mapColor(MapColor.WOOL)
-            .sound(SoundType.WOOL)
+            .sound(BlockSoundSets.WOOL)
             .strength(0.1F)
             .setId(ResourceKey.create(
                 Registries.BLOCK,

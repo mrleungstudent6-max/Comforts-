@@ -41,7 +41,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BedPart;
@@ -79,7 +79,7 @@ public class RopeAndNailBlock extends Block implements SimpleWaterloggedBlock {
     super(Block.Properties.of()
               .ignitedByLava()
               .mapColor(MapColor.WOOL)
-              .sound(SoundType.METAL)
+              .sound(BlockSoundSets.METAL)
               .strength(0.2F)
               .setId(ResourceKey.create(
                   Registries.BLOCK,
@@ -193,7 +193,7 @@ public class RopeAndNailBlock extends Block implements SimpleWaterloggedBlock {
 
   @Override
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(BaseComfortsBlock.WATERLOGGED) ? Fluids.WATER.getSource(false)
+    return state.getValue(BaseComfortsBlock.WATERLOGGED) ? Fluids.WATER.getSource()
                                                          : super.getFluidState(state);
   }
 }

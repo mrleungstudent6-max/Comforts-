@@ -35,17 +35,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MixinLivingEntityRenderer<T extends LivingEntity, S extends LivingEntityRenderState, M extends EntityModel<? super S>> {
 
   @Inject(at = @At("HEAD"), method = "submit*")
-  private void comforts$sleepingTranslate(S state, PoseStack poseStack,
+  private void comforts$onRenderPre(S state, PoseStack poseStack,
                                           SubmitNodeCollector submitNodeCollector,
                                           CameraRenderState camera, CallbackInfo ci) {
-    ComfortsClientEvents.onPlayerRenderPre(state, poseStack);
-  }
-
-  @Inject(at = @At("TAIL"), method = "submit*")
-  private void comforts$resetSleepingTranslate(S state, PoseStack poseStack,
-                                               SubmitNodeCollector submitNodeCollector,
-                                               CameraRenderState camera,
-                                               CallbackInfo ci) {
-    ComfortsClientEvents.onPlayerRenderPost(state, poseStack);
+    ComfortsClientEvents.onPlayerRenderPre(state);
   }
 }

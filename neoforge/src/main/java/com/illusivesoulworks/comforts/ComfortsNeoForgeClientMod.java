@@ -22,28 +22,39 @@ import com.illusivesoulworks.comforts.client.renderer.BaseComfortsBlockEntityRen
 import com.illusivesoulworks.comforts.client.renderer.HammockBlockEntityRenderer;
 import com.illusivesoulworks.comforts.client.renderer.SleepingBagBlockEntityRenderer;
 import com.illusivesoulworks.comforts.common.ComfortsRegistry;
+import com.illusivesoulworks.comforts.common.registry.RegistryObject;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BedRenderState;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ComfortsNeoForgeClientMod {
 
+  private static final DeferredRegister<BlockEntityRendererProvider<?, ?>> BLOCK_ENTITY_RENDERERS =
+      DeferredRegister.create(ClientRegistries.BLOCK_ENTITY_RENDERER, ComfortsConstants.MOD_ID);
+
   public static void init(IEventBus eventBus) {
     eventBus.addListener(ComfortsNeoForgeClientMod::clientSetup);
-    eventBus.addListener(ComfortsNeoForgeClientMod::entityRenderers);
+    registerRenderer(ComfortsRegistry.SLEEPING_BAG_BLOCK_ENTITY, SleepingBagBlockEntityRenderer::new);
+    registerRenderer(ComfortsRegistry.HAMMOCK_BLOCK_ENTITY, HammockBlockEntityRenderer::new);
+    BLOCK_ENTITY_RENDERERS.register(eventBus);
     eventBus.addListener(ComfortsNeoForgeClientMod::layerDefinitions);
+  }
+
+  // Block entity renderers are matched to their block entity types by registry name
+  private static <T extends BlockEntity> void registerRenderer(
+      RegistryObject<BlockEntityType<T>> type, BlockEntityRendererProvider<T, BedRenderState> renderer) {
+    BLOCK_ENTITY_RENDERERS.register(type.getId().getPath(), () -> renderer);
   }
 
   private static void clientSetup(final FMLClientSetupEvent evt) {
     NeoForge.EVENT_BUS.register(new ComfortsClientEventsListener());
-  }
-
-  private static void entityRenderers(final EntityRenderersEvent.RegisterRenderers evt) {
-    evt.registerBlockEntityRenderer(ComfortsRegistry.SLEEPING_BAG_BLOCK_ENTITY.get(),
-        SleepingBagBlockEntityRenderer::new);
-    evt.registerBlockEntityRenderer(ComfortsRegistry.HAMMOCK_BLOCK_ENTITY.get(),
-        HammockBlockEntityRenderer::new);
   }
 
   private static void layerDefinitions(final EntityRenderersEvent.RegisterLayerDefinitions evt) {

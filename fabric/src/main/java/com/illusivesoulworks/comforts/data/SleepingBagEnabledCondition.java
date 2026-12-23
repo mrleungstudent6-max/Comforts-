@@ -5,7 +5,7 @@ import com.illusivesoulworks.comforts.common.ComfortsConfig;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.resources.RegistryOps;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
@@ -27,7 +27,7 @@ public record SleepingBagEnabledCondition() implements ResourceCondition {
   }
 
   @Override
-  public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfoLookup) {
+  public boolean test(HolderGetter.@Nullable Provider registries) {
     return ComfortsConfig.COMMON.enableSleepingBagRecipes.get();
   }
 }

@@ -33,9 +33,9 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.material.FluidState;
@@ -71,7 +71,7 @@ public class HammockBlock extends BaseComfortsBlock {
           Block.Properties.of()
               .ignitedByLava()
               .mapColor(MapColor.WOOL)
-              .sound(SoundType.WOOL)
+              .sound(BlockSoundSets.WOOL)
               .strength(0.1F)
               .setId(ResourceKey.create(
                   Registries.BLOCK,
