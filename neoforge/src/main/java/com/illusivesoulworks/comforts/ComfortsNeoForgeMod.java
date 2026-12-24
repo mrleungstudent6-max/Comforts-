@@ -25,27 +25,14 @@ import com.illusivesoulworks.comforts.common.network.ComfortsClientPayloadHandle
 import com.illusivesoulworks.comforts.common.network.SPacketAutoSleep;
 import com.illusivesoulworks.comforts.common.network.SPacketPlaceBag;
 import com.illusivesoulworks.comforts.common.registry.RegistryObject;
-import com.illusivesoulworks.comforts.data.ComfortsBlockTagsProvider;
-import com.illusivesoulworks.comforts.data.ComfortsItemTagProvider;
-import com.illusivesoulworks.comforts.data.ComfortsLootTableProvider;
-import com.illusivesoulworks.comforts.data.ComfortsModelProvider;
-import com.illusivesoulworks.comforts.data.ComfortsRecipeProvider;
 import com.illusivesoulworks.comforts.data.HammockEnabledCondition;
 import com.illusivesoulworks.comforts.data.SleepingBagEnabledCondition;
 import com.mojang.serialization.MapCodec;
-import java.util.Collections;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.Supplier;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -54,7 +41,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -88,28 +74,6 @@ public class ComfortsNeoForgeMod {
     eventBus.addListener(this::setup);
     eventBus.addListener(this::registerPayloadHandler);
     eventBus.addListener(this::creativeTab);
-    eventBus.addListener(this::gatherData);
-  }
-
-  private void gatherData(GatherDataEvent.Client evt) {
-    DataGenerator generator = evt.getGenerator();
-    CompletableFuture<HolderLookup.Provider> lookupProvider = evt.getLookupProvider();
-    DataGenerator gen = evt.getGenerator();
-    PackOutput packOutput = gen.getPackOutput();
-    ComfortsBlockTagsProvider blockTagsProvider =
-        new ComfortsBlockTagsProvider(packOutput, lookupProvider, ComfortsConstants.MOD_ID);
-    generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(),
-                                                      List.of(
-                                                          new LootTableProvider.SubProviderEntry(
-                                                              ComfortsLootTableProvider::new,
-                                                              LootContextParamSets.BLOCK)),
-                                                      lookupProvider));
-    generator.addProvider(true, new ComfortsRecipeProvider.Runner(packOutput, lookupProvider));
-    generator.addProvider(true, blockTagsProvider);
-    generator.addProvider(true, new ComfortsItemTagProvider(packOutput, lookupProvider,
-                                                            blockTagsProvider.contentsGetter(),
-                                                            ComfortsConstants.MOD_ID));
-    generator.addProvider(true, new ComfortsModelProvider(packOutput));
   }
 
   private void setup(final FMLCommonSetupEvent evt) {

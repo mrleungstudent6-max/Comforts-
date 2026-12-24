@@ -1,5 +1,16 @@
 # Comforts [![License: LGPL v3](https://img.shields.io/badge/License-LGPL%20v3-blue.svg?&style=flat-square)](https://www.gnu.org/licenses/lgpl-3.0) [![ko-fi](https://img.shields.io/badge/Support%20Me-Ko--fi-%23FF5E5B?style=flat-square)](https://ko-fi.com/C0C1NL4O)
 
+> **非官方移植版 / Unofficial port**
+>
+> 呢個 branch 係 [Comforts](https://github.com/illusivesoulworks/comforts)（作者 Illusive Soulworks）嘅
+> Minecraft **1.21.2 / 1.21.3** 移植版，支援 Fabric, Forge 同 NeoForge。有問題請喺呢個 repo 報告，唔好搵原作者。
+>
+> This branch is an unofficial port of Comforts by Illusive Soulworks to Minecraft **1.21.2 / 1.21.3** (Fabric, Forge and NeoForge).
+> Please report problems with it here, not to the original author. The download and support links below are for the
+> official releases. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+>
+> Build: `./gradlew build` with JDK 21. Jars are written to `<loader>/build/libs`.
+
 Comforts is a mod that adds sleeping bags and hammocks to Minecraft. These items can be used just
 like beds except they do not set a player's spawn point on use, safely preserving a player's spawn
 point at their home base. Just like beds, they also come in 16 different colors! The difference is
