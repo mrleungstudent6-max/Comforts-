@@ -39,7 +39,7 @@ Submodule 已經變成普通檔案，唔使再行 `git submodule update`。
   加刪即時生效，`/reload` 會還原。寫法照舊 Forge 版。限制：input 唔係藥水或者玻璃樽嘅話，要逐個擺入去，shift-click 唔會放入。
 - `IData.copy()` 真係獨立副本（#1896）。
 - Script 加嘅 tag 即時生效，指令同 JSON 都認得。
-- Fabric 同 Forge 都有生物名牌 function（upstream 只有 Forge 系）；只試過編譯同 mixin 對位，未喺畫面睇過。
+- `<entitytype:…>.setNameTag(...)` 喺三個 loader 都用得（upstream 只有 Forge 系）。
 - NeoForge 同 Forge 嘅 `/ct` dump 多咗 block entity type。
 - 專用伺服器上，某個 class 引用咗 client 專用 class 時，唔會再令成個 script 執行失敗。
 

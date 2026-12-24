@@ -1,4 +1,3 @@
-#modloader neoforge
 import crafttweaker.api.text.Component;
 
 <entitytype:minecraft:pig>.setNameTag((entity, result) => {

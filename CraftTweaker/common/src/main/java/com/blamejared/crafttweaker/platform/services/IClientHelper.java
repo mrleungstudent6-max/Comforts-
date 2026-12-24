@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -23,7 +24,7 @@ import java.util.function.Predicate;
 public interface IClientHelper {
     
     Map<IIngredient, LinkedList<ITooltipFunction>> TOOLTIPS = new HashMap<>();
-    Map<Predicate<Entity>, INameTagFunction> NAMETAGS = new HashMap<>();
+    Map<Predicate<Entity>, INameTagFunction> NAMETAGS = new ConcurrentHashMap<>();
     
     default boolean isSingleplayer() {
         

@@ -1,6 +1,9 @@
 package com.blamejared.crafttweaker.natives.entity;
 
 import net.minecraft.resources.ResourceKey;
+import com.blamejared.crafttweaker.api.CraftTweakerAPI;
+import com.blamejared.crafttweaker.api.action.entity.ActionSetNameTag;
+import com.blamejared.crafttweaker.api.entity.INameTagFunction;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.entity.CTEntityIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -295,6 +298,19 @@ public class ExpandEntityType {
     public static String rawGetCommandString(EntityType<?> internal) {
         
         return "<entitytype:" + BuiltInRegistries.ENTITY_TYPE.getKey(internal) + ">";
+    }
+    
+    /**
+     * Changes how the name tag of entities of this type is shown. The function is called on the client, each time that an entity is rendered.
+     *
+     * @param function Changes the name tag of an entity.
+     *
+     * @docParam function (entity, result) => { result.alwaysRender(); }
+     */
+    @ZenCodeType.Method
+    public static void setNameTag(EntityType<Entity> internal, INameTagFunction function) {
+        
+        CraftTweakerAPI.apply(new ActionSetNameTag(internal, function));
     }
     
     /**
