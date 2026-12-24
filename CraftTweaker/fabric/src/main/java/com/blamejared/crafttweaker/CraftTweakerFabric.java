@@ -1,5 +1,12 @@
 package com.blamejared.crafttweaker;
 
+import java.util.Collection;
+import com.blamejared.crafttweaker.api.item.IItemStack;
+import net.fabricmc.fabric.api.registry.FuelValueEvents;
+import net.minecraft.server.packs.PackType;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import com.blamejared.crafttweaker.impl.loot.modifier.LootModifierManagerReloadListener;
+import com.blamejared.crafttweaker.impl.entity.FabricEntityData;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceManager;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceType;
 import com.blamejared.crafttweaker.impl.network.packet.ClientBoundPackets;
@@ -21,6 +28,19 @@ public class CraftTweakerFabric implements ModInitializer {
         
         CraftTweakerCommon.init();
         FabricRegistryHelper.init();
+        FabricEntityData.init();
+        ResourceLoader.get(PackType.SERVER_DATA)
+                .registerReloadListener(LootModifierManagerReloadListener.RELOAD_LISTENER_ID, new LootModifierManagerReloadListener());
+        // Fuels do not depend on the recipe type here
+        FuelValueEvents.BUILD.register((builder, context) -> Services.EVENT.getBurnTimes()
+                .values()
+                .stream()
+                .flatMap(Collection::stream)
+                .forEach(pair -> {
+                    for(IItemStack stack : pair.getFirst().getItems()) {
+                        builder.add(stack.getDefinition(), pair.getSecond());
+                    }
+                }));
         CraftTweakerCommon.getPluginManager().loadPlugins();
         
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
@@ -40,7 +60,7 @@ public class CraftTweakerFabric implements ModInitializer {
             return InteractionResult.PASS;
         });
         
-        ServerTickEvents.START_WORLD_TICK.register(world -> {
+        ServerTickEvents.START_LEVEL_TICK.register(world -> {
             if(world.dimension() == Level.OVERWORLD) {
                 SequenceManager.tick(SequenceType.SERVER_THREAD_LEVEL);
             }
@@ -51,7 +71,7 @@ public class CraftTweakerFabric implements ModInitializer {
         CraftTweakerCommon.loadInitScripts();
         
         for(ClientBoundPackets packet : ClientBoundPackets.values()) {
-            PayloadTypeRegistry.playS2C().register(packet.type(), packet.streamCodec());
+            PayloadTypeRegistry.clientboundPlay().register(packet.type(), packet.streamCodec());
         }
         
     }

@@ -25,14 +25,14 @@ record DelegatingCustomIngredientSerializer<T extends CraftTweakerVanillaIngredi
     }
     
     @Override
-    public MapCodec<DelegatingCustomIngredient<T>> getCodec(boolean allowEmpty) {
+    public MapCodec<DelegatingCustomIngredient<T>> getCodec() {
         
         MapCodec<DelegatingCustomIngredient<?>> codec = CODEC_CACHE.computeIfAbsent(internal.codec(), c -> c.xmap(CraftTweakerIngredients.Ingredients::of, GenericUtil.uncheckFunc(DelegatingCustomIngredient::internal)));
         return GenericUtil.uncheck(codec);
     }
     
     @Override
-    public StreamCodec<RegistryFriendlyByteBuf, DelegatingCustomIngredient<T>> getPacketCodec() {
+    public StreamCodec<RegistryFriendlyByteBuf, DelegatingCustomIngredient<T>> getStreamCodec() {
         
         StreamCodec<RegistryFriendlyByteBuf, DelegatingCustomIngredient<?>> codec = STREAM_CODEC_CACHE.computeIfAbsent(internal.streamCodec(), c -> c.map(CraftTweakerIngredients.Ingredients::of, delegatingCustomIngredient -> GenericUtil.uncheck(delegatingCustomIngredient.internal())));
         return GenericUtil.uncheck(codec);

@@ -2,20 +2,16 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.blamejared.crafttweaker.mixin",
-  "refmap": "crafttweaker.refmap.json",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [
     "common.access.fabric.AccessFakePlayer",
     "common.access.item.AccessBucketItem",
-    "common.transform.loot.MixinLootTableFabric",
-    "common.transform.server.MixinReloadableServerResources"
+    "common.transform.loot.MixinLootTableFabric"
   ],
   "client": [
-    "client.access.AccessKeyMapping",
-    "client.transform.multiplayer.MixinClientPacketListenerFabric"
+    "client.access.AccessKeyMapping"
   ],
-  "server": [
-  ],
+  "server": [],
   "injectors": {
     "defaultRequire": 1
   }

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.item;
 
+import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.item.ActionSetBurnTime;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -30,7 +31,7 @@ public class ExpandIItemStackNeoForge {
     @ZenCodeType.Method
     public static int getBurnTime(IItemStack internal, IRecipeManager<?> manager) {
         
-        return internal.getInternal().getBurnTime(manager.getRecipeType());
+        return internal.getInternal().getBurnTime(manager.getRecipeType(), Services.EVENT.fuelValues());
     }
     
     @ZenCodeType.Nullable

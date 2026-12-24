@@ -69,6 +69,12 @@ public class MCFluidStackMutable implements IFluidStack {
     }
     
     @Override
+    public DataComponentPatch getComponentsPatch() {
+        
+        return this.getInternal().getComponents().asPatch();
+    }
+    
+    @Override
     public <T> IFluidStack with(DataComponentType<T> type, @ZenCodeType.Nullable T value) {
         
         getInternal().set(type, value);
@@ -78,7 +84,7 @@ public class MCFluidStackMutable implements IFluidStack {
     @Override
     public IFluidStack withJsonComponent(DataComponentType type, @ZenCodeType.Nullable IData value) {
         
-        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
         Pair<DataComponentPatch, IData> pair = decoded.getOrThrow();
         getInternal().applyComponents(pair.getFirst());
         return this;
@@ -87,7 +93,7 @@ public class MCFluidStackMutable implements IFluidStack {
     @Override
     public IFluidStack withJsonComponents(IData value) {
         
-        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
         Pair<DataComponentPatch, IData> pair = decoded.getOrThrow();
         getInternal().applyComponents(pair.getFirst());
         return this;

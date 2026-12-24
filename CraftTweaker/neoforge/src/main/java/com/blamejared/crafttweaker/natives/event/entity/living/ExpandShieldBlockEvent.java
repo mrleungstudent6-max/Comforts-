@@ -47,7 +47,7 @@ public class ExpandShieldBlockEvent {
     @ZenCodeType.Setter("shieldDamage")
     public static void setShieldDamage(LivingShieldBlockEvent internal, float damage) {
         
-        internal.setShieldDamage(damage);
+        internal.setShieldDamage(Math.round(damage));
     }
     
     @ZenCodeType.Setter("blockedDamage")

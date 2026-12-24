@@ -9,7 +9,6 @@ import com.mojang.serialization.DataResult;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.openzen.zencode.java.ZenCodeType;
@@ -85,9 +84,15 @@ public class MCFluidStack implements IFluidStack {
     }
     
     @Override
-    public PatchedDataComponentMap getComponents() {
+    public DataComponentMap getComponents() {
         
         return this.getInternal().getComponents();
+    }
+    
+    @Override
+    public DataComponentPatch getComponentsPatch() {
+        
+        return this.getInternal().getComponentsPatch();
     }
     
     @Override
@@ -106,7 +111,7 @@ public class MCFluidStack implements IFluidStack {
             copy.remove(type);
         } else {
             Codec<?> codec = type.codecOrThrow();
-            DataResult<? extends Pair<?, IData>> decode = codec.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+            DataResult<? extends Pair<?, IData>> decode = codec.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
             copy.set(type, decode.getOrThrow().getFirst());
         }
         return IFluidStack.of(copy);
@@ -116,7 +121,7 @@ public class MCFluidStack implements IFluidStack {
     public IFluidStack withJsonComponents(IData value) {
         
         final FluidStack copy = getInternal().copy();
-        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
         Pair<DataComponentPatch, IData> pair = decoded.getOrThrow();
         copy.applyComponents(pair.getFirst());
         return IFluidStack.of(copy);

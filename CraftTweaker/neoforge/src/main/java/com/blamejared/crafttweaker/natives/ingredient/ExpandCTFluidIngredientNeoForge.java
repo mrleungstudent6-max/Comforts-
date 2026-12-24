@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.ingredient;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.fluid.CTFluidIngredient;
 import com.google.common.collect.Lists;
@@ -18,13 +19,13 @@ public class ExpandCTFluidIngredientNeoForge {
     @ZenCodeType.Caster(implicit = true)
     public static FluidIngredient asFluidIngredient(CTFluidIngredient internal) {
         
-        return internal.mapTo(iFluidStack -> FluidIngredient.of(iFluidStack.<FluidStack> getInternal()), (fluidTagKey, integer) -> FluidIngredient.tag(fluidTagKey), CompoundFluidIngredient::of);
+        return internal.mapTo(iFluidStack -> FluidIngredient.of(iFluidStack.<FluidStack> getInternal()), (fluidTagKey, integer) -> FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(fluidTagKey)), stream -> CompoundFluidIngredient.of(stream.toList()));
     }
     
     @ZenCodeType.Caster(implicit = true)
     public static SizedFluidIngredient asSizedFluidIngredient(CTFluidIngredient internal) {
         
-        return internal.mapTo(iFluidStack -> SizedFluidIngredient.of(iFluidStack.getInternal()), SizedFluidIngredient::of, stream -> {
+        return internal.mapTo(iFluidStack -> new SizedFluidIngredient(FluidIngredient.of(iFluidStack.<FluidStack> getInternal()), Math.toIntExact(iFluidStack.getAmount())), (fluidTagKey, amount) -> new SizedFluidIngredient(FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(fluidTagKey)), amount), stream -> {
             List<SizedFluidIngredient> ingredients = stream.toList();
             FluidIngredient fluidIngredient = CompoundFluidIngredient.of(Lists.transform(ingredients, SizedFluidIngredient::ingredient));
             return new SizedFluidIngredient(fluidIngredient, ingredients.getFirst().amount());

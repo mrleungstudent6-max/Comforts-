@@ -19,9 +19,6 @@
     ],
     "client": [
       "com.blamejared.crafttweaker.CraftTweakerFabricClient"
-    ],
-    "fabric-gametest": [
-      "com.blamejared.crafttweaker.gametest.CraftTweakerGameTests"
     ]
   },
   "mixins": [
@@ -30,7 +27,7 @@
   ],
   "depends": {
     "fabricloader": ">=${FABRIC_LOADER}",
-    "fabric": ">=${FABRIC}",
+    "fabric-api": ">=${FABRIC}",
     "minecraft": "${MINECRAFT}",
     "java": ">=${JAVA}"
   },

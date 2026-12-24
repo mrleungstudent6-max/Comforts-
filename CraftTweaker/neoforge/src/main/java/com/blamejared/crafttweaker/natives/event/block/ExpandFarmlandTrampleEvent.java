@@ -31,7 +31,7 @@ public class ExpandFarmlandTrampleEvent {
     }
     
     @ZenCodeType.Getter("fallDistance")
-    public static float getFallDistance(BlockEvent.FarmlandTrampleEvent internal) {
+    public static double getFallDistance(BlockEvent.FarmlandTrampleEvent internal) {
         
         return internal.getFallDistance();
     }

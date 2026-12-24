@@ -24,7 +24,7 @@ public class ExpandLivingFallEvent {
     );
     
     @ZenCodeType.Getter("distance")
-    public static float getDistance(LivingFallEvent internal) {
+    public static double getDistance(LivingFallEvent internal) {
         
         return internal.getDistance();
     }

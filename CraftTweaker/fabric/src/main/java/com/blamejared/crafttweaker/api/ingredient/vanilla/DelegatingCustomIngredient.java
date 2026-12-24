@@ -1,13 +1,15 @@
 package com.blamejared.crafttweaker.api.ingredient.vanilla;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Holder;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.CraftTweakerVanillaIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.List;
+import java.util.stream.Stream;
 
-record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient>(T internal) implements CustomIngredient {
+public record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient>(T internal) implements CustomIngredient {
     
     @Override
     public boolean test(ItemStack stack) {
@@ -16,9 +18,9 @@ record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient>(T int
     }
     
     @Override
-    public List<ItemStack> getMatchingStacks() {
+    public Stream<Holder<Item>> items() {
         
-        return internal.getMatchingStacks();
+        return internal.items();
     }
     
     @Override

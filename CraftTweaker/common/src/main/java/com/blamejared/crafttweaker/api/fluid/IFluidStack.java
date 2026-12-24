@@ -14,7 +14,6 @@ import net.minecraft.core.component.DataComponentHolder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.material.Fluid;
@@ -264,7 +263,7 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
                 .append(BuiltInRegistries.FLUID.getKey(fluid))
                 .append(">");
         
-        DataComponentPatch.SplitResult split = getComponents().asPatch().split();
+        DataComponentPatch.SplitResult split = getComponentsPatch().split();
         split.added().filter(Predicate.not(DataComponentType::isTransient)).forEach(typedDataComponent -> {
             builder.append(".withJsonComponent(")
                     .append(ExpandDataComponentType.getCommandString(typedDataComponent.type()))
@@ -285,7 +284,12 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
         return builder.toString();
     }
     
-    PatchedDataComponentMap getComponents();
+    DataComponentMap getComponents();
+    
+    /**
+     * Gets the components that differ from the defaults of the fluid.
+     */
+    DataComponentPatch getComponentsPatch();
     
     @ZenCodeType.Method
     <T> IFluidStack with(DataComponentType<T> type, @ZenCodeType.Nullable T value);

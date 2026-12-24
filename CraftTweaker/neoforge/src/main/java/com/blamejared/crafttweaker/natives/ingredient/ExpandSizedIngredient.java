@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.natives.ingredient;
 
+import com.blamejared.crafttweaker.api.util.IngredientUtil;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.IIngredientWithAmount;
@@ -14,7 +17,6 @@ import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.openzen.zencode.java.ZenCodeType;
 
-import java.util.Arrays;
 
 @ZenRegister
 @Document("neoforge/api/ingredient/SizedIngredient")
@@ -24,7 +26,7 @@ public class ExpandSizedIngredient {
     @ZenCodeType.StaticExpansionMethod
     public static SizedIngredient of(KnownTag<Item> tag, int count) {
         
-        return SizedIngredient.of(tag.<TagKey<Item>> getTagKey(), count);
+        return new SizedIngredient(Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(tag.<TagKey<Item>> getTagKey())), count);
     }
     
     @ZenCodeType.StaticExpansionMethod
@@ -60,7 +62,7 @@ public class ExpandSizedIngredient {
     @ZenCodeType.Getter("items")
     public static IItemStack[] getItems(SizedIngredient internal) {
         
-        return Arrays.stream(internal.getItems()).map(IItemStack::of).toArray(IItemStack[]::new);
+        return IngredientUtil.getStacks(internal.ingredient()).stream().map(it -> IItemStack.of(it.copyWithCount(internal.count()))).toArray(IItemStack[]::new);
     }
     
     @ZenCodeType.Caster(implicit = true)

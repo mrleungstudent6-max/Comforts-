@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.platform.services;
 
+import com.blamejared.crafttweaker.api.CraftTweakerAPI;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.server.level.ServerPlayer;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
 import com.blamejared.crafttweaker.api.data.IData;
@@ -53,6 +56,15 @@ public interface IEventHelper {
     }
     
     int getBurnTime(IItemStack stack);
+    
+    /**
+     * Gets the burn times that are currently known, including the ones that were already changed by scripts if the loader
+     * applies them to the vanilla values.
+     */
+    default FuelValues fuelValues() {
+        
+        return FuelValues.vanillaBurnTimes(CraftTweakerAPI.getAccessibleElementsProvider().registryAccess(), FeatureFlags.VANILLA_SET);
+    }
     
     default Map<RecipeType<?>, List<Pair<IIngredient, Integer>>> getBurnTimes() {
         

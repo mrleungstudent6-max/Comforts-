@@ -1,9 +1,10 @@
 package com.blamejared.crafttweaker.api.ingredient.vanilla;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Holder;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.CraftTweakerVanillaIngredientSerializer;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.CraftTweakerVanillaIngredient;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
-import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
@@ -12,8 +13,7 @@ import net.neoforged.neoforge.common.crafting.IngredientType;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-@MethodsReturnNonnullByDefault
-record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient>(T internal) implements ICustomIngredient {
+public record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient>(T internal) implements ICustomIngredient {
     
     public static final Function<CraftTweakerVanillaIngredientSerializer<CraftTweakerVanillaIngredient>, IngredientType<DelegatingCustomIngredient<CraftTweakerVanillaIngredient>>> CODEC_CACHE = Util.memoize((internal) -> new IngredientType<>(internal.codec()
             .xmap(CraftTweakerIngredients.Ingredients::of, DelegatingCustomIngredient::internal), internal.streamCodec()
@@ -26,9 +26,9 @@ record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient>(T int
     }
     
     @Override
-    public Stream<ItemStack> getItems() {
+    public Stream<Holder<Item>> items() {
         
-        return internal.getMatchingStacks().stream();
+        return internal.items();
     }
     
     @Override

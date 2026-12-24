@@ -12,7 +12,7 @@ import java.util.Map;
 public interface AccessFakePlayerFactory {
     
     @Accessor(remap = false, value = "fakePlayers")
-    static Map<GameProfile, FakePlayer> crafttweaker$getFakePlayers() {
+    static Map<?, FakePlayer> crafttweaker$getFakePlayers() {
         
         throw new UnsupportedOperationException();
     }

@@ -8,7 +8,6 @@ import com.mojang.serialization.DataResult;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.openzen.zencode.java.ZenCodeType;
@@ -63,9 +62,15 @@ public class MCFluidStackMutable implements IFluidStack {
     }
     
     @Override
-    public PatchedDataComponentMap getComponents() {
+    public DataComponentMap getComponents() {
         
         return getInternal().getComponents();
+    }
+    
+    @Override
+    public DataComponentPatch getComponentsPatch() {
+        
+        return this.getInternal().getComponentsPatch();
     }
     
     @Override
@@ -78,7 +83,7 @@ public class MCFluidStackMutable implements IFluidStack {
     @Override
     public IFluidStack withJsonComponent(DataComponentType type, @ZenCodeType.Nullable IData value) {
         
-        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
         Pair<DataComponentPatch, IData> pair = decoded.getOrThrow();
         getInternal().applyComponents(pair.getFirst());
         return this;
@@ -87,7 +92,7 @@ public class MCFluidStackMutable implements IFluidStack {
     @Override
     public IFluidStack withJsonComponents(IData value) {
         
-        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
         Pair<DataComponentPatch, IData> pair = decoded.getOrThrow();
         getInternal().applyComponents(pair.getFirst());
         return this;

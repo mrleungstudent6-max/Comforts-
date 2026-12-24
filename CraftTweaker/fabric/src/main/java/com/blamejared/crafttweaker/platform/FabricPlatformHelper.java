@@ -1,5 +1,10 @@
 package com.blamejared.crafttweaker.platform;
 
+import com.blamejared.crafttweaker.api.ingredient.vanilla.DelegatingCustomIngredient;
+import com.blamejared.crafttweaker.impl.util.ClientUtil;
+import com.blamejared.crafttweaker.CraftTweakerCommon;
+import net.minecraft.server.MinecraftServer;
+import com.blamejared.crafttweaker.impl.entity.FabricEntityData;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.fluid.MCFluidStack;
 import com.blamejared.crafttweaker.api.fluid.MCFluidStackMutable;
@@ -24,7 +29,6 @@ import com.blamejared.crafttweaker.mixin.common.access.item.AccessBucketItem;
 import com.blamejared.crafttweaker.platform.helper.inventory.IInventoryWrapper;
 import com.blamejared.crafttweaker.platform.helper.world.inventory.TAInventoryWrapper;
 import com.blamejared.crafttweaker.platform.services.IPlatformHelper;
-import com.faux.customentitydata.api.CustomDataHelper;
 import com.google.common.base.Suppliers;
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Either;
@@ -49,10 +53,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -295,13 +297,13 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public CompoundTag getCustomData(Entity entity) {
         
-        return CustomDataHelper.getCustomData(entity);
+        return FabricEntityData.customData(entity);
     }
     
     @Override
     public CompoundTag getPersistentData(ServerPlayer player) {
         
-        return CustomDataHelper.getPersistentData(player);
+        return FabricEntityData.persistentData(player);
     }
     
     @Override
@@ -343,9 +345,10 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public Stream<ItemStack> getCustomIngredientItems(Ingredient ingredient) {
         
-        return ingredient.getCustomIngredient() == null ? Stream.empty() : ingredient.getCustomIngredient()
-                .getMatchingStacks()
-                .stream();
+        if(ingredient.getCustomIngredient() instanceof DelegatingCustomIngredient<?> delegating) {
+            return delegating.internal().getMatchingStacks().stream();
+        }
+        return ingredient.items().map(ItemStack::new);
     }
     
     @Override
@@ -364,9 +367,21 @@ public class FabricPlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public FoodProperties.PossibleEffect createPossibleEffect(MobEffectInstance effect, float probability) {
+    public void sendReloadFeedback(MutableComponent message) {
         
-        return new FoodProperties.PossibleEffect(effect, probability);
+        @SuppressWarnings("deprecation") // Fabric be like
+        Object gameInstance = FabricLoader.getInstance().getGameInstance();
+        Services.DISTRIBUTION.callOn(() -> () -> ClientUtil.giveFeedback(message), () -> () -> {
+            if(gameInstance instanceof MinecraftServer server) {
+                server.getPlayerList().broadcastSystemMessage(message, false);
+                return true;
+            }
+            return false;
+        }).ifPresent(sent -> {
+            if(!sent) {
+                CraftTweakerCommon.logger().info(message.getString());
+            }
+        });
     }
     
 }

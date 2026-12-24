@@ -1,5 +1,19 @@
 package com.blamejared.crafttweaker.platform;
 
+import java.util.IdentityHashMap;
+import net.minecraft.core.registries.BuiltInRegistries;
+import com.blamejared.crafttweaker.api.CraftTweakerAPI;
+import net.neoforged.neoforge.resource.NeoForgeReloadListeners;
+import com.blamejared.crafttweaker.impl.loot.ScriptedLootModifierManager;
+import com.blamejared.crafttweaker.mixin.common.access.neoforge.AccessBaseMappedRegistry;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import net.minecraft.server.ReloadableServerResources;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import net.neoforged.neoforge.transfer.ResourceHandler;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.fluid.MCFluidStack;
@@ -15,15 +29,9 @@ import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
 import com.blamejared.crafttweaker.api.mod.Mod;
 import com.blamejared.crafttweaker.api.mod.PlatformMod;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
-import com.blamejared.crafttweaker.api.villager.trade.type.IBasicItemListing;
-import com.blamejared.crafttweaker.impl.loot.CraftTweakerPrivilegedLootModifierMap;
 import com.blamejared.crafttweaker.impl.loot.NeoForgeLootModifierMapAdapter;
 import com.blamejared.crafttweaker.impl.mod.NeoForgeMod;
 import com.blamejared.crafttweaker.mixin.common.access.entity.AccessFakePlayerFactory;
-import com.blamejared.crafttweaker.mixin.common.access.loot.AccessLootModifierManager;
-import com.blamejared.crafttweaker.mixin.common.access.neoforge.AccessDataMapLoader;
-import com.blamejared.crafttweaker.mixin.common.access.neoforge.AccessNeoForgeInternalHandler;
-import com.blamejared.crafttweaker.mixin.common.access.villager.AccessBasicTrade;
 import com.blamejared.crafttweaker.platform.helper.inventory.IItemHandlerWrapper;
 import com.blamejared.crafttweaker.platform.services.IPlatformHelper;
 import com.google.common.base.Suppliers;
@@ -40,10 +48,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -53,15 +59,9 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.common.conditions.WithConditions;
-import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.common.loot.LootModifierManager;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.data.loading.DatagenModLoader;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
-import net.neoforged.neoforge.registries.datamaps.DataMapEntry;
-import net.neoforged.neoforge.registries.datamaps.DataMapFile;
 import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforgespi.language.ModFileScanData;
@@ -119,7 +119,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public boolean isDevelopmentEnvironment() {
         
-        return !FMLLoader.isProduction();
+        return !FMLLoader.getCurrent().isProduction();
     }
     
     @Override
@@ -214,44 +214,31 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public Map<Identifier, ILootModifier> getLootModifiersMap() {
         
-        try {
-            final LootModifierManager rawManager = AccessNeoForgeInternalHandler.crafttweaker$getLootModifierManager();
-            final AccessLootModifierManager manager = GenericUtil.uncheck(rawManager);
-            
-            Map<Identifier, IGlobalLootModifier> map = manager.crafttweaker$getModifiers();
-            
-            // Someone else may make the map mutable, but I explicitly want CT stuff to go last
-            if(!(map instanceof CraftTweakerPrivilegedLootModifierMap)) {
-                final Map<Identifier, IGlobalLootModifier> newMap = CraftTweakerPrivilegedLootModifierMap.of(map);
-                manager.crafttweaker$setModifiers(newMap);
-                map = newMap;
-            }
-            
-            return NeoForgeLootModifierMapAdapter.adapt(map);
-        } catch(final IllegalStateException e) {
-            
-            // Getting the loot modifier manager throws an ISE if we're on the client and playing multiplayer
+        final ReloadableServerResources resources = CraftTweakerAPI.getAccessibleElementsProvider().server().resources();
+        if(resources == null) {
+            // There are no loot modifiers when connected to a server
             return Collections.emptyMap();
         }
+        final ScriptedLootModifierManager manager = GenericUtil.uncheck(resources.getListener(NeoForgeReloadListeners.LOOT_MODIFIERS_KEY));
+        return NeoForgeLootModifierMapAdapter.adapt(manager.crafttweaker$modifiers());
     }
     
     @Override
     public IItemHandlerWrapper getPlayerInventory(Player player) {
         
-        return new IItemHandlerWrapper(player.getCapability(Capabilities.ItemHandler.ENTITY));
+        return new IItemHandlerWrapper(IItemHandler.of(player.getCapability(Capabilities.Item.ENTITY)));
     }
     
     @Override
     public Set<MutableComponent> getFluidsForDump(ItemStack stack, Player player, InteractionHand hand) {
         
-        IFluidHandlerItem cap = stack.getCapability(Capabilities.FluidHandler.ITEM);
-        if(cap == null) {
+        final ResourceHandler<FluidResource> handler = ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
+        if(handler == null) {
             return Set.of();
         }
         Set<MutableComponent> components = new HashSet<>();
-        int tanks = cap.getTanks();
-        for(int i = 0; i < tanks; i++) {
-            components.add(Component.literal(IFluidStack.of(cap.getFluidInTank(i)).getCommandString()));
+        for(int i = 0; i < handler.size(); i++) {
+            components.add(Component.literal(IFluidStack.of(handler.getResource(i).toStack(handler.getAmountAsInt(i))).getCommandString()));
         }
         return components;
     }
@@ -272,7 +259,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
                         .map(it -> {
                             final Mod mod = new Mod(it.getModId(), it.getDisplayName(), it.getVersion().toString());
                             final IModFile file = it.getOwningFile().getFile();
-                            return new NeoForgeMod(mod, file.getFilePath(), file.findResource("").resolve("/"));
+                            return new NeoForgeMod(mod, file.getFilePath(), file.getFilePath());
                         })
                         .forEach(classProviderConsumer))
                 .map(ModFileScanData.AnnotationData::clazz);
@@ -297,7 +284,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public CompoundTag getPersistentData(ServerPlayer player) {
         
-        return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        return player.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
     }
     
     @Override
@@ -309,7 +296,8 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public IItemStack getRemainingItem(ItemStack stack) {
         
-        return IItemStack.of(stack.getCraftingRemainingItem());
+        final ItemStackTemplate remainder = stack.getItem().getCraftingRemainder(stack);
+        return remainder == null ? IItemStack.empty() : IItemStack.of(remainder.create());
     }
     
     @Override
@@ -345,8 +333,9 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public Stream<GameProfile> fakePlayers() {
         
-        return Stream.concat(AccessFakePlayerFactory.crafttweaker$getFakePlayers().keySet()
-                .stream(), Stream.of(AccessFakePlayerFactory.crafttweaker$getMINECRAFT()));
+        return Stream.concat(AccessFakePlayerFactory.crafttweaker$getFakePlayers().values()
+                .stream()
+                .map(Player::getGameProfile), Stream.of(AccessFakePlayerFactory.crafttweaker$getMINECRAFT()));
     }
     
     @Override
@@ -356,102 +345,30 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public ItemStack getBasicTradePrice(IBasicItemListing internal) {
+    public void sendReloadFeedback(MutableComponent message) {
         
-        if(internal instanceof AccessBasicTrade abt) {
-            return abt.crafttweaker$getPrice();
+        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if(server != null) {
+            server.getPlayerList().broadcastSystemMessage(message, false);
+        } else {
+            CraftTweakerCommon.logger().info(message.getString());
         }
-        return IPlatformHelper.super.getBasicTradePrice(internal);
-    }
-    
-    @Override
-    public ItemStack getBasicTradePrice2(IBasicItemListing internal) {
-        
-        if(internal instanceof AccessBasicTrade abt) {
-            return abt.crafttweaker$getPrice2();
-        }
-        return IPlatformHelper.super.getBasicTradePrice2(internal);
-    }
-    
-    @Override
-    public ItemStack getBasicTradeForSale(IBasicItemListing internal) {
-        
-        if(internal instanceof AccessBasicTrade abt) {
-            return abt.crafttweaker$getForSale();
-        }
-        return IPlatformHelper.super.getBasicTradeForSale(internal);
-    }
-    
-    @Override
-    public int getBasicTradeMaxTrades(IBasicItemListing internal) {
-        
-        if(internal instanceof AccessBasicTrade abt) {
-            return abt.crafttweaker$getMaxTrades();
-        }
-        return IPlatformHelper.super.getBasicTradeMaxTrades(internal);
-    }
-    
-    @Override
-    public int getBasicTradeXp(IBasicItemListing internal) {
-        
-        if(internal instanceof AccessBasicTrade abt) {
-            return abt.crafttweaker$getXp();
-        }
-        return IPlatformHelper.super.getBasicTradeXp(internal);
-    }
-    
-    @Override
-    public float getBasicTradePriceMult(IBasicItemListing internal) {
-        
-        if(internal instanceof AccessBasicTrade abt) {
-            return abt.crafttweaker$getPriceMult();
-        }
-        return IPlatformHelper.super.getBasicTradePriceMult(internal);
-    }
-    
-    @Override
-    public FoodProperties.PossibleEffect createPossibleEffect(MobEffectInstance effect, float probability) {
-        
-        return new FoodProperties.PossibleEffect(() -> effect, probability);
     }
     
     @Override
     public void setCompostable(IItemStack stack, Optional<Float> value, boolean undoing) {
-        // Still add it to the deprecated map, since some mods may check that
+        // Still change the vanilla map, since some mods may check that
         IPlatformHelper.super.setCompostable(stack, value, undoing);
         
-        // NeoForge loads the maps before we load scripts, so it has already been cleared, but vanilla still needs to be cleared
+        // The data maps are rebuilt before scripts are loaded, so only the vanilla map has to be restored
         if(undoing) {
             return;
         }
-        // This whole thing should probably be abstracted out to support other datamaps in the future
-        
-        // Get the compostables datamap from neoforge and inject a new mapfile with the changes
-        // Each modification will be its own DataMapFile, I am unsure if this is a good idea, but it mimics what can be done in scripts,
-        // such as setting all values to 0 and then giving items a value.
-        Item item = stack.getInternal().getItem();
-        ResourceKey<Item> itemResourceKey = Services.REGISTRY.resourceKeyOrThrow(Registries.ITEM, item);
-        AccessDataMapLoader mapLoader = (AccessDataMapLoader) AccessNeoForgeInternalHandler.crafttweaker$getDataMap();
-        List<DataMapFile<?, ?>> dataMapFiles = mapLoader
-                .results()
-                .get(Registries.ITEM)
-                .results()
-                .get(NeoForgeDataMaps.COMPOSTABLES);
-        Map<Either<TagKey<Item>, ResourceKey<Item>>, Optional<WithConditions<DataMapEntry<Compostable>>>> values = new HashMap<>();
-        List<DataMapEntry.Removal<Compostable, Item>> removals = new ArrayList<>();
-        
-        Either<TagKey<Item>, ResourceKey<Item>> dataRight = Either.right(itemResourceKey);
-        Optional<WithConditions<DataMapEntry<Compostable>>> entry = value
-                .map(Compostable::new)
-                .map(compostable -> new DataMapEntry<>(compostable, true))
-                .map(WithConditions::new);
-        
-        if(entry.isPresent()) {
-            values.put(dataRight, entry);
-        } else {
-            removals.add(new DataMapEntry.Removal<>(dataRight, Optional.empty()));
-        }
-        dataMapFiles.add(new DataMapFile<>(false, values, removals));
+        final AccessBaseMappedRegistry<Item> registry = GenericUtil.uncheck(BuiltInRegistries.ITEM);
+        final Map<ResourceKey<Item>, Compostable> compostables = new IdentityHashMap<>(BuiltInRegistries.ITEM.getDataMap(NeoForgeDataMaps.COMPOSTABLES));
+        final ResourceKey<Item> key = Services.REGISTRY.resourceKeyOrThrow(Registries.ITEM, stack.getInternal().getItem());
+        value.ifPresentOrElse(it -> compostables.put(key, new Compostable(it)), () -> compostables.remove(key));
+        registry.crafttweaker$getDataMaps().put(NeoForgeDataMaps.COMPOSTABLES, Collections.unmodifiableMap(compostables));
     }
     
 }

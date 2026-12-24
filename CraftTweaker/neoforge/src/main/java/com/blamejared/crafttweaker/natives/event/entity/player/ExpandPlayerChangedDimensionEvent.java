@@ -25,13 +25,13 @@ public class ExpandPlayerChangedDimensionEvent {
     @ZenCodeType.Getter("from")
     public static Identifier getFrom(PlayerEvent.PlayerChangedDimensionEvent internal) {
         
-        return internal.getFrom().location();
+        return internal.getFrom().identifier();
     }
     
     @ZenCodeType.Getter("to")
     public static Identifier getTo(PlayerEvent.PlayerChangedDimensionEvent internal) {
         
-        return internal.getTo().location();
+        return internal.getTo().identifier();
     }
     
 }

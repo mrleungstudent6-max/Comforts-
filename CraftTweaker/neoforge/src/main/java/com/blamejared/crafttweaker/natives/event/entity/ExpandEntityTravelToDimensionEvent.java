@@ -27,7 +27,7 @@ public class ExpandEntityTravelToDimensionEvent {
     @ZenCodeType.Getter("dimension")
     public static Identifier getDimension(EntityTravelToDimensionEvent internal) {
         
-        return internal.getDimension().location();
+        return internal.getDimension().identifier();
     }
     
 }

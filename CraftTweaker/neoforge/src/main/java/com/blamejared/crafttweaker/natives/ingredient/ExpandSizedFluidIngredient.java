@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.ingredient;
 
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.fluid.CTFluidIngredient;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
@@ -12,7 +14,6 @@ import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import org.openzen.zencode.java.ZenCodeType;
 
-import java.util.Arrays;
 
 @ZenRegister
 @Document("neoforge/api/ingredient/SizedFluidIngredient")
@@ -40,19 +41,19 @@ public class ExpandSizedFluidIngredient {
     @ZenCodeType.StaticExpansionMethod
     public static SizedFluidIngredient of(FluidStack stack) {
         
-        return SizedFluidIngredient.of(stack);
+        return new SizedFluidIngredient(FluidIngredient.of(stack), stack.getAmount());
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static SizedFluidIngredient of(KnownTag<Fluid> tag, int amount) {
         
-        return SizedFluidIngredient.of(tag.getTagKey(), amount);
+        return new SizedFluidIngredient(FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(tag.<TagKey<Fluid>> getTagKey())), amount);
     }
     
     @ZenCodeType.Getter("fluids")
     public static IFluidStack[] getFluids(SizedFluidIngredient internal) {
         
-        return Arrays.stream(internal.getFluids()).map(IFluidStack::of).toArray(IFluidStack[]::new);
+        return internal.ingredient().fluids().stream().map(it -> IFluidStack.of(it.value(), internal.amount())).toArray(IFluidStack[]::new);
     }
     
     @ZenCodeType.Method

@@ -4,7 +4,6 @@ import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.entity.NameTagResult;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
-import com.blamejared.crafttweaker.impl.script.RecipeManagerScriptLoader;
 import com.blamejared.crafttweaker.natives.entity.ExpandEntityType;
 import com.blamejared.crafttweaker.platform.Services;
 import net.minecraft.network.chat.Component;
@@ -12,9 +11,8 @@ import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
-import net.neoforged.neoforge.common.util.TriState;
+import net.minecraft.util.TriState;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.function.Predicate;
@@ -23,19 +21,13 @@ import java.util.function.Predicate;
 public class CTClientEventHandler {
     
     @SubscribeEvent
-    public static void onRecipesUpdated(RecipesUpdatedEvent event) {
-        
-        RecipeManagerScriptLoader.updateState(RecipeManagerScriptLoader.UpdatedState.RECIPES, event::getRecipeManager);
-    }
-    
-    @SubscribeEvent
     public static void handleTooltips(ItemTooltipEvent e) {
         
         Services.CLIENT.applyTooltips(e.getItemStack(), e.getContext(), e.getFlags(), e.getToolTip());
     }
     
     @SubscribeEvent
-    public static void nameTag(RenderNameTagEvent e) {
+    public static void nameTag(RenderNameTagEvent.CanRender e) {
         
         Entity entity = e.getEntity();
         TriState canRender = e.canRender();

@@ -41,7 +41,7 @@ public class ExpandPlayerSetSpawnEvent {
     @ZenCodeType.Getter("spawnLevel")
     public static Identifier getSpawnLevel(PlayerSetSpawnEvent internal) {
         
-        return internal.getSpawnLevel().location();
+        return internal.getSpawnLevel().identifier();
     }
     
 }

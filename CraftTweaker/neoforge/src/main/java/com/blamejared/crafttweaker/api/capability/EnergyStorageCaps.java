@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.capability;
 
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.Direction;
@@ -7,7 +9,6 @@ import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.EntityCapability;
 import net.neoforged.neoforge.capabilities.ItemCapability;
-import net.neoforged.neoforge.energy.IEnergyStorage;
 import org.jetbrains.annotations.Nullable;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -17,10 +18,10 @@ import org.openzen.zencode.java.ZenCodeType;
 public class EnergyStorageCaps {
     
     @ZenCodeType.Field
-    public static final BlockCapability<IEnergyStorage, @ZenCodeType.Nullable Direction> BLOCK = Capabilities.EnergyStorage.BLOCK;
+    public static final BlockCapability<EnergyHandler, @ZenCodeType.Nullable Direction> BLOCK = Capabilities.Energy.BLOCK;
     @ZenCodeType.Field
-    public static final EntityCapability<IEnergyStorage, @ZenCodeType.Nullable Direction> ENTITY = Capabilities.EnergyStorage.ENTITY;
+    public static final EntityCapability<EnergyHandler, @ZenCodeType.Nullable Direction> ENTITY = Capabilities.Energy.ENTITY;
     @ZenCodeType.Field
-    public static final ItemCapability<IEnergyStorage, Void> ITEM = Capabilities.EnergyStorage.ITEM;
+    public static final ItemCapability<EnergyHandler, ItemAccess> ITEM = Capabilities.Energy.ITEM;
     
 }

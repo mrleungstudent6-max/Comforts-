@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.platform;
 
+import com.blamejared.crafttweaker.api.ingredient.condition.serializer.ConditionDamagedAtLeastSerializer;
+import com.blamejared.crafttweaker.impl.loot.condition.LootTableIdCondition;
 import com.blamejared.crafttweaker.CraftTweakerRegistries;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.command.argument.IItemStackArgument;
@@ -20,8 +22,6 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.recipe.serializer.CTShapedRecipeSerializer;
 import com.blamejared.crafttweaker.api.recipe.serializer.CTShapelessRecipeSerializer;
 import com.blamejared.crafttweaker.impl.loot.condition.LootTableIdRegexCondition;
-import com.blamejared.crafttweaker.impl.script.ScriptRecipeType;
-import com.blamejared.crafttweaker.impl.script.ScriptSerializer;
 import com.blamejared.crafttweaker.platform.services.IRegistryHelper;
 import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.minecraft.commands.synchronization.SingletonArgumentInfo;
@@ -46,21 +46,15 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
         
         // Thank you (neo)forge, very cool.
         modBus.addListener((Consumer<RegisterEvent>) event -> {
-            if(Registries.BLOCK.equals(event.getRegistryKey())) {
-                Registry.register(
-                        BuiltInRegistries.LOOT_CONDITION_TYPE,
-                        CraftTweakerConstants.rl("loot_table_id_regex"),
-                        LootTableIdRegexCondition.LOOT_TABLE_ID_REGEX
-                );
+            if(Registries.LOOT_CONDITION_TYPE.equals(event.getRegistryKey())) {
+                event.register(Registries.LOOT_CONDITION_TYPE, helper -> {
+                    helper.register(CraftTweakerConstants.rl("table_id"), LootTableIdCondition.CODEC);
+                    helper.register(CraftTweakerConstants.rl("loot_table_id_regex"), LootTableIdRegexCondition.CODEC);
+                });
             } else if(Registries.RECIPE_SERIALIZER.equals(event.getRegistryKey())) {
                 event.register(Registries.RECIPE_SERIALIZER, helper -> {
                     helper.register(CraftTweakerConstants.rl("shapeless"), CTShapelessRecipeSerializer.INSTANCE);
                     helper.register(CraftTweakerConstants.rl("shaped"), CTShapedRecipeSerializer.INSTANCE);
-                    helper.register(CraftTweakerConstants.rl("script"), ScriptSerializer.INSTANCE);
-                });
-            } else if(Registries.RECIPE_TYPE.equals(event.getRegistryKey())) {
-                event.register(Registries.RECIPE_TYPE, helper -> {
-                    helper.register(ScriptRecipeType.INSTANCE.id(), ScriptRecipeType.INSTANCE);
                 });
             } else if(Registries.COMMAND_ARGUMENT_TYPE.equals(event.getRegistryKey())) {
                 event.register(Registries.COMMAND_ARGUMENT_TYPE, helper -> {
@@ -87,6 +81,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
                     helper.register(ConditionAnyDamagedSerializer.INSTANCE.getType(), ConditionAnyDamagedSerializer.INSTANCE);
                     helper.register(ConditionCustomSerializer.INSTANCE.getType(), ConditionCustomSerializer.INSTANCE);
                     helper.register(ConditionDamagedAtMostSerializer.INSTANCE.getType(), ConditionDamagedAtMostSerializer.INSTANCE);
+                    helper.register(ConditionDamagedAtLeastSerializer.INSTANCE.getType(), ConditionDamagedAtLeastSerializer.INSTANCE);
                 });
             }
         });

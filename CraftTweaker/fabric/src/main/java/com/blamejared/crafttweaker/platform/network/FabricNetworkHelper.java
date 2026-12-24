@@ -10,7 +10,10 @@ public class FabricNetworkHelper implements INetworkHelper {
     @Override
     public <T extends CraftTweakerPacket> void sendPacket(ServerPlayer target, T packet) {
         
-        ServerPlayNetworking.send(target, packet);
+        // Players without CraftTweaker can still join
+        if(ServerPlayNetworking.canSend(target, packet.type())) {
+            ServerPlayNetworking.send(target, packet);
+        }
     }
     
 }

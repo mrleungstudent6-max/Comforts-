@@ -1,5 +1,9 @@
 package com.blamejared.crafttweaker.natives.ingredient;
 
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.crafting.SimpleFluidIngredient;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.fluid.CTFluidIngredient;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
@@ -12,8 +16,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.crafting.CompoundFluidIngredient;
 import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
-import net.neoforged.neoforge.fluids.crafting.SingleFluidIngredient;
-import net.neoforged.neoforge.fluids.crafting.TagFluidIngredient;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.Arrays;
@@ -22,12 +24,6 @@ import java.util.Arrays;
 @Document("neoforge/api/ingredient/FluidIngredient")
 @NativeTypeRegistration(value = FluidIngredient.class, zenCodeName = "crafttweaker.neoforge.api.item.FluidIngredient")
 public class ExpandFluidIngredient {
-    
-    @ZenCodeType.StaticExpansionMethod
-    public static FluidIngredient of() {
-        
-        return FluidIngredient.of();
-    }
     
     @ZenCodeType.StaticExpansionMethod
     public static FluidIngredient of(IFluidStack... fluids) {
@@ -46,31 +42,25 @@ public class ExpandFluidIngredient {
     @ZenCodeType.StaticExpansionMethod
     public static FluidIngredient single(IFluidStack stack) {
         
-        return FluidIngredient.single(stack.<FluidStack> getInternal());
+        return FluidIngredient.of(stack.<FluidStack> getInternal());
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static FluidIngredient single(Fluid fluid) {
         
-        return FluidIngredient.single(fluid);
+        return FluidIngredient.of(fluid);
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static FluidIngredient tag(KnownTag<Fluid> tag) {
         
-        return FluidIngredient.tag(tag.getTagKey());
+        return FluidIngredient.of(BuiltInRegistries.FLUID.getOrThrow(tag.<TagKey<Fluid>> getTagKey()));
     }
     
     @ZenCodeType.Getter("hasNoFluids")
     public static boolean hasNoFluids(FluidIngredient internal) {
         
-        return internal.hasNoFluids();
-    }
-    
-    @ZenCodeType.Getter("empty")
-    public static boolean isEmpty(FluidIngredient internal) {
-        
-        return internal.isEmpty();
+        return internal.fluids().isEmpty();
     }
     
     @ZenCodeType.Getter("simple")
@@ -88,7 +78,7 @@ public class ExpandFluidIngredient {
     @ZenCodeType.Getter("stacks")
     public static FluidStack[] getStacks(FluidIngredient internal) {
         
-        return internal.getStacks();
+        return internal.fluids().stream().map(it -> new FluidStack(it, FluidType.BUCKET_VOLUME)).toArray(FluidStack[]::new);
     }
     
     @ZenCodeType.Caster(implicit = true)
@@ -101,12 +91,9 @@ public class ExpandFluidIngredient {
     public static CTFluidIngredient asCTFluidIngredient(FluidIngredient internal, int amount) {
         
         switch(internal) {
-            case TagFluidIngredient tfi -> {
-                KnownTag<Fluid> tag = CraftTweakerTagRegistry.INSTANCE.knownTagManager(Registries.FLUID).tag(tfi.tag());
+            case SimpleFluidIngredient sfi when sfi.fluidSet().unwrapKey().isPresent() -> {
+                KnownTag<Fluid> tag = CraftTweakerTagRegistry.INSTANCE.knownTagManager(Registries.FLUID).tag(sfi.fluidSet().unwrapKey().get());
                 return new CTFluidIngredient.FluidTagWithAmountIngredient(tag.withAmount(amount));
-            }
-            case SingleFluidIngredient sfi -> {
-                return new CTFluidIngredient.FluidStackIngredient(IFluidStack.of(sfi.fluid().value(), amount));
             }
             case CompoundFluidIngredient cfi -> {
                 return cfi.children()
@@ -116,12 +103,12 @@ public class ExpandFluidIngredient {
                         .reduce(CTFluidIngredient::asCompound).orElseGet(CTFluidIngredient.EMPTY);
             }
             default -> {
-                if(internal.hasNoFluids()) {
+                if(internal.fluids().isEmpty()) {
                     return CTFluidIngredient.EMPTY.get();
                 }
-                // This copyWithAmount is *probably* fine, but may not be good for performance
-                return Arrays.stream(internal.getStacks())
-                        .map(fluidStack -> IFluidStack.of(fluidStack.copyWithAmount(amount)).asFluidIngredient())
+                return internal.fluids()
+                        .stream()
+                        .map(fluid -> IFluidStack.of(fluid.value(), amount).asFluidIngredient())
                         .reduce(CTFluidIngredient::asCompound).orElseGet(CTFluidIngredient.EMPTY);
             }
         }

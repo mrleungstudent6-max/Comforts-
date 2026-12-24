@@ -8,7 +8,7 @@ public class NeoForgeEventHelper implements IEventHelper {
     @Override
     public int getBurnTime(IItemStack stack) {
         
-        return stack.getInternal().getBurnTime(null);
+        return stack.getInternal().getBurnTime(null, this.fuelValues());
     }
     
 }
