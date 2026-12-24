@@ -27,27 +27,27 @@ public final class ExpandLootParams {
     @ZenCodeType.Method
     public static <T> boolean hasParam(LootParams internal, Class<T> tClass, ContextKey<T> param) {
         
-        return internal.hasParam(param);
+        return internal.contextMap().has(param);
     }
     
     @ZenCodeType.Method
     public static <T> T getParameter(LootParams internal, Class<T> tClass, ContextKey<T> param) {
         
-        return internal.getParameter(param);
+        return internal.contextMap().getOrThrow(param);
     }
     
     @ZenCodeType.Nullable
     @ZenCodeType.Method
     public static <T> T getOptionalParameter(LootParams internal, Class<T> tClass, ContextKey<T> param) {
         
-        return internal.getOptionalParameter(param);
+        return internal.contextMap().getOptional(param);
     }
     
     @ZenCodeType.Nullable
     @ZenCodeType.Method
     public static <T> T getParamOrNull( LootParams internal, Class<T> tClass, ContextKey<T> param) {
         
-        return internal.getParamOrNull(param);
+        return internal.contextMap().getOptional(param);
     }
     
     @ZenCodeType.Method

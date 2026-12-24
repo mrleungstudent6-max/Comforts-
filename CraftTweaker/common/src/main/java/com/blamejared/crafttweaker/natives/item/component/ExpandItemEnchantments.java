@@ -41,12 +41,6 @@ public class ExpandItemEnchantments {
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (enchantment, enchantment2) -> enchantment));
     }
     
-    @ZenCodeType.Method
-    public static ItemEnchantments withTooltip(ItemEnchantments internal, boolean withTooltip) {
-        
-        return internal.withTooltip(withTooltip);
-    }
-    
     @ZenCodeType.Getter("size")
     public static int size(ItemEnchantments internal) {
         

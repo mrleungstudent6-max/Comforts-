@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.world;
 
+import net.minecraft.world.level.lighting.LightEngine;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.IData;
@@ -59,7 +60,7 @@ public class ExpandBlockGetter {
     @ZenCodeType.Getter("maxLightLevel")
     public static int getMaxLightLevel(BlockGetter internal) {
         
-        return internal.getMaxLightLevel();
+        return LightEngine.MAX_LEVEL;
     }
     
     @ZenCodeType.Method

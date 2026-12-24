@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.text;
 
+import net.minecraft.network.chat.FontDescription;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -82,7 +83,7 @@ public class ExpandStyle {
     @ZenCodeType.Getter("font")
     public static Identifier getFont(Style internal) {
         
-        return internal.getFont();
+        return internal.getFont() instanceof FontDescription.Resource resource ? resource.id() : null;
     }
     
     @ZenCodeType.Method
@@ -172,7 +173,7 @@ public class ExpandStyle {
     @ZenCodeType.Method
     public static Style withFont(Style internal, @ZenCodeType.Nullable Identifier fontId) {
         
-        return internal.withFont(fontId);
+        return internal.withFont(new FontDescription.Resource(fontId));
     }
     
     @ZenCodeType.Method

@@ -16,25 +16,25 @@ public class ExpandItemCooldowns {
     @ZenCodeType.Operator(ZenCodeType.OperatorType.CONTAINS)
     public static boolean isOnCooldown(ItemCooldowns internal, Item item) {
         
-        return internal.isOnCooldown(item);
+        return internal.isOnCooldown(item.getDefaultInstance());
     }
     
     @ZenCodeType.Method
     public static float getCooldownPercent(ItemCooldowns internal, Item item, float partialTicks) {
         
-        return internal.getCooldownPercent(item, partialTicks);
+        return internal.getCooldownPercent(item.getDefaultInstance(), partialTicks);
     }
     
     @ZenCodeType.Method
     public static void addCooldown(ItemCooldowns internal, Item item, int ticks) {
         
-        internal.addCooldown(item, ticks);
+        internal.addCooldown(item.getDefaultInstance(), ticks);
     }
     
     @ZenCodeType.Method
     public static void removeCooldown(ItemCooldowns internal, Item item) {
         
-        internal.removeCooldown(item);
+        internal.removeCooldown(internal.getCooldownGroup(item.getDefaultInstance()));
     }
     
 }

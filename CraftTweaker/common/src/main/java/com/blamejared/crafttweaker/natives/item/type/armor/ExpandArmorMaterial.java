@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.item.type.armor;
 
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.equipment.ArmorType;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -7,7 +9,6 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -17,9 +18,9 @@ import org.openzen.zencode.java.ZenCodeType;
 public class ExpandArmorMaterial {
     
     @ZenCodeType.Method
-    public static int getDefense(ArmorMaterial internal, ArmorItem.Type type) {
+    public static int getDefense(ArmorMaterial internal, ArmorType type) {
         
-        return internal.getDefense(type);
+        return internal.defense().getOrDefault(type, 0);
     }
     
     @ZenCodeType.Method
@@ -40,13 +41,13 @@ public class ExpandArmorMaterial {
     @ZenCodeType.Getter("repairIngredient")
     public static IIngredient repairIngredient(ArmorMaterial internal) {
         
-        return IIngredient.fromIngredient(internal.repairIngredient().get());
+        return IIngredient.fromIngredient(Ingredient.of(BuiltInRegistries.ITEM.getOrThrow(internal.repairIngredient())));
     }
     
     @ZenCodeType.Getter("registryName")
     public static Identifier getName(ArmorMaterial internal) {
         
-        return BuiltInRegistries.ARMOR_MATERIAL.getKey(internal);
+        return internal.assetId().identifier();
     }
     
     @ZenCodeType.Method

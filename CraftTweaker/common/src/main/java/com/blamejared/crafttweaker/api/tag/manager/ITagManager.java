@@ -245,7 +245,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
                 .map(Holder::unwrapKey)
                 .filter(Optional::isPresent)
                 .map(Optional::get)
-                .map(ResourceKey::location)
+                .map(ResourceKey::identifier)
                 .collect(Collectors.toList());
     }
     

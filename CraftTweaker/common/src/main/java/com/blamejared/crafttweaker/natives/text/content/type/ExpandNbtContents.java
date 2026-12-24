@@ -16,14 +16,14 @@ public class ExpandNbtContents {
     @ZenCodeType.Getter("nbtPath")
     public static String getNbtPath(NbtContents internal) {
         
-        return internal.getNbtPath();
+        return internal.nbtPath().source();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("isInterpreting")
     public static boolean isInterpreting(NbtContents internal) {
         
-        return internal.isInterpreting();
+        return internal.interpreting();
     }
     
     @ZenCodeType.Method
@@ -31,7 +31,7 @@ public class ExpandNbtContents {
     @ZenCodeType.Nullable
     public static Component getSeparator(NbtContents internal) {
         
-        return internal.getSeparator().orElse(null);
+        return internal.separator().orElse(null);
     }
     
 }

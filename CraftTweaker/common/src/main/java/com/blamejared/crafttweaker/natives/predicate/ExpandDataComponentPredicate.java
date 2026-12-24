@@ -4,24 +4,24 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
 @Document("vanilla/api/predicate/DataComponentPredicate")
-@NativeTypeRegistration(value = DataComponentPredicate.class, zenCodeName = "crafttweaker.api.predicate.DataComponentPredicate")
+@NativeTypeRegistration(value = DataComponentExactPredicate.class, zenCodeName = "crafttweaker.api.predicate.DataComponentPredicate")
 public final class ExpandDataComponentPredicate {
     
     @ZenCodeType.StaticExpansionMethod
-    public static DataComponentPredicate.Builder create() {
+    public static DataComponentExactPredicate.Builder create() {
         
-        return DataComponentPredicate.builder();
+        return DataComponentExactPredicate.builder();
     }
     
     @ZenCodeType.StaticExpansionMethod
-    public static DataComponentPredicate allOf(DataComponentMap map) {
+    public static DataComponentExactPredicate allOf(DataComponentMap map) {
         
-        return DataComponentPredicate.allOf(map);
+        return DataComponentExactPredicate.allOf(map);
     }
     
 }

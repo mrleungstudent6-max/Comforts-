@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.predicate;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.tag.type.KnownTag;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -25,14 +26,14 @@ public final class ExpandBlockPredicate {
     @ZenCodeType.StaticExpansionMethod
     public static BlockPredicate.Builder create(final Block... blocks) {
         
-        return create().of(blocks);
+        return create().of(BuiltInRegistries.BLOCK, blocks);
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static BlockPredicate.Builder create(final KnownTag<Block> tag) {
         
         //noinspection RedundantTypeArguments
-        return create().of( tag.<TagKey<Block>>getTagKey());
+        return create().of(BuiltInRegistries.BLOCK, tag.<TagKey<Block>>getTagKey());
     }
     
     @ZenCodeType.Method

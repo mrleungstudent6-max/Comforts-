@@ -20,7 +20,7 @@ public class ExpandPotionContents {
     
     @ZenCodeType.StaticExpansionMethod
     public static PotionContents of(Potion potion, int customColour, List<MobEffectInstance> customEffects) {
-        return new PotionContents(Optional.of(Holder.direct(potion)), Optional.of(customColour), customEffects);
+        return new PotionContents(Optional.of(Holder.direct(potion)), Optional.of(customColour), customEffects, Optional.empty());
     }
     
     @ZenCodeType.StaticExpansionMethod
@@ -45,6 +45,6 @@ public class ExpandPotionContents {
     
     @ZenCodeType.Method
     public static PotionContents withEffectAdded(PotionContents internal, MobEffectInstance effectInstance) {
-        return new PotionContents(internal.potion(), internal.customColor(), Util.copyAndAdd(internal.customEffects(), effectInstance));
+        return internal.withEffectAdded(effectInstance);
     }
 }

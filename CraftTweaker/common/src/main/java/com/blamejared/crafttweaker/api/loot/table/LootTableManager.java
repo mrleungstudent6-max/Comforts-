@@ -65,7 +65,7 @@ public class LootTableManager {
         if(!CraftTweakerAPI.getAccessibleElementsProvider().server().hasRegistryAccess()) {
             throw new IllegalStateException("Unable to get loot tables! Make sure that this method is only called from the server side!");
         }
-        return CraftTweakerAPI.getAccessibleElementsProvider().server().registryAccess().registryOrThrow(Registries.LOOT_TABLE);
+        return CraftTweakerAPI.getAccessibleElementsProvider().server().registryAccess().lookupOrThrow(Registries.LOOT_TABLE);
     }
     
 }

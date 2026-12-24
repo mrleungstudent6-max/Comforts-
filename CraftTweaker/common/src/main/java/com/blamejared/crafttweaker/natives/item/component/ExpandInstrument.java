@@ -33,7 +33,7 @@ public class ExpandInstrument {
      * @return The use duration of the Instrument.
      */
     @ZenCodeType.Getter("useDuration")
-    public static int useDuration(Instrument internal) {
+    public static float useDuration(Instrument internal) {
         
         return internal.useDuration();
     }
@@ -58,7 +58,7 @@ public class ExpandInstrument {
     public static Identifier getRegistryName(Instrument internal) {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
-                .registryAccess(registryAccess -> registryAccess.registryOrThrow(Registries.INSTRUMENT)
+                .registryAccess(registryAccess -> registryAccess.lookupOrThrow(Registries.INSTRUMENT)
                         .getKey(internal));
     }
     

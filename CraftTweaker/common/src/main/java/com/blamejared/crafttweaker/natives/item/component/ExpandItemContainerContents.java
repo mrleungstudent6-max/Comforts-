@@ -42,13 +42,13 @@ public class ExpandItemContainerContents {
     @ZenCodeType.Getter("items")
     public static List<IItemStack> stream(ItemContainerContents internal) {
         
-        return internal.stream().map(IItemStack::of).toList();
+        return internal.allItemsCopyStream().map(IItemStack::of).toList();
     }
     
     @ZenCodeType.Getter("nonEmptyItems")
     public static List<IItemStack> nonEmptyItemsCopy(ItemContainerContents internal) {
         
-        return Lists.newArrayList(Iterables.transform(internal.nonEmptyItemsCopy(), IItemStack::of));
+        return internal.nonEmptyItemCopyStream().map(IItemStack::of).toList();
     }
     
     @ZenCodeType.Getter("copyOne")

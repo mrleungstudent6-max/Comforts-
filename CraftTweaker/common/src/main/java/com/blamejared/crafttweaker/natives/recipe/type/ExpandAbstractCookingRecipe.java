@@ -15,14 +15,14 @@ public class ExpandAbstractCookingRecipe {
     @ZenCodeType.Getter("experience")
     public static float getExperience(AbstractCookingRecipe internal) {
         
-        return internal.getExperience();
+        return internal.experience();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("cookingTime")
     public static int getCookingTime(AbstractCookingRecipe internal) {
         
-        return internal.getCookingTime();
+        return internal.cookingTime();
     }
     
 }

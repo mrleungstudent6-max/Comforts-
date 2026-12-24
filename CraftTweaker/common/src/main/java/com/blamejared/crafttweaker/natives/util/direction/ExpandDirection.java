@@ -115,7 +115,7 @@ public class ExpandDirection {
     @ZenCodeType.Getter("normal")
     public static Vec3i getNormal(Direction internal) {
         
-        return internal.getNormal();
+        return internal.getUnitVec3i();
     }
     
     @ZenCodeType.Method

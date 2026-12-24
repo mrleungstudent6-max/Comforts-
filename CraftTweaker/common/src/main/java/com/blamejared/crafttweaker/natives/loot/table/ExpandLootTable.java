@@ -129,7 +129,7 @@ public final class ExpandLootTable {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
-                .registryOrThrow(Registries.LOOT_TABLE)
+                .lookupOrThrow(Registries.LOOT_TABLE)
                 .getKey(internal);
     }
     

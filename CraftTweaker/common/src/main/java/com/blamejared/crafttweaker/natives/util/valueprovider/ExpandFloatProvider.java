@@ -14,13 +14,13 @@ public class ExpandFloatProvider {
     @ZenCodeType.Getter("maxValue")
     public static float getMaxValue(FloatProvider internal) {
         
-        return internal.getMaxValue();
+        return internal.max();
     }
     
     @ZenCodeType.Getter("minValue")
     public static float getMinValue(FloatProvider internal) {
         
-        return internal.getMinValue();
+        return internal.min();
     }
     
 }

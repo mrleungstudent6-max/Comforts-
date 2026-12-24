@@ -159,7 +159,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("levelKeys")
     public static List<Identifier> levelKeys(MinecraftServer internal) {
         
-        return internal.levelKeys().stream().map(ResourceKey::location).toList();
+        return internal.levelKeys().stream().map(ResourceKey::identifier).toList();
     }
     
     /**

@@ -1,5 +1,10 @@
 package com.blamejared.crafttweaker.natives.item.component;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.DataComponentExactPredicate;
+import net.minecraft.advancements.criterion.DataComponentMatchers;
+import net.minecraft.advancements.criterion.ItemPredicate;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -20,16 +25,36 @@ public class ExpandLockCode {
      */
     @ZenCodeType.StaticExpansionMethod
     public static LockCode of(String name) {
-        return new LockCode(name);
+
+        return new LockCode(ItemPredicate.Builder.item()
+                .withComponents(DataComponentMatchers.Builder.components()
+                        .exact(DataComponentExactPredicate.expect(DataComponents.CUSTOM_NAME, Component.literal(name)))
+                        .build())
+                .build());
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static LockCode of(IItemStack item) {
-        return new LockCode(item.getHoverName().getString());
+
+        return of(item.getHoverName().getString());
     }
     
-    @ZenCodeType.Getter("key")
-    public static String getKey(LockCode internal) {
-        return internal.key();
+    @ZenCodeType.StaticExpansionMethod
+    public static LockCode of(ItemPredicate predicate) {
+        
+        return new LockCode(predicate);
     }
+    
+    @ZenCodeType.Getter("predicate")
+    public static ItemPredicate getPredicate(LockCode internal) {
+        
+        return internal.predicate();
+    }
+    
+    @ZenCodeType.Method
+    public static boolean unlocksWith(LockCode internal, IItemStack stack) {
+        
+        return internal.unlocksWith(stack.getInternal());
+    }
+    
 }

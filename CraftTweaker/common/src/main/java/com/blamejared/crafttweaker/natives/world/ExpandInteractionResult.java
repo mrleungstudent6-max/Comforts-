@@ -22,13 +22,13 @@ public class ExpandInteractionResult {
     @ZenCodeType.Getter("shouldSwing")
     public static boolean shouldSwing(InteractionResult internal) {
         
-        return internal.shouldSwing();
+        return internal instanceof InteractionResult.Success success && success.swingSource() != InteractionResult.SwingSource.NONE;
     }
     
     @ZenCodeType.Getter("indicateItemUse")
     public static boolean indicateItemUse(InteractionResult internal) {
         
-        return internal.indicateItemUse();
+        return internal instanceof InteractionResult.Success success && success.wasItemInteraction();
     }
     
     /**
@@ -43,7 +43,7 @@ public class ExpandInteractionResult {
     @ZenCodeType.StaticExpansionMethod
     public static InteractionResult sidedSuccess(boolean successSide) {
         
-        return InteractionResult.sidedSuccess(successSide);
+        return successSide ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
     }
     
 }

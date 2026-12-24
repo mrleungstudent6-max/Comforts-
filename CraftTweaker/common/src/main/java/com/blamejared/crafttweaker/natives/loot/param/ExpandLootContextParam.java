@@ -28,7 +28,7 @@ public final class ExpandLootContextParam {
     @ZenCodeType.Getter("name")
     public static Identifier getName(ContextKey internal) {
         
-        return internal.getName();
+        return internal.name();
     }
     
 }

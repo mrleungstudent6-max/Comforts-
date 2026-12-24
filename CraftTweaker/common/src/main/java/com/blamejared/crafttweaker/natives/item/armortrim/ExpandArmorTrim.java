@@ -27,9 +27,9 @@ public class ExpandArmorTrim {
      * @return The new ArmorTrim.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static ArmorTrim of(TrimMaterial material, TrimPattern pattern, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
+    public static ArmorTrim of(TrimMaterial material, TrimPattern pattern) {
         
-        return new ArmorTrim(Services.REGISTRY.holderOrThrow(Registries.TRIM_MATERIAL, material), Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, pattern), showInTooltip);
+        return new ArmorTrim(Services.REGISTRY.holderOrThrow(Registries.TRIM_MATERIAL, material), Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, pattern));
     }
     
     /**
@@ -43,33 +43,7 @@ public class ExpandArmorTrim {
     @ZenCodeType.Method
     public static boolean hasPatternAndMaterial(ArmorTrim internal, TrimPattern pattern, TrimMaterial material) {
         
-        return internal.hasPatternAndMaterial(Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, pattern), Services.REGISTRY.holderOrThrow(Registries.TRIM_MATERIAL, material));
-    }
-    
-    /**
-     * Sets whether the armor trim should show in the tooltip.
-     *
-     * @param withTooltip Whether the armor trim should show in the tooltip.
-     *
-     * @return The new ArmorTrim.
-     */
-    @ZenCodeType.Method
-    public static ArmorTrim withTooltip(ArmorTrim internal, boolean withTooltip) {
-        
-        return internal.withTooltip(withTooltip);
-    }
-    
-    /**
-     * Gets the inner texture of the armor trim.
-     *
-     * @param material The material of the armor trim.
-     *
-     * @return The inner texture of the armor trim.
-     */
-    @ZenCodeType.Method
-    public static Identifier innerTexture(ArmorTrim internal, ArmorMaterial material) {
-        
-        return internal.innerTexture(Services.REGISTRY.holderOrThrow(Registries.ARMOR_MATERIAL, material));
+        return internal.pattern().value().equals(pattern) && internal.material().value().equals(material);
     }
     
     /**
@@ -81,19 +55,6 @@ public class ExpandArmorTrim {
     public static TrimMaterial material(ArmorTrim internal) {
         
         return internal.material().value();
-    }
-    
-    /**
-     * Gets the outer texture of the armor trim.
-     *
-     * @param material The material of the armor trim.
-     *
-     * @return The outer texture of the armor trim.
-     */
-    @ZenCodeType.Method
-    public static Identifier outerTexture(ArmorTrim internal, ArmorMaterial material) {
-        
-        return internal.outerTexture(Services.REGISTRY.holderOrThrow(Registries.ARMOR_MATERIAL, material));
     }
     
     /**

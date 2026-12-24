@@ -299,7 +299,7 @@ public class ExpandMob {
     @ZenCodeType.Getter("isWithinRestriction")
     public static boolean isWithinRestriction(Mob internal) {
         
-        return internal.isWithinRestriction();
+        return internal.isWithinHome();
     }
     
     /**
@@ -312,7 +312,7 @@ public class ExpandMob {
     @ZenCodeType.Method
     public static boolean isWithinRestriction(Mob internal, BlockPos position) {
         
-        return internal.isWithinRestriction(position);
+        return internal.isWithinHome(position);
     }
     
     /**
@@ -324,7 +324,7 @@ public class ExpandMob {
     @ZenCodeType.Method
     public static void restrictTo(Mob internal, BlockPos restrictCenter, int restrictRadius) {
         
-        internal.restrictTo(restrictCenter, restrictRadius);
+        internal.setHomeTo(restrictCenter, restrictRadius);
     }
     
     /**
@@ -335,7 +335,7 @@ public class ExpandMob {
     @ZenCodeType.Getter("getRestrictCenter")
     public static BlockPos getRestrictCenter(Mob internal) {
         
-        return internal.getRestrictCenter();
+        return internal.getHomePosition();
     }
     
     /**
@@ -346,7 +346,7 @@ public class ExpandMob {
     @ZenCodeType.Getter("getRestrictRadius")
     public static float getRestrictRadius(Mob internal) {
         
-        return internal.getRestrictRadius();
+        return internal.getHomeRadius();
     }
     
     /**
@@ -355,7 +355,7 @@ public class ExpandMob {
     @ZenCodeType.Method
     public static void clearRestriction(Mob internal) {
         
-        internal.clearRestriction();
+        internal.clearHome();
     }
     
     /**
@@ -366,7 +366,7 @@ public class ExpandMob {
     @ZenCodeType.Getter("hasRestriction")
     public static boolean hasRestriction(Mob internal) {
         
-        return internal.hasRestriction();
+        return internal.hasHome();
     }
     
     /**

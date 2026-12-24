@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.advancement;
 
+import net.minecraft.resources.ResourceKey;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -23,7 +24,7 @@ public class ExpandAdvancementRewards {
     @ZenCodeType.Getter("recipes")
     public static List<Identifier> getRecipes(AdvancementRewards internal) {
         
-        return internal.recipes();
+        return internal.recipes().stream().map(ResourceKey::identifier).toList();
     }
     
     /**

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.item.component;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.tag.type.KnownTag;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -27,9 +28,9 @@ public class ExpandAdventureModePredicate {
      * @return The new AdventureModePredicate.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static AdventureModePredicate of(List<BlockPredicate> predicates, boolean showInTooltip) {
+    public static AdventureModePredicate of(List<BlockPredicate> predicates) {
         
-        return new AdventureModePredicate(predicates, showInTooltip);
+        return new AdventureModePredicate(predicates);
     }
     
     /**
@@ -41,11 +42,11 @@ public class ExpandAdventureModePredicate {
      * @return The new AdventureModePredicate.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static AdventureModePredicate ofBlocks(List<Block> predicates, boolean showInTooltip) {
+    public static AdventureModePredicate ofBlocks(List<Block> predicates) {
         
         return new AdventureModePredicate(Lists.transform(predicates, input -> BlockPredicate.Builder.block()
-                .of(input)
-                .build()), showInTooltip);
+                .of(BuiltInRegistries.BLOCK, input)
+                .build()));
     }
     
     /**
@@ -57,35 +58,11 @@ public class ExpandAdventureModePredicate {
      * @return The new AdventureModePredicate.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static AdventureModePredicate ofTags(List<KnownTag<Block>> predicates, boolean showInTooltip) {
+    public static AdventureModePredicate ofTags(List<KnownTag<Block>> predicates) {
         
         return new AdventureModePredicate(Lists.transform(predicates, input -> BlockPredicate.Builder.block()
-                .of(input.<TagKey<Block>> getTagKey())
-                .build()), showInTooltip);
-    }
-    
-    /**
-     * Gets whether the predicate should show in the tooltip.
-     *
-     * @return Whether the predicate should show in the tooltip.
-     */
-    @ZenCodeType.Getter("showInTooltip")
-    public static boolean showInTooltip(AdventureModePredicate internal) {
-        
-        return internal.showInTooltip();
-    }
-    
-    /**
-     * Sets whether the predicate should show in the tooltip.
-     *
-     * @param tooltip Whether the predicate should show in the tooltip.
-     *
-     * @return The new AdventureModePredicate.
-     */
-    @ZenCodeType.Method
-    public static AdventureModePredicate withTooltip(AdventureModePredicate internal, boolean tooltip) {
-        
-        return internal.withTooltip(tooltip);
+                .of(BuiltInRegistries.BLOCK, input.<TagKey<Block>> getTagKey())
+                .build()));
     }
     
 }

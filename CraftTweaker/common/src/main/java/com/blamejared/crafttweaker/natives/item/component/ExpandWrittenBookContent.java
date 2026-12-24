@@ -38,7 +38,7 @@ public class ExpandWrittenBookContent {
     @ZenCodeType.Nullable
     public static WrittenBookContent tryCraftCopy(WrittenBookContent internal) {
         
-        return internal.tryCraftCopy();
+        return internal.craftCopy();
     }
     
     @ZenCodeType.Getter("author")

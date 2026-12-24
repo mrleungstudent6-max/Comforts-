@@ -26,7 +26,7 @@ public class ExpandRecipeHolder {
     @ZenCodeType.Getter("id")
     public static Identifier id(RecipeHolder<Recipe<RecipeInput>> internal) {
         
-        return internal.id();
+        return internal.id().identifier();
     }
     
     /**

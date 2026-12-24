@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.advancement;
 
+import net.minecraft.core.ClientAsset;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -57,7 +58,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("icon")
     public static ItemStack getIcon(DisplayInfo internal) {
         
-        return internal.getIcon();
+        return internal.getIcon().create();
     }
     
     /**
@@ -69,7 +70,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("background")
     public static Identifier getBackground(DisplayInfo internal) {
         
-        return internal.getBackground().orElse(null);
+        return internal.getBackground().map(ClientAsset.ResourceTexture::id).orElse(null);
     }
     
     /**

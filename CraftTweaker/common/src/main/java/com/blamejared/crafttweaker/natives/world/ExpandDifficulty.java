@@ -33,7 +33,7 @@ public class ExpandDifficulty {
     @ZenCodeType.Getter("key")
     public static String getKey(Difficulty internal) {
         
-        return internal.getKey();
+        return internal.getSerializedName();
     }
     
 }

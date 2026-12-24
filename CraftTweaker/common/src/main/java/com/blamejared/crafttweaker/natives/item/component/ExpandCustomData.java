@@ -53,7 +53,7 @@ public class ExpandCustomData {
     @ZenCodeType.Operator(ZenCodeType.OperatorType.CONTAINS)
     public static boolean contains(CustomData internal, String key) {
         
-        return internal.contains(key);
+        return internal.copyTag().contains(key);
     }
     
     /**
@@ -64,7 +64,7 @@ public class ExpandCustomData {
     @ZenCodeType.Getter("size")
     public static int size(CustomData internal) {
         
-        return internal.size();
+        return internal.copyTag().size();
     }
     
     /**

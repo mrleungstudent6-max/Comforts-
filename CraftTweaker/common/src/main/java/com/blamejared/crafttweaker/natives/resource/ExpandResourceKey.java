@@ -27,7 +27,7 @@ public class ExpandResourceKey {
     @ZenCodeType.Method
     public static Identifier location(ResourceKey internal) {
         
-        return internal.location();
+        return internal.identifier();
     }
     
     @ZenCodeType.Method

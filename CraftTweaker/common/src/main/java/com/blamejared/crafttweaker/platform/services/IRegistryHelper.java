@@ -85,7 +85,7 @@ public interface IRegistryHelper {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
-                .registryOrThrow(Registries.BIOME);
+                .lookupOrThrow(Registries.BIOME);
     }
     
     default <T> Holder<T> makeHolder(ResourceKey<?> resourceKey, Either<T, Identifier> objectOrKey) {

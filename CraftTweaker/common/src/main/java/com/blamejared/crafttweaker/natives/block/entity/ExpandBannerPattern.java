@@ -46,7 +46,7 @@ public class ExpandBannerPattern {
     public static Identifier getRegistryName(BannerPattern internal) {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
-                .registryAccess(registryAccess -> registryAccess.registryOrThrow(Registries.BANNER_PATTERN)
+                .registryAccess(registryAccess -> registryAccess.lookupOrThrow(Registries.BANNER_PATTERN)
                         .getKey(internal));
     }
     

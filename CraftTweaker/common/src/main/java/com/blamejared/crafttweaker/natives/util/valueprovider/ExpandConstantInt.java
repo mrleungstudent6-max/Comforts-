@@ -23,7 +23,7 @@ public class ExpandConstantInt {
     @ZenCodeType.Getter("value")
     public static int getValue(ConstantInt internal) {
         
-        return internal.getValue();
+        return internal.value();
     }
     
 }

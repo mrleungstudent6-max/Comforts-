@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.item.component;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.HolderSet;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.tag.type.KnownTag;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -32,9 +34,9 @@ public class ExpandTool {
      * @return A new Tool instance.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static Tool of(List<Tool.Rule> rules, float defaultMiningSpeed, int damagePerBlock) {
+    public static Tool of(List<Tool.Rule> rules, float defaultMiningSpeed, int damagePerBlock, @ZenCodeType.OptionalBoolean(true) boolean canDestroyBlocksInCreative) {
         
-        return new Tool(rules, defaultMiningSpeed, damagePerBlock);
+        return new Tool(rules, defaultMiningSpeed, damagePerBlock, canDestroyBlocksInCreative);
     }
     
     /**
@@ -165,7 +167,7 @@ public class ExpandTool {
         @ZenCodeType.StaticExpansionMethod
         public static Tool.Rule overrideSpeed(List<Block> blocks, float speed) {
             
-            return Tool.Rule.overrideSpeed(blocks, speed);
+            return Tool.Rule.overrideSpeed(HolderSet.direct(Block::builtInRegistryHolder, blocks), speed);
         }
         
         /**
@@ -179,7 +181,7 @@ public class ExpandTool {
         @ZenCodeType.StaticExpansionMethod
         public static Tool.Rule overrideSpeed(KnownTag<Block> tag, float speed) {
             
-            return Tool.Rule.overrideSpeed(tag.<TagKey<Block>> getTagKey(), speed);
+            return Tool.Rule.overrideSpeed(BuiltInRegistries.BLOCK.getOrThrow(tag.<TagKey<Block>> getTagKey()), speed);
         }
         
         /**
@@ -192,7 +194,7 @@ public class ExpandTool {
         @ZenCodeType.StaticExpansionMethod
         public static Tool.Rule deniesDrops(KnownTag<Block> tag) {
             
-            return Tool.Rule.deniesDrops(tag.getTagKey());
+            return Tool.Rule.deniesDrops(BuiltInRegistries.BLOCK.getOrThrow(tag.<TagKey<Block>> getTagKey()));
         }
         
         /**
@@ -206,7 +208,7 @@ public class ExpandTool {
         @ZenCodeType.StaticExpansionMethod
         public static Tool.Rule minesAndDrops(KnownTag<Block> tag, float speed) {
             
-            return Tool.Rule.minesAndDrops(tag.<TagKey<Block>> getTagKey(), speed);
+            return Tool.Rule.minesAndDrops(BuiltInRegistries.BLOCK.getOrThrow(tag.<TagKey<Block>> getTagKey()), speed);
         }
         
         /**
@@ -220,7 +222,7 @@ public class ExpandTool {
         @ZenCodeType.StaticExpansionMethod
         public static Tool.Rule minesAndDrops(List<Block> blocks, float speed) {
             
-            return Tool.Rule.minesAndDrops(blocks, speed);
+            return Tool.Rule.minesAndDrops(HolderSet.direct(Block::builtInRegistryHolder, blocks), speed);
         }
         
     }

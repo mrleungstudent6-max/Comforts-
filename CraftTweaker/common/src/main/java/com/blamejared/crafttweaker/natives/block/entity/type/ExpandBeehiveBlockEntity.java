@@ -69,7 +69,7 @@ public class ExpandBeehiveBlockEntity {
         @ZenCodeType.Getter("entityData")
         public static CustomData entityData(BeehiveBlockEntity.Occupant internal) {
             
-            return internal.entityData();
+            return CustomData.of(internal.entityData().copyTagWithoutId());
         }
         
         /**

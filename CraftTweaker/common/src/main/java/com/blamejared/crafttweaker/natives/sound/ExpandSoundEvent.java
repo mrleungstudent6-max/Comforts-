@@ -26,14 +26,14 @@ public class ExpandSoundEvent {
     @ZenCodeType.Getter("location")
     public static Identifier getLocation(SoundEvent internal) {
         
-        return internal.getLocation();
+        return internal.location();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("commandString")
     public static String getCommandString(SoundEvent internal) {
         
-        return "<soundevent:" + internal.getLocation() + ">";
+        return "<soundevent:" + internal.location() + ">";
     }
     
 }

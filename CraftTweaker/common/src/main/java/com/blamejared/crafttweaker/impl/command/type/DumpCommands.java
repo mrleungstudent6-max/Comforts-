@@ -154,7 +154,7 @@ public final class DumpCommands {
                             .registryAccess()
                             .lookupOrThrow(Registries.LOOT_TABLE)
                             .listElementIds()
-                            .map(ResourceKey::location)
+                            .map(ResourceKey::identifier)
                             .map(Identifier::toString)
                             .sorted()
                             .forEach(CommandUtilities.COMMAND_LOGGER::info);
@@ -268,7 +268,7 @@ public final class DumpCommands {
                                                     .location() + ">");
                                             
                                             Function<Holder<?>, Identifier> keyExtractor = holder -> holder.unwrap()
-                                                    .map(ResourceKey::location, o -> registry.getKey(GenericUtil.uncheck(o)));
+                                                    .map(ResourceKey::identifier, o -> registry.getKey(GenericUtil.uncheck(o)));
                                             pair.getSecond()
                                                     .stream()
                                                     .map(keyExtractor)

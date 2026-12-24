@@ -35,44 +35,9 @@ public class ExpandFoodProperties {
      * @return The new food properties.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static FoodProperties create(int nutrition, float saturation, boolean canAlwaysEat, float eatSeconds) {
+    public static FoodProperties create(int nutrition, float saturation, boolean canAlwaysEat) {
         
-        return create(nutrition, saturation, canAlwaysEat, eatSeconds, IItemStack.empty());
-    }
-    
-    /**
-     * Creates a new food properties.
-     *
-     * @param nutrition       The nutrition value.
-     * @param saturation      The saturation value.
-     * @param canAlwaysEat    Whether the food can always be eaten.
-     * @param eatSeconds      The number of seconds it takes to eat the food.
-     * @param usingConvertsTo The item that the food converts to when eaten.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.StaticExpansionMethod
-    public static FoodProperties create(int nutrition, float saturation, boolean canAlwaysEat, float eatSeconds, IItemStack usingConvertsTo) {
-        
-        return create(nutrition, saturation, canAlwaysEat, eatSeconds, usingConvertsTo, List.of());
-    }
-    
-    /**
-     * Creates a new food properties.
-     *
-     * @param nutrition       The nutrition value.
-     * @param saturation      The saturation value.
-     * @param canAlwaysEat    Whether the food can always be eaten.
-     * @param eatSeconds      The number of seconds it takes to eat the food.
-     * @param usingConvertsTo The item that the food converts to when eaten.
-     * @param effects         The effects that the food applies when eaten.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.StaticExpansionMethod
-    public static FoodProperties create(int nutrition, float saturation, boolean canAlwaysEat, float eatSeconds, IItemStack usingConvertsTo, List<FoodProperties.PossibleEffect> effects) {
-        
-        return new FoodProperties(nutrition, saturation, canAlwaysEat, eatSeconds, usingConvertsTo.isEmpty() ? Optional.empty() : Optional.of(usingConvertsTo.getInternal()), effects);
+        return new FoodProperties(nutrition, saturation, canAlwaysEat);
     }
     
     /**
@@ -96,7 +61,7 @@ public class ExpandFoodProperties {
     @ZenCodeType.Method
     public static FoodProperties withNutrition(FoodProperties internal, int nutrition) {
         
-        return new FoodProperties(nutrition, internal.saturation(), internal.canAlwaysEat(), internal.eatSeconds(), internal.usingConvertsTo(), internal.effects());
+        return new FoodProperties(nutrition, internal.saturation(), internal.canAlwaysEat());
     }
     
     /**
@@ -120,7 +85,7 @@ public class ExpandFoodProperties {
     @ZenCodeType.Method
     public static FoodProperties withSaturation(FoodProperties internal, float saturation) {
         
-        return new FoodProperties(internal.nutrition(), saturation, internal.canAlwaysEat(), internal.eatSeconds(), internal.usingConvertsTo(), internal.effects());
+        return new FoodProperties(internal.nutrition(), saturation, internal.canAlwaysEat());
     }
     
     /**
@@ -144,142 +109,7 @@ public class ExpandFoodProperties {
     @ZenCodeType.Method
     public static FoodProperties withCanAlwaysEat(FoodProperties internal, boolean canAlwaysEat) {
         
-        return new FoodProperties(internal.nutrition(), internal.saturation(), canAlwaysEat, internal.eatSeconds(), internal.usingConvertsTo(), internal.effects());
-    }
-    
-    /**
-     * Gets the number of seconds it takes to eat the food.
-     *
-     * @return The number of seconds it takes to eat the food.
-     */
-    @ZenCodeType.Getter("eatSeconds")
-    public static float eatSeconds(FoodProperties internal) {
-        
-        return internal.eatSeconds();
-    }
-    
-    /**
-     * Creates a new food properties based on this instance, with the given eat seconds value.
-     *
-     * @param eatSeconds The new eat seconds value.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.Method
-    public static FoodProperties withEatSeconds(FoodProperties internal, int eatSeconds) {
-        
-        return new FoodProperties(internal.nutrition(), internal.saturation(), internal.canAlwaysEat(), eatSeconds, internal.usingConvertsTo(), internal.effects());
-    }
-    
-    /**
-     * Gets the item that the food converts to when eaten.
-     *
-     * @return The item that the food converts to when eaten.
-     */
-    @ZenCodeType.Getter("usingConvertsTo")
-    public static IItemStack usingConvertsTo(FoodProperties internal) {
-        
-        return internal.usingConvertsTo().map(IItemStack::of).orElseGet(IItemStack::empty);
-    }
-    
-    /**
-     * Creates a new food properties based on this instance, with the given using converts to value.
-     *
-     * @param usingConvertsTo The new using converts to value.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.Method
-    public static FoodProperties withUsingConvertsTo(FoodProperties internal, IItemStack usingConvertsTo) {
-        
-        return new FoodProperties(internal.nutrition(), internal.saturation(), internal.canAlwaysEat(), internal.eatSeconds(), usingConvertsTo.isEmpty() ? Optional.empty() : Optional.of(usingConvertsTo.getInternal()), internal.effects());
-    }
-    
-    /**
-     * Gets the effects of the food properties.
-     *
-     * @return The effects of the food properties.
-     */
-    @ZenCodeType.Getter("effects")
-    public static List<FoodProperties.PossibleEffect> getEffects(FoodProperties internal) {
-        
-        return internal.effects();
-    }
-    
-    /**
-     * Creates a new food properties based on this instance, with the given effect.
-     *
-     * @param effect      The effect to add.
-     * @param probability The probability of the effect.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.Method
-    public static FoodProperties withEffect(FoodProperties internal, MobEffectInstance effect, float probability) {
-        
-        ArrayList<FoodProperties.PossibleEffect> possibleEffects = new ArrayList<>(internal.effects());
-        possibleEffects.add(Services.PLATFORM.createPossibleEffect(effect, probability));
-        return new FoodProperties(internal.nutrition(), internal.saturation(), internal.canAlwaysEat(), internal.eatSeconds(), internal.usingConvertsTo(), possibleEffects);
-    }
-    
-    /**
-     * Creates a new food properties based on this instance, with the given effect.
-     *
-     * @param effect The effect to add.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.Method
-    public static FoodProperties withEffect(FoodProperties internal, FoodProperties.PossibleEffect effect) {
-        
-        ArrayList<FoodProperties.PossibleEffect> possibleEffects = new ArrayList<>(internal.effects());
-        possibleEffects.add(effect);
-        return new FoodProperties(internal.nutrition(), internal.saturation(), internal.canAlwaysEat(), internal.eatSeconds(), internal.usingConvertsTo(), possibleEffects);
-    }
-    
-    /**
-     * Creates a new food properties based on this instance, with the given effects.
-     *
-     * @param effects The new effects.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.Method
-    public static FoodProperties withEffects(FoodProperties internal, List<FoodProperties.PossibleEffect> effects) {
-        
-        return new FoodProperties(internal.nutrition(), internal.saturation(), internal.canAlwaysEat(), internal.eatSeconds(), internal.usingConvertsTo(), effects);
-    }
-    
-    /**
-     * Creates a new food properties based on this instance, without the given effect.
-     *
-     * @param effect The effect to remove.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.Method
-    public static FoodProperties withoutEffect(FoodProperties internal, MobEffect effect) {
-        
-        return new FoodProperties(internal.nutrition(), internal.saturation(), internal.canAlwaysEat(), internal.eatSeconds(), internal.usingConvertsTo(), internal.effects()
-                .stream()
-                .filter(possibleEffect -> possibleEffect.effect().getEffect().value() != effect)
-                .toList());
-    }
-    
-    /**
-     * Creates a new food properties based on this instance, without the given effect.
-     *
-     * @param effect The effect to remove.
-     *
-     * @return The new food properties.
-     */
-    @ZenCodeType.Method
-    public static FoodProperties withoutEffect(FoodProperties internal, FoodProperties.PossibleEffect effect) {
-        
-        return new FoodProperties(internal.nutrition(), internal.saturation(), internal.canAlwaysEat(), internal.eatSeconds(), internal.usingConvertsTo(), internal.effects()
-                .stream()
-                .filter(possibleEffect -> !possibleEffect.equals(effect))
-                .toList());
+        return new FoodProperties(internal.nutrition(), internal.saturation(), canAlwaysEat);
     }
     
     /**
@@ -314,31 +144,6 @@ public class ExpandFoodProperties {
         public static FoodProperties.Builder nutrition(FoodProperties.Builder internal, int nutrition) {
             
             return internal.nutrition(nutrition);
-        }
-        
-        /**
-         * Sets the fast eat value of the food properties.
-         *
-         * @return this builder for chaining.
-         */
-        @ZenCodeType.Method
-        public static FoodProperties.Builder fast(FoodProperties.Builder internal) {
-            
-            return internal.fast();
-        }
-        
-        /**
-         * Adds an effect to the food properties.
-         *
-         * @param effect      The effect to add.
-         * @param probability The probability of the effect.
-         *
-         * @return this builder for chaining.
-         */
-        @ZenCodeType.Method
-        public static FoodProperties.Builder effect(FoodProperties.Builder internal, MobEffectInstance effect, float probability) {
-            
-            return internal.effect(effect, probability);
         }
         
         /**
@@ -382,47 +187,5 @@ public class ExpandFoodProperties {
     /**
      * Represents a possible effect of the food properties.
      */
-    @ZenRegister
-    @Document("vanilla/api/food/FoodPropertiesPossibleEffect")
-    @NativeTypeRegistration(value = FoodProperties.PossibleEffect.class, zenCodeName = "crafttweaker.api.food.FoodPropertiesPossibleEffect")
-    public static class ExpandFoodPropertiesPossibleEffect {
-        
-        /**
-         * Creates a new food properties possible effect.
-         *
-         * @param effect      The effect.
-         * @param probability The probability.
-         *
-         * @return The new food properties possible effect.
-         */
-        @ZenCodeType.StaticExpansionMethod
-        public static FoodProperties.PossibleEffect of(MobEffectInstance effect, float probability) {
-            
-            return Services.PLATFORM.createPossibleEffect(effect, probability);
-        }
-        
-        /**
-         * Gets the effect of the food properties possible effect.
-         *
-         * @return The effect.
-         */
-        @ZenCodeType.Getter("effect")
-        public static MobEffectInstance effect(FoodProperties.PossibleEffect internal) {
-            
-            return internal.effect();
-        }
-        
-        /**
-         * Gets the probability of the food properties possible effect.
-         *
-         * @return The probability.
-         */
-        @ZenCodeType.Getter("probability")
-        public static float probability(FoodProperties.PossibleEffect internal) {
-            
-            return internal.probability();
-        }
-        
-    }
     
 }

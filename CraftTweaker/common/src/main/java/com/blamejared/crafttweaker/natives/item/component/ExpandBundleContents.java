@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.item.component;
 
+import net.minecraft.world.item.ItemStackTemplate;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -29,7 +30,7 @@ public class ExpandBundleContents {
     @ZenCodeType.StaticExpansionMethod
     public static BundleContents of(List<IItemStack> items) {
         
-        return new BundleContents(Lists.transform(items, IItemStack::getInternal));
+        return new BundleContents(Lists.transform(items, stack -> ItemStackTemplate.fromNonEmptyStack(stack.getInternal())));
     }
     
     /**
@@ -42,7 +43,7 @@ public class ExpandBundleContents {
     @ZenCodeType.Getter("items")
     public static Iterable<ItemStack> items(BundleContents internal) {
         
-        return Lists.newArrayList(internal.itemsCopy());
+        return internal.itemCopyStream().toList();
     }
     
     /**

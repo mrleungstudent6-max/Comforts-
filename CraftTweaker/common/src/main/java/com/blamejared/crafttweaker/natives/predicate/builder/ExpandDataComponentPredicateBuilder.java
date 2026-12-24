@@ -3,29 +3,29 @@ package com.blamejared.crafttweaker.natives.predicate.builder;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.core.component.DataComponentType;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
 @Document("vanilla/api/predicate/builder/DataComponentPredicateBuilder")
-@NativeTypeRegistration(value = DataComponentPredicate.Builder.class, zenCodeName = "crafttweaker.api.predicate.builder.DataComponentPredicateBuilder")
+@NativeTypeRegistration(value = DataComponentExactPredicate.Builder.class, zenCodeName = "crafttweaker.api.predicate.builder.DataComponentPredicateBuilder")
 public class ExpandDataComponentPredicateBuilder {
     
     @ZenCodeType.StaticExpansionMethod
-    public static DataComponentPredicate empty() {
+    public static DataComponentExactPredicate empty() {
         
-        return DataComponentPredicate.EMPTY;
+        return DataComponentExactPredicate.EMPTY;
     }
     
     @ZenCodeType.Method
-    public static <T> DataComponentPredicate.Builder expect(final DataComponentPredicate.Builder internal, Class<T> tClass, DataComponentType<? super T> type, T value) {
+    public static <T> DataComponentExactPredicate.Builder expect(final DataComponentExactPredicate.Builder internal, Class<T> tClass, DataComponentType<? super T> type, T value) {
         
         return internal.expect(type, value);
     }
     
     @ZenCodeType.Method
-    public static DataComponentPredicate build(final DataComponentPredicate.Builder internal) {
+    public static DataComponentExactPredicate build(final DataComponentExactPredicate.Builder internal) {
         
         return internal.build();
     }

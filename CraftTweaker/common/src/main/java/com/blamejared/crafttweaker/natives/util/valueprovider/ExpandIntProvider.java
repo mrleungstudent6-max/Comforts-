@@ -16,7 +16,7 @@ public class ExpandIntProvider {
     @ZenCodeType.Getter("maxValue")
     public static int getMaxValue(IntProvider internal) {
         
-        return internal.getMaxValue();
+        return internal.maxInclusive();
     }
     
     @ZenCodeType.Method
@@ -28,7 +28,7 @@ public class ExpandIntProvider {
     @ZenCodeType.Getter("minValue")
     public static int getMinValue(IntProvider internal) {
         
-        return internal.getMinValue();
+        return internal.minInclusive();
     }
     
 }

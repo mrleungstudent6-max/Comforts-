@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentExactPredicate;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.trading.ItemCost;
 import org.openzen.zencode.java.ZenCodeType;
@@ -23,14 +23,14 @@ public class ExpandItemCost {
     }
     
     @ZenCodeType.StaticExpansionMethod
-    public static ItemCost of(IItemStack stack, DataComponentPredicate predicate) {
+    public static ItemCost of(IItemStack stack, DataComponentExactPredicate predicate) {
         
         //noinspection deprecation
         return new ItemCost(stack.asItemLike().asItem().builtInRegistryHolder(), stack.amount(), predicate);
     }
     
     @ZenCodeType.Method
-    public static ItemCost withComponents(ItemCost internal, UnaryOperator<DataComponentPredicate.Builder> operator) {
+    public static ItemCost withComponents(ItemCost internal, UnaryOperator<DataComponentExactPredicate.Builder> operator) {
         
         return internal.withComponents(operator);
     }
@@ -42,7 +42,7 @@ public class ExpandItemCost {
     }
     
     @ZenCodeType.Method
-    public static DataComponentPredicate components(ItemCost internal) {
+    public static DataComponentExactPredicate components(ItemCost internal) {
         
         return internal.components();
     }

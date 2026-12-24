@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.entity.type.projectile.arrow;
 
+import com.blamejared.crafttweaker.mixin.common.access.entity.AccessAbstractArrow;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -50,7 +51,7 @@ public class ExpandAbstractArrow {
     @ZenCodeType.Getter("baseDamage")
     public static double getBaseDamage(AbstractArrow internal) {
         
-        return internal.getBaseDamage();
+        return ((AccessAbstractArrow) internal).crafttweaker$getBaseDamage();
     }
     
     /**

@@ -21,21 +21,15 @@ import java.util.function.BiConsumer;
 public class ExpandItemAttributeModifiers {
     
     @ZenCodeType.StaticExpansionMethod
-    public static ItemAttributeModifiers of(List<ItemAttributeModifiers.Entry> modifiers, boolean showInTooltip) {
+    public static ItemAttributeModifiers of(List<ItemAttributeModifiers.Entry> modifiers) {
         
-        return new ItemAttributeModifiers(modifiers, showInTooltip);
+        return new ItemAttributeModifiers(modifiers);
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static ItemAttributeModifiers.Builder builder() {
         
         return ItemAttributeModifiers.builder();
-    }
-    
-    @ZenCodeType.Method
-    public static ItemAttributeModifiers withTooltip(ItemAttributeModifiers internal, boolean showInTooltip) {
-        
-        return internal.withTooltip(showInTooltip);
     }
     
     @ZenCodeType.Method
@@ -57,15 +51,9 @@ public class ExpandItemAttributeModifiers {
     }
     
     @ZenCodeType.Method
-    public static double compute(ItemAttributeModifiers internal, double baseValue, EquipmentSlot slot) {
+    public static double compute(ItemAttributeModifiers internal, Attribute attribute, double baseValue, EquipmentSlot slot) {
         
-        return internal.compute(baseValue, slot);
-    }
-    
-    @ZenCodeType.Getter("showInTooltip")
-    public static boolean showInTooltip(ItemAttributeModifiers internal) {
-        
-        return internal.showInTooltip();
+        return internal.compute(Services.REGISTRY.holderOrThrow(Registries.ATTRIBUTE, attribute), baseValue, slot);
     }
     
     @ZenRegister

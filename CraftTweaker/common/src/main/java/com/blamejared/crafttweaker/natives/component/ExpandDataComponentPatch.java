@@ -84,9 +84,7 @@ public class ExpandDataComponentPatch {
     @ZenCodeType.Nullable
     public static <T> T getComponent(DataComponentPatch internal, DataComponentType<T> type) {
         
-        Optional<? extends T> component = internal.get(type);
-        // This isn't ideal, but we can't deal with a nullable optional
-        return Optionull.map(component, t -> t.orElse(null));
+        return internal.get(DataComponentMap.EMPTY, type);
     }
     
     /**

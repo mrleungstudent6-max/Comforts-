@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.villager;
 
+import net.minecraft.core.registries.Registries;
+import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -24,7 +26,7 @@ public class ExpandVillagerProfession {
     @ZenCodeType.Getter("name")
     public static String name(VillagerProfession internal) {
         
-        return internal.name();
+        return Services.REGISTRY.keyOrThrow(Registries.VILLAGER_PROFESSION, internal).getPath();
     }
     
     @ZenCodeType.Method

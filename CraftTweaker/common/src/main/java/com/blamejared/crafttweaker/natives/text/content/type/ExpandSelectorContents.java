@@ -16,7 +16,7 @@ public class ExpandSelectorContents {
     @ZenCodeType.Getter("pattern")
     public static String getPattern(SelectorContents internal) {
         
-        return internal.getPattern();
+        return internal.selector().source();
     }
     
     @ZenCodeType.Method
@@ -24,7 +24,7 @@ public class ExpandSelectorContents {
     @ZenCodeType.Nullable
     public static Component getSeparator(SelectorContents internal) {
         
-        return internal.getSeparator().orElse(null);
+        return internal.separator().orElse(null);
     }
     
 }
