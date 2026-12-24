@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.entity;
 
+import net.minecraft.world.entity.PostSpawnProcessor;
 import net.minecraft.resources.ResourceKey;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.entity.ActionSetNameTag;
@@ -89,7 +90,7 @@ public class ExpandEntityType {
     @ZenCodeType.Nullable
     public static Entity spawn(EntityType<Entity> internal, ServerLevel level, @ZenCodeType.Nullable Consumer<Entity> onSpawn, BlockPos position, EntitySpawnReason spawnType, boolean alignPosition, boolean invertY) {
         
-        return internal.spawn(level, onSpawn, position, spawnType, alignPosition, invertY);
+        return internal.spawn(level, onSpawn == null ? PostSpawnProcessor.nop() : onSpawn::accept, position, spawnType, alignPosition, invertY);
     }
     
     /**

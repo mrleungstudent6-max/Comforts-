@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.item;
 
+import org.apache.commons.lang3.mutable.MutableObject;
+import org.apache.commons.lang3.mutable.Mutable;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.component.ComponentAccess;
@@ -519,7 +521,14 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     @ZenCodeType.Nullable
     default ResourceKey<DecoratedPotPattern> getPotPatternId() {
         
-        return DecoratedPotPatterns.getPatternFromItem(getInternal().getItem());
+        final ResourceKey<Item> item = BuiltInRegistries.ITEM.getResourceKey(getInternal().getItem()).orElse(null);
+        final Mutable<ResourceKey<DecoratedPotPattern>> result = new MutableObject<>();
+        DecoratedPotPatterns.itemToPatternMappings((key, pattern) -> {
+            if(key == item) {
+                result.setValue(pattern);
+            }
+        });
+        return result.getValue();
     }
     
     @ZenCodeType.Method
@@ -527,7 +536,8 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     @ZenCodeType.Nullable
     default DecoratedPotPattern getPotPattern() {
         
-        return BuiltInRegistries.DECORATED_POT_PATTERN.getValue(this.getPotPatternId());
+        final ResourceKey<DecoratedPotPattern> id = this.getPotPatternId();
+        return id == null ? null : BuiltInRegistries.DECORATED_POT_PATTERN.getValue(id);
     }
     
     @ZenCodeType.Method

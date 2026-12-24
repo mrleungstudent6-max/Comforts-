@@ -9,6 +9,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -34,6 +35,17 @@ public class ExpandPlayerEntityInteractEvent {
     public static Entity getTarget(PlayerInteractEvent.EntityInteract internal) {
         
         return internal.getTarget();
+    }
+    
+    /**
+     * Gets the position that the player clicked, relative to the entity.
+     *
+     * @return The position that the player clicked.
+     */
+    @ZenCodeType.Getter("localPos")
+    public static Vec3 getLocalPos(PlayerInteractEvent.EntityInteract internal) {
+        
+        return internal.getLocation();
     }
     
     /**

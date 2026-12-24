@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.advancements.criterion.EntityEquipmentPredicate;
+import net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import org.openzen.zencode.java.ZenCodeType;

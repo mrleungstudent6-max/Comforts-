@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.text;
 
+import java.util.Locale;
+import net.minecraft.network.chat.TextColor;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.BracketEnum;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -17,41 +19,42 @@ public class ExpandChatFormatting {
     @ZenCodeType.Method
     public static char getChar(ChatFormatting internal) {
         
-        return internal.getChar();
+        return internal.toString().charAt(1);
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("id")
     public static int getId(ChatFormatting internal) {
         
-        return internal.getId();
+        return isColor(internal) ? internal.ordinal() : -1;
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("isFormat")
     public static boolean isFormat(ChatFormatting internal) {
         
-        return internal.isFormat();
+        return !isColor(internal) && internal != ChatFormatting.RESET;
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("isColor")
     public static boolean isColor(ChatFormatting internal) {
         
-        return internal.isColor();
+        return TextColor.fromLegacyFormat(internal) != null;
     }
     
     @ZenCodeType.Nullable
     @ZenCodeType.Method("color")
     public static Integer getColor(ChatFormatting internal) {
         
-        return internal.getColor();
+        final TextColor color = TextColor.fromLegacyFormat(internal);
+        return color == null ? null : color.getValue();
     }
     
     @ZenCodeType.Method
     public static String getName(ChatFormatting internal) {
         
-        return internal.getName();
+        return internal.name().toLowerCase(Locale.ROOT);
     }
     
     @ZenCodeType.Method

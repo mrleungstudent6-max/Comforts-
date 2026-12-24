@@ -55,7 +55,7 @@ public class ExpandMobEffect {
     public static void applyInstantenousEffect(MobEffect internal, @Nullable Entity source, @Nullable Entity indirectSource, LivingEntity target, int amplifier, double effectiveness) {
 
         if(target.level() instanceof ServerLevel level) {
-            internal.applyInstantenousEffect(level, source, indirectSource, target, amplifier, effectiveness);
+            internal.applyInstantaneousEffect(level, source, indirectSource, target, amplifier, effectiveness);
         }
     }
     
@@ -82,7 +82,7 @@ public class ExpandMobEffect {
     @ZenCodeType.Getter("instantenous")
     public static boolean isInstantenous(MobEffect internal) {
         
-        return internal.isInstantenous();
+        return internal.isInstantaneous();
     }
     
     /**

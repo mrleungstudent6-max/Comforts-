@@ -1,18 +1,23 @@
 package com.blamejared.crafttweaker.natives.predicate.builder;
 
+import net.minecraft.advancements.predicates.entity.FishingHookPredicate;
+import net.minecraft.advancements.predicates.entity.RaiderPredicate;
+import net.minecraft.advancements.predicates.entity.CubeMobPredicate;
+import net.minecraft.advancements.predicates.entity.SheepPredicate;
+import net.minecraft.advancements.predicates.entity.LightningBoltPredicate;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.advancements.criterion.DistancePredicate;
-import net.minecraft.advancements.criterion.EntityEquipmentPredicate;
-import net.minecraft.advancements.criterion.EntityFlagsPredicate;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.EntitySubPredicate;
-import net.minecraft.advancements.criterion.EntityTypePredicate;
-import net.minecraft.advancements.criterion.LocationPredicate;
-import net.minecraft.advancements.criterion.MobEffectsPredicate;
-import net.minecraft.advancements.criterion.NbtPredicate;
-import net.minecraft.advancements.criterion.PlayerPredicate;
+import net.minecraft.advancements.predicates.DistancePredicate;
+import net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate;
+import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
+import net.minecraft.advancements.predicates.entity.EntitySubPredicate;
+import net.minecraft.advancements.predicates.entity.EntityTypePredicate;
+import net.minecraft.advancements.predicates.LocationPredicate;
+import net.minecraft.advancements.predicates.MobEffectsPredicate;
+import net.minecraft.advancements.predicates.NbtPredicate;
+import net.minecraft.advancements.predicates.entity.PlayerPredicate;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -78,7 +83,17 @@ public final class ExpandEntityPredicateBuilder {
     @ZenCodeType.Method
     public static EntityPredicate.Builder subPredicate(final EntityPredicate.Builder internal, final EntitySubPredicate predicate) {
         
-        return internal.subPredicate(predicate);
+        return switch(predicate) {
+            case LightningBoltPredicate lightningBolt -> internal.lightingBolt(lightningBolt);
+            case PlayerPredicate player -> internal.player(player);
+            case SheepPredicate sheep -> internal.sheep(sheep);
+            case CubeMobPredicate cubeMob -> internal.cubeMob(cubeMob);
+            case RaiderPredicate raider -> internal.raider(raider);
+            case FishingHookPredicate fishingHook -> internal.fishingHook(fishingHook);
+            case EntityTypePredicate type -> internal.entityType(type);
+            case EntityEquipmentPredicate equipment -> internal.equipment(equipment);
+            default -> throw new IllegalArgumentException("Unable to use '" + predicate + "' as a sub predicate, use the method of the builder that is made for it!");
+        };
     }
     
     @ZenCodeType.Method

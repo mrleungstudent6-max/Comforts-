@@ -593,7 +593,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Method
     public static void knockback(LivingEntity internal, double x, double y, double z) {
         
-        internal.knockback(x, y, z);
+        internal.knockback(x, y, z, internal.damageSources().generic(), 0);
     }
     
     /**
