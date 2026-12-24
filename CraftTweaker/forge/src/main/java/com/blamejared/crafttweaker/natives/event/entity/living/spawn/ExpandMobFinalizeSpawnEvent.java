@@ -1,9 +1,6 @@
 package com.blamejared.crafttweaker.natives.event.entity.living.spawn;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
-import com.blamejared.crafttweaker.api.data.IData;
-import com.blamejared.crafttweaker.api.data.MapData;
-import com.blamejared.crafttweaker.api.data.converter.tag.TagToDataConverter;
 import com.blamejared.crafttweaker.api.event.ForgeEventCancellationCarrier;
 import com.blamejared.crafttweaker.api.event.ZenEvent;
 import com.blamejared.crafttweaker.api.event.bus.ForgeEventBusWire;
@@ -44,7 +41,7 @@ public class ExpandMobFinalizeSpawnEvent {
     @ZenCodeType.Getter("spawnType")
     public static EntitySpawnReason getSpawnType(MobSpawnEvent.FinalizeSpawn internal) {
         
-        return internal.getSpawnType();
+        return internal.getSpawnReason();
     }
     
     //    public static @Nullable SpawnGroupData getSpawnData(MobSpawnEvent.FinalizeSpawn internal) {
@@ -56,22 +53,6 @@ public class ExpandMobFinalizeSpawnEvent {
     //
     //        internal.setSpawnData(data);
     //    }
-    @ZenCodeType.Nullable
-    @ZenCodeType.Getter("spawnTag")
-    public static IData getSpawnTag(MobSpawnEvent.FinalizeSpawn internal) {
-        
-        return TagToDataConverter.convert(internal.getSpawnTag());
-    }
-    
-    @ZenCodeType.Setter("spawnTag")
-    public static void setSpawnTag(MobSpawnEvent.FinalizeSpawn internal, @ZenCodeType.Nullable IData tag) {
-        
-        if(!(tag instanceof MapData map)) {
-            throw new IllegalArgumentException("Unable to set the spawn tag to a non map data type!");
-        }
-        internal.setSpawnTag(map.getInternal());
-    }
-    
     @ZenCodeType.Nullable
     @ZenCodeType.Getter("spawner")
     public static BaseSpawner getSpawner(MobSpawnEvent.FinalizeSpawn internal) {

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.event.item;
 
+import net.minecraft.world.entity.EquipmentSlot;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.event.ZenEvent;
 import com.blamejared.crafttweaker.api.event.bus.ForgeEventBusWire;
@@ -7,7 +8,6 @@ import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import org.openzen.zencode.java.ZenCodeType;
@@ -31,10 +31,10 @@ public class ExpandPlayerDestroyItemEvent {
     }
     
     @ZenCodeType.Nullable
-    @ZenCodeType.Getter("hand")
-    public static InteractionHand getHand(PlayerDestroyItemEvent internal) {
+    @ZenCodeType.Getter("slot")
+    public static EquipmentSlot getSlot(PlayerDestroyItemEvent internal) {
         
-        return internal.getHand();
+        return internal.getSlot();
     }
     
 }

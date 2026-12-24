@@ -88,4 +88,13 @@ final class ScriptedPendingTags<T> implements Registry.PendingTags<T> {
                 .orElseGet(Map::of);
     }
     
+    /**
+     * Gets the content of a tag. Forge adds this method to the interface.
+     */
+    @SuppressWarnings("unused")
+    public List<Holder<T>> getPending(final TagKey<T> key) {
+        
+        return List.copyOf(this.contents().getOrDefault(key, List.of()));
+    }
+    
 }

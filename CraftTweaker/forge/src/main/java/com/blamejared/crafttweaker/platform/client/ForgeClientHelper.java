@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.platform.client;
 
+import com.mojang.blaze3d.platform.Window;
 import com.blamejared.crafttweaker.platform.services.IClientHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -16,12 +17,12 @@ public class ForgeClientHelper implements IClientHelper {
         InputConstants.Key key = keyBinding.getKey();
         int keyCode = key.getValue();
         if(keyCode != InputConstants.UNKNOWN.getValue()) {
-            long windowHandle = Minecraft.getInstance().getWindow().getWindow();
+            Window window = Minecraft.getInstance().getWindow();
             try {
                 if(key.getType() == InputConstants.Type.KEYSYM) {
-                    return InputConstants.isKeyDown(windowHandle, keyCode);
+                    return InputConstants.isKeyDown(window, keyCode);
                 } else if(key.getType() == InputConstants.Type.MOUSE) {
-                    return GLFW.glfwGetMouseButton(windowHandle, keyCode) == GLFW.GLFW_PRESS;
+                    return GLFW.glfwGetMouseButton(window.handle(), keyCode) == GLFW.GLFW_PRESS;
                 }
             } catch(Exception ignored) {
             }

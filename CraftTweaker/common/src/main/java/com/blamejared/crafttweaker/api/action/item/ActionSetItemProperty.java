@@ -10,6 +10,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
+import java.util.Map;
 import org.apache.logging.log4j.Logger;
 
 public class ActionSetItemProperty<T> extends CraftTweakerAction implements IUndoableAction {
@@ -28,19 +29,11 @@ public class ActionSetItemProperty<T> extends CraftTweakerAction implements IUnd
     
     @Override
     public void apply() {
-        // components are interned on Item, and we don't want to change *all* items
-        item.builtInRegistryHolder().bindComponents(DataComponentMap.builder()
-                .addAll(item.components())
-                .build());
-        
-        if(item.components() instanceof DataComponentMap.Builder.SimpleMap map) {
-            if(newValue == null) {
-                oldValue = GenericUtil.uncheck(map.map().remove(component));
-            } else {
-                oldValue = GenericUtil.uncheck(map.map().put(component, newValue));
-            }
+        final Map<DataComponentType<?>, Object> components = this.copyComponents();
+        if(newValue == null) {
+            oldValue = GenericUtil.uncheck(components.remove(component));
         } else {
-            throw new IllegalStateException("Unknown DataComponentMap: " + item.components().getClass());
+            oldValue = GenericUtil.uncheck(components.put(component, newValue));
         }
     }
     
@@ -57,18 +50,11 @@ public class ActionSetItemProperty<T> extends CraftTweakerAction implements IUnd
     @Override
     public void undo() {
         
-        item.builtInRegistryHolder().bindComponents(DataComponentMap.builder()
-                .addAll(item.components())
-                .build());
-        
-        if(item.components() instanceof DataComponentMap.Builder.SimpleMap map) {
-            if(oldValue == null) {
-                map.map().remove(component);
-            } else {
-                map.map().put(component, oldValue);
-            }
+        final Map<DataComponentType<?>, Object> components = this.copyComponents();
+        if(oldValue == null) {
+            components.remove(component);
         } else {
-            throw new IllegalStateException("Unknown DataComponentMap: " + item.components().getClass());
+            components.put(component, oldValue);
         }
     }
     
@@ -82,6 +68,20 @@ public class ActionSetItemProperty<T> extends CraftTweakerAction implements IUnd
     public boolean shouldApplyOn(IScriptLoadSource source, Logger logger) {
         
         return true;
+    }
+    
+    /**
+     * Gives the item its own components and gets the mutable content of them. Components are interned, so changing them directly would change
+     * other items.
+     */
+    private Map<DataComponentType<?>, Object> copyComponents() {
+        
+        final DataComponentMap components = DataComponentMap.builder().addAll(item.components()).build();
+        if(!(components instanceof final DataComponentMap.Builder.SimpleMap map)) {
+            throw new IllegalStateException("Unknown DataComponentMap: " + components.getClass());
+        }
+        Services.PLATFORM.bindComponents(item, components);
+        return GenericUtil.uncheck(map.map());
     }
     
 }

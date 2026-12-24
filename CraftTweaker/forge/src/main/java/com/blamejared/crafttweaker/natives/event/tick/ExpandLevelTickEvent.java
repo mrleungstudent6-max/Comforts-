@@ -33,13 +33,13 @@ public class ExpandLevelTickEvent {
     @ZenCodeType.Getter("level")
     public static Level getLevel(TickEvent.LevelTickEvent internal) {
         
-        return internal.level;
+        return internal.level();
     }
     
     @ZenCodeType.Method
     public static void every(TickEvent.LevelTickEvent internal, int ticks, Consumer<TickEvent.LevelTickEvent> event) {
         
-        if(internal.level.getGameTime() % ticks == 0) {
+        if(internal.level().getGameTime() % ticks == 0) {
             event.accept(internal);
         }
     }

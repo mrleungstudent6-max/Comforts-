@@ -57,7 +57,7 @@ public class ExpandAnvilUpdateEvent {
     }
     
     @ZenCodeType.Getter("cost")
-    public static int getCost(AnvilUpdateEvent internal) {
+    public static long getCost(AnvilUpdateEvent internal) {
         
         return internal.getCost();
     }

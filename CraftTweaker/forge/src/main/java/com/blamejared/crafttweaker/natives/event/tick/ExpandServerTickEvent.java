@@ -31,7 +31,7 @@ public class ExpandServerTickEvent {
     @ZenCodeType.Getter("server")
     public static MinecraftServer getServer(TickEvent.ServerTickEvent internal) {
         
-        return internal.getServer();
+        return internal.server();
     }
     
 }

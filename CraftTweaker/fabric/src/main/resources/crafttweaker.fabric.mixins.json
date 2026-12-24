@@ -9,7 +9,8 @@
     "common.transform.loot.MixinLootTableFabric"
   ],
   "client": [
-    "client.access.AccessKeyMapping"
+    "client.access.AccessKeyMapping",
+    "client.transform.entity.MixinEntityRenderer"
   ],
   "server": [],
   "injectors": {

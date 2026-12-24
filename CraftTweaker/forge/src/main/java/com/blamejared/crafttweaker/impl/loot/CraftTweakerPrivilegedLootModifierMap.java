@@ -5,7 +5,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 
 import java.util.AbstractMap;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
@@ -18,16 +17,16 @@ public final class CraftTweakerPrivilegedLootModifierMap extends AbstractMap<Ide
     private CraftTweakerPrivilegedLootModifierMap(final Map<Identifier, IGlobalLootModifier> clone) {
         
         if(clone instanceof final CraftTweakerPrivilegedLootModifierMap other) {
-            this.defaultMap = new HashMap<>(other.defaultMap);
+            this.defaultMap = new LinkedHashMap<>(other.defaultMap);
             this.ctMap = new LinkedHashMap<>(other.ctMap);
         } else {
-            this.defaultMap = new HashMap<>();
+            this.defaultMap = new LinkedHashMap<>();
             this.ctMap = new LinkedHashMap<>();
             this.putAll(clone);
         }
     }
     
-    public static Map<Identifier, IGlobalLootModifier> of(final Map<Identifier, IGlobalLootModifier> clone) {
+    public static CraftTweakerPrivilegedLootModifierMap of(final Map<Identifier, IGlobalLootModifier> clone) {
         
         return new CraftTweakerPrivilegedLootModifierMap(clone);
     }

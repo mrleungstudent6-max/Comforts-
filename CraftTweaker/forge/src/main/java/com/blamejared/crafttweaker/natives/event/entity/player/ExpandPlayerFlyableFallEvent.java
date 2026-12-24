@@ -22,15 +22,15 @@ public class ExpandPlayerFlyableFallEvent {
     );
     
     @ZenCodeType.Getter("distance")
-    public static float getDistance(PlayerFlyableFallEvent internal) {
+    public static double getDistance(PlayerFlyableFallEvent internal) {
         
         return internal.getDistance();
     }
     
     @ZenCodeType.Setter("distance")
-    public static void setDistance(PlayerFlyableFallEvent internal, float distance) {
+    public static void setDistance(PlayerFlyableFallEvent internal, double distance) {
         
-        internal.setDistance(distance);
+        internal.setDistance((float) distance);
     }
     
     @ZenCodeType.Getter("multiplier")

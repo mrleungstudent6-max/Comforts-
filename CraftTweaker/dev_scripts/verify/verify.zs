@@ -32,5 +32,7 @@ smithing.addTransformRecipe("verify_smithing", <item:minecraft:elytra>, <item:mi
 <item:minecraft:egg>.definition.maxStackSize = 33;
 loot.modifiers.register("verify_loot", LootConditions.only(BlockStatePropertyLootCondition.create(<block:minecraft:sponge>)), CommonLootModifiers.add(<item:minecraft:nether_star>));
 composter.setValue(<item:minecraft:diamond>, 1.0);
+brewing.addRecipe(<item:minecraft:golden_apple>, <item:minecraft:stick>, <item:minecraft:glass_bottle>);
+brewing.removeRecipeByOutputPotion(<potion:minecraft:awkward>);
 
 println("verify: " + (<item:minecraft:sponge> in <tag:item:c:verify>.asIIngredient()));

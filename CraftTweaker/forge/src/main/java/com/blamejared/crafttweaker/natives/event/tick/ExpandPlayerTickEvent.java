@@ -27,13 +27,16 @@ public class ExpandPlayerTickEvent {
     @ZenCodeType.Getter("player")
     public static Player getPlayer(TickEvent.PlayerTickEvent internal) {
         
-        return internal.player;
+        return switch(internal) {
+            case TickEvent.PlayerTickEvent.Pre event -> event.player();
+            case TickEvent.PlayerTickEvent.Post event -> event.player();
+        };
     }
     
     @ZenCodeType.Method
     public static void every(TickEvent.PlayerTickEvent internal, int ticks, Consumer<TickEvent.PlayerTickEvent> event) {
         
-        if(internal.player.level().getGameTime() % ticks == 0) {
+        if(getPlayer(internal).level().getGameTime() % ticks == 0) {
             event.accept(internal);
         }
     }

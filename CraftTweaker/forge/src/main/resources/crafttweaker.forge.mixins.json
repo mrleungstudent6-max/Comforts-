@@ -4,17 +4,13 @@
   "package": "com.blamejared.crafttweaker.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "common.access.brewing.AccessBrewingRecipeRegistry",
-    "common.access.brewing.AccessPotionBrewing",
-    "common.access.entity.AccessFakePlayerFactory",
-    "common.access.food.AccessFoodPropertiesForge",
     "common.access.forge.AccessForgeInternalHandler",
-    "common.access.loot.AccessLootModifierManager",
-    "common.access.villager.AccessBasicTrade",
-    "common.transform.item.attribute.MixinItemAttributeModifierEvent",
-    "common.transform.villager.MixinBasicTrade"
+    "common.access.item.AccessItemForge",
+    "common.access.loot.AccessLootModifierManager"
   ],
-  "client": [],
+  "client": [
+    "client.transform.entity.MixinEntityRenderer"
+  ],
   "server": [],
   "injectors": {
     "defaultRequire": 1

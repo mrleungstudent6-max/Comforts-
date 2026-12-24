@@ -16,7 +16,7 @@ public class ExpandPistonEventMoveType {
     @ZenCodeType.Getter("extend")
     public static boolean isExtend(PistonEvent.PistonMoveType internal) {
         
-        return internal.isExtend;
+        return internal.isExtend();
     }
     
 }

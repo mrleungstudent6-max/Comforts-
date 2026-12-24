@@ -1,24 +1,35 @@
 package com.blamejared.crafttweaker;
 
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
-import com.blamejared.crafttweaker.impl.network.PacketHandler;
-import net.minecraftforge.eventbus.api.IEventBus;
+import com.blamejared.crafttweaker.impl.event.CTClientEventHandler;
+import com.blamejared.crafttweaker.impl.event.CTCommonEventHandler;
+import com.blamejared.crafttweaker.impl.event.CTModEventHandler;
+import com.blamejared.crafttweaker.platform.ForgeRegistryHelper;
+import com.blamejared.crafttweaker.platform.network.ForgeNetworkHelper;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 @Mod(CraftTweakerConstants.MOD_ID)
 public class CraftTweakerForge {
     
-    public CraftTweakerForge() {
+    public CraftTweakerForge(FMLJavaModLoadingContext context) {
+        
+        final BusGroup bus = context.getModBusGroup();
         
         CraftTweakerCommon.init();
+        ForgeRegistryHelper.init(bus);
         CraftTweakerCommon.getPluginManager().loadPlugins();
+        ForgeNetworkHelper.init();
         
-        PacketHandler.init();
-        
-        final IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
-        bus.addListener(this::setup);
+        FMLCommonSetupEvent.getBus(bus).addListener(this::setup);
+        CTModEventHandler.init(bus);
+        CTCommonEventHandler.init();
+        if(FMLEnvironment.dist.isClient()) {
+            CTClientEventHandler.init();
+        }
         
         CraftTweakerCommon.getPluginManager().broadcastSetupEnd(); // TODO("Another place?")
     }

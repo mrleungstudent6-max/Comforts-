@@ -28,20 +28,21 @@ public class ExpandPlayerSetSpawnEvent {
     @ZenCodeType.Getter("isForced")
     public static boolean isForced(PlayerSetSpawnEvent internal) {
         
-        return internal.isForced();
+        return internal.getConfig() != null && internal.getConfig().forced();
     }
     
     @ZenCodeType.Nullable
     @ZenCodeType.Getter("newSpawn")
     public static BlockPos getNewSpawn(PlayerSetSpawnEvent internal) {
         
-        return internal.getNewSpawn();
+        return internal.getConfig() == null ? null : internal.getConfig().respawnData().pos();
     }
     
+    @ZenCodeType.Nullable
     @ZenCodeType.Getter("spawnLevel")
     public static Identifier getSpawnLevel(PlayerSetSpawnEvent internal) {
         
-        return internal.getSpawnLevel().location();
+        return internal.getConfig() == null ? null : internal.getConfig().respawnData().dimension().identifier();
     }
     
 }

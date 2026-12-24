@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.event.entity.arrow;
 
+import net.minecraft.world.InteractionResult;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.event.ForgeEventCancellationCarrier;
 import com.blamejared.crafttweaker.api.event.ZenEvent;
@@ -9,7 +10,6 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.player.ArrowNockEvent;
@@ -53,16 +53,15 @@ public class ExpandArrowNockEvent {
     }
     
     @ZenCodeType.Getter("action")
-    public static InteractionResultHolder<IItemStack> getAction(ArrowNockEvent internal) {
+    public static InteractionResult getAction(ArrowNockEvent internal) {
         
-        return new InteractionResultHolder<>(internal.getAction().getResult(), IItemStack.of(internal.getAction()
-                .getObject()));
+        return internal.getAction();
     }
     
     @ZenCodeType.Setter("action")
-    public static void setAction(ArrowNockEvent internal, InteractionResultHolder<IItemStack> action) {
+    public static void setAction(ArrowNockEvent internal, InteractionResult action) {
         
-        internal.setAction(new InteractionResultHolder<>(action.getResult(), action.getObject().getInternal()));
+        internal.setAction(action);
     }
     
 }

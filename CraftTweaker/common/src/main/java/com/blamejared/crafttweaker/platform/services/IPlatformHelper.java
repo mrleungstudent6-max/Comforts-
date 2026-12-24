@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.platform.services;
 
+import net.minecraft.core.component.DataComponentMap;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.condition.IngredientConditions;
@@ -165,5 +166,13 @@ public interface IPlatformHelper {
      * Tells the players that scripts are reloading, or logs it when there are no players yet.
      */
     void sendReloadFeedback(MutableComponent message);
+    
+    /**
+     * Sets the default components of an item.
+     */
+    default void bindComponents(Item item, DataComponentMap components) {
+        
+        item.builtInRegistryHolder().bindComponents(components);
+    }
     
 }

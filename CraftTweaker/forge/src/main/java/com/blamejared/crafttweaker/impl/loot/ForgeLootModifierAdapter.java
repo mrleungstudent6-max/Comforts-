@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.impl.loot;
 
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.Registries;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
 import com.blamejared.crafttweaker.natives.item.ExpandItemStack;
@@ -39,7 +41,10 @@ final class ForgeLootModifierAdapter implements ILootModifier {
     @Override
     public ObjectArrayList<ItemStack> doApply(final ObjectArrayList<ItemStack> loot, final LootContext context) {
         
-        return this.modifier.apply(loot, context);
+        return this.modifier.apply(context.getLevel()
+                .getServer()
+                .reloadableRegistries()
+                .getLootTable(ResourceKey.create(Registries.LOOT_TABLE, context.getQueriedLootTableId())), loot, context);
     }
     
     IGlobalLootModifier modifier() {

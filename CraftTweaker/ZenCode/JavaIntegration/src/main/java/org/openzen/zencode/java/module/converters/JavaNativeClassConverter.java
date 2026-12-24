@@ -280,7 +280,13 @@ public class JavaNativeClassConverter {
 	}
 
 	protected Method[] getMethodsIn(Class<?> cls) {
-		return cls.getMethods();
+		try {
+			return cls.getMethods();
+		} catch (NoClassDefFoundError e) {
+			// A supertype uses a class that is not available, for example one that only exists on the client.
+			// Inherited methods are not registered here anyway.
+			return cls.getDeclaredMethods();
+		}
 	}
 
 	/**

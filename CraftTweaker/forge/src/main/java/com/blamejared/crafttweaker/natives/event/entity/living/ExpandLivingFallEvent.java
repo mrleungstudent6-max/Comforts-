@@ -24,13 +24,13 @@ public class ExpandLivingFallEvent {
     );
     
     @ZenCodeType.Getter("distance")
-    public static float getDistance(LivingFallEvent internal) {
+    public static double getDistance(LivingFallEvent internal) {
         
         return internal.getDistance();
     }
     
     @ZenCodeType.Setter("distance")
-    public static void setDistance(LivingFallEvent internal, float distance) {
+    public static void setDistance(LivingFallEvent internal, double distance) {
         
         internal.setDistance(distance);
     }

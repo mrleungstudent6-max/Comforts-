@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.event.interact;
 
+import net.minecraftforge.common.util.Result;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.event.ForgeEventCancellationCarrier;
 import com.blamejared.crafttweaker.api.event.ZenEvent;
@@ -10,7 +11,6 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.Event;
 import org.openzen.zencode.java.ZenCodeType;
 
 /**
@@ -34,13 +34,13 @@ public class ExpandRightClickBlockEvent {
     
     
     @ZenCodeType.Getter("useBlock")
-    public static Event.Result getUseBlock(PlayerInteractEvent.RightClickBlock internal) {
+    public static Result getUseBlock(PlayerInteractEvent.RightClickBlock internal) {
         
         return internal.getUseBlock();
     }
     
     @ZenCodeType.Getter("useItem")
-    public static Event.Result getUseItem(PlayerInteractEvent.RightClickBlock internal) {
+    public static Result getUseItem(PlayerInteractEvent.RightClickBlock internal) {
         
         return internal.getUseItem();
     }
@@ -52,13 +52,13 @@ public class ExpandRightClickBlockEvent {
     }
     
     @ZenCodeType.Setter("useBlock")
-    public static void setUseBlock(PlayerInteractEvent.RightClickBlock internal, Event.Result triggerBlock) {
+    public static void setUseBlock(PlayerInteractEvent.RightClickBlock internal, Result triggerBlock) {
         
         internal.setUseBlock(triggerBlock);
     }
     
     @ZenCodeType.Setter("useItem")
-    public static void setUseItem(PlayerInteractEvent.RightClickBlock internal, Event.Result triggerItem) {
+    public static void setUseItem(PlayerInteractEvent.RightClickBlock internal, Result triggerItem) {
         
         internal.setUseItem(triggerItem);
     }

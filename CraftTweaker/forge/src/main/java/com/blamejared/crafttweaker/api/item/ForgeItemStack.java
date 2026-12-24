@@ -5,9 +5,6 @@ import com.blamejared.crafttweaker.api.action.item.ActionSetBurnTime;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.ToolAction;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -23,29 +20,17 @@ public interface ForgeItemStack extends IItemStack {
      *
      * @docParam time 500
      */
+    @Deprecated(forRemoval = true)
     @ZenCodeType.Method
-    default void setBurnTime(int time, IRecipeManager manager) {
+    default void setBurnTime(int time, IRecipeManager<?> manager) {
         
         CraftTweakerAPI.apply(new ActionSetBurnTime(this, time, manager.getRecipeType()));
     }
-    
-    @Override
-    default int getBurnTime() {
-        
-        return ForgeHooks.getBurnTime(getInternal(), RecipeType.SMELTING);
-    }
-    
+    @Deprecated(forRemoval = true)
     @ZenCodeType.Method
-    default int getBurnTime(IRecipeManager manager) {
+    default int getBurnTime(IRecipeManager<?> manager) {
         
-        return ForgeHooks.getBurnTime(getInternal(), manager.getRecipeType());
-    }
-    
-    
-    @Override
-    default IItemStack getRemainingItem(IItemStack stack) {
-        
-        return IItemStack.of(stack.getInternal().getCraftingRemainingItem());
+        return getInternal().getBurnTime(manager.getRecipeType());
     }
     
 }

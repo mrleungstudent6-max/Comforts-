@@ -1,7 +1,6 @@
 package com.blamejared.crafttweaker.natives.event.tick;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
-import com.blamejared.crafttweaker_annotations.annotations.BracketEnum;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraftforge.event.TickEvent;
@@ -13,50 +12,28 @@ import org.openzen.zencode.java.ZenCodeType;
 @NativeTypeRegistration(value = TickEvent.class, zenCodeName = "crafttweaker.forge.api.event.tick.TickEvent")
 public class ExpandTickEvent {
     
-    @ZenCodeType.Getter
-    public static TickEvent.Type getType(TickEvent internal) {
-        
-        return internal.type;
-    }
-    
-    @ZenCodeType.Getter
+    @ZenCodeType.Getter("side")
     public static LogicalSide getSide(TickEvent internal) {
         
-        return internal.side;
+        return switch(internal) {
+            case TickEvent.LevelTickEvent event -> event.side();
+            case TickEvent.PlayerTickEvent event -> event.side();
+            case TickEvent.ServerTickEvent ignored -> LogicalSide.SERVER;
+            default -> LogicalSide.CLIENT;
+        };
     }
     
-    @ZenCodeType.Getter
-    public static TickEvent.Phase getPhase(TickEvent internal) {
+    @ZenCodeType.Getter("isStart")
+    public static boolean isStart(TickEvent internal) {
         
-        return internal.phase;
+        return internal instanceof TickEvent.LevelTickEvent.Pre || internal instanceof TickEvent.PlayerTickEvent.Pre
+                || internal instanceof TickEvent.ServerTickEvent.Pre || internal instanceof TickEvent.ClientTickEvent.Pre;
     }
     
-    @ZenRegister
-    @Document("forge/api/event/tick/TickEventType")
-    @NativeTypeRegistration(value = TickEvent.Type.class, zenCodeName = "crafttweaker.forge.api.event.tick.TickEventType")
-    @BracketEnum("forge:event/tick/type")
-    public static class ExpandTickEventType {
-    
-    }
-    
-    @ZenRegister
-    @Document("forge/api/event/tick/TickEventPhase")
-    @NativeTypeRegistration(value = TickEvent.Phase.class, zenCodeName = "crafttweaker.forge.api.event.tick.TickEventPhase")
-    @BracketEnum("forge:event/tick/phase")
-    public static class ExpandTickEventPhase {
+    @ZenCodeType.Getter("isEnd")
+    public static boolean isEnd(TickEvent internal) {
         
-        @ZenCodeType.Getter("isStart")
-        public static boolean isStart(TickEvent.Phase internal) {
-            
-            return internal == TickEvent.Phase.START;
-        }
-        
-        @ZenCodeType.Getter("isEnd")
-        public static boolean isEnd(TickEvent.Phase internal) {
-            
-            return internal == TickEvent.Phase.END;
-        }
-        
+        return !isStart(internal);
     }
     
 }
