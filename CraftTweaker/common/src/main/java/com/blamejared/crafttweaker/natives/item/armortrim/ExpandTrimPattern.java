@@ -43,17 +43,6 @@ public class ExpandTrimPattern {
     }
     
     /**
-     * Gets the template item of the trim pattern.
-     *
-     * @return The template item of the trim pattern.
-     */
-    @ZenCodeType.Getter("templateItem")
-    public static Item templateItem(TrimPattern internal) {
-        
-        return internal.templateItem().value();
-    }
-    
-    /**
      * Gets the asset ID of the trim pattern.
      *
      * @return The asset ID of the trim pattern.

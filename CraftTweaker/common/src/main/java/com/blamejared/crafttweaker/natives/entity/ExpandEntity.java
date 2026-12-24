@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.natives.entity;
 
+import net.minecraft.world.item.component.TypedEntityData;
+import com.blamejared.crafttweaker.api.util.ValueIoUtil;
+import net.minecraft.server.level.ServerLevel;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
@@ -18,7 +21,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.PushReaction;
@@ -38,7 +40,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void updateCustomEntityTag(Entity internal, Level level, @ZenCodeType.Nullable Player player, MapData data) {
         
-        EntityType.updateCustomEntityTag(level, player, internal, CustomData.of(data.getInternal()));
+        EntityType.updateCustomEntityTag(level, player, internal, TypedEntityData.of(internal.getType(), data.getInternal()));
     }
     
     /**
@@ -122,7 +124,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("tags")
     public static Set<String> getTags(Entity internal) {
         
-        return internal.getTags();
+        return internal.entityTags();
     }
     
     /**
@@ -157,7 +159,9 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void kill(Entity internal) {
         
-        internal.kill();
+        if(internal.level() instanceof ServerLevel level) {
+            internal.kill(level);
+        }
     }
     
     /**
@@ -447,7 +451,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("isInWaterRainOrBubble")
     public static boolean isInWaterRainOrBubble(Entity internal) {
         
-        return internal.isInWaterRainOrBubble();
+        return internal.isInWaterOrRain();
     }
     
     /**
@@ -459,7 +463,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("isInWaterOrBubble")
     public static boolean isInWaterOrBubble(Entity internal) {
         
-        return internal.isInWaterOrBubble();
+        return internal.isInWater();
     }
     
     /**
@@ -506,7 +510,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void moveTo(Entity internal, Vec3 vec) {
         
-        internal.moveTo(vec);
+        internal.snapTo(vec);
     }
     
     /**
@@ -519,7 +523,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void moveTo(Entity internal, double x, double y, double z) {
         
-        internal.moveTo(x, y, z);
+        internal.snapTo(x, y, z);
     }
     
     /**
@@ -532,7 +536,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void moveTo(Entity internal, BlockPos pos, float yaw, float pitch) {
         
-        internal.moveTo(pos, yaw, pitch);
+        internal.snapTo(pos, yaw, pitch);
     }
     
     /**
@@ -547,7 +551,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void moveTo(Entity internal, double x, double y, double z, float yaw, float pitch) {
         
-        internal.moveTo(x, y, z, yaw, pitch);
+        internal.snapTo(x, y, z, yaw, pitch);
     }
     
     /**
@@ -624,7 +628,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static boolean hurt(Entity internal, DamageSource source, float amount) {
         
-        return internal.hurt(source, amount);
+        return internal.hurtOrSimulate(source, amount);
     }
     
     /**
@@ -761,7 +765,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("canBeCollidedWith")
     public static boolean canBeCollidedWith(Entity internal) {
         
-        return internal.canBeCollidedWith();
+        return internal.canBeCollidedWith(null);
     }
     
     /**
@@ -811,7 +815,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static boolean startRiding(Entity internal, Entity entity, boolean force) {
         
-        return internal.startRiding(entity, force);
+        return internal.startRiding(entity, force, true);
     }
     
     /**
@@ -1277,7 +1281,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static boolean isInvulnerableTo(Entity internal, DamageSource source) {
         
-        return internal.isInvulnerableTo(source);
+        return internal.isInvulnerableToBase(source);
     }
     
     /**
@@ -1468,7 +1472,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("boundingBoxForCulling")
     public static AABB getBoundingBoxForCulling(Entity internal) {
         
-        return internal.getBoundingBoxForCulling();
+        return internal.getBoundingBox();
     }
     
     /**
@@ -1492,7 +1496,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("commandSenderWorld")
     public static Level getCommandSenderWorld(Entity internal) {
         
-        return internal.getCommandSenderWorld();
+        return internal.level();
     }
     
     /**
@@ -1898,7 +1902,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("data")
     public static MapData getData(Entity internal) {
         
-        return new MapData(internal.saveWithoutId(new CompoundTag()));
+        return new MapData(ValueIoUtil.save(internal.registryAccess(), internal::saveWithoutId));
     }
     
     /**
@@ -1911,8 +1915,8 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void updateData(Entity internal, MapData data) {
         
-        internal.load(internal.saveWithoutId(new CompoundTag())
-                .merge(data.getInternal()));
+        internal.load(ValueIoUtil.input(internal.registryAccess(), ValueIoUtil.save(internal.registryAccess(), internal::saveWithoutId)
+                .merge(data.getInternal())));
     }
     
     /**

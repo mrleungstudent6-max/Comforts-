@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.predicate;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -17,7 +18,8 @@ public final class ExpandEntityEquipmentPredicate {
     @ZenCodeType.StaticExpansionMethod
     public static EntityEquipmentPredicate captain() {
         
-        return EntityEquipmentPredicate.captainPredicate(CraftTweakerAPI.getAccessibleElementsProvider()
+        return EntityEquipmentPredicate.captainPredicate(BuiltInRegistries.ITEM, CraftTweakerAPI.getAccessibleElementsProvider()
+                .registryAccess()
                 .lookupOrThrow(Registries.BANNER_PATTERN));
     }
     

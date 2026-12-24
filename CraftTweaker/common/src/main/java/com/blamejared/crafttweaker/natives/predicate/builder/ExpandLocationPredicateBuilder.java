@@ -47,7 +47,7 @@ public final class ExpandLocationPredicateBuilder {
         Holder.Reference<Biome> holder = CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
                 .lookupOrThrow(Registries.BIOME)
-                .getHolderOrThrow(ResourceKey.create(Registries.BIOME, biome));
+                .getOrThrow(ResourceKey.create(Registries.BIOME, biome));
         return internal.setBiomes(HolderSet.direct(holder));
     }
     
@@ -63,7 +63,7 @@ public final class ExpandLocationPredicateBuilder {
         Holder.Reference<Structure> holder = CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
                 .lookupOrThrow(Registries.STRUCTURE)
-                .getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE, structure));
+                .getOrThrow(ResourceKey.create(Registries.STRUCTURE, structure));
         return internal.setStructures(HolderSet.direct(holder));
     }
     

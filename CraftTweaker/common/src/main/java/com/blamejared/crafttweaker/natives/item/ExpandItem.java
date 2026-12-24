@@ -1,5 +1,19 @@
 package com.blamejared.crafttweaker.natives.item;
 
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.resources.ResourceKey;
+import com.blamejared.crafttweaker.api.util.GenericUtil;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.item.component.Bees;
+import net.minecraft.world.item.component.OminousBottleAmplifier;
+import net.minecraft.world.item.component.InstrumentComponent;
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.item.component.DamageResistant;
+import net.minecraft.world.item.component.TooltipDisplay;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.item.ActionSetItemProperty;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -53,7 +67,6 @@ import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.component.SeededContainerLoot;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.item.component.Tool;
-import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.component.WritableBookContent;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -126,9 +139,13 @@ public class ExpandItem {
     }
     
     @ZenCodeType.Setter("unbreakable")
-    public static void setUnbreakable(Item internal, Unbreakable unbreakable) {
+    public static void setUnbreakable(Item internal, boolean unbreakable) {
         
-        setComponent(internal, DataComponents.UNBREAKABLE, unbreakable);
+        if(unbreakable) {
+            setComponent(internal, DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        } else {
+            remove(internal, DataComponents.UNBREAKABLE);
+        }
     }
     
     @ZenCodeType.Setter("customName")
@@ -195,9 +212,6 @@ public class ExpandItem {
         ItemAttributeModifiers modifiers = internal.components()
                 .getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         
-        if(modifiers.modifiers().isEmpty()) {
-            modifiers = internal.getDefaultAttributeModifiers();
-        }
         setComponent(internal, DataComponents.ATTRIBUTE_MODIFIERS, modifiers.withModifierAdded(Services.REGISTRY.holderOrThrow(Registries.ATTRIBUTE, attribute), modifier, slot));
     }
     
@@ -207,24 +221,29 @@ public class ExpandItem {
         setComponent(internal, DataComponents.CUSTOM_MODEL_DATA, modelData);
     }
     
-    @ZenCodeType.Setter("hideAdditionalTooltip")
-    public static void setHideAdditionalTooltip(Item internal, boolean hideAdditionalTooltip) {
-        
-        if(hideAdditionalTooltip) {
-            setComponent(internal, DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
-        } else {
-            remove(internal, DataComponents.HIDE_ADDITIONAL_TOOLTIP);
-        }
-    }
-    
     @ZenCodeType.Setter("hideTooltip")
     public static void setHideTooltip(Item internal, boolean hideTooltip) {
+
+        final TooltipDisplay display = internal.components()
+                .getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
+        setComponent(internal, DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(hideTooltip, display.hiddenComponents()));
+    }
+    
+    /**
+     * Hides or shows the tooltip lines that are added by a specific component.
+     *
+     * @param type   The component whose tooltip lines should be changed.
+     * @param hidden Whether the lines should be hidden.
+     *
+     * @docParam type <componenttype:minecraft:enchantments>
+     * @docParam hidden true
+     */
+    @ZenCodeType.Method
+    public static void hideComponentTooltip(Item internal, DataComponentType<?> type, @ZenCodeType.OptionalBoolean(true) boolean hidden) {
         
-        if(hideTooltip) {
-            setComponent(internal, DataComponents.HIDE_TOOLTIP, Unit.INSTANCE);
-        } else {
-            remove(internal, DataComponents.HIDE_TOOLTIP);
-        }
+        setComponent(internal, DataComponents.TOOLTIP_DISPLAY, internal.components()
+                .getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
+                .withHidden(type, hidden));
     }
     
     @ZenCodeType.Setter("repairCost")
@@ -269,9 +288,10 @@ public class ExpandItem {
     public static void setFireResistant(Item internal, boolean intangibleProjectile) {
         
         if(intangibleProjectile) {
-            setComponent(internal, DataComponents.FIRE_RESISTANT, Unit.INSTANCE);
+            setComponent(internal, DataComponents.DAMAGE_RESISTANT, new DamageResistant(Services.REGISTRY.registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getOrThrow(DamageTypeTags.IS_FIRE)));
         } else {
-            remove(internal, DataComponents.FIRE_RESISTANT);
+            remove(internal, DataComponents.DAMAGE_RESISTANT);
         }
     }
     
@@ -365,10 +385,10 @@ public class ExpandItem {
         setComponent(internal, DataComponents.DEBUG_STICK_STATE, debugStickState);
     }
     
-    @ZenCodeType.Setter("entityData")
-    public static void setEntityData(Item internal, CustomData data) {
+    @ZenCodeType.Method
+    public static void setEntityData(Item internal, EntityType<Entity> type, CustomData data) {
         
-        setComponent(internal, DataComponents.ENTITY_DATA, data);
+        setComponent(internal, DataComponents.ENTITY_DATA, TypedEntityData.of(GenericUtil.uncheck(type), data.copyTag()));
     }
     
     @ZenCodeType.Setter("bucketEntityData")
@@ -377,28 +397,30 @@ public class ExpandItem {
         setComponent(internal, DataComponents.BUCKET_ENTITY_DATA, data);
     }
     
-    @ZenCodeType.Setter("blockEntityData")
-    public static void setBlockEntityData(Item internal, CustomData data) {
+    @ZenCodeType.Method
+    public static void setBlockEntityData(Item internal, BlockEntityType<BlockEntity> type, CustomData data) {
         
-        setComponent(internal, DataComponents.BLOCK_ENTITY_DATA, data);
+        setComponent(internal, DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(GenericUtil.uncheck(type), data.copyTag()));
     }
     
     @ZenCodeType.Setter("instrument")
     public static void setInstrument(Item internal, Instrument instrument) {
         
-        setComponent(internal, DataComponents.INSTRUMENT, Services.REGISTRY.holderOrThrow(Registries.INSTRUMENT, instrument));
+        setComponent(internal, DataComponents.INSTRUMENT, new InstrumentComponent(Services.REGISTRY.holderOrThrow(Registries.INSTRUMENT, instrument)));
     }
     
     @ZenCodeType.Setter("ominousBottleAmplifier")
     public static void setOminousBottleAmplifier(Item internal, int amplifier) {
         
-        setComponent(internal, DataComponents.OMINOUS_BOTTLE_AMPLIFIER, amplifier);
+        setComponent(internal, DataComponents.OMINOUS_BOTTLE_AMPLIFIER, new OminousBottleAmplifier(amplifier));
     }
     
     @ZenCodeType.Setter("recipes")
     public static void setRecipes(Item internal, List<Identifier> recipes) {
         
-        setComponent(internal, DataComponents.RECIPES, recipes);
+        setComponent(internal, DataComponents.RECIPES, recipes.stream()
+                .<ResourceKey<Recipe<?>>>map(id -> ResourceKey.create(Registries.RECIPE, id))
+                .toList());
     }
     
     @ZenCodeType.Setter("lodestoneTracker")
@@ -464,7 +486,7 @@ public class ExpandItem {
     @ZenCodeType.Setter("bees")
     public static void setBees(Item internal, List<BeehiveBlockEntity.Occupant> occupants) {
         
-        setComponent(internal, DataComponents.BEES, occupants);
+        setComponent(internal, DataComponents.BEES, new Bees(occupants));
     }
     
     @ZenCodeType.Setter("lockCode")

@@ -33,8 +33,8 @@ public final class ExpandPlayerPredicateBuilder {
     @ZenCodeType.Method
     public static PlayerPredicate.Builder statistic(final PlayerPredicate.Builder internal, final Identifier type, final Identifier name, final MinMaxBounds.Ints value) {
         
-        final StatType<?> statType = BuiltInRegistries.STAT_TYPE.getOrThrow(ResourceKey.create(Registries.STAT_TYPE, type));
-        final Holder.Reference<?> holder = statType.getRegistry().getHolderOrThrow(GenericUtil.uncheck(ResourceKey.create(statType.getRegistry().key(), name)));
+        final StatType<?> statType = BuiltInRegistries.STAT_TYPE.getValueOrThrow(ResourceKey.create(Registries.STAT_TYPE, type));
+        final Holder.Reference<?> holder = statType.getRegistry().getOrThrow((ResourceKey) GenericUtil.uncheck(ResourceKey.create(statType.getRegistry().key(), name)));
         return internal.addStat(GenericUtil.uncheck(statType), holder, value);
     }
     
@@ -59,7 +59,7 @@ public final class ExpandPlayerPredicateBuilder {
     @ZenCodeType.Method
     public static PlayerPredicate.Builder recipe(final PlayerPredicate.Builder internal, final Identifier name, @ZenCodeType.OptionalBoolean(true) final boolean unlocked) {
         
-        return internal.addRecipe(name, unlocked);
+        return internal.addRecipe(ResourceKey.create(Registries.RECIPE, name), unlocked);
     }
     
     @ZenCodeType.Method

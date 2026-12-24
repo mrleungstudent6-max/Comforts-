@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.natives.entity;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.server.level.ServerLevel;
+import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -18,9 +21,11 @@ public class ExpandShearable {
      * @param source The source of the shear.
      */
     @ZenCodeType.Method
-    public static void shear(Shearable internal, SoundSource source) {
+    public static void shear(Shearable internal, SoundSource source, @ZenCodeType.Optional("<item:minecraft:shears>") IItemStack tool) {
         
-        internal.shear(source);
+        if(internal instanceof Entity entity && entity.level() instanceof ServerLevel level) {
+            internal.shear(level, source, tool.getInternal());
+        }
     }
     
     /**

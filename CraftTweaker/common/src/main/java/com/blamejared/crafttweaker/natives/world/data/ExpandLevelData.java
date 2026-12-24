@@ -15,37 +15,13 @@ public class ExpandLevelData {
     @ZenCodeType.Getter("spawnAngle")
     public static float getSpawnAngle(LevelData internal) {
         
-        return internal.getSpawnAngle();
+        return internal.getRespawnData().yaw();
     }
     
     @ZenCodeType.Getter("gameTime")
     public static long getGameTime(LevelData internal) {
         
         return internal.getGameTime();
-    }
-    
-    @ZenCodeType.Getter("dayTime")
-    public static long getDayTime(LevelData internal) {
-        
-        return internal.getDayTime();
-    }
-    
-    @ZenCodeType.Getter("thundering")
-    public static boolean isThundering(LevelData internal) {
-        
-        return internal.isThundering();
-    }
-    
-    @ZenCodeType.Getter("raining")
-    public static boolean isRaining(LevelData internal) {
-        
-        return internal.isRaining();
-    }
-    
-    @ZenCodeType.Setter("raining")
-    public static void setRaining(LevelData internal, boolean raining) {
-        
-        internal.setRaining(raining);
     }
     
     @ZenCodeType.Getter("hardcore")

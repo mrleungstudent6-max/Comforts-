@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.entity;
 
+import net.minecraft.resources.ResourceKey;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.entity.CTEntityIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -182,7 +183,7 @@ public class ExpandEntityType {
     @ZenCodeType.Getter("defaultLootTable")
     public static Identifier getDefaultLootTable(EntityType<Entity> internal) {
         
-        return internal.getDefaultLootTable().location();
+        return internal.getDefaultLootTable().map(ResourceKey::identifier).orElse(null);
     }
     
     /**
@@ -220,7 +221,7 @@ public class ExpandEntityType {
     @ZenCodeType.Nullable
     public static Entity create(EntityType<Entity> internal, Level level) {
         
-        return internal.create(level);
+        return internal.create(level, EntitySpawnReason.COMMAND);
     }
     
     /**
@@ -258,7 +259,7 @@ public class ExpandEntityType {
     @ZenCodeType.Method
     public static boolean isIn(EntityType<Entity> internal, KnownTag<EntityType<Entity>> tag) {
         
-        return internal.is(tag.<TagKey<EntityType<?>>> getTagKey());
+        return internal.builtInRegistryHolder().is(tag.<TagKey<EntityType<?>>> getTagKey());
     }
     
     /**

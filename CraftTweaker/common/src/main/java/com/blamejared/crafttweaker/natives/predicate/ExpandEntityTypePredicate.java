@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.predicate;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.tag.type.KnownTag;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -16,19 +17,19 @@ public final class ExpandEntityTypePredicate {
     @ZenCodeType.StaticExpansionMethod
     public static EntityTypePredicate create(final EntityType<?> type) {
         
-        return EntityTypePredicate.of(type);
+        return EntityTypePredicate.of(BuiltInRegistries.ENTITY_TYPE, type);
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static EntityTypePredicate create(final KnownTag<EntityType<?>> type) {
         
-        return EntityTypePredicate.of(type.getTagKey());
+        return EntityTypePredicate.of(BuiltInRegistries.ENTITY_TYPE, type.getTagKey());
     }
     
     @ZenCodeType.Method
     public static boolean matches(EntityTypePredicate internal, EntityType<?> type) {
         
-        return internal.matches(type);
+        return internal.matches(type.builtInRegistryHolder());
     }
     
 }

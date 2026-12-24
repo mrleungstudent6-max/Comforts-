@@ -25,7 +25,7 @@ public class ExpandInventory {
     @ZenCodeType.Getter("selected")
     public static ItemStack getSelected(Inventory internal) {
         
-        return internal.getSelected();
+        return internal.getSelectedItem();
     }
     
     /**
@@ -48,7 +48,7 @@ public class ExpandInventory {
     @ZenCodeType.Method
     public static void setPickedItem(Inventory internal, ItemStack stack) {
         
-        internal.setPickedItem(stack);
+        internal.setSelectedItem(stack);
     }
     
     /**
@@ -85,7 +85,7 @@ public class ExpandInventory {
     @ZenCodeType.Method
     public static int findSlotMatchingUnusedItem(Inventory internal, ItemStack stack) {
         
-        return internal.findSlotMatchingUnusedItem(stack);
+        return internal.findSlotMatchingCraftingIngredient(stack.typeHolder(), stack);
     }
     
     /**
@@ -161,7 +161,7 @@ public class ExpandInventory {
     @ZenCodeType.Method
     public static ItemStack getArmor(Inventory internal, int armorIndex) {
         
-        return internal.getArmor(armorIndex);
+        return armorIndex < 0 || armorIndex > 3 ? ItemStack.EMPTY : internal.getItem(Inventory.INVENTORY_SIZE + armorIndex);
     }
     
     /**

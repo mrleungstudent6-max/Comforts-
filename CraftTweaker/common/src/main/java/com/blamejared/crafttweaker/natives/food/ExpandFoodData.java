@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.food;
 
+import com.blamejared.crafttweaker.mixin.common.access.food.AccessFoodData;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -47,17 +48,6 @@ public class ExpandFoodData {
     }
     
     /**
-     * Gets the last food level.
-     *
-     * @return The last food level.
-     */
-    @ZenCodeType.Method
-    public static int getLastFoodLevel(FoodData internal) {
-        
-        return internal.getLastFoodLevel();
-    }
-    
-    /**
      * Checks if the entity needs food.
      *
      * @return True if the entity needs food, false otherwise.
@@ -87,7 +77,7 @@ public class ExpandFoodData {
     @ZenCodeType.Method
     public static float getExhaustionLevel(FoodData internal) {
         
-        return internal.getExhaustionLevel();
+        return ((AccessFoodData) internal).crafttweaker$getExhaustionLevel();
     }
     
     /**
@@ -131,7 +121,7 @@ public class ExpandFoodData {
     @ZenCodeType.Method
     public static void setExhaustion(FoodData internal, float exhaustionLevel) {
         
-        internal.setExhaustion(exhaustionLevel);
+        ((AccessFoodData) internal).crafttweaker$setExhaustionLevel(exhaustionLevel);
     }
     
 }

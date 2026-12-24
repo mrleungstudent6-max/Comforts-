@@ -32,7 +32,7 @@ public class ExpandOctahedralGroup {
     @ZenCodeType.Getter("transformation")
     public static Matrix3f transformation(OctahedralGroup internal) {
         
-        return internal.transformation();
+        return new Matrix3f(internal.transformation());
     }
     
     @ZenCodeType.Method

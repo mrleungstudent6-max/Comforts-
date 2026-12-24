@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.entity.type.misc;
 
+import net.minecraft.server.level.ServerLevel;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -41,7 +42,7 @@ public class ExpandMob {
     @ZenCodeType.Method
     public static boolean canFireProjectileWeapon(Mob internal, ProjectileWeaponItem weapon) {
         
-        return internal.canFireProjectileWeapon(weapon);
+        return internal.canUseNonMeleeWeapon(weapon.getDefaultInstance());
     }
     
     /**
@@ -85,7 +86,7 @@ public class ExpandMob {
     @ZenCodeType.Method
     public static ItemStack equipItemIfPossible(Mob internal, ItemStack stack) {
         
-        return internal.equipItemIfPossible(stack);
+        return internal.level() instanceof ServerLevel level ? internal.equipItemIfPossible(level, stack) : ItemStack.EMPTY;
     }
     
     /**
@@ -136,7 +137,7 @@ public class ExpandMob {
     @ZenCodeType.Method
     public static boolean wantsToPickUp(Mob internal, ItemStack stack) {
         
-        return internal.wantsToPickUp(stack);
+        return internal.level() instanceof ServerLevel level && internal.wantsToPickUp(level, stack);
     }
     
     /**
@@ -372,13 +373,16 @@ public class ExpandMob {
     /**
      * Drops the leash for the mob.
      *
-     * @param broadcastPacket Whether to broadcast a packet to the client.
      * @param dropLeash       Whether to drop the leash item.
      */
     @ZenCodeType.Method
-    public static void dropLeash(Mob internal, boolean broadcastPacket, boolean dropLeash) {
+    public static void dropLeash(Mob internal, @ZenCodeType.OptionalBoolean(true) boolean dropLeash) {
         
-        internal.dropLeash(broadcastPacket, dropLeash);
+        if(dropLeash) {
+            internal.dropLeash();
+        } else {
+            internal.removeLeash();
+        }
     }
     
     /**
@@ -419,7 +423,6 @@ public class ExpandMob {
      * Sets the entity that the mob is leashed to.
      *
      * @param leashHolder     The entity that the mob is leashed to.
-     * @param broadcastPacket Whether to broadcast a packet to the client.
      */
     @ZenCodeType.Method
     public static void setLeashedTo(Mob internal, Entity leashHolder, boolean broadcastPacket) {

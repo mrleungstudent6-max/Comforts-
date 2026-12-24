@@ -1,7 +1,8 @@
 package com.blamejared.crafttweaker.natives.world;
 
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ServerExplosion;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
-import com.blamejared.crafttweaker.mixin.common.access.level.AccessExplosion;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeConstructor;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -20,20 +21,35 @@ import java.util.Map;
 
 @ZenRegister
 @Document("vanilla/api/world/Explosion")
-@NativeTypeRegistration(value = Explosion.class, zenCodeName = "crafttweaker.api.world.Explosion",
-        constructors = {
-                @NativeConstructor(value = {
-                        @NativeConstructor.ConstructorParameter(name = "level", type = Level.class, description = "The level to spawn the explosion in", examples = "level"),
-                        @NativeConstructor.ConstructorParameter(name = "entity", type = Entity.class, description = "The entity that spawned the explosion", examples = "player"),
-                        @NativeConstructor.ConstructorParameter(name = "x", type = double.class, description = "The x position.", examples = "0"),
-                        @NativeConstructor.ConstructorParameter(name = "y", type = double.class, description = "The y position.", examples = "0"),
-                        @NativeConstructor.ConstructorParameter(name = "z", type = double.class, description = "The z position.", examples = "0"),
-                        @NativeConstructor.ConstructorParameter(name = "size", type = float.class, description = "How big is the explosion", examples = "1.0"),
-                        @NativeConstructor.ConstructorParameter(name = "causesFire", type = boolean.class, description = "Does the explosion cause fire", examples = "true"),
-                        @NativeConstructor.ConstructorParameter(name = "mode", type = Explosion.BlockInteraction.class, description = "How should the explosion interact with blocks", examples = "<constant:minecraft:explosion/blockinteraction:destroy>"),
-                })
-        })
+@NativeTypeRegistration(value = Explosion.class, zenCodeName = "crafttweaker.api.world.Explosion")
 public class ExpandExplosion {
+    
+    /**
+     * Creates an explosion. Call `explode()` on the result to set it off.
+     *
+     * @param level      The level to spawn the explosion in.
+     * @param entity     The entity that spawned the explosion.
+     * @param x          The x position.
+     * @param y          The y position.
+     * @param z          The z position.
+     * @param size       How big is the explosion.
+     * @param causesFire Does the explosion cause fire.
+     * @param mode       How should the explosion interact with blocks.
+     *
+     * @docParam level level
+     * @docParam entity player
+     * @docParam x 0
+     * @docParam y 0
+     * @docParam z 0
+     * @docParam size 1.0
+     * @docParam causesFire true
+     * @docParam mode <constant:minecraft:explosion/blockinteraction:destroy>
+     */
+    @ZenCodeType.StaticExpansionMethod
+    public static Explosion create(ServerLevel level, @ZenCodeType.Nullable Entity entity, double x, double y, double z, float size, boolean causesFire, Explosion.BlockInteraction mode) {
+        
+        return new ServerExplosion(level, entity, null, null, new Vec3(x, y, z), size, causesFire, mode);
+    }
     
     /**
      * Performs the first part of the explosion which is destroying the blocks.
@@ -41,20 +57,9 @@ public class ExpandExplosion {
     @ZenCodeType.Method
     public static void explode(Explosion internal) {
         
-        internal.explode();
-    }
-    
-    /**
-     * Performs the second part of the explosion which is the sound, drops and if enabled the particles.
-     *
-     * @param spawnParticles Should particles be spawned.
-     *
-     * @docParam spawnParticles true
-     */
-    @ZenCodeType.Method
-    public static void finalizeExplosion(Explosion internal, boolean spawnParticles) {
-        
-        internal.finalizeExplosion(spawnParticles);
+        if(internal instanceof ServerExplosion explosion) {
+            explosion.explode();
+        }
     }
     
     /**
@@ -66,7 +71,7 @@ public class ExpandExplosion {
     @ZenCodeType.Getter("damageSource")
     public static DamageSource getDamageSource(Explosion internal) {
         
-        return ((AccessExplosion) internal).crafttweaker$getDamageSource();
+        return internal instanceof ServerExplosion explosion ? explosion.getDamageSource() : internal.level().damageSources().explosion(internal);
     }
     
     /**
@@ -82,7 +87,7 @@ public class ExpandExplosion {
     @ZenCodeType.Getter("playerKnockbackMap")
     public static Map<Player, Vec3> getHitPlayers(Explosion internal) {
         
-        return internal.getHitPlayers();
+        return internal instanceof ServerExplosion explosion ? explosion.getHitPlayers() : Map.of();
     }
     
     /**
@@ -106,22 +111,6 @@ public class ExpandExplosion {
     public static LivingEntity getIndirectSourceEntity(Explosion internal) {
         
         return internal.getIndirectSourceEntity();
-    }
-    
-    /**
-     * Clears the affected block positions of this Explosion.
-     */
-    @ZenCodeType.Method
-    public static void clearToBlow(Explosion internal) {
-        
-        internal.clearToBlow();
-    }
-    
-    @ZenCodeType.Method
-    @ZenCodeType.Getter("toBlow")
-    public static List<BlockPos> getToBlow(Explosion internal) {
-        
-        return internal.getToBlow();
     }
     
 }

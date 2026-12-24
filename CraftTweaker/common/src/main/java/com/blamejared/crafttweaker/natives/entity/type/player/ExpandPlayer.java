@@ -1,5 +1,10 @@
 package com.blamejared.crafttweaker.natives.entity.type.player;
 
+import net.minecraft.world.item.component.BlocksAttacks;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -66,8 +71,8 @@ public class ExpandPlayer {
      */
     @ZenCodeType.Method
     public static void playNotifySound(Player internal, SoundEvent event, SoundSource source, float volume, float pitch) {
-        
-        internal.playNotifySound(event, source, volume, pitch);
+
+        internal.level().playSound(null, internal.getX(), internal.getY(), internal.getZ(), event, source, volume, pitch);
     }
     
     /**
@@ -176,8 +181,14 @@ public class ExpandPlayer {
      */
     @ZenCodeType.Method
     public static void disableShield(Player internal) {
-        
-        internal.disableShield();
+
+        final ItemStack blocking = internal.getItemBlockingWith();
+        if(blocking != null && internal.level() instanceof ServerLevel level) {
+            final BlocksAttacks blocksAttacks = blocking.get(DataComponents.BLOCKS_ATTACKS);
+            if(blocksAttacks != null) {
+                blocksAttacks.disable(level, internal, 5, blocking);
+            }
+        }
     }
     
     /**
@@ -200,24 +211,6 @@ public class ExpandPlayer {
     public static void magicCrit(Player internal, Entity entity) {
         
         internal.magicCrit(entity);
-    }
-    
-    /**
-     * Spawns a sweep attack particle.
-     */
-    @ZenCodeType.Method
-    public static void sweepAttack(Player internal) {
-        
-        internal.sweepAttack();
-    }
-    
-    /**
-     * Respawns the player.
-     */
-    @ZenCodeType.Method
-    public static void respawn(Player internal) {
-        
-        internal.respawn();
     }
     
     /**
@@ -285,8 +278,12 @@ public class ExpandPlayer {
      */
     @ZenCodeType.Method
     public static void displayClientMessage(Player internal, Component component, boolean actionBar) {
-        
-        internal.displayClientMessage(component, actionBar);
+
+        if(actionBar) {
+            internal.sendOverlayMessage(component);
+        } else {
+            internal.sendSystemMessage(component);
+        }
     }
     
     /**
@@ -474,7 +471,7 @@ public class ExpandPlayer {
     @ZenCodeType.Method
     public static boolean setEntityOnShoulder(Player internal, MapData entityData) {
         
-        return internal.setEntityOnShoulder(entityData.getInternal());
+        return internal instanceof ServerPlayer player && player.setEntityOnShoulder(entityData.getInternal());
     }
     
     /**
@@ -544,7 +541,7 @@ public class ExpandPlayer {
     @ZenCodeType.Getter("shoulderEntityLeft")
     public static MapData getShoulderEntityLeft(Player internal) {
         
-        return new MapData(internal.getShoulderEntityLeft());
+        return new MapData(internal instanceof ServerPlayer player ? player.getShoulderEntityLeft() : new CompoundTag());
     }
     
     /**
@@ -556,7 +553,7 @@ public class ExpandPlayer {
     @ZenCodeType.Getter("shoulderEntityRight")
     public static MapData getShoulderEntityRight(Player internal) {
         
-        return new MapData(internal.getShoulderEntityRight());
+        return new MapData(internal instanceof ServerPlayer player ? player.getShoulderEntityRight() : new CompoundTag());
     }
     
     /**
@@ -646,7 +643,7 @@ public class ExpandPlayer {
         
         if(leftOvers.isEmpty() || leftOvers.getCount() != stack.getInternal().getCount()) {
             // Magic numbers from AdvancementRewards
-            level.playSound(null, internal.getX(), internal.getY(), internal.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, ((level.random.nextFloat() - level.random.nextFloat()) * 0.7F + 1.0F) * 2.0F);
+            level.playSound(null, internal.getX(), internal.getY(), internal.getZ(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.2F, ((level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
         }
         
         // Drop into the world

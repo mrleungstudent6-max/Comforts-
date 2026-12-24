@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.world.biome;
 
+import net.minecraft.world.attribute.EnvironmentAttributes;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -26,7 +27,7 @@ public class ExpandBiome {
     @ZenCodeType.Getter("waterFogColor")
     public static int getWaterFogColor(Biome internal) {
         
-        return internal.getWaterFogColor();
+        return internal.getAttributes().applyModifier(EnvironmentAttributes.WATER_FOG_COLOR, EnvironmentAttributes.WATER_FOG_COLOR.defaultValue());
     }
     
     @ZenCodeType.Method

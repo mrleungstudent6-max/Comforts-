@@ -1,5 +1,11 @@
 package com.blamejared.crafttweaker.natives.predicate.builder;
 
+import net.minecraft.core.component.predicates.CustomDataPredicate;
+import net.minecraft.core.component.predicates.PotionsPredicate;
+import net.minecraft.core.component.predicates.DamagePredicate;
+import net.minecraft.core.component.predicates.EnchantmentsPredicate;
+import net.minecraft.core.component.predicates.DataComponentPredicates;
+import net.minecraft.advancements.criterion.DataComponentMatchers;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.IData;
 import com.blamejared.crafttweaker.api.data.MapData;
@@ -9,12 +15,7 @@ import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.advancements.criterion.EnchantmentPredicate;
-import net.minecraft.advancements.criterion.ItemCustomDataPredicate;
-import net.minecraft.advancements.criterion.ItemDamagePredicate;
-import net.minecraft.advancements.criterion.ItemEnchantmentsPredicate;
-import net.minecraft.advancements.criterion.ItemPotionsPredicate;
 import net.minecraft.advancements.criterion.ItemPredicate;
-import net.minecraft.advancements.criterion.ItemSubPredicates;
 import net.minecraft.advancements.criterion.MinMaxBounds;
 import net.minecraft.advancements.criterion.NbtPredicate;
 import net.minecraft.core.HolderSet;
@@ -36,7 +37,7 @@ public final class ExpandItemPredicateBuilder {
     @ZenCodeType.Method
     public static ItemPredicate.Builder items(final ItemPredicate.Builder internal, final Item... items) {
         
-        return internal.of(items);
+        return internal.of(BuiltInRegistries.ITEM, items);
     }
     
     @ZenCodeType.Method
@@ -63,19 +64,25 @@ public final class ExpandItemPredicateBuilder {
     @ZenCodeType.Method
     public static ItemPredicate.Builder durability(final ItemPredicate.Builder internal, final MinMaxBounds.Ints durability) {
         
-        return internal.withSubPredicate(ItemSubPredicates.DAMAGE, ItemDamagePredicate.durability(durability));
+        return internal.withComponents(DataComponentMatchers.Builder.components()
+                        .partial(DataComponentPredicates.DAMAGE, DamagePredicate.durability(durability))
+                        .build());
     }
     
     @ZenCodeType.Method
     public static ItemPredicate.Builder potion(final ItemPredicate.Builder internal, final Potion potion) {
         
-        return internal.withSubPredicate(ItemSubPredicates.POTIONS, new ItemPotionsPredicate(HolderSet.direct(Services.REGISTRY.holderOrThrow(Registries.POTION, potion))));
+        return internal.withComponents(DataComponentMatchers.Builder.components()
+                        .partial(DataComponentPredicates.POTIONS, new PotionsPredicate(HolderSet.direct(Services.REGISTRY.holderOrThrow(Registries.POTION, potion))))
+                        .build());
     }
     
     @ZenCodeType.Method
     public static ItemPredicate.Builder customData(final ItemPredicate.Builder internal, final MapData nbt) {
         
-        return internal.withSubPredicate(ItemSubPredicates.CUSTOM_DATA, new ItemCustomDataPredicate(new NbtPredicate(nbt.getInternal())));
+        return internal.withComponents(DataComponentMatchers.Builder.components()
+                        .partial(DataComponentPredicates.CUSTOM_DATA, new CustomDataPredicate(new NbtPredicate(nbt.getInternal())))
+                        .build());
     }
     
     @ZenCodeType.Method
@@ -87,13 +94,17 @@ public final class ExpandItemPredicateBuilder {
     @ZenCodeType.Method
     public static ItemPredicate.Builder enchantedWith(final ItemPredicate.Builder internal, final EnchantmentPredicate predicate) {
         
-        return internal.withSubPredicate(ItemSubPredicates.ENCHANTMENTS, ItemEnchantmentsPredicate.enchantments(List.of(predicate)));
+        return internal.withComponents(DataComponentMatchers.Builder.components()
+                        .partial(DataComponentPredicates.ENCHANTMENTS, EnchantmentsPredicate.enchantments(List.of(predicate)))
+                        .build());
     }
     
     @ZenCodeType.Method
     public static ItemPredicate.Builder storingEnchantment(final ItemPredicate.Builder internal, final EnchantmentPredicate predicate) {
         
-        return internal.withSubPredicate(ItemSubPredicates.STORED_ENCHANTMENTS, ItemEnchantmentsPredicate.StoredEnchantments.storedEnchantments(List.of(predicate)));
+        return internal.withComponents(DataComponentMatchers.Builder.components()
+                        .partial(DataComponentPredicates.STORED_ENCHANTMENTS, EnchantmentsPredicate.storedEnchantments(List.of(predicate)))
+                        .build());
     }
     
     @ZenCodeType.Method

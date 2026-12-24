@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.natives.entity.effect;
 
+import com.blamejared.crafttweaker.api.CraftTweakerAPI;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.server.level.ServerLevel;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker.platform.Services;
@@ -139,7 +142,7 @@ public class ExpandMobEffectInstance {
         if(onFinish == null) {
             onFinish = () -> {};
         }
-        return internal.tick(entity, onFinish);
+        return entity.level() instanceof ServerLevel level && internal.tickServer(level, entity, onFinish);
     }
     
     /**
@@ -162,7 +165,9 @@ public class ExpandMobEffectInstance {
     @ZenCodeType.Method
     public static MapData save(MobEffectInstance internal) {
         
-        Tag save = internal.save();
+        Tag save = MobEffectInstance.CODEC.encodeStart(CraftTweakerAPI.getAccessibleElementsProvider()
+                .registryAccess()
+                .createSerializationContext(NbtOps.INSTANCE), internal).getOrThrow();
         if(save instanceof CompoundTag ct) {
             return new MapData(ct);
         }
@@ -179,7 +184,9 @@ public class ExpandMobEffectInstance {
     @ZenCodeType.StaticExpansionMethod
     public static MobEffectInstance load(MapData data) {
         
-        return MobEffectInstance.load(data.getInternal());
+        return MobEffectInstance.CODEC.parse(CraftTweakerAPI.getAccessibleElementsProvider()
+                .registryAccess()
+                .createSerializationContext(NbtOps.INSTANCE), data.getInternal()).getOrThrow();
     }
     
     /**

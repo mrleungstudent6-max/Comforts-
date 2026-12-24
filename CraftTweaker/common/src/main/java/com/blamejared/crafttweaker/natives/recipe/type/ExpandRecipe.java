@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.recipe.type;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.IngredientConverter;
@@ -21,51 +22,38 @@ import java.util.List;
 public class ExpandRecipe {
     
     @ZenCodeType.Method
-    public static boolean canCraftInDimensions(Recipe internal, int var1, int var2) {
-        
-        return internal.canCraftInDimensions(var1, var2);
-    }
-    
-    @ZenCodeType.Method
     @ZenCodeType.Getter("ingredients")
-    public static List<IIngredient> getIngredients(Recipe internal) {
+    public static List<IIngredient> getIngredients(Recipe<?> internal) {
         
-        return Lists.transform(internal.getIngredients(), IngredientConverter::fromIngredient);
+        return Lists.transform(internal.placementInfo().ingredients(), IngredientConverter::fromIngredient);
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("isSpecial")
-    public static boolean isSpecial(Recipe internal) {
+    public static boolean isSpecial(Recipe<?> internal) {
         
         return internal.isSpecial();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("group")
-    public static String getGroup(Recipe internal) {
+    public static String getGroup(Recipe<?> internal) {
         
-        return internal.getGroup();
-    }
-    
-    @ZenCodeType.Method
-    @ZenCodeType.Getter("toastSymbol")
-    public static ItemStack getToastSymbol(Recipe internal) {
-        
-        return internal.getToastSymbol();
+        return internal.group();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("isIncomplete")
-    public static boolean isIncomplete(Recipe internal) {
+    public static boolean isIncomplete(Recipe<?> internal) {
         
-        return internal.isIncomplete();
+        return internal.placementInfo().isImpossibleToPlace();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("resultItem")
-    public static IItemStack getResultItem(Recipe internal) {
+    public static IItemStack getResultItem(Recipe<?> internal) {
         
-        return IItemStack.of(AccessibleElementsProvider.get().registryAccess(internal::getResultItem));
+        return IItemStack.of(RecipeUtil.getResultItem(internal));
     }
     
 }

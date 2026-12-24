@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.recipe.type;
 
+import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -25,7 +26,7 @@ public class ExpandShapedRecipe {
         return IntStream.range(0, internal.getHeight())
                 .mapToObj(y -> IntStream.range(0, internal.getWidth())
                         .mapToObj(x -> internal.getIngredients().get(y * internal.getWidth() + x))
-                        .map(IIngredient::fromIngredient).toArray(IIngredient[]::new)).toArray(IIngredient[][]::new);
+                        .map(ingredient -> ingredient.map(IIngredient::fromIngredient).orElseGet(IItemStack::empty)).toArray(IIngredient[]::new)).toArray(IIngredient[][]::new);
     }
     
     @ZenCodeType.Method

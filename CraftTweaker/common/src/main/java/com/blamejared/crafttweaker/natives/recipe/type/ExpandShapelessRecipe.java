@@ -21,7 +21,7 @@ public class ExpandShapelessRecipe {
     @ZenCodeType.Method
     public static IIngredient[] getIngredientArray(ShapelessRecipe internal) {
         
-        return Lists.transform(internal.getIngredients(), IIngredient::fromIngredient).toArray(IIngredient[]::new);
+        return Lists.transform(internal.placementInfo().ingredients(), IIngredient::fromIngredient).toArray(IIngredient[]::new);
     }
     
 }

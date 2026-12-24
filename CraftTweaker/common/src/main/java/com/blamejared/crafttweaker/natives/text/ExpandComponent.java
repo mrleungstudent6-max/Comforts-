@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.text;
 
+import com.mojang.serialization.JavaOps;
+import net.minecraft.commands.arguments.selector.EntitySelector;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.IData;
 import com.blamejared.crafttweaker.api.data.op.IDataOps;
@@ -65,7 +67,7 @@ public class ExpandComponent {
     @ZenCodeType.StaticExpansionMethod
     public static MutableComponent selector(String pattern, @ZenCodeType.Nullable @ZenCodeType.Optional Component separator) {
         
-        return Component.selector(pattern, Optional.ofNullable(separator));
+        return Component.selector(EntitySelector.COMPILABLE_CODEC.parse(JavaOps.INSTANCE, pattern).getOrThrow(IllegalArgumentException::new), Optional.ofNullable(separator));
     }
     
     @ZenCodeType.Method
@@ -111,7 +113,7 @@ public class ExpandComponent {
     @ZenCodeType.Caster(implicit = true)
     public static IData asIData(Component internal) {
         
-        return ComponentSerialization.FLAT_CODEC.encodeStart(IDataOps.INSTANCE.withRegistryAccess(), internal)
+        return ComponentSerialization.CODEC.encodeStart(IDataOps.INSTANCE.withRegistryAccess(), internal)
                 .getOrThrow(IllegalArgumentException::new);
     }
     

@@ -34,9 +34,7 @@ import java.util.stream.Collectors;
 public class ExpandBlockState {
     
     private static final BiPredicate<BlockState, BlockState> PROPERTY_EQUALS = (ts, os) -> ts.getValues()
-            .entrySet()
-            .stream()
-            .allMatch(entry -> entry.getValue().equals(os.getValue(entry.getKey())));
+            .allMatch(entry -> entry.value().equals(os.getValue(entry.property())));
     
     /**
      * Gets the sound type of this BlockState.

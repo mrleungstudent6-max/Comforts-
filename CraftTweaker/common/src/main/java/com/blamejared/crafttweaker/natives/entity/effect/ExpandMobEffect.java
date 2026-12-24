@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.entity.effect;
 
+import net.minecraft.server.level.ServerLevel;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -35,8 +36,10 @@ public class ExpandMobEffect {
      */
     @ZenCodeType.Method
     public static void applyEffectTick(MobEffect internal, LivingEntity entity, int amplifier) {
-        
-        internal.applyEffectTick(entity, amplifier);
+
+        if(entity.level() instanceof ServerLevel level) {
+            internal.applyEffectTick(level, entity, amplifier);
+        }
     }
     
     /**
@@ -50,8 +53,10 @@ public class ExpandMobEffect {
      */
     @ZenCodeType.Method
     public static void applyInstantenousEffect(MobEffect internal, @Nullable Entity source, @Nullable Entity indirectSource, LivingEntity target, int amplifier, double effectiveness) {
-        
-        internal.applyInstantenousEffect(source, indirectSource, target, amplifier, effectiveness);
+
+        if(target.level() instanceof ServerLevel level) {
+            internal.applyInstantenousEffect(level, source, indirectSource, target, amplifier, effectiveness);
+        }
     }
     
     /**

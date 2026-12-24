@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.natives.game;
 
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.dedicated.DedicatedServer;
+import net.minecraft.world.level.gamerules.GameRules;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedData;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedDataHolder;
@@ -97,7 +100,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("operatorUserPermissionLevel")
     public static int getOperatorUserPermissionLevel(MinecraftServer internal) {
         
-        return internal.getOperatorUserPermissionLevel();
+        return internal.operatorUserPermissions().level().id();
     }
     
     /**
@@ -291,7 +294,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isSpawningMonsters")
     public static boolean isSpawningMonsters(MinecraftServer internal) {
         
-        return internal.isSpawningMonsters();
+        return internal.getGlobalGameRules().get(GameRules.SPAWN_MONSTERS);
     }
     
     /**
@@ -315,19 +318,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isSpawningAnimals")
     public static boolean isSpawningAnimals(MinecraftServer internal) {
         
-        return internal.isSpawningAnimals();
-    }
-    
-    /**
-     * Checks if NPCs are enabled.
-     *
-     * @return True if NPCs are enabled, false otherwise.
-     */
-    @ZenCodeType.Method
-    @ZenCodeType.Getter("areNpcsEnabled")
-    public static boolean areNpcsEnabled(MinecraftServer internal) {
-        
-        return internal.areNpcsEnabled();
+        return internal.getGlobalGameRules().get(GameRules.SPAWN_MOBS);
     }
     
     /**
@@ -339,7 +330,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isPvpAllowed")
     public static boolean isPvpAllowed(MinecraftServer internal) {
         
-        return internal.isPvpAllowed();
+        return internal.getGlobalGameRules().get(GameRules.PVP);
     }
     
     /**
@@ -350,7 +341,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static void setPvpAllowed(MinecraftServer internal, boolean pvpAllowed) {
         
-        internal.setPvpAllowed(pvpAllowed);
+        internal.getGlobalGameRules().set(GameRules.PVP, pvpAllowed, internal);
     }
     
     /**
@@ -362,7 +353,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isFlightAllowed")
     public static boolean isFlightAllowed(MinecraftServer internal) {
         
-        return internal.isFlightAllowed();
+        return internal.allowFlight();
     }
     
     /**
@@ -373,7 +364,9 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static void setFlightAllowed(MinecraftServer internal, boolean flightAllowed) {
         
-        internal.setFlightAllowed(flightAllowed);
+        if(internal instanceof DedicatedServer server) {
+            server.setAllowFlight(flightAllowed);
+        }
     }
     
     /**
@@ -385,7 +378,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isCommandBlockEnabled")
     public static boolean isCommandBlockEnabled(MinecraftServer internal) {
         
-        return internal.isCommandBlockEnabled();
+        return internal.getGlobalGameRules().get(GameRules.COMMAND_BLOCKS_WORK);
     }
     
     /**
@@ -467,7 +460,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("spawnProtectionRadius")
     public static int getSpawnProtectionRadius(MinecraftServer internal) {
         
-        return internal.getSpawnProtectionRadius();
+        return internal instanceof DedicatedServer server ? server.spawnProtectionRadius() : 0;
     }
     
     /**
@@ -507,7 +500,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static int getSpawnRadius(MinecraftServer internal, @ZenCodeType.Nullable ServerLevel level) {
         
-        return internal.getSpawnRadius(level);
+        return (level == null ? internal.getGlobalGameRules() : level.getGameRules()).get(GameRules.RESPAWN_RADIUS);
     }
     
     /**
@@ -581,7 +574,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static void executeCommand(MinecraftServer internal, String command, Player player, @ZenCodeType.OptionalBoolean boolean silent) {
         
-        CommandSourceStack source = player.createCommandSourceStack();
+        CommandSourceStack source = player instanceof ServerPlayer serverPlayer ? serverPlayer.createCommandSourceStack() : internal.createCommandSourceStack();
         executeCommandInternal(internal, command, silent ? source.withSuppressedOutput() : source);
     }
     

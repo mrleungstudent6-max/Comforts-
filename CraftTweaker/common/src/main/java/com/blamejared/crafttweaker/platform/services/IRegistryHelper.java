@@ -28,19 +28,19 @@ public interface IRegistryHelper {
     
     default <T> T getOrThrow(ResourceKey<Registry<T>> registry, ResourceKey<T> key) {
         
-        return registryOrThrow(registry).getOrThrow(key);
+        return registryOrThrow(registry).getValueOrThrow(key);
     }
     
     default <T> Registry<T> registryOrThrow(ResourceKey<Registry<T>> registry) {
         
-        return CraftTweakerAPI.getAccessibleElementsProvider().registryAccess().registryOrThrow(registry);
+        return CraftTweakerAPI.getAccessibleElementsProvider().registryAccess().lookupOrThrow(registry);
     }
     
     default <T> Identifier keyOrThrow(ResourceKey<Registry<T>> registry, T thing) {
         
         Identifier key = CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
-                .registryOrThrow(registry)
+                .lookupOrThrow(registry)
                 .getKey(thing);
         if(key == null) {
             throw new IllegalStateException("No key found for " + thing + " in " + registry);
@@ -52,7 +52,7 @@ public interface IRegistryHelper {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
-                .registryOrThrow(registry)
+                .lookupOrThrow(registry)
                 .getResourceKey(thing)
                 .orElseThrow(() -> new IllegalStateException("No key found for " + thing + " in " + registry));
     }
@@ -61,14 +61,14 @@ public interface IRegistryHelper {
         
         return Optional.ofNullable(CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
-                .registryOrThrow(registry)
+                .lookupOrThrow(registry)
                 .getKey(thing));
     }
     
     default <T> Holder<T> holderFromLocationOrThrow(ResourceKey<?> registry, Identifier location) {
         Registry<T> reg = registryOrThrow(GenericUtil.uncheck(registry));
         
-        return reg.getHolderOrThrow(ResourceKey.create(reg.key(),location));
+        return reg.getOrThrow(ResourceKey.create(reg.key(),location));
     }
     
     default <T> Holder<T> holderOrThrow(ResourceKey<?> registry, T thing) {
@@ -78,7 +78,7 @@ public interface IRegistryHelper {
     
     default <T> Holder<T> holderOrThrow(ResourceKey<Registry<T>> registry, Identifier location) {
         
-        return registryOrThrow(registry).getHolderOrThrow(ResourceKey.create(registry, location));
+        return registryOrThrow(registry).getOrThrow(ResourceKey.create(registry, location));
     }
     
     default Registry<Biome> biomes() {
@@ -92,9 +92,9 @@ public interface IRegistryHelper {
         
         Registry<T> objects = CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
-                .registryOrThrow(GenericUtil.uncheck(resourceKey));
+                .lookupOrThrow(GenericUtil.uncheck(resourceKey));
         
-        return objectOrKey.map(objects::wrapAsHolder, resourceLocation -> objects.getHolder(resourceLocation)
+        return objectOrKey.map(objects::wrapAsHolder, resourceLocation -> objects.get(resourceLocation)
                 .orElseThrow());
     }
     

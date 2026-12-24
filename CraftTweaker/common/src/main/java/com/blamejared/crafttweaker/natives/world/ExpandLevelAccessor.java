@@ -30,12 +30,6 @@ public class ExpandLevelAccessor {
         return internal.getLevelData();
     }
     
-    @ZenCodeType.Method
-    public static DifficultyInstance getCurrentDifficultyAt(LevelAccessor internal, BlockPos position) {
-        
-        return internal.getCurrentDifficultyAt(position);
-    }
-    
     /**
      * Gets the difficulty setting for the world.
      *

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.world.data;
 
+import net.minecraft.world.level.storage.LevelData;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -16,7 +17,7 @@ public class ExpandWritableLevelData {
     @ZenCodeType.Method
     public static void setSpawn(WritableLevelData internal, BlockPos pos, float spawnAngle) {
         
-        internal.setSpawn(pos, spawnAngle);
+        internal.setSpawn(LevelData.RespawnData.of(internal.getRespawnData().dimension(), pos, spawnAngle, 0));
     }
     
 }

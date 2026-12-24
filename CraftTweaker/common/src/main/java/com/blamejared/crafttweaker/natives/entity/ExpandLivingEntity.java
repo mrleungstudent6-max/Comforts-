@@ -1,5 +1,11 @@
 package com.blamejared.crafttweaker.natives.entity;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import java.util.List;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -46,7 +52,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Getter("handSlots")
     public static Iterable<ItemStack> getHandSlots(LivingEntity internal) {
         
-        return internal.getHandSlots();
+        return List.of(internal.getMainHandItem(), internal.getOffhandItem());
     }
     
     /**
@@ -58,7 +64,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Getter("armorSlots")
     public static Iterable<ItemStack> getArmorSlots(LivingEntity internal) {
         
-        return internal.getArmorSlots();
+        return EquipmentSlotGroup.ARMOR.slots().stream().filter(slot -> slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR).map(internal::getItemBySlot).toList();
     }
     
     /**
@@ -70,7 +76,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Getter("allSlots")
     public static Iterable<ItemStack> getAllSlots(LivingEntity internal) {
         
-        return internal.getAllSlots();
+        return EquipmentSlot.VALUES.stream().map(internal::getItemBySlot).toList();
     }
     
     /**
@@ -179,7 +185,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Method
     public static void setLastHurtByPlayer(LivingEntity internal, @ZenCodeType.Nullable Player player) {
         
-        internal.setLastHurtByPlayer(player);
+        internal.setLastHurtByPlayer(player, 100);
     }
     
     /**
@@ -544,19 +550,6 @@ public class ExpandLivingEntity {
     }
     
     /**
-     * Determines whether the entity can block the damage source based on the damage source's location, whether the damage source is blockable, and whether the entity is blocking.
-     *
-     * @param source The damage source to check.
-     *
-     * @return True if the entity can block the damage source, false otherwise.
-     */
-    @ZenCodeType.Method
-    public static boolean isDamageSourceBlocked(LivingEntity internal, DamageSource source) {
-        
-        return internal.isDamageSourceBlocked(source);
-    }
-    
-    /**
      * Kills this entity.
      *
      * @param source The damage source that killed this entity.
@@ -576,7 +569,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Getter("lootTable")
     public static Identifier getLootTable(LivingEntity internal) {
         
-        return internal.getLootTable().location();
+        return internal.getLootTable().map(ResourceKey::identifier).orElse(null);
     }
     
     /**
@@ -953,7 +946,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Method
     public static boolean doHurtTarget(LivingEntity internal, Entity entity) {
         
-        return internal.doHurtTarget(entity);
+        return internal.level() instanceof ServerLevel level && internal.doHurtTarget(level, entity);
     }
     
     /**
@@ -1222,7 +1215,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Method
     public static boolean canTakeItem(LivingEntity internal, ItemStack stack) {
         
-        return internal.canTakeItem(stack);
+        return internal.canEquipWithDispenser(stack);
     }
     
     /**
@@ -1313,8 +1306,9 @@ public class ExpandLivingEntity {
      */
     @ZenCodeType.Method
     public static ItemStack eat(LivingEntity internal, Level level, ItemStack stack) {
-        
-        return internal.eat(level, stack);
+
+        final Consumable consumable = stack.get(DataComponents.CONSUMABLE);
+        return consumable == null ? stack : consumable.onConsume(level, internal, stack);
     }
     
     /**

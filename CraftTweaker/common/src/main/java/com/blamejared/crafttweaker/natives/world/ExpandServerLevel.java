@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.world;
 
+import net.minecraft.world.DifficultyInstance;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedData;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedDataHolder;
@@ -48,7 +49,7 @@ public class ExpandServerLevel {
     @ZenCodeType.Setter("dayTime")
     public static void setDayTime(ServerLevel internal, long time) {
         
-        internal.setDayTime(time);
+        setClock(internal, time);
     }
     
     /**
@@ -58,7 +59,7 @@ public class ExpandServerLevel {
     @ZenCodeType.Method
     public static void setTimeToDay(ServerLevel internal) {
         
-        internal.setDayTime(1000);
+        setClock(internal, 1000);
     }
     
     /**
@@ -68,7 +69,7 @@ public class ExpandServerLevel {
     @ZenCodeType.Method
     public static void setTimeToNoon(ServerLevel internal) {
         
-        internal.setDayTime(6000);
+        setClock(internal, 6000);
     }
     
     /**
@@ -78,7 +79,7 @@ public class ExpandServerLevel {
     @ZenCodeType.Method
     public static void setTimeToNight(ServerLevel internal) {
         
-        internal.setDayTime(13000);
+        setClock(internal, 13000);
     }
     
     /**
@@ -88,7 +89,7 @@ public class ExpandServerLevel {
     @ZenCodeType.Method
     public static void setTimeToMidnight(ServerLevel internal) {
         
-        internal.setDayTime(18000);
+        setClock(internal, 18000);
     }
     
     /**
@@ -96,6 +97,13 @@ public class ExpandServerLevel {
      *
      * @return The random seed of the world.
      */
+    private static void setClock(ServerLevel internal, long time) {
+        
+        internal.dimensionType()
+                .defaultClock()
+                .ifPresent(clock -> internal.clockManager().setTotalTicks(clock, time));
+    }
+    
     @ZenCodeType.Getter("seed")
     public static long getSeed(ServerLevel internal) {
         
@@ -148,6 +156,54 @@ public class ExpandServerLevel {
                 .nextInt(10) == 0;
     }
     
+    @ZenCodeType.Getter("rainTime")
+    public static int getRainTime(ServerLevel internal) {
+        
+        return internal.getWeatherData().getRainTime();
+    }
+    
+    @ZenCodeType.Setter("rainTime")
+    public static void setRainTime(ServerLevel internal, int time) {
+        
+        internal.getWeatherData().setRainTime(time);
+    }
+    
+    @ZenCodeType.Getter("thunderTime")
+    public static int getThunderTime(ServerLevel internal) {
+        
+        return internal.getWeatherData().getThunderTime();
+    }
+    
+    @ZenCodeType.Setter("thunderTime")
+    public static void setThunderTime(ServerLevel internal, int time) {
+        
+        internal.getWeatherData().setThunderTime(time);
+    }
+    
+    @ZenCodeType.Getter("clearWeatherTime")
+    public static int getClearWeatherTime(ServerLevel internal) {
+        
+        return internal.getWeatherData().getClearWeatherTime();
+    }
+    
+    @ZenCodeType.Setter("clearWeatherTime")
+    public static void setClearWeatherTime(ServerLevel internal, int time) {
+        
+        internal.getWeatherData().setClearWeatherTime(time);
+    }
+    
+    @ZenCodeType.Setter("raining")
+    public static void setRaining(ServerLevel internal, boolean raining) {
+        
+        internal.getWeatherData().setRaining(raining);
+    }
+    
+    @ZenCodeType.Setter("thundering")
+    public static void setThundering(ServerLevel internal, boolean thundering) {
+        
+        internal.getWeatherData().setThundering(thundering);
+    }
+    
     @ZenCodeType.Getter("server")
     public static MinecraftServer getServer(ServerLevel internal) {
         
@@ -174,6 +230,12 @@ public class ExpandServerLevel {
     public static DamageSources damageSources(ServerLevel level) {
         
         return level.damageSources();
+    }
+    
+    @ZenCodeType.Method
+    public static DifficultyInstance getCurrentDifficultyAt(ServerLevel internal, BlockPos position) {
+        
+        return internal.getCurrentDifficultyAt(position);
     }
     
 }

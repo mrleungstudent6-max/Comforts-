@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.predicate;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.Arrays;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -26,7 +27,7 @@ public final class ExpandItemPredicate {
     @ZenCodeType.StaticExpansionMethod
     public static ItemPredicate.Builder create(final Item... items) {
         
-        return create().of(items);
+        return create().of(BuiltInRegistries.ITEM, items);
     }
     
     @ZenCodeType.StaticExpansionMethod

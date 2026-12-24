@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.loot.modifier;
 
+import net.minecraft.core.component.DataComponentExactPredicate;
+import net.minecraft.advancements.criterion.DataComponentMatchers;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.loot.LootManager;
@@ -158,7 +160,9 @@ public class ModifierSpecificExpandEntityType {
         final ItemPredicate.Builder item = ExpandItemPredicate.create(weapon);
         
         if(matchComponents) {
-            item.hasComponents(DataComponentPredicate.allOf(weapon.getComponents()));
+            item.withComponents(DataComponentMatchers.Builder.components()
+                    .exact(DataComponentExactPredicate.allOf(weapon.getComponents()))
+                    .build());
         }
         
         

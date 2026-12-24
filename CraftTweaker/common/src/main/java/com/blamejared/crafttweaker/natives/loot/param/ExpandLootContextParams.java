@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.loot.param;
 
+import net.minecraft.world.item.ItemInstance;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -137,7 +138,7 @@ public final class ExpandLootContextParams {
      * @return The 'tool' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static ContextKey<ItemStack> tool() {
+    public static ContextKey<ItemInstance> tool() {
         
         return LootContextParams.TOOL;
     }

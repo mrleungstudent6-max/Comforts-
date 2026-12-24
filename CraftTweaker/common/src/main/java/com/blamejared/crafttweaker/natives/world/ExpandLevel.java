@@ -84,14 +84,14 @@ public class ExpandLevel {
     @ZenCodeType.Getter("isDay")
     public static boolean isDay(Level internal) {
         
-        return internal.isDay();
+        return internal.isBrightOutside();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("isNight")
     public static boolean isNight(Level internal) {
         
-        return internal.isNight();
+        return internal.isDarkOutside();
     }
     
     @ZenCodeType.Method
@@ -105,7 +105,7 @@ public class ExpandLevel {
     @ZenCodeType.Getter("daytime")
     public static long getDayTime(Level internal) {
         
-        return internal.getDayTime();
+        return internal.getDefaultClockTime();
     }
     
     
@@ -153,7 +153,7 @@ public class ExpandLevel {
     @ZenCodeType.Getter("dimension")
     public static Identifier getDimension(Level internal) {
         
-        return internal.dimension().location();
+        return internal.dimension().identifier();
     }
     
     /**

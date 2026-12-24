@@ -20,17 +20,6 @@ import java.util.Map;
 public class ExpandTrimMaterial {
     
     /**
-     * Gets the ingredient of the trim material.
-     *
-     * @return The ingredient of the trim material.
-     */
-    @ZenCodeType.Getter("ingredient")
-    public static Item ingredient(TrimMaterial internal) {
-        
-        return internal.ingredient().value();
-    }
-    
-    /**
      * Gets the description of the trim material.
      *
      * @return The description of the trim material.
@@ -42,21 +31,6 @@ public class ExpandTrimMaterial {
     }
     
     /**
-     * Gets the override armor materials of the trim material.
-     *
-     * @return The override armor materials of the trim material.
-     */
-    @ZenCodeType.Getter("overrideArmorMaterials")
-    public static Map<ArmorMaterial, String> overrideArmorMaterials(TrimMaterial internal) {
-        
-        Map<ArmorMaterial, String> holderStringMap = new HashMap<>();
-        internal.overrideArmorMaterials()
-                .forEach((armorMaterialHolder, s) -> holderStringMap.put(armorMaterialHolder.value(), s));
-        
-        return holderStringMap;
-    }
-    
-    /**
      * Gets the asset name of the trim material.
      *
      * @return The asset name of the trim material.
@@ -64,18 +38,7 @@ public class ExpandTrimMaterial {
     @ZenCodeType.Getter("assetName")
     public static String assetName(TrimMaterial internal) {
         
-        return internal.assetName();
-    }
-    
-    /**
-     * Gets the item model index of the trim material.
-     *
-     * @return The item model index of the trim material.
-     */
-    @ZenCodeType.Getter("itemModelIndex")
-    public static float itemModelIndex(TrimMaterial internal) {
-        
-        return internal.itemModelIndex();
+        return internal.assets().base().suffix();
     }
     
     /**
