@@ -10,7 +10,6 @@ import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.InstantiationUtil;
 import com.blamejared.crafttweaker.api.util.ParseUtil;
-import com.blamejared.crafttweaker.impl.script.ScriptRecipeType;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,7 +46,7 @@ import java.util.stream.Stream;
 public class RecipeTypeBracketHandler implements BracketExpressionParser {
     
     // Using Lazy here allows us to reference scripts in the correct order without f-ing up classloading
-    private static final Set<Supplier<RecipeType<?>>> FILTERED_TYPES = ImmutableSet.of(Suppliers.memoize(() -> ScriptRecipeType.INSTANCE));
+    private static final Set<Supplier<RecipeType<?>>> FILTERED_TYPES = ImmutableSet.of();
     private static final Object LOCK = new Object();
     
     private static final Map<RecipeType<Recipe<?>>, IRecipeManager<Recipe<?>>> registeredTypes = new HashMap<>();
@@ -235,7 +234,6 @@ public class RecipeTypeBracketHandler implements BracketExpressionParser {
     public static Supplier<Stream<String>> getDumperData() {
         
         return () -> BuiltInRegistries.RECIPE_TYPE.keySet().stream()
-                .filter(rl -> !rl.equals(ScriptRecipeType.INSTANCE.id()))
                 .map(rl -> String.format(Locale.ENGLISH, "<recipetype:%s>", rl));
     }
     

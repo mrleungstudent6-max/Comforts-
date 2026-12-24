@@ -1,5 +1,9 @@
 package com.blamejared.crafttweaker.impl.recipe.handler.type.vanilla;
 
+import com.blamejared.crafttweaker.api.recipe.manager.SmithingRecipeManager;
+import net.minecraft.core.registries.Registries;
+import com.blamejared.crafttweaker.platform.Services;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.recipe.component.BuiltinRecipeComponents;
 import com.blamejared.crafttweaker.api.recipe.component.IDecomposedRecipe;
@@ -8,7 +12,6 @@ import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.StringUtil;
 import com.blamejared.crafttweaker.impl.recipe.handler.helper.SmithingRecipeConflictChecker;
-import com.blamejared.crafttweaker.mixin.common.access.recipe.AccessSmithingTrimRecipe;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -29,12 +32,12 @@ public final class SmithingTrimRecipeHandler implements IRecipeHandler<SmithingT
         SmithingTrimRecipe recipe = holder.value();
         return String.format(
                 "smithing.addTrimRecipe(%s, %s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id()),
-                IIngredient.fromIngredient(((AccessSmithingTrimRecipe) recipe).crafttweaker$getTemplate())
+                StringUtil.quoteAndEscape(holder.id().identifier()),
+                IIngredient.fromIngredient(recipe.templateIngredient())
                         .getCommandString(),
-                IIngredient.fromIngredient(((AccessSmithingTrimRecipe) recipe).crafttweaker$getBase())
+                IIngredient.fromIngredient(recipe.baseIngredient())
                         .getCommandString(),
-                IIngredient.fromIngredient(((AccessSmithingTrimRecipe) recipe).crafttweaker$getAddition())
+                IIngredient.fromIngredient(recipe.additionIngredient())
                         .getCommandString()
         );
     }
@@ -51,10 +54,9 @@ public final class SmithingTrimRecipeHandler implements IRecipeHandler<SmithingT
     @Override
     public Optional<IDecomposedRecipe> decompose(final IRecipeManager<? super SmithingTrimRecipe> manager, final RegistryAccess registryAccess,final SmithingTrimRecipe recipe) {
         
-        final AccessSmithingTrimRecipe access = (AccessSmithingTrimRecipe) recipe;
-        final IIngredient template = IIngredient.fromIngredient(access.crafttweaker$getTemplate());
-        final IIngredient base = IIngredient.fromIngredient(access.crafttweaker$getBase());
-        final IIngredient addition = IIngredient.fromIngredient(access.crafttweaker$getAddition());
+                final IIngredient template = IIngredient.fromIngredient(recipe.templateIngredient());
+        final IIngredient base = IIngredient.fromIngredient(recipe.baseIngredient());
+        final IIngredient addition = IIngredient.fromIngredient(recipe.additionIngredient());
         final IDecomposedRecipe decomposed = IDecomposedRecipe.builder()
                 .with(BuiltinRecipeComponents.Input.INGREDIENTS, List.of(template, base, addition))
                 .build();
@@ -76,7 +78,7 @@ public final class SmithingTrimRecipeHandler implements IRecipeHandler<SmithingT
         final Ingredient template = ingredients.get(0).asVanillaIngredient();
         final Ingredient base = ingredients.get(1).asVanillaIngredient();
         final Ingredient addition = ingredients.get(2).asVanillaIngredient();
-        return Optional.of(AccessSmithingTrimRecipe.crafttweaker$createSmithingTrimRecipe(template, base, addition));
+        return Optional.of(new SmithingTrimRecipe(RecipeUtil.commonInfo(), template, base, addition, Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, SmithingRecipeManager.findPattern(ingredients.get(0)))));
     }
     
 }

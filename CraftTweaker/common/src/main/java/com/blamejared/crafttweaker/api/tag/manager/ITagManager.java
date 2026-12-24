@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.tag.manager;
 
+import com.blamejared.crafttweaker.api.tag.TagLoadResult;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.bracket.CommandStringDisplayable;
@@ -11,7 +12,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
-import net.minecraft.tags.TagManager;
 import org.openzen.zencode.java.ZenCodeType;
 
 import javax.annotation.Nonnull;
@@ -172,12 +172,12 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
     /**
      * Binds this manager to the given load result.
      *
-     * <p>This is usually storing the given {@link net.minecraft.tags.TagManager.LoadResult} into a {@link com.blamejared.crafttweaker.api.tag.MutableLoadResult}
+     * <p>This is usually storing the given {@link net.minecraft.tags.TagLoadResult} into a {@link com.blamejared.crafttweaker.api.tag.MutableLoadResult}
      * which allows for easy mutation.</p>
      *
      * @param result The result to bind to.
      */
-    void bind(TagManager.LoadResult<?> result);
+    void bind(TagLoadResult<?> result);
     
     /**
      * Gets the element type that this tag manager handles.

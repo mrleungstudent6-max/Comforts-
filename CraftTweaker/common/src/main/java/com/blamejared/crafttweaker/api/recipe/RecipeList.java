@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.api.recipe;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
+import net.minecraft.resources.ResourceKey;
+import java.util.LinkedHashMap;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
@@ -28,18 +31,16 @@ public class RecipeList<T extends Recipe<?>> {
     
     private final RecipeType<T> recipeType;
     private final Collection<RecipeHolder<T>> recipes;
-    private final Map<Identifier, RecipeHolder<T>> byName;
+    private final Map<ResourceKey<Recipe<?>>, RecipeHolder<T>> byKey;
     
     private final Collection<RecipeHolder<T>> unmodifiableRecipes;
-    private final Map<Identifier, RecipeHolder<T>> unmodifiableByName;
     
-    public RecipeList(RecipeType<T> recipeType, Collection<RecipeHolder<T>> recipes, Map<Identifier, RecipeHolder<?>> byName) {
+    public RecipeList(RecipeType<T> recipeType, Collection<RecipeHolder<T>> recipes, Map<ResourceKey<Recipe<?>>, RecipeHolder<?>> byKey) {
         
         this.recipeType = recipeType;
         this.recipes = recipes;
-        this.byName = GenericUtil.uncheck(byName);
+        this.byKey = GenericUtil.uncheck(byKey);
         this.unmodifiableRecipes = Collections.unmodifiableCollection(this.recipes);
-        this.unmodifiableByName = Collections.unmodifiableMap(this.byName);
     }
     
     /**
@@ -52,7 +53,7 @@ public class RecipeList<T extends Recipe<?>> {
     public List<RecipeHolder<T>> getRecipesByOutput(IIngredient output) {
         
         return AccessibleElementsProvider.get().registryAccess(registryAccess -> getRecipes().stream()
-                .filter(recipe -> output.matches(IItemStack.of(recipe.value().getResultItem(registryAccess))))
+                .filter(recipe -> output.matches(IItemStack.of(RecipeUtil.getResultItem(recipe.value()))))
                 .toList());
     }
     
@@ -80,7 +81,7 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public RecipeHolder<T> get(Identifier id) {
         
-        return getByName().get(id);
+        return byKey.get(RecipeUtil.key(id));
     }
     
     /**
@@ -104,7 +105,7 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public boolean has(Identifier id) {
         
-        return getByName().containsKey(id);
+        return byKey.containsKey(RecipeUtil.key(id));
     }
     
     /**
@@ -127,15 +128,17 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public void add(Identifier id, RecipeHolder<T> recipe) {
         
-        if(getByName().containsKey(recipe.id())) {
+        if(byKey.containsKey(recipe.id())) {
             CommonLoggers.api().warn(
                     "A recipe with the name '{}' already exists and will be overwritten: this is most likely an error in your scripts",
-                    recipe.id().getPath()
+                    recipe.id().identifier().getPath()
             );
         }
         
+        // Recipes are equal when their ids are, so the old recipe has to go first
+        recipes.remove(recipe);
         recipes.add(recipe);
-        byName.put(id, recipe);
+        byKey.put(RecipeUtil.key(id), recipe);
     }
     
     /**
@@ -145,8 +148,9 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public void remove(Identifier id) {
         
-        recipes.removeIf(tRecipeHolder -> tRecipeHolder.id().equals(id));
-        byName.remove(id);
+        ResourceKey<Recipe<?>> key = RecipeUtil.key(id);
+        recipes.removeIf(tRecipeHolder -> tRecipeHolder.id().equals(key));
+        byKey.remove(key);
     }
     
     /**
@@ -161,7 +165,7 @@ public class RecipeList<T extends Recipe<?>> {
         while(iterator.hasNext()) {
             RecipeHolder<T> next = iterator.next();
             if(recipePredicate.test(next)) {
-                byName.remove(next.id());
+                byKey.remove(next.id());
                 iterator.remove();
             }
         }
@@ -188,9 +192,10 @@ public class RecipeList<T extends Recipe<?>> {
         Iterator<RecipeHolder<T>> iterator = recipes.iterator();
         
         while(iterator.hasNext()) {
-            Identifier next = iterator.next().id();
+            ResourceKey<Recipe<?>> key = iterator.next().id();
+            Identifier next = key.identifier();
             if(idPredicate.test(next) && !exclusions.test(next.getPath())) {
-                byName.remove(next);
+                byKey.remove(key);
                 iterator.remove();
             }
         }
@@ -201,7 +206,7 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public void removeAll() {
         
-        byName.values().removeAll(recipes);
+        recipes.forEach(recipe -> byKey.remove(recipe.id()));
         recipes.clear();
     }
     
@@ -232,7 +237,9 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public Map<Identifier, RecipeHolder<T>> getByName() {
         
-        return unmodifiableByName;
+        final Map<Identifier, RecipeHolder<T>> byName = new LinkedHashMap<>();
+        byKey.forEach((key, recipe) -> byName.put(key.identifier(), recipe));
+        return Collections.unmodifiableMap(byName);
     }
     
     /**

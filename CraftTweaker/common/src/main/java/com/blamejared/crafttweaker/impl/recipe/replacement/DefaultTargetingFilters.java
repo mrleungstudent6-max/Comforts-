@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.impl.recipe.replacement;
 
-import com.blamejared.crafttweaker.impl.script.ScriptRecipeType;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.world.item.crafting.Recipe;
@@ -31,11 +30,6 @@ public final class DefaultTargetingFilters {
     public static Stream< RecipeHolder<?>> vanillaSpecial(final Stream< RecipeHolder<?>> allRecipes) {
         
         return allRecipes.filter(it -> !VANILLA_RECIPE_TYPES.get().contains(it.value().getType()) || !it.value().isSpecial());
-    }
-    
-    public static Stream< RecipeHolder<?>> scripts(final Stream<RecipeHolder<?>> allRecipes) {
-        
-        return allRecipes.filter(it -> it.value().getType() != ScriptRecipeType.INSTANCE);
     }
     
 }

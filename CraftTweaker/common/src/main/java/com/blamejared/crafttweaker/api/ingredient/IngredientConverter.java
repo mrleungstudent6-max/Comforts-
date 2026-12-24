@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.ingredient;
 
+import net.minecraft.world.item.ItemStack;
+import java.util.Optional;
 import com.blamejared.crafttweaker.api.ingredient.type.IIngredientEmpty;
 import com.blamejared.crafttweaker.api.ingredient.type.IIngredientList;
 import com.blamejared.crafttweaker.api.ingredient.type.IngredientCraftTweakerBase;
@@ -17,10 +19,6 @@ public class IngredientConverter {
     
     public static IIngredient fromIngredient(Ingredient ingredient) {
         
-        if(ingredient == Ingredient.EMPTY) {
-            return empty();
-        }
-        
         //noinspection ConstantConditions
         if(((Object) ingredient) instanceof IngredientCraftTweakerBase base) {
             return base.getCrTIngredient();
@@ -32,43 +30,17 @@ public class IngredientConverter {
                     .toArray(IIngredient[]::new));
         }
         
-        return fromIItemLists(((AccessIngredient) (Object) ingredient).crafttweaker$getValues());
+        return ((AccessIngredient) (Object) ingredient).crafttweaker$getValues()
+                .unwrap()
+                .map(TagIngredient::new, holders -> mergeIngredients(holders.stream()
+                        .map(ItemStack::new)
+                        .map(IItemStack::of)
+                        .toArray(IIngredient[]::new)));
     }
     
-    private static IIngredient fromIItemLists(Ingredient.Value... itemLists) {
+    public static IIngredient fromIngredient(Optional<Ingredient> ingredient) {
         
-        final IIngredient[] ingredients = Arrays.stream(itemLists)
-                .map(IngredientConverter::fromIItemList)
-                .filter(IngredientConverter::notEmptyStack)
-                .toArray(IIngredient[]::new);
-        
-        return mergeIngredients(ingredients);
-    }
-    
-    
-    //All Ingredients have a reference to this
-    //Allows us to check for tags
-    private static IIngredient fromIItemList(Ingredient.Value value) {
-        
-        //Tags -> MCTag
-        if(value instanceof Ingredient.TagValue) {
-            return fromTagList((Ingredient.TagValue) value);
-        }
-        
-        //Forge StackList, or anything else -> check matching stacks
-        final IItemStack[] ingredients = value.getItems()
-                .stream()
-                .filter(stack -> !stack.isEmpty())
-                .map(IItemStack::of)
-                .toArray(IItemStack[]::new);
-        
-        return mergeIngredients(ingredients);
-    }
-    
-    private static IIngredient fromTagList(Ingredient.TagValue value) {
-        
-        TagKey<Item> key = value.tag();
-        return new TagIngredient(key);
+        return ingredient.map(IngredientConverter::fromIngredient).orElseGet(IngredientConverter::empty);
     }
     
     private static IIngredient empty() {
@@ -86,11 +58,6 @@ public class IngredientConverter {
             return ingredients[0];
         }
         return new IIngredientList(ingredients);
-    }
-    
-    private static boolean notEmptyStack(IIngredient iIngredient) {
-        
-        return !(iIngredient instanceof IItemStack && iIngredient.isEmpty());
     }
     
 }

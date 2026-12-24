@@ -10,8 +10,6 @@ import com.blamejared.crafttweaker.api.mod.Mod;
 import com.blamejared.crafttweaker.api.mod.PlatformMod;
 import com.blamejared.crafttweaker.api.recipe.handler.helper.CraftingTableRecipeConflictChecker;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
-import com.blamejared.crafttweaker.api.villager.trade.type.IBasicItemListing;
-import com.blamejared.crafttweaker.mixin.common.access.item.AccessIngredient;
 import com.blamejared.crafttweaker.platform.helper.inventory.IInventoryWrapper;
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Either;
@@ -129,18 +127,10 @@ public interface IPlatformHelper {
     
     boolean doesIngredientRequireTesting(Ingredient ingredient);
     
-    default void invalidateIngredients(List<Ingredient> ingredients) {
-        
-        ingredients.forEach(ingredient -> {
-            ((AccessIngredient) (Object) ingredient).crafttweaker$setItemStacks(null);
-        });
-        ingredients.clear();
-    }
-    
     default IItemStack getRemainingItem(ItemStack stack) {
         
         return Optionull.mapOrDefault(stack.getItem()
-                .getCraftingRemainingItem(), IItemStack::of, IItemStack.empty());
+                .getCraftingRemainder(), it -> IItemStack.of(it.create()), IItemStack.empty());
     }
     
     Ingredient getIngredientAny();
@@ -155,44 +145,13 @@ public interface IPlatformHelper {
     
     default Stream<ItemStack> getCustomIngredientItems(Ingredient ingredient) {
         // Default for neoforge
-        return Arrays.stream(ingredient.getItems());
+        return ingredient.items().map(ItemStack::new);
     }
     
     Stream<GameProfile> fakePlayers();
     
     boolean isFakePlayer(Player player);
     
-    default ItemStack getBasicTradePrice(IBasicItemListing internal) {
-        
-        throw new UnsupportedOperationException("Unable to get price for '%s'".formatted(internal));
-    }
-    
-    default ItemStack getBasicTradePrice2(IBasicItemListing internal) {
-        
-        throw new UnsupportedOperationException("Unable to get price2 for '%s'".formatted(internal));
-    }
-    
-    default ItemStack getBasicTradeForSale(IBasicItemListing internal) {
-        
-        throw new UnsupportedOperationException("Unable to get forSale for '%s'".formatted(internal));
-    }
-    
-    default int getBasicTradeMaxTrades(IBasicItemListing internal) {
-        
-        throw new UnsupportedOperationException("Unable to get maxTrades for '%s'".formatted(internal));
-    }
-    
-    default int getBasicTradeXp(IBasicItemListing internal) {
-        
-        throw new UnsupportedOperationException("Unable to get xp for '%s'".formatted(internal));
-    }
-    
-    default float getBasicTradePriceMult(IBasicItemListing internal) {
-        
-        throw new UnsupportedOperationException("Unable to get priceMult for '%s'".formatted(internal));
-    }
-    
-    FoodProperties.PossibleEffect createPossibleEffect(MobEffectInstance effect, float probability);
     
     
     default void setCompostable(IItemStack stack, Optional<Float> value, boolean undoing) {
@@ -201,5 +160,10 @@ public interface IPlatformHelper {
         value.ifPresentOrElse(val -> ComposterBlock.COMPOSTABLES.put(item, val.floatValue()), () -> ComposterBlock.COMPOSTABLES.removeFloat(item));
         
     }
+    
+    /**
+     * Tells the players that scripts are reloading, or logs it when there are no players yet.
+     */
+    void sendReloadFeedback(MutableComponent message);
     
 }

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.tag.manager.type;
 
+import com.blamejared.crafttweaker.api.tag.TagLoadResult;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.tag.known.ActionKnownTagAdd;
 import com.blamejared.crafttweaker.api.action.tag.known.ActionKnownTagClear;
@@ -17,7 +18,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagManager;
 import org.openzen.zencode.java.ZenCodeType;
 
 import javax.annotation.Nullable;
@@ -206,9 +206,9 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     }
     
     @Override
-    public void bind(TagManager.LoadResult<?> result) {
+    public void bind(TagLoadResult<?> result) {
         
-        this.backingResult.bind((TagManager.LoadResult<T>) result);
+        this.backingResult.bind((TagLoadResult<T>) result);
     }
     
     @ZenCodeType.Method

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.recipe.handler.type.crafttweaker;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -30,7 +31,7 @@ public final class CTShapelessRecipeHandler implements IRecipeHandler<CTShapeles
         CTShapelessRecipe recipe = holder.value();
         return String.format(
                 "craftingTable.addShapeless(%s, %s, %s%s);",
-                StringUtil.quoteAndEscape(holder.id()),
+                StringUtil.quoteAndEscape(holder.id().identifier()),
                 recipe.getCtOutput().getCommandString(),
                 Arrays.stream(recipe.getCtIngredients())
                         .map(IIngredient::getCommandString)

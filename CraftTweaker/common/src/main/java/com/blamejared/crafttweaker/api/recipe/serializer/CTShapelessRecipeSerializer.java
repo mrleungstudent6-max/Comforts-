@@ -13,9 +13,8 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import java.util.Arrays;
 
 
-public class CTShapelessRecipeSerializer implements RecipeSerializer<CTShapelessRecipe> {
+public final class CTShapelessRecipeSerializer {
     
-    public static final CTShapelessRecipeSerializer INSTANCE = new CTShapelessRecipeSerializer();
     public static final MapCodec<CTShapelessRecipe> CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                     IItemStack.CODEC.fieldOf("output").forGetter(CTShapelessRecipe::getCtOutput),
@@ -34,18 +33,8 @@ public class CTShapelessRecipeSerializer implements RecipeSerializer<CTShapeless
             (iItemStack, iIngredients) -> new CTShapelessRecipe(iItemStack, iIngredients.toArray(IIngredient[]::new))
     );
     
+    public static final RecipeSerializer<CTShapelessRecipe> INSTANCE = new RecipeSerializer<>(CODEC, STREAM_CODEC);
+    
     private CTShapelessRecipeSerializer() {}
-    
-    @Override
-    public MapCodec<CTShapelessRecipe> codec() {
-        
-        return CODEC;
-    }
-    
-    @Override
-    public StreamCodec<RegistryFriendlyByteBuf, CTShapelessRecipe> streamCodec() {
-        
-        return STREAM_CODEC;
-    }
     
 }

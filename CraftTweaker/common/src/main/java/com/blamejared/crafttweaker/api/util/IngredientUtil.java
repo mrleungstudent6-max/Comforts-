@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.util;
 
+import com.blamejared.crafttweaker.platform.Services;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -13,9 +14,24 @@ import java.util.function.Predicate;
 
 public final class IngredientUtil {
     
+    /**
+     * Gets the stacks that an ingredient is displayed as.
+     */
+    public static List<ItemStack> getStacks(final Ingredient ingredient) {
+        
+        return Services.PLATFORM.isCustomIngredient(ingredient) ?
+                Services.PLATFORM.getCustomIngredientItems(ingredient).toList() :
+                ingredient.items().map(ItemStack::new).toList();
+    }
+    
+    private static ItemStack[] getStackArray(final Ingredient ingredient) {
+        
+        return getStacks(ingredient).toArray(ItemStack[]::new);
+    }
+    
     public static boolean canConflict(final Ingredient a, final Ingredient b) {
         
-        return canConflict(a, b, Ingredient::isEmpty, Ingredient::getItems, ItemStackUtil::areStacksTheSame);
+        return canConflict(a, b, Ingredient::isEmpty, IngredientUtil::getStackArray, ItemStackUtil::areStacksTheSame);
     }
     
     public static <T extends Predicate<U>, U> boolean canConflict(final T a, final T b, final Predicate<T> isEmpty, final Function<T, U[]> elements, final BiPredicate<U, U> compare) {
@@ -25,12 +41,12 @@ public final class IngredientUtil {
     
     public static List<ItemStack> findIntersection(final Ingredient a, final Ingredient b) {
         
-        return findIntersection(a, b, Ingredient::isEmpty, Ingredient::getItems, ItemStackUtil::areStacksTheSame);
+        return findIntersection(a, b, Ingredient::isEmpty, IngredientUtil::getStackArray, ItemStackUtil::areStacksTheSame);
     }
     
     public static boolean doIngredientsConflict(final List<Ingredient> first, final List<Ingredient> second) {
         
-        return doIngredientsConflict(first, second, Ingredient::isEmpty, Ingredient::getItems, ItemStackUtil::areStacksTheSame);
+        return doIngredientsConflict(first, second, Ingredient::isEmpty, IngredientUtil::getStackArray, ItemStackUtil::areStacksTheSame);
     }
     
     public static <T extends Predicate<U>, U> boolean doIngredientsConflict(final List<T> first, final List<T> second, final Predicate<T> isEmpty, final Function<T, U[]> elements, final BiPredicate<U, U> compare) {

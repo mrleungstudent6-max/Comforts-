@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.impl.script.recipefs;
 
 import com.blamejared.crafttweaker.api.util.GenericUtil;
-import com.blamejared.crafttweaker.impl.script.ScriptRecipe;
+import com.blamejared.crafttweaker.impl.script.SyncedScript;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
@@ -55,7 +55,7 @@ public final class RecipeFileSystemProvider extends FileSystemProvider {
         
         Objects.requireNonNull(env);
         this.checkUri(uri, false);
-        final Collection<ScriptRecipe> recipes = GenericUtil.uncheck(env.get("recipes"));
+        final Collection<SyncedScript> recipes = GenericUtil.uncheck(env.get("recipes"));
         if(recipes == null) {
             throw new IllegalArgumentException("Missing \"recipes\" environment data");
         }

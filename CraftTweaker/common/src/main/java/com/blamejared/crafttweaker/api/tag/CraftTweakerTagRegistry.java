@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.tag;
 
+import net.minecraft.core.RegistryAccess;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -9,15 +10,12 @@ import com.blamejared.crafttweaker.api.tag.manager.type.KnownTagManager;
 import com.blamejared.crafttweaker.api.tag.manager.type.UnknownTagManager;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.InstantiationUtil;
-import com.blamejared.crafttweaker.mixin.common.access.tag.AccessTagNetworkSerialization;
 import com.blamejared.crafttweaker.platform.Services;
 import com.google.common.base.Suppliers;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagManager;
-import net.minecraft.tags.TagNetworkSerialization;
 import org.openzen.zencode.java.ZenCodeGlobals;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -215,65 +213,13 @@ public final class CraftTweakerTagRegistry {
     }
     
     /**
-     * Binds the given {@link TagManager} to the registry.
-     *
-     * <p>Note: This will clear all registered managers.</p>
-     *
-     * @param tagManager The {@link TagManager} to bind.
+     * Binds the tags that are currently in the given registries.
      */
-    public void bind(TagManager tagManager) {
+    public void bind(RegistryAccess registryAccess) {
         
-        this.bind(tagManager.getResult());
-    }
-    
-    /**
-     * Binds the given map to the registry.
-     *
-     * <p>Note: This will clear all registered managers.</p>
-     *
-     * @param tags The map to bind.
-     */
-    public void bind(Map<ResourceKey<? extends Registry<?>>, TagNetworkSerialization.NetworkPayload> tags) {
-        
-        bind(tags, new BindContext());
-    }
-    
-    /**
-     * Binds the given map to the registry.
-     *
-     * <p>Note: This will clear all registered managers.</p>
-     *
-     * @param tags    The map to bind.
-     * @param context The bind context.
-     */
-    @SuppressWarnings("rawtypes")
-    public void bind(Map<ResourceKey<? extends Registry<?>>, TagNetworkSerialization.NetworkPayload> tags, BindContext context) {
-        
-        List<TagManager.LoadResult<?>> results = new ArrayList<>();
-        Set<ResourceKey<?>> knownKeys = new HashSet<>();
-        CraftTweakerAPI.getAccessibleElementsProvider().client().runWithRegistryAccess((registryAccess) -> {
-            tags.forEach((resourceKey, networkPayload) -> {
-                
-                knownKeys.add(resourceKey);
-                HashMap<Object, Object> resultMap = new HashMap<>();
-                
-                Registry<Object> registry = registryAccess.registryOrThrow(resourceKey);
-                AccessTagNetworkSerialization.crafttweaker$$callDeserializeTagsFromNetwork(GenericUtil.uncheck(resourceKey), registry, networkPayload, (key, holders) -> resultMap.put(key.location(), holders));
-                results.add(new TagManager.LoadResult(resourceKey, resultMap));
-                
-            });
-            registryAccess
-                    .registries()
-                    .forEach(registryEntry -> {
-                        if(knownKeys.contains(registryEntry.key())) {
-                            return;
-                        }
-                        results.add(new TagManager.LoadResult<>(registryEntry.key(), new HashMap<>()));
-                    });
-            
-            bind(results, context);
-        });
-        
+        List<TagLoadResult<?>> results = new ArrayList<>();
+        registryAccess.registries().forEach(entry -> results.add(TagLoadResult.of(entry.value())));
+        bind(results);
     }
     
     /**
@@ -283,7 +229,7 @@ public final class CraftTweakerTagRegistry {
      *
      * @param results The results to bind.
      */
-    public void bind(List<TagManager.LoadResult<?>> results) {
+    public void bind(List<TagLoadResult<?>> results) {
         
         bind(results, new BindContext());
     }
@@ -297,11 +243,11 @@ public final class CraftTweakerTagRegistry {
      * @param context The bind context.
      */
     @SuppressWarnings("rawtypes")
-    public void bind(List<TagManager.LoadResult<?>> results, BindContext context) {
+    public void bind(List<TagLoadResult<?>> results, BindContext context) {
         
         this.registeredManagers.clear();
         this.knownManagers.clear();
-        for(TagManager.LoadResult loadResult : results) {
+        for(TagLoadResult loadResult : results) {
             Optional<? extends Class<?>> taggableElement = CraftTweakerAPI.getRegistry()
                     .getTaggableElementFor(loadResult.key());
             

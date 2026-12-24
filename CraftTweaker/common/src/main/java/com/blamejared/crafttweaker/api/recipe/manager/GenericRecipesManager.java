@@ -1,5 +1,9 @@
 package com.blamejared.crafttweaker.api.recipe.manager;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import com.blamejared.crafttweaker.impl.recipe.RecipeMaps;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.action.recipe.ActionAddRecipe;
@@ -62,9 +66,6 @@ public class GenericRecipesManager {
     @ZenCodeGlobals.Global("recipes")
     public static final GenericRecipesManager INSTANCE = new GenericRecipesManager();
     
-    private static final Set<String> FORBIDDEN_MANAGERS = Set.of(
-            CraftTweakerConstants.rl("scripts").toString()
-    );
     
     private GenericRecipesManager() {}
     
@@ -106,9 +107,6 @@ public class GenericRecipesManager {
         if(requestedSerializer == null) {
             throw new IllegalArgumentException("Serializer type missing!");
         }
-        if(FORBIDDEN_MANAGERS.contains(requestedSerializer.getAsString().toLowerCase(Locale.ENGLISH))) {
-            throw new IllegalArgumentException("Cannot add a recipe to the recipe type " + requestedSerializer.asString() + '!');
-        }
         
         
         final Identifier serializerKey = Util.make(() -> {
@@ -125,11 +123,11 @@ public class GenericRecipesManager {
         final Identifier recipeName = CraftTweakerConstants.rl(fixedName);
         final Recipe<?> recipe = serializer.codec()
                 .codec()
-                .parse(IDataOps.INSTANCE.withTagAddingRegistryAccess(), data)
+                .parse(IDataOps.INSTANCE.withRegistryAccess(), data)
                 .getOrThrow(IllegalArgumentException::new);
         
         final IRecipeManager<?> manager = RecipeTypeBracketHandler.getOrDefault(recipe.getType());
-        final RecipeHolder<?> holder = new RecipeHolder<>(recipeName, recipe);
+        final RecipeHolder<?> holder = new RecipeHolder<>(RecipeUtil.key(recipeName), recipe);
         CraftTweakerAPI.apply(new ActionAddRecipe<>(manager, GenericUtil.uncheck(holder)));
     }
     
@@ -160,8 +158,7 @@ public class GenericRecipesManager {
     public List<RecipeHolder<Recipe<RecipeInput>>> getRecipesByOutput(IIngredient output) {
         
         return getAllRecipes().stream()
-                .filter(recipe -> output.matches(IItemStack.of(AccessibleElementsProvider.get()
-                        .registryAccess(recipe.value()::getResultItem))))
+                .filter(recipe -> output.matches(IItemStack.of(RecipeUtil.getResultItem(recipe.value()))))
                 .collect(Collectors.toList());
     }
     
@@ -182,7 +179,7 @@ public class GenericRecipesManager {
     
     public List<RecipeHolder<?>> getAllRecipesRaw() {
         
-        return new ArrayList<>(getRecipeMap().values());
+        return new ArrayList<>(RecipeMaps.byKey(CraftTweakerAPI.getAccessibleElementsProvider().recipeManager()).values());
     }
     
     /**
@@ -194,9 +191,10 @@ public class GenericRecipesManager {
     @ZenCodeType.Getter("recipeMap")
     public Map<Identifier, RecipeHolder<Recipe<RecipeInput>>> getRecipeMap() {
         
-        return GenericUtil.uncheck(CraftTweakerAPI.getAccessibleElementsProvider()
-                .accessibleRecipeManager()
-                .crafttweaker$getByName());
+        final Map<Identifier, RecipeHolder<Recipe<RecipeInput>>> recipes = new LinkedHashMap<>();
+        RecipeMaps.byKey(CraftTweakerAPI.getAccessibleElementsProvider().recipeManager())
+                .forEach((key, recipe) -> recipes.put(key.identifier(), GenericUtil.uncheck(recipe)));
+        return Collections.unmodifiableMap(recipes);
     }
     
     /**
@@ -222,7 +220,7 @@ public class GenericRecipesManager {
     @ZenCodeType.Method
     public void removeByInput(IItemStack input) {
         
-        CraftTweakerAPI.apply(new ActionRemoveGenericRecipe(holder -> holder.value().getIngredients()
+        CraftTweakerAPI.apply(new ActionRemoveGenericRecipe(holder -> RecipeUtil.getIngredients(holder.value())
                 .stream()
                 .anyMatch(ingredient -> ingredient.test(input.getInternal()))));
     }

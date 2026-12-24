@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.ingredient.vanilla.type;
 
+import com.blamejared.crafttweaker.api.util.IngredientUtil;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.IngredientListSerializer;
 import com.blamejared.crafttweaker.platform.Services;
 import com.google.common.collect.Lists;
@@ -45,7 +46,7 @@ public class IngredientList implements CraftTweakerVanillaIngredient {
     @Override
     public List<ItemStack> getMatchingStacks() {
         
-        return getChildren().stream().map(Ingredient::getItems).flatMap(Arrays::stream).toList();
+        return getChildren().stream().map(IngredientUtil::getStacks).flatMap(List::stream).toList();
     }
     
     @Override

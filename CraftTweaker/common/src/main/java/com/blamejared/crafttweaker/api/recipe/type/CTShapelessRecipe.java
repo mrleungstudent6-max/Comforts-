@@ -1,11 +1,14 @@
 package com.blamejared.crafttweaker.api.recipe.type;
 
+import java.util.Optional;
+import java.util.List;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
+import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
 import com.blamejared.crafttweaker.api.recipe.fun.RecipeFunction1D;
 import com.blamejared.crafttweaker.api.recipe.serializer.CTShapelessRecipeSerializer;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -39,14 +42,14 @@ public class CTShapelessRecipe extends ShapelessRecipe {
     
     public CTShapelessRecipe(CraftingBookCategory category, IItemStack output, IIngredient[] ingredients, @Nullable RecipeFunction1D function) {
         
-        super("", category, output.getInternal(), NonNullList.create());
+        super(RecipeUtil.commonInfo(), RecipeUtil.craftingInfo("", category), RecipeUtil.template(output), toVanilla(ingredients));
         
         this.output = output;
         this.function = function;
         
         boolean containsNull = false;
         for(IIngredient ingredient : ingredients) {
-            if(ingredient == null || ingredient.asVanillaIngredient().isEmpty()) {
+            if(ingredient == null || ingredient.isEmpty()) {
                 containsNull = true;
                 break;
             }
@@ -54,17 +57,25 @@ public class CTShapelessRecipe extends ShapelessRecipe {
         if(containsNull) {
             ingredients = Arrays.stream(ingredients)
                     .filter(Objects::nonNull)
-                    .filter(iIngredient -> !iIngredient.asVanillaIngredient().isEmpty())
+                    .filter(iIngredient -> !iIngredient.isEmpty())
                     .toArray(IIngredient[]::new);
         }
         this.ctIngredients = ingredients;
-        this.getIngredients().addAll(Arrays.stream(this.ctIngredients).map(IIngredient::asVanillaIngredient).toList());
+    }
+    
+    private static List<Ingredient> toVanilla(IIngredient[] ingredients) {
+        
+        return Arrays.stream(ingredients)
+                .filter(Objects::nonNull)
+                .map(IIngredient::asOptionalVanillaIngredient)
+                .flatMap(Optional::stream)
+                .toList();
     }
     
     public static boolean checkEmptyIngredient(Identifier name, IIngredient[] ingredients) {
         
         for(IIngredient ingredient : ingredients) {
-            if(ingredient == null || ingredient.asVanillaIngredient().isEmpty()) {
+            if(ingredient == null || ingredient.isEmpty()) {
                 CommonLoggers.api()
                         .warn("Shapeless recipe with ID '{}' contains null or empty ingredients, entries will be removed!", name);
                 return true;
@@ -91,7 +102,7 @@ public class CTShapelessRecipe extends ShapelessRecipe {
     
     
     @Override
-    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider lookup) {
+    public ItemStack assemble(CraftingInput inv) {
         
         if(this.function == null) {
             return this.output.getInternal().copy();
@@ -109,12 +120,6 @@ public class CTShapelessRecipe extends ShapelessRecipe {
     public RecipeFunction1D getFunction() {
         
         return function;
-    }
-    
-    @Override
-    public ItemStack getResultItem(HolderLookup.Provider lookup) {
-        
-        return output.getInternal().copy();
     }
     
     @Override
@@ -164,16 +169,6 @@ public class CTShapelessRecipe extends ShapelessRecipe {
         return visited;
     }
     
-    @Override
-    public NonNullList<Ingredient> getIngredients() {
-        
-        NonNullList<Ingredient> ingredients = NonNullList.create();
-        for(IIngredient ingredient : this.ctIngredients) {
-            ingredients.add(ingredient.asVanillaIngredient());
-        }
-        return ingredients;
-    }
-    
     public NonNullList<IIngredient> getFlatCtIngredients() {
         NonNullList<IIngredient> ingredients = NonNullList.create();
         ingredients.addAll(Arrays.asList(this.ctIngredients));
@@ -181,9 +176,9 @@ public class CTShapelessRecipe extends ShapelessRecipe {
     }
     
     @Override
-    public RecipeSerializer<CTShapelessRecipe> getSerializer() {
+    public RecipeSerializer<ShapelessRecipe> getSerializer() {
         
-        return CTShapelessRecipeSerializer.INSTANCE;
+        return GenericUtil.uncheck(CTShapelessRecipeSerializer.INSTANCE);
     }
     
     public IIngredient[] getCtIngredients() {

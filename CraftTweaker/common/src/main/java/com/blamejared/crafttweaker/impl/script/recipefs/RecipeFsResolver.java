@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.impl.script.recipefs;
 
-import com.blamejared.crafttweaker.impl.script.ScriptRecipe;
+import com.blamejared.crafttweaker.impl.script.SyncedScript;
 
 import java.io.IOException;
 
@@ -10,20 +10,20 @@ interface RecipeFsResolver {
     @FunctionalInterface
     interface Bound {
         
-        ScriptRecipe resolve() throws IOException;
+        SyncedScript resolve() throws IOException;
         
         default String resolveContents() throws IOException {
             
-            return this.resolve().getContent();
+            return this.resolve().content();
         }
         
     }
     
-    ScriptRecipe resolve(final RecipePath path) throws IOException;
+    SyncedScript resolve(final RecipePath path) throws IOException;
     
     default String resolveContents(final RecipePath path) throws IOException {
         
-        return this.resolve(path).getContent();
+        return this.resolve(path).content();
     }
     
     default Bound bind(final RecipePath path) {

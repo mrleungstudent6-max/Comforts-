@@ -225,11 +225,6 @@ public final class PluginManager {
         );
         
         this.verifying(
-                "registering villager trade converters",
-                () -> VillagerTradeConverterRegistrationHandler.gather(this.onEach(ICraftTweakerPlugin::registerVillagerTradeConverters))
-        );
-        
-        this.verifying(
                 "registering commands",
                 () -> CommandRegistrationHandler.gather(this.onEach(ICraftTweakerPlugin::registerCommands))
         );

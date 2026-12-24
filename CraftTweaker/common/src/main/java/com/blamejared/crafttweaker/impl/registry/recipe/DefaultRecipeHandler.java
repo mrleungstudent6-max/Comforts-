@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.registry.recipe;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.data.IData;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker.api.data.StringData;
@@ -30,19 +31,19 @@ final class DefaultRecipeHandler implements IRecipeHandler<Recipe<?>> {
     public String dumpToCommandString(final IRecipeManager<? super Recipe<?>> manager, final RegistryAccess registryAccess, final RecipeHolder<Recipe<?>> holder) {
         
         final Recipe<?> recipe = holder.value();
-        final Optional<Identifier> serializerKey = registryAccess.registry(Registries.RECIPE_SERIALIZER)
+        final Optional<Identifier> serializerKey = registryAccess.lookup(Registries.RECIPE_SERIALIZER)
                 .map(recipeSerializers -> recipeSerializers.getKey(recipe.getSerializer()));
         
         final Supplier<String> fallback = () -> {
-            final String ingredients = recipe.getIngredients()
+            final String ingredients = RecipeUtil.getIngredients(recipe)
                     .stream()
                     .map(IIngredient::fromIngredient)
                     .map(IIngredient::getCommandString)
                     .collect(Collectors.joining(", "));
             return String.format(
                     "~~ Recipe name: %s, Outputs: %s, Inputs: [%s], Recipe Class: %s, Recipe Serializer: %s ~~",
-                    holder.id(),
-                    ItemStackUtil.getCommandString(recipe.getResultItem(registryAccess)),
+                    holder.id().identifier(),
+                    ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
                     ingredients,
                     recipe.getClass().getName(),
                     BuiltInRegistries.RECIPE_SERIALIZER.getKey(recipe.getSerializer()));
@@ -61,7 +62,7 @@ final class DefaultRecipeHandler implements IRecipeHandler<Recipe<?>> {
                     .map(it ->
                             "<recipetype:%s>.addJsonRecipe(\"%s\", %s);".formatted(
                                     BuiltInRegistries.RECIPE_TYPE.getKey(manager.getRecipeType()),
-                                    holder.id(),
+                                    holder.id().identifier(),
                                     it.toString()
                             )
                     )

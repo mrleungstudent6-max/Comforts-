@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.ingredient.type;
 
+import com.blamejared.crafttweaker.api.util.IngredientUtil;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
@@ -11,7 +12,6 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.openzen.zencode.java.ZenCodeType;
 
-import java.util.Arrays;
 
 /**
  * An IIngredient that wraps a vanilla Ingredient.
@@ -62,7 +62,7 @@ public class WrappingIIngredient implements IIngredient {
     @Override
     public IItemStack[] getItems() {
         
-        return Arrays.stream(ingredient.getItems())
+        return IngredientUtil.getStacks(ingredient).stream()
                 .map(itemStack -> IItemStack.of(itemStack, this.conditions(), this.transformers()))
                 .toArray(IItemStack[]::new);
     }

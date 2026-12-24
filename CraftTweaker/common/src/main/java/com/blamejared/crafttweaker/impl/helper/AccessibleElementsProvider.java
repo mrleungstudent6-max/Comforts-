@@ -1,7 +1,5 @@
 package com.blamejared.crafttweaker.impl.helper;
 
-import com.blamejared.crafttweaker.api.registry.TagAddingRegistryLookup;
-import com.blamejared.crafttweaker.mixin.common.access.recipe.AccessRecipeManager;
 import com.blamejared.crafttweaker.platform.helper.IAccessibleClientElementsProvider;
 import com.blamejared.crafttweaker.platform.helper.IAccessibleElementsProvider;
 import com.blamejared.crafttweaker.platform.helper.IAccessibleServerElementsProvider;
@@ -32,12 +30,6 @@ public final class AccessibleElementsProvider implements IAccessibleElementsProv
     public RecipeManager recipeManager() {
         
         return Objects.requireNonNull(this.recipeManager, "Recipe manager is unavailable");
-    }
-    
-    @Override
-    public AccessRecipeManager accessibleRecipeManager() {
-        
-        return (AccessRecipeManager) this.recipeManager();
     }
     
     @Override
@@ -73,16 +65,6 @@ public final class AccessibleElementsProvider implements IAccessibleElementsProv
     public IAccessibleServerElementsProvider server() {
         
         return AccessibleServerElementsProvider.get();
-    }
-    
-    @Override
-    public TagAddingRegistryLookup tagAddingRegistryLookup() {
-        if(this.server().hasRegistryAccess()) {
-            return this.server().tagAddingRegistryLookup();
-        } else if(this.client().hasRegistryAccess()) {
-            return this.client().tagAddingRegistryLookup();
-        }
-        throw new NullPointerException("Registry access is unavailable");
     }
     
 }

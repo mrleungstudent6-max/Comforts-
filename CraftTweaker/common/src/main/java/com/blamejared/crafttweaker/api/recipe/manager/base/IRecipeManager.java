@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.recipe.manager.base;
 
+import com.blamejared.crafttweaker.impl.recipe.RecipeMaps;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.action.recipe.ActionAddRecipe;
@@ -101,7 +103,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
         final Identifier recipeName = CraftTweakerConstants.rl(fixedName);
         final T recipe = serializer.codec()
                 .codec()
-                .parse(IDataOps.INSTANCE.withTagAddingRegistryAccess(), mapData)
+                .parse(IDataOps.INSTANCE.withRegistryAccess(), mapData)
                 .getOrThrow(IllegalStateException::new);
         
         final RecipeType<?> recipeType = recipe.getType();
@@ -116,7 +118,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
             );
         }
         
-        final RecipeHolder<T> holder = new RecipeHolder<>(recipeName, recipe);
+        final RecipeHolder<T> holder = new RecipeHolder<>(RecipeUtil.key(recipeName), recipe);
         CraftTweakerAPI.apply(new ActionAddRecipe<>(this, holder));
     }
     
@@ -193,7 +195,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
     @ZenCodeType.Method
     default void removeByInput(IItemStack input) {
         
-        CraftTweakerAPI.apply(new ActionRemoveRecipe<>(this, holder -> holder.value().getIngredients()
+        CraftTweakerAPI.apply(new ActionRemoveRecipe<>(this, holder -> RecipeUtil.getIngredients(holder.value())
                 .stream()
                 .anyMatch(ingredient -> ingredient.test(input.getInternal()))));
     }
@@ -280,9 +282,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
      */
     default RecipeList<T> getRecipeList() {
         
-        return new RecipeList<>(getRecipeType(), getRecipes(), CraftTweakerAPI.getAccessibleElementsProvider()
-                .accessibleRecipeManager()
-                .crafttweaker$getByName());
+        return new RecipeList<>(getRecipeType(), getRecipes(), RecipeMaps.byKey(CraftTweakerAPI.getAccessibleElementsProvider().recipeManager()));
     }
     
     /**
@@ -296,9 +296,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
      */
     default Collection<RecipeHolder<T>> getRecipes() {
         
-        return GenericUtil.uncheck(CraftTweakerAPI.getAccessibleElementsProvider()
-                .accessibleRecipeManager()
-                .crafttweaker$getByType()
+        return GenericUtil.uncheck(RecipeMaps.byType(CraftTweakerAPI.getAccessibleElementsProvider().recipeManager())
                 .get(getRecipeType()));
     }
     
@@ -381,7 +379,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
      */
     default RecipeHolder<T> createHolder(Identifier id, T recipe) {
         
-        return new RecipeHolder<>(id, recipe);
+        return new RecipeHolder<>(RecipeUtil.key(id), recipe);
     }
     
     @Override

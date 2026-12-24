@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.impl.script.recipefs;
 
-import com.blamejared.crafttweaker.impl.script.ScriptRecipe;
+import com.blamejared.crafttweaker.impl.script.SyncedScript;
 
 import java.nio.file.FileStore;
 import java.nio.file.attribute.BasicFileAttributeView;
@@ -13,9 +13,9 @@ final class RecipeFileStore extends FileStore {
     
     private final long size;
     
-    RecipeFileStore(final Collection<ScriptRecipe> recipeList) {
+    RecipeFileStore(final Collection<SyncedScript> recipeList) {
         
-        this.size = recipeList.stream().map(ScriptRecipe::getContent).mapToLong(String::length).sum();
+        this.size = recipeList.stream().map(SyncedScript::content).mapToLong(String::length).sum();
     }
     
     @Override

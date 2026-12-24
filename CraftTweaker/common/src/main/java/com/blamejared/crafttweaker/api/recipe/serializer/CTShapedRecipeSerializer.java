@@ -20,9 +20,8 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import javax.annotation.Nullable;
 import java.util.Arrays;
 
-public class CTShapedRecipeSerializer implements RecipeSerializer<CTShapedRecipe> {
+public final class CTShapedRecipeSerializer {
     
-    public static final CTShapedRecipeSerializer INSTANCE = new CTShapedRecipeSerializer();
     
     public static final MapCodec<CTShapedRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             IItemStack.CODEC.fieldOf("output").forGetter(CTShapedRecipe::getCtOutput),
@@ -63,53 +62,8 @@ public class CTShapedRecipeSerializer implements RecipeSerializer<CTShapedRecipe
     );
     
     
+    public static final RecipeSerializer<CTShapedRecipe> INSTANCE = new RecipeSerializer<>(CODEC, STREAM_CODEC);
+    
     private CTShapedRecipeSerializer() {}
-    
-    @Override
-    public MapCodec<CTShapedRecipe> codec() {
-        
-        return CODEC;
-    }
-    
-    @Override
-    public StreamCodec<RegistryFriendlyByteBuf, CTShapedRecipe> streamCodec() {
-        
-        return STREAM_CODEC;
-    }
-    
-    private static CTShapedRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
-        
-        int height = buffer.readVarInt();
-        int width = buffer.readVarInt();
-        IIngredient[][] inputs = new IIngredient[height][width];
-        
-        for(int h = 0; h < inputs.length; h++) {
-            for(int w = 0; w < inputs[h].length; w++) {
-                inputs[h][w] = IIngredient.fromIngredient(Ingredient.CONTENTS_STREAM_CODEC.decode(buffer));
-            }
-        }
-        
-        MirrorAxis mirrorAxis = buffer.readEnum(MirrorAxis.class);
-        ItemStack output = ItemStack.STREAM_CODEC.decode(buffer);
-        return makeRecipe(IItemStack.of(output), inputs, mirrorAxis, null);
-    }
-    
-    private static void toNetwork(RegistryFriendlyByteBuf buffer, CTShapedRecipe recipe) {
-        
-        buffer.writeVarInt(recipe.getHeight());
-        buffer.writeVarInt(recipe.getWidth());
-        
-        for(Ingredient ingredient : recipe.getIngredients()) {
-            Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, ingredient);
-        }
-        
-        buffer.writeEnum(recipe.getMirrorAxis());
-        ItemStack.STREAM_CODEC.encode(buffer, AccessibleElementsProvider.get().registryAccess(recipe::getResultItem));
-    }
-    
-    private static CTShapedRecipe makeRecipe(IItemStack output, IIngredient[][] ingredients, MirrorAxis mirrorAxis, @Nullable RecipeFunction2D function) {
-        
-        return new CTShapedRecipe(output, ingredients, mirrorAxis, function);
-    }
     
 }

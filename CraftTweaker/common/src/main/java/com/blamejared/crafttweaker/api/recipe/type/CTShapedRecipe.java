@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.api.recipe.type;
 
+import java.util.Optional;
+import com.blamejared.crafttweaker.api.util.IngredientUtil;
+import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.recipe.MirrorAxis;
@@ -8,12 +11,10 @@ import com.blamejared.crafttweaker.api.recipe.serializer.CTShapedRecipeSerialize
 import com.blamejared.crafttweaker.api.util.ArrayUtil;
 import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
@@ -45,7 +46,7 @@ public class CTShapedRecipe extends ShapedRecipe {
     
     public CTShapedRecipe(CraftingBookCategory category, IItemStack output, IIngredient[][] ingredients, MirrorAxis mirrorAxis, @Nullable RecipeFunction2D function) {
         
-        super("", category, RecipeUtil.createPattern(ingredients), output.getInternal());
+        super(RecipeUtil.commonInfo(), RecipeUtil.craftingInfo("", category), RecipeUtil.createPattern(ingredients), RecipeUtil.template(output));
         this.output = output;
         this.ingredients = RecipeUtil.shrink(ingredients);
         this.mirrorAxis = mirrorAxis;
@@ -153,7 +154,7 @@ public class CTShapedRecipe extends ShapedRecipe {
     }
     
     @Override
-    public ItemStack assemble(CraftingInput container, HolderLookup.Provider lookup) {
+    public ItemStack assemble(CraftingInput container) {
         
         final Pair<Integer, Integer> offset = calculateOffset(container);
         if(offset == INVALID) {
@@ -161,7 +162,7 @@ public class CTShapedRecipe extends ShapedRecipe {
         }
         
         if(function == null) {
-            return getResultItem(lookup);
+            return output.getInternal().copy();
         }
         
         final int rowOffset;
@@ -186,12 +187,6 @@ public class CTShapedRecipe extends ShapedRecipe {
         return function.process(this.output, stacks).getImmutableInternal();
     }
     
-    
-    @Override
-    public ItemStack getResultItem(HolderLookup.Provider lookup) {
-        
-        return output.getInternal().copy();
-    }
     
     @Override
     public NonNullList<ItemStack> getRemainingItems(CraftingInput inv) {
@@ -256,9 +251,9 @@ public class CTShapedRecipe extends ShapedRecipe {
     }
     
     @Override
-    public RecipeSerializer<CTShapedRecipe> getSerializer() {
+    public RecipeSerializer<ShapedRecipe> getSerializer() {
         
-        return CTShapedRecipeSerializer.INSTANCE;
+        return GenericUtil.uncheck(CTShapedRecipeSerializer.INSTANCE);
     }
     
     public IIngredient[][] getCtIngredients() {
@@ -303,11 +298,10 @@ public class CTShapedRecipe extends ShapedRecipe {
     }
     
     public boolean isIncomplete() {
-        
-        NonNullList<Ingredient> ingredients = this.getIngredients();
-        return ingredients.isEmpty() || ingredients.stream()
-                .filter((ingredient) -> !ingredient.isEmpty())
-                .anyMatch((ingredient) -> ingredient.getItems().length == 0);
+
+        return this.getIngredients().stream()
+                .flatMap(Optional::stream)
+                .anyMatch(ingredient -> IngredientUtil.getStacks(ingredient).isEmpty());
     }
     
     

@@ -1,16 +1,16 @@
 package com.blamejared.crafttweaker.api.recipe.handler.helper;
 
+import java.util.Optional;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.recipe.handler.IRecipeHandlerRegistry;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.IngredientUtil;
-import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public final class CraftingTableRecipeConflictChecker {
     
@@ -60,15 +60,18 @@ public final class CraftingTableRecipeConflictChecker {
             return false;
         }
         
-        final NonNullList<Ingredient> firstIngredients = first.getIngredients();
-        final NonNullList<Ingredient> secondIngredients = second.getIngredients();
+        final List<Optional<Ingredient>> firstIngredients = first.getIngredients();
+        final List<Optional<Ingredient>> secondIngredients = second.getIngredients();
         
         for(int i = 0; i < firstIngredients.size(); ++i) {
             
-            final Ingredient firstIngredient = firstIngredients.get(i);
-            final Ingredient secondIngredient = secondIngredients.get(i);
+            final Optional<Ingredient> firstIngredient = firstIngredients.get(i);
+            final Optional<Ingredient> secondIngredient = secondIngredients.get(i);
             
-            if(!IngredientUtil.canConflict(firstIngredient, secondIngredient)) {
+            if(firstIngredient.isEmpty() && secondIngredient.isEmpty()) {
+                continue;
+            }
+            if(firstIngredient.isEmpty() || secondIngredient.isEmpty() || !IngredientUtil.canConflict(firstIngredient.get(), secondIngredient.get())) {
                 return false;
             }
         }
@@ -80,13 +83,13 @@ public final class CraftingTableRecipeConflictChecker {
         
         return doShapelessShapelessConflict(first.getIngredients()
                 .stream()
-                .filter(it -> it != Ingredient.EMPTY)
-                .collect(Collectors.toList()), second.getIngredients());
+                .flatMap(Optional::stream)
+                .toList(), RecipeUtil.getIngredients(second));
     }
     
     private static boolean doShapelessShapelessConflict(final Recipe<?> first, final Recipe<?> second) {
         
-        return doShapelessShapelessConflict(first.getIngredients(), second.getIngredients());
+        return doShapelessShapelessConflict(RecipeUtil.getIngredients(first), RecipeUtil.getIngredients(second));
     }
     
     private static boolean doShapelessShapelessConflict(final List<Ingredient> first, final List<Ingredient> second) {

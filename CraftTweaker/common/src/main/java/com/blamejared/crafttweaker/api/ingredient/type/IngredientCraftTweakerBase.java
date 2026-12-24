@@ -24,13 +24,4 @@ public interface IngredientCraftTweakerBase extends Predicate<ItemStack> {
         return false;
     }
     
-    static Stream<Ingredient.Value> getValues(IItemStack[] items) {
-        
-        return Arrays.stream(items)
-                .map(IIngredient::getItems)
-                .flatMap(Arrays::stream)
-                .map(IItemStack::getInternal)
-                .map(Ingredient.ItemValue::new);
-    }
-    
 }

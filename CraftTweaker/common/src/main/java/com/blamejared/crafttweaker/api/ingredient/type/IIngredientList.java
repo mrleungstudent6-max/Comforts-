@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.ingredient.type;
 
+import java.util.Optional;
 
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -82,7 +83,7 @@ public class IIngredientList implements IIngredient {
     public boolean isEmpty() {
         
         // Short circuit if ingredients is empty
-        return ingredients.length == 0 || IIngredient.super.isEmpty();
+        return Arrays.stream(ingredients).allMatch(IIngredient::isEmpty);
     }
     
     @Override
@@ -150,7 +151,8 @@ public class IIngredientList implements IIngredient {
     public Ingredient asVanillaIngredient() {
         
         return IngredientList.ingredient(Arrays.stream(ingredients)
-                .map(IIngredient::asVanillaIngredient)
+                .map(IIngredient::asOptionalVanillaIngredient)
+                .flatMap(Optional::stream)
                 .collect(Collectors.toList()));
     }
     

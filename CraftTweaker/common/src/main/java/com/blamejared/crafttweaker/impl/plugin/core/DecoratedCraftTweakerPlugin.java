@@ -13,7 +13,6 @@ import com.blamejared.crafttweaker.api.plugin.IReplacerComponentRegistrationHand
 import com.blamejared.crafttweaker.api.plugin.IScriptLoadSourceRegistrationHandler;
 import com.blamejared.crafttweaker.api.plugin.IScriptRunModuleConfiguratorRegistrationHandler;
 import com.blamejared.crafttweaker.api.plugin.ITaggableElementRegistrationHandler;
-import com.blamejared.crafttweaker.api.plugin.IVillagerTradeRegistrationHandler;
 import net.minecraft.resources.Identifier;
 
 record DecoratedCraftTweakerPlugin(Identifier id, ICraftTweakerPlugin plugin) implements ICraftTweakerPlugin {
@@ -70,12 +69,6 @@ record DecoratedCraftTweakerPlugin(Identifier id, ICraftTweakerPlugin plugin) im
     public void registerListeners(final IListenerRegistrationHandler handler) {
         
         this.plugin().registerListeners(handler);
-    }
-    
-    @Override
-    public void registerVillagerTradeConverters(final IVillagerTradeRegistrationHandler handler) {
-        
-        this.plugin().registerVillagerTradeConverters(handler);
     }
     
     @Override

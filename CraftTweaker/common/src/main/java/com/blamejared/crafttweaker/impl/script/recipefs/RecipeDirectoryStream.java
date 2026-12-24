@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.impl.script.recipefs;
 
-import com.blamejared.crafttweaker.impl.script.ScriptRecipe;
+import com.blamejared.crafttweaker.impl.script.SyncedScript;
 
 import java.io.IOException;
 import java.nio.file.ClosedFileSystemException;
@@ -19,12 +19,12 @@ final class RecipeDirectoryStream implements DirectoryStream<Path> {
     private static final class RecipeDirectoryStreamIterator implements Iterator<Path> {
         
         private RecipeFileSystem fs;
-        private Iterator<ScriptRecipe> children;
+        private Iterator<SyncedScript> children;
         private Filter<? super Path> filter;
         private RecipePath nextEntry;
         private boolean closed;
         
-        RecipeDirectoryStreamIterator(final RecipeFileSystem fs, final Iterator<ScriptRecipe> children, final Filter<? super Path> filter) {
+        RecipeDirectoryStreamIterator(final RecipeFileSystem fs, final Iterator<SyncedScript> children, final Filter<? super Path> filter) {
             
             this.fs = fs;
             this.children = children;
@@ -74,8 +74,8 @@ final class RecipeDirectoryStream implements DirectoryStream<Path> {
                 return;
             }
             while(this.children.hasNext()) {
-                final ScriptRecipe next = this.children.next();
-                final RecipePath path = (RecipePath) this.fs.getPath(next.getFileName()).toAbsolutePath().normalize();
+                final SyncedScript next = this.children.next();
+                final RecipePath path = (RecipePath) this.fs.getPath(next.fileName()).toAbsolutePath().normalize();
                 if(this.filter.accept(path)) {
                     this.nextEntry = path;
                     break;
@@ -96,7 +96,7 @@ final class RecipeDirectoryStream implements DirectoryStream<Path> {
         this.closed = false;
     }
     
-    static DirectoryStream<Path> of(final RecipeFileSystem fs, final RecipePath dir, final Collection<ScriptRecipe> recipes, final Filter<? super Path> filter) throws IOException {
+    static DirectoryStream<Path> of(final RecipeFileSystem fs, final RecipePath dir, final Collection<SyncedScript> recipes, final Filter<? super Path> filter) throws IOException {
         
         Objects.requireNonNull(fs);
         Objects.requireNonNull(dir);
@@ -104,11 +104,11 @@ final class RecipeDirectoryStream implements DirectoryStream<Path> {
         Objects.requireNonNull(filter);
         
         final String dirName = dir.toAbsolutePath().normalize().toString();
-        final Collection<ScriptRecipe> satisfactory = new ArrayList<>();
+        final Collection<SyncedScript> satisfactory = new ArrayList<>();
         
-        for(final ScriptRecipe recipe : recipes) {
+        for(final SyncedScript recipe : recipes) {
             final String name;
-            if(dirName.equals(name = '/' + recipe.getFileName())) { // Recipe names are "normal", but we use absolute here, so we begin with /
+            if(dirName.equals(name = '/' + recipe.fileName())) { // Recipe names are "normal", but we use absolute here, so we begin with /
                 throw new NotDirectoryException(dirName);
             }
             if(name.startsWith(dirName)) {

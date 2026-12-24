@@ -12,7 +12,6 @@ import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.util.StringUtil;
 import com.blamejared.crafttweaker.platform.Services;
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -32,15 +31,15 @@ public final class ShapedRecipeHandler implements IRecipeHandler<ShapedRecipe> {
     public String dumpToCommandString(final IRecipeManager<? super ShapedRecipe> manager, final RegistryAccess registryAccess, final RecipeHolder<ShapedRecipe> holder) {
         
         ShapedRecipe recipe = holder.value();
-        final NonNullList<Ingredient> ingredients = recipe.getIngredients();
+        final List<Optional<Ingredient>> ingredients = recipe.getIngredients();
         return String.format(
                 "craftingTable.addShaped(%s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id()),
-                ItemStackUtil.getCommandString(recipe.getResultItem(registryAccess)),
+                StringUtil.quoteAndEscape(holder.id().identifier()),
+                ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
                 IntStream.range(0, recipe.getHeight())
                         .mapToObj(y -> IntStream.range(0, recipe.getWidth())
                                 .mapToObj(x -> ingredients.get(y * recipe.getWidth() + x))
-                                .map(IIngredient::fromIngredient)
+                                .map(it -> IIngredient.fromIngredient(it))
                                 .map(IIngredient::getCommandString)
                                 .collect(Collectors.joining(", ", "[", "]")))
                         .collect(Collectors.joining(", ", "[", "]"))
@@ -57,14 +56,14 @@ public final class ShapedRecipeHandler implements IRecipeHandler<ShapedRecipe> {
     public Optional<IDecomposedRecipe> decompose(final IRecipeManager<? super ShapedRecipe> manager, final RegistryAccess registryAccess, final ShapedRecipe recipe) {
         
         final List<IIngredient> ingredients = recipe.getIngredients().stream()
-                .map(IIngredient::fromIngredient)
+                .map(it -> IIngredient.fromIngredient(it))
                 .toList();
         final IDecomposedRecipe decomposedRecipe = IDecomposedRecipe.builder()
-                .with(BuiltinRecipeComponents.Metadata.GROUP, recipe.getGroup())
+                .with(BuiltinRecipeComponents.Metadata.GROUP, recipe.group())
                 .with(BuiltinRecipeComponents.Metadata.CRAFTING_BOOK_CATEGORY, recipe.category())
                 .with(BuiltinRecipeComponents.Metadata.SHAPE_SIZE_2D, Pair.of(recipe.getWidth(), recipe.getHeight()))
                 .with(BuiltinRecipeComponents.Input.INGREDIENTS, ingredients)
-                .with(BuiltinRecipeComponents.Output.ITEMS, IItemStack.of(recipe.getResultItem(registryAccess)))
+                .with(BuiltinRecipeComponents.Output.ITEMS, IItemStack.of(RecipeUtil.getResultItem(recipe)))
                 .build();
         return Optional.of(decomposedRecipe);
     }
@@ -91,10 +90,10 @@ public final class ShapedRecipeHandler implements IRecipeHandler<ShapedRecipe> {
             throw new IllegalArgumentException("Invalid output: empty item");
         }
         
-        final NonNullList<Ingredient> recipeIngredients = ingredients.stream()
-                .map(IIngredient::asVanillaIngredient)
-                .collect(NonNullList::create, NonNullList::add, NonNullList::addAll);
-        return Optional.of(new ShapedRecipe(group, category, RecipeUtil.createPattern(recipeIngredients, width, height), output.getInternal()));
+        final List<Optional<Ingredient>> recipeIngredients = ingredients.stream()
+                .map(IIngredient::asOptionalVanillaIngredient)
+                .toList();
+        return Optional.of(new ShapedRecipe(RecipeUtil.commonInfo(), RecipeUtil.craftingInfo(group, category), RecipeUtil.createPattern(recipeIngredients, width, height), RecipeUtil.template(output)));
     }
     
 }

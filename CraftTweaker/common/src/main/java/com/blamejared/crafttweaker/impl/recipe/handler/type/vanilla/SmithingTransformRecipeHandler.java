@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.recipe.handler.type.vanilla;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.recipe.component.BuiltinRecipeComponents;
@@ -11,7 +12,6 @@ import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.api.util.StringUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
 import com.blamejared.crafttweaker.impl.recipe.handler.helper.SmithingRecipeConflictChecker;
-import com.blamejared.crafttweaker.mixin.common.access.recipe.AccessSmithingTransformRecipe;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -32,13 +32,13 @@ public final class SmithingTransformRecipeHandler implements IRecipeHandler<Smit
         SmithingTransformRecipe recipe = holder.value();
         return String.format(
                 "smithing.addTransformRecipe(%s, %s, %s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id()),
-                ItemStackUtil.getCommandString(recipe.getResultItem(registryAccess)),
-                IIngredient.fromIngredient(((AccessSmithingTransformRecipe) recipe).crafttweaker$getTemplate())
+                StringUtil.quoteAndEscape(holder.id().identifier()),
+                ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
+                IIngredient.fromIngredient(recipe.templateIngredient())
                         .getCommandString(),
-                IIngredient.fromIngredient(((AccessSmithingTransformRecipe) recipe).crafttweaker$getBase())
+                IIngredient.fromIngredient(recipe.baseIngredient())
                         .getCommandString(),
-                IIngredient.fromIngredient(((AccessSmithingTransformRecipe) recipe).crafttweaker$getAddition())
+                IIngredient.fromIngredient(recipe.additionIngredient())
                         .getCommandString()
         );
     }
@@ -55,13 +55,12 @@ public final class SmithingTransformRecipeHandler implements IRecipeHandler<Smit
     @Override
     public Optional<IDecomposedRecipe> decompose(final IRecipeManager<? super SmithingTransformRecipe> manager, final RegistryAccess registryAccess, final SmithingTransformRecipe recipe) {
         
-        final AccessSmithingTransformRecipe access = (AccessSmithingTransformRecipe) recipe;
-        final IIngredient template = IIngredient.fromIngredient(access.crafttweaker$getTemplate());
-        final IIngredient base = IIngredient.fromIngredient(access.crafttweaker$getBase());
-        final IIngredient addition = IIngredient.fromIngredient(access.crafttweaker$getAddition());
+                final IIngredient template = IIngredient.fromIngredient(recipe.templateIngredient());
+        final IIngredient base = IIngredient.fromIngredient(recipe.baseIngredient());
+        final IIngredient addition = IIngredient.fromIngredient(recipe.additionIngredient());
         final IDecomposedRecipe decomposed = IDecomposedRecipe.builder()
                 .with(BuiltinRecipeComponents.Input.INGREDIENTS, List.of(template, base, addition))
-                .with(BuiltinRecipeComponents.Output.ITEMS, IItemStack.of(recipe.getResultItem(registryAccess)))
+                .with(BuiltinRecipeComponents.Output.ITEMS, IItemStack.of(RecipeUtil.getResultItem(recipe)))
                 .build();
         
         return Optional.of(decomposed);
@@ -76,16 +75,16 @@ public final class SmithingTransformRecipeHandler implements IRecipeHandler<Smit
         if(ingredients.size() != 3) {
             throw new IllegalArgumentException("Invalid inputs: expected three ingredients for recipe, but got " + ingredients.size() + ": " + ingredients);
         }
-        if(ingredients.stream().anyMatch(IIngredient::isEmpty)) {
-            throw new IllegalArgumentException("Invalid inputs: empty ingredients");
+        if(ingredients.get(1).isEmpty()) {
+            throw new IllegalArgumentException("Invalid inputs: empty base ingredient");
         }
         if(output.isEmpty()) {
             throw new IllegalArgumentException("Invalid outputs: empty item");
         }
-        final Ingredient template = ingredients.get(0).asVanillaIngredient();
+        final Optional<Ingredient> template = ingredients.get(0).asOptionalVanillaIngredient();
         final Ingredient base = ingredients.get(1).asVanillaIngredient();
-        final Ingredient addition = ingredients.get(2).asVanillaIngredient();
-        return Optional.of(new SmithingTransformRecipe(template, base, addition, output.getInternal()));
+        final Optional<Ingredient> addition = ingredients.get(2).asOptionalVanillaIngredient();
+        return Optional.of(new SmithingTransformRecipe(RecipeUtil.commonInfo(), template, base, addition, RecipeUtil.template(output)));
     }
     
 }

@@ -1,5 +1,12 @@
 package com.blamejared.crafttweaker.api.ingredient.type;
 
+import com.blamejared.crafttweaker.mixin.common.access.registry.AccessHolderSetNamed;
+import com.blamejared.crafttweaker.mixin.common.access.registry.AccessMappedRegistryTags;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.HolderSet;
+import java.util.Collection;
+import java.util.List;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.condition.IngredientConditions;
@@ -38,6 +45,18 @@ public class TagIngredient implements IIngredient {
                 .orElseThrow(() -> new RuntimeException("Error while converting tag: '" + this.key + "' to an IIngredient!")));
     }
     
+    private List<Holder<Item>> holders() {
+        
+        final Collection<? extends Holder<?>> holders = internal.get().getInternal();
+        return holders == null ? List.of() : List.copyOf(GenericUtil.<Collection<Holder<Item>>> uncheck(holders));
+    }
+    
+    @Override
+    public boolean isEmpty() {
+        
+        return this.holders().isEmpty();
+    }
+    
     public TagKey<Item> key() {
         
         return key;
@@ -46,14 +65,20 @@ public class TagIngredient implements IIngredient {
     @Override
     public boolean matches(IItemStack stack) {
         
-        return internal.get().getInternal().contains(stack.getDefinition().builtInRegistryHolder());
+        return this.holders().contains(stack.getDefinition().builtInRegistryHolder());
     }
     
     
     @Override
     public Ingredient asVanillaIngredient() {
         
-        return Ingredient.of(this.key());
+        final Registry<Item> registry = BuiltInRegistries.ITEM;
+        return Ingredient.of(registry.get(this.key()).orElseGet(() -> {
+            // The tag was created by a script: register it, so that it receives its content when tags are applied
+            final HolderSet.Named<Item> tag = GenericUtil.<AccessMappedRegistryTags<Item>> uncheck(registry).crafttweaker$getOrCreateTag(this.key());
+            GenericUtil.<AccessHolderSetNamed> uncheck(tag).crafttweaker$bind(GenericUtil.uncheck(this.holders()));
+            return tag;
+        }));
     }
     
     @Override
@@ -65,9 +90,7 @@ public class TagIngredient implements IIngredient {
     @Override
     public IItemStack[] getItems() {
         
-        return internal.get().getInternal()
-                .stream()
-                .map(GenericUtil::<Holder<Item>>uncheck)
+        return this.holders().stream()
                 .map(Holder::value)
                 .map(item -> IItemStack.of(item.getDefaultInstance(), this.conditions(), this.transformers()))
                 .toArray(IItemStack[]::new);

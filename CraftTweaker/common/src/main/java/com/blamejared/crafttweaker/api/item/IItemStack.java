@@ -468,7 +468,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     @ZenCodeType.Getter("descriptionId")
     default String getDescriptionId() {
         
-        return getInternal().getDescriptionId();
+        return getInternal().getItem().getDescriptionId();
     }
     
     @Override
@@ -527,7 +527,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     @ZenCodeType.Nullable
     default DecoratedPotPattern getPotPattern() {
         
-        return BuiltInRegistries.DECORATED_POT_PATTERN.get(this.getPotPatternId());
+        return BuiltInRegistries.DECORATED_POT_PATTERN.getValue(this.getPotPatternId());
     }
     
     @ZenCodeType.Method
@@ -588,7 +588,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     default Ingredient asVanillaIngredient() {
         
         if(getInternal().isEmpty()) {
-            return Ingredient.EMPTY;
+            throw new IllegalStateException("An empty item cannot be used as an ingredient here");
         }
         
         return IngredientIItemStack.ingredient(this);

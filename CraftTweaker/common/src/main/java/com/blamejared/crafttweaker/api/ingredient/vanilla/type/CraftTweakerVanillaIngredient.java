@@ -1,8 +1,9 @@
 package com.blamejared.crafttweaker.api.ingredient.vanilla.type;
 
+import net.minecraft.world.item.Item;
+import net.minecraft.core.Holder;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.CraftTweakerVanillaIngredientSerializer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -20,9 +21,9 @@ public interface CraftTweakerVanillaIngredient {
     
     <T extends CraftTweakerVanillaIngredient> CraftTweakerVanillaIngredientSerializer<T> serializer();
     
-    default Stream<Ingredient.Value> values() {
+    default Stream<Holder<Item>> items() {
         
-        return getMatchingStacks().stream().map(Ingredient.ItemValue::new);
+        return getMatchingStacks().stream().filter(it -> !it.isEmpty()).map(ItemStack::typeHolder).distinct();
     }
     
     default boolean singleton() {

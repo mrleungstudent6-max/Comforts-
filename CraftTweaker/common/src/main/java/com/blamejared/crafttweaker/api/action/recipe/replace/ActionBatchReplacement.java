@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.action.recipe.replace;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.base.IRuntimeAction;
 import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
@@ -73,7 +74,7 @@ public final class ActionBatchReplacement extends CraftTweakerAction implements 
         final IRecipeHandler<T> handler = CraftTweakerAPI.getRegistry().getRecipeHandlerFor(typedRecipe);
         final IRecipeManager<? super T> manager = RecipeTypeBracketHandler.getOrDefault(recipe.value().getType());
         handler.decompose(manager, AccessibleElementsProvider.get().registryAccess(), typedRecipe.value())
-                .ifPresent(it -> this.replace(manager, handler, typedRecipe.id(), it));
+                .ifPresent(it -> this.replace(manager, handler, typedRecipe.id().identifier(), it));
     }
     
     private <C extends RecipeInput, T extends Recipe<C>> void replace(
@@ -105,7 +106,7 @@ public final class ActionBatchReplacement extends CraftTweakerAction implements 
     ) {
         
         return handler.recompose(manager, AccessibleElementsProvider.get().registryAccess(), recipe)
-                .map(it -> new RecipeHolder<>(newName, it))
+                .map(it -> new RecipeHolder<>(RecipeUtil.key(newName), it))
                 .orElseThrow(() -> new IllegalStateException("Recomposition failed due to an error"));
     }
     

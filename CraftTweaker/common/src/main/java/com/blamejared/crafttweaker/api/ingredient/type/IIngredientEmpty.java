@@ -41,8 +41,8 @@ public class IIngredientEmpty implements IIngredient {
     
     @Override
     public Ingredient asVanillaIngredient() {
-        
-        return Ingredient.EMPTY;
+
+        throw new IllegalStateException("An empty ingredient cannot be used here");
     }
     
     @Override

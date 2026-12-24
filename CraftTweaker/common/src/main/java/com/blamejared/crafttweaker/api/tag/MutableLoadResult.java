@@ -4,7 +4,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagManager;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,19 +12,19 @@ import java.util.Objects;
 
 public class MutableLoadResult<T> {
     
-    private TagManager.LoadResult<T> result;
+    private TagLoadResult<T> result;
     
     public MutableLoadResult() {
     
     }
     
-    public MutableLoadResult(TagManager.LoadResult<T> result) {
+    public MutableLoadResult(TagLoadResult<T> result) {
         
         this.result = result;
     }
     
     /**
-     * Adds a tag to the {@link net.minecraft.tags.TagManager.LoadResult}
+     * Adds a tag to the {@link net.minecraft.tags.TagLoadResult}
      *
      * @param id  The id of the tag to add.
      * @param tag The tag to add.
@@ -36,7 +35,7 @@ public class MutableLoadResult<T> {
     }
     
     /**
-     * Gets the key of the {@link net.minecraft.tags.TagManager.LoadResult}
+     * Gets the key of the {@link net.minecraft.tags.TagLoadResult}
      *
      * @return The {@link ResourceKey} of the load result.
      */
@@ -47,7 +46,7 @@ public class MutableLoadResult<T> {
     }
     
     /**
-     * Gets the tags of the {@link net.minecraft.tags.TagManager.LoadResult}
+     * Gets the tags of the {@link net.minecraft.tags.TagLoadResult}
      *
      * @return The tags of the load result.
      */
@@ -62,20 +61,20 @@ public class MutableLoadResult<T> {
      *
      * @return The internal result.
      */
-    public TagManager.LoadResult<T> result() {
+    public TagLoadResult<T> result() {
         
         Objects.requireNonNull(result, "Cannot get result before it has been bound!");
         return result;
     }
     
     /**
-     * Binds the given {@link net.minecraft.tags.TagManager.LoadResult} to this object.
+     * Binds the given {@link net.minecraft.tags.TagLoadResult} to this object.
      *
      * <p>This will also make the elements of all tags in this result mutable.</p>
      *
-     * @param result The {@link net.minecraft.tags.TagManager.LoadResult} to bind.
+     * @param result The {@link net.minecraft.tags.TagLoadResult} to bind.
      */
-    public void bind(TagManager.LoadResult<T> result) {
+    public void bind(TagLoadResult<T> result) {
         
         if(this.result != null) {
             throw new IllegalStateException("Unable to bind a MutableLoadResult twice!");

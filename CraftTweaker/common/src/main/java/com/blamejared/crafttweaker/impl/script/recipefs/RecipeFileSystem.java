@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.impl.script.recipefs;
 
 import com.blamejared.crafttweaker.api.util.GenericUtil;
-import com.blamejared.crafttweaker.impl.script.ScriptRecipe;
+import com.blamejared.crafttweaker.impl.script.SyncedScript;
 import com.google.common.base.Suppliers;
 import org.jetbrains.annotations.NotNull;
 
@@ -52,13 +52,13 @@ import java.util.regex.Pattern;
 final class RecipeFileSystem extends FileSystem {
     
     private final RecipeFileSystemProvider provider;
-    private final Collection<ScriptRecipe> recipes;
+    private final Collection<SyncedScript> recipes;
     private final RecipePath root;
     private final Supplier<FileStore> store;
     private final FileTime creationTime;
     private boolean closed;
     
-    RecipeFileSystem(final RecipeFileSystemProvider provider, final Collection<ScriptRecipe> recipes) {
+    RecipeFileSystem(final RecipeFileSystemProvider provider, final Collection<SyncedScript> recipes) {
         
         this.provider = provider;
         this.recipes = recipes;
@@ -395,11 +395,11 @@ final class RecipeFileSystem extends FileSystem {
         return ((RecipeFsResolver) this::resolve).bind(path);
     }
     
-    private ScriptRecipe resolve(final RecipePath path) throws IOException {
+    private SyncedScript resolve(final RecipePath path) throws IOException {
         
         final String fileName = this.root.relativize(path.normalize().toAbsolutePath()).toString();
-        for(final ScriptRecipe recipe : this.recipes) {
-            if(fileName.equals(recipe.getFileName())) {
+        for(final SyncedScript recipe : this.recipes) {
+            if(fileName.equals(recipe.fileName())) {
                 return recipe;
             }
         }

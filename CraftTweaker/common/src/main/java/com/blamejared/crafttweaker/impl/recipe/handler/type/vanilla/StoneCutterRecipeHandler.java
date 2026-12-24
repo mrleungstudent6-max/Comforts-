@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.recipe.handler.type.vanilla;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.recipe.component.BuiltinRecipeComponents;
@@ -25,9 +26,9 @@ public final class StoneCutterRecipeHandler implements IRecipeHandler<Stonecutte
         StonecutterRecipe recipe = holder.value();
         return String.format(
                 "stoneCutter.addRecipe(%s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id()),
-                ItemStackUtil.getCommandString(recipe.getResultItem(registryAccess)),
-                IIngredient.fromIngredient(recipe.getIngredients().get(0)).getCommandString()
+                StringUtil.quoteAndEscape(holder.id().identifier()),
+                ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
+                IIngredient.fromIngredient(recipe.input()).getCommandString()
         );
     }
     
@@ -40,11 +41,10 @@ public final class StoneCutterRecipeHandler implements IRecipeHandler<Stonecutte
     @Override
     public Optional<IDecomposedRecipe> decompose(final IRecipeManager<? super StonecutterRecipe> manager, final RegistryAccess registryAccess, final StonecutterRecipe recipe) {
         
-        final IIngredient input = IIngredient.fromIngredient(recipe.getIngredients().get(0));
+        final IIngredient input = IIngredient.fromIngredient(recipe.input());
         final IDecomposedRecipe decomposedRecipe = IDecomposedRecipe.builder()
-                .with(BuiltinRecipeComponents.Metadata.GROUP, recipe.getGroup())
                 .with(BuiltinRecipeComponents.Input.INGREDIENTS, input)
-                .with(BuiltinRecipeComponents.Output.ITEMS, IItemStack.of(recipe.getResultItem(registryAccess)))
+                .with(BuiltinRecipeComponents.Output.ITEMS, IItemStack.of(RecipeUtil.getResultItem(recipe)))
                 .build();
         return Optional.of(decomposedRecipe);
     }
@@ -52,10 +52,9 @@ public final class StoneCutterRecipeHandler implements IRecipeHandler<Stonecutte
     @Override
     public Optional<StonecutterRecipe> recompose(final IRecipeManager<? super StonecutterRecipe> manager, final RegistryAccess registryAccess, final IDecomposedRecipe recipe) {
         
-        final String group = recipe.getOrThrowSingle(BuiltinRecipeComponents.Metadata.GROUP);
         final IIngredient input = recipe.getOrThrowSingle(BuiltinRecipeComponents.Input.INGREDIENTS);
         final IItemStack output = recipe.getOrThrowSingle(BuiltinRecipeComponents.Output.ITEMS);
-        return Optional.of(new StonecutterRecipe(group, input.asVanillaIngredient(), output.getInternal()));
+        return Optional.of(new StonecutterRecipe(RecipeUtil.commonInfo(), input.asVanillaIngredient(), RecipeUtil.template(output)));
     }
     
 }

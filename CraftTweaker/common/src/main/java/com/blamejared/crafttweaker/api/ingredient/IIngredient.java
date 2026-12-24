@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.ingredient;
 
+import net.minecraft.util.ExtraCodecs;
+import java.util.Optional;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.action.item.ActionModifyAttribute;
@@ -65,8 +67,8 @@ import java.util.regex.Pattern;
 public interface IIngredient extends CommandStringDisplayable {
     
     Identifier INGREDIENT_ID = CraftTweakerConstants.rl("iingredient");
-    Codec<IIngredient> CODEC = Ingredient.CODEC.xmap(IIngredient::fromIngredient, IIngredient::asVanillaIngredient);
-    StreamCodec<RegistryFriendlyByteBuf, IIngredient> STREAM_CODEC = Ingredient.CONTENTS_STREAM_CODEC.map(IIngredient::fromIngredient, IIngredient::asVanillaIngredient);
+    Codec<IIngredient> CODEC = ExtraCodecs.optionalEmptyMap(Ingredient.CODEC).xmap(IIngredient::fromIngredient, IIngredient::asOptionalVanillaIngredient);
+    StreamCodec<RegistryFriendlyByteBuf, IIngredient> STREAM_CODEC = Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC.map(IIngredient::fromIngredient, IIngredient::asOptionalVanillaIngredient);
     
     /**
      * Does the given stack match the ingredient?
@@ -266,6 +268,19 @@ public interface IIngredient extends CommandStringDisplayable {
         }));
     }
     
+    static IIngredient fromIngredient(Optional<Ingredient> ingredient) {
+        
+        return IngredientConverter.fromIngredient(ingredient);
+    }
+    
+    /**
+     * Ingredients of the game cannot be empty, so slots without an ingredient are represented by an empty optional.
+     */
+    default Optional<Ingredient> asOptionalVanillaIngredient() {
+        
+        return this.isEmpty() ? Optional.empty() : Optional.of(this.asVanillaIngredient());
+    }
+    
     static IIngredient fromIngredient(Ingredient ingredient) {
         
         return IngredientConverter.fromIngredient(ingredient);
@@ -281,7 +296,7 @@ public interface IIngredient extends CommandStringDisplayable {
     @ZenCodeType.Caster(implicit = true)
     default IData asIData() {
         
-        return Ingredient.CODEC_NONEMPTY.encodeStart(IDataOps.INSTANCE.withRegistryAccess(), this.asVanillaIngredient())
+        return Ingredient.CODEC.encodeStart(IDataOps.INSTANCE.withRegistryAccess(), this.asVanillaIngredient())
                 .getOrThrow(IllegalArgumentException::new);
     }
     

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.recipe.manager;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.recipe.ActionAddRecipe;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -39,7 +40,7 @@ public class StoneCutterManager implements IRecipeManager<StonecutterRecipe> {
     @ZenCodeType.Method
     public void addRecipe(String recipeName, IItemStack output, IIngredient input) {
         
-        CraftTweakerAPI.apply(new ActionAddRecipe<>(this, createHolder(fixRecipeId(recipeName), new StonecutterRecipe("", input.asVanillaIngredient(), output.getInternal()))));
+        CraftTweakerAPI.apply(new ActionAddRecipe<>(this, createHolder(fixRecipeId(recipeName), new StonecutterRecipe(RecipeUtil.commonInfo(), input.asVanillaIngredient(), RecipeUtil.template(output)))));
     }
     
     @Override

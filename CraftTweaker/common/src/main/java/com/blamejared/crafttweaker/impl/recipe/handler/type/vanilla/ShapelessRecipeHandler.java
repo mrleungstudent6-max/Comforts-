@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.recipe.handler.type.vanilla;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.recipe.component.BuiltinRecipeComponents;
@@ -10,7 +11,6 @@ import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.api.util.StringUtil;
 import com.blamejared.crafttweaker.platform.Services;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -32,9 +32,9 @@ public final class ShapelessRecipeHandler implements IRecipeHandler<ShapelessRec
         ShapelessRecipe recipe = holder.value();
         return String.format(
                 "craftingTable.addShapeless(%s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id()),
-                ItemStackUtil.getCommandString(recipe.getResultItem(registryAccess)),
-                recipe.getIngredients().stream()
+                StringUtil.quoteAndEscape(holder.id().identifier()),
+                ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
+                RecipeUtil.getIngredients(recipe).stream()
                         .map(IIngredient::fromIngredient)
                         .map(IIngredient::getCommandString)
                         .collect(Collectors.joining(", ", "[", "]"))
@@ -50,14 +50,14 @@ public final class ShapelessRecipeHandler implements IRecipeHandler<ShapelessRec
     @Override
     public Optional<IDecomposedRecipe> decompose(final IRecipeManager<? super ShapelessRecipe> manager, final RegistryAccess registryAccess, final ShapelessRecipe recipe) {
         
-        final List<IIngredient> ingredients = recipe.getIngredients().stream()
+        final List<IIngredient> ingredients = RecipeUtil.getIngredients(recipe).stream()
                 .map(IIngredient::fromIngredient)
                 .toList();
         final IDecomposedRecipe decomposedRecipe = IDecomposedRecipe.builder()
-                .with(BuiltinRecipeComponents.Metadata.GROUP, recipe.getGroup())
+                .with(BuiltinRecipeComponents.Metadata.GROUP, recipe.group())
                 .with(BuiltinRecipeComponents.Metadata.CRAFTING_BOOK_CATEGORY, recipe.category())
                 .with(BuiltinRecipeComponents.Input.INGREDIENTS, ingredients)
-                .with(BuiltinRecipeComponents.Output.ITEMS, IItemStack.of(recipe.getResultItem(registryAccess)))
+                .with(BuiltinRecipeComponents.Output.ITEMS, IItemStack.of(RecipeUtil.getResultItem(recipe)))
                 .build();
         return Optional.of(decomposedRecipe);
     }
@@ -77,10 +77,10 @@ public final class ShapelessRecipeHandler implements IRecipeHandler<ShapelessRec
             throw new IllegalArgumentException("Invalid output: empty item");
         }
         
-        final NonNullList<Ingredient> recipeIngredients = ingredients.stream()
+        final List<Ingredient> recipeIngredients = ingredients.stream()
                 .map(IIngredient::asVanillaIngredient)
-                .collect(NonNullList::create, NonNullList::add, NonNullList::addAll);
-        return Optional.of(new ShapelessRecipe(group, category, output.getInternal(), recipeIngredients));
+                .toList();
+        return Optional.of(new ShapelessRecipe(RecipeUtil.commonInfo(), RecipeUtil.craftingInfo(group, category), RecipeUtil.template(output), recipeIngredients));
     }
     
 }
