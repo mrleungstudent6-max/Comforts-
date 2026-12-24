@@ -1,0 +1,35 @@
+{
+  "forge:condition": {
+    "type": "comforts:hammock_enabled"
+  },
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_black_wool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:black_wool"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "comforts:hammock_black"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_black_wool"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "comforts:hammock_black"
+    ]
+  }
+}

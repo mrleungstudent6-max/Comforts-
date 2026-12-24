@@ -1,5 +1,4 @@
 {
-  "type": "forge:conditional",
   "forge:condition": {
     "type": "forge:and",
     "values": [
@@ -15,21 +14,15 @@
       }
     ]
   },
-  "recipes": [
-    {
-      "recipe": {
-        "type": "minecraft:crafting_shapeless",
-        "category": "misc",
-        "group": "comforts:rope_and_nail",
-        "ingredients": [
-          "#c:ingots/iron",
-          "#c:ropes"
-        ],
-        "result": {
-          "count": 2,
-          "id": "comforts:rope_and_nail"
-        }
-      }
-    }
-  ]
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "comforts:rope_and_nail",
+  "ingredients": [
+    "#c:ingots/iron",
+    "#c:ropes"
+  ],
+  "result": {
+    "count": 2,
+    "id": "comforts:rope_and_nail"
+  }
 }

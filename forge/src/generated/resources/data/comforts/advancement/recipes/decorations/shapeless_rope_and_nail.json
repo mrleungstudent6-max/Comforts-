@@ -1,0 +1,47 @@
+{
+  "forge:condition": {
+    "type": "forge:and",
+    "values": [
+      {
+        "type": "comforts:hammock_enabled"
+      },
+      {
+        "type": "forge:not",
+        "value": {
+          "type": "forge:tag_empty",
+          "tag": "c:ropes"
+        }
+      }
+    ]
+  },
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iron_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/iron"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "comforts:shapeless_rope_and_nail"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iron_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "comforts:shapeless_rope_and_nail"
+    ]
+  }
+}

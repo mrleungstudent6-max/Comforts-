@@ -1,27 +1,20 @@
 {
-  "type": "forge:conditional",
   "forge:condition": {
     "type": "comforts:sleeping_bag_enabled"
   },
-  "recipes": [
-    {
-      "recipe": {
-        "type": "minecraft:crafting_shaped",
-        "category": "misc",
-        "group": "comforts:sleeping_bag",
-        "key": {
-          "#": "minecraft:purple_wool"
-        },
-        "pattern": [
-          " # ",
-          " # ",
-          " # "
-        ],
-        "result": {
-          "count": 1,
-          "id": "comforts:sleeping_bag_purple"
-        }
-      }
-    }
-  ]
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "comforts:sleeping_bag",
+  "key": {
+    "#": "minecraft:purple_wool"
+  },
+  "pattern": [
+    " # ",
+    " # ",
+    " # "
+  ],
+  "result": {
+    "count": 1,
+    "id": "comforts:sleeping_bag_purple"
+  }
 }

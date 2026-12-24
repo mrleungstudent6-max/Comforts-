@@ -1,29 +1,22 @@
 {
-  "type": "forge:conditional",
   "forge:condition": {
     "type": "comforts:hammock_enabled"
   },
-  "recipes": [
-    {
-      "recipe": {
-        "type": "minecraft:crafting_shaped",
-        "category": "misc",
-        "group": "comforts:hammock",
-        "key": {
-          "#": "minecraft:brown_wool",
-          "S": "#c:strings",
-          "X": "#c:rods/wooden"
-        },
-        "pattern": [
-          " X ",
-          "S#S",
-          " X "
-        ],
-        "result": {
-          "count": 1,
-          "id": "comforts:hammock_brown"
-        }
-      }
-    }
-  ]
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "comforts:hammock",
+  "key": {
+    "#": "minecraft:brown_wool",
+    "S": "#c:strings",
+    "X": "#c:rods/wooden"
+  },
+  "pattern": [
+    " X ",
+    "S#S",
+    " X "
+  ],
+  "result": {
+    "count": 1,
+    "id": "comforts:hammock_brown"
+  }
 }
