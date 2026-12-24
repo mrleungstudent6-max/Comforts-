@@ -74,6 +74,10 @@ tasks {
         options.compilerArgs.addAll(listOf("-Xmaxerrs", "20000"))
         options.encoding = StandardCharsets.UTF_8.toString()
         options.release.set(Versions.MOD_JAVA.toInt())
+        // The annotation processor finds the SLF4J provider of Gradle when it runs inside of the daemon
+        options.isFork = true
+        options.forkOptions.memoryMaximumSize = "3g"
+        options.forkOptions.executable = javaToolchains.compilerFor(java.toolchain).get().executablePath.asFile.absolutePath
         Dependencies.ZENCODE.forEach {
             source(project.evaluationDependsOn(it).extensions.getByType<SourceSetContainer>().getByName("main").java)
         }

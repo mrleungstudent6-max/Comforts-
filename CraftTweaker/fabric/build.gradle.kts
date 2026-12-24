@@ -1,4 +1,3 @@
-import com.blamejared.crafttweaker.gradle.Dependencies
 import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
 
@@ -24,10 +23,6 @@ loom {
     mods {
         register("crafttweaker") {
             sourceSet(sourceSets.main.get())
-            Dependencies.ZENCODE.forEach {
-                sourceSet(project(it).sourceSets.main.get())
-                sourceSet(project(it).sourceSets.test.get())
-            }
         }
     }
     runs {
