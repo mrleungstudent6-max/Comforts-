@@ -55,11 +55,11 @@ public class ComfortsCommonEventsListener {
     LevelAccessor levelAccessor = evt.getLevel();
 
     if (levelAccessor instanceof ServerLevel serverLevel) {
-      long newTime = evt.getNewTime();
-      long time = ComfortsEvents.getWakeTime(serverLevel, serverLevel.getDayTime(), newTime);
+      long currentTime = serverLevel.getDefaultClockTime();
+      long wakeTime = ComfortsEvents.getWakeTime(serverLevel, currentTime);
 
-      if (newTime != time) {
-        evt.setTimeAddition(time);
+      if (wakeTime != currentTime) {
+        evt.setTimeAddition(wakeTime);
       }
     }
   }

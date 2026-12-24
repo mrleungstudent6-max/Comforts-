@@ -3,13 +3,13 @@
 > **非官方移植版 / Unofficial port**
 >
 > 呢個 branch 係 [Comforts](https://github.com/illusivesoulworks/comforts)（作者 Illusive Soulworks）嘅
-> Minecraft **26.3** 移植版，支援 Fabric 同 NeoForge。有問題請喺呢個 repo 報告，唔好搵原作者。
+> Minecraft **26.3** 移植版，支援 Fabric, Forge 同 NeoForge。有問題請喺呢個 repo 報告，唔好搵原作者。
 >
-> This branch is an unofficial port of Comforts by Illusive Soulworks to Minecraft **26.3** (Fabric and NeoForge).
+> This branch is an unofficial port of Comforts by Illusive Soulworks to Minecraft **26.3** (Fabric, Forge and NeoForge).
 > Please report problems with it here, not to the original author. The download and support links below are for the
 > official releases. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 >
-> Build: `./gradlew build` with JDK 25. Jars are written to `fabric/build/libs` and `neoforge/build/libs`.
+> Build: `./gradlew build` with JDK 25. Jars are written to `<loader>/build/libs`.
 
 Comforts is a mod that adds sleeping bags and hammocks to Minecraft. These items can be used just
 like beds except they do not set a player's spawn point on use, safely preserving a player's spawn

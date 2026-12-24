@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.illusivesoulworks.comforts.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MixinNamespacedWrapper"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

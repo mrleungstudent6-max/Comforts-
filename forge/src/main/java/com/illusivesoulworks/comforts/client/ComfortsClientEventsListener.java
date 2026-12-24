@@ -45,11 +45,6 @@ public class ComfortsClientEventsListener {
 
   @SubscribeEvent
   public void onPlayerRenderPre(final RenderAvatarEvent.Pre evt) {
-    ComfortsClientEvents.onPlayerRenderPre(evt.getState(), evt.getPoseStack());
-  }
-
-  @SubscribeEvent
-  public void onPlayerRenderPost(final RenderAvatarEvent.Post evt) {
-    ComfortsClientEvents.onPlayerRenderPost(evt.getState(), evt.getPoseStack());
+    ComfortsClientEvents.onPlayerRenderPre(evt.getState());
   }
 }
