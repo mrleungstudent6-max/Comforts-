@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.entity.attribute;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import org.openzen.zencode.java.ZenCodeType;
@@ -94,7 +94,7 @@ public class ExpandAttributeInstance {
      * @return True if the attribute has a modifier with the given ID, false otherwise.
      */
     @ZenCodeType.Method
-    public static boolean hasModifier(AttributeInstance internal, ResourceLocation id) {
+    public static boolean hasModifier(AttributeInstance internal, Identifier id) {
         
         return internal.hasModifier(id);
     }
@@ -108,7 +108,7 @@ public class ExpandAttributeInstance {
      */
     @ZenCodeType.Method
     @ZenCodeType.Nullable
-    public static AttributeModifier getModifier(AttributeInstance internal, ResourceLocation id) {
+    public static AttributeModifier getModifier(AttributeInstance internal, Identifier id) {
         
         return internal.getModifier(id);
     }
@@ -119,7 +119,7 @@ public class ExpandAttributeInstance {
      * @param id The ID of the modifier to remove.
      */
     @ZenCodeType.Method
-    public static void removeModifier(AttributeInstance internal, ResourceLocation id) {
+    public static void removeModifier(AttributeInstance internal, Identifier id) {
         
         internal.removeModifier(id);
     }

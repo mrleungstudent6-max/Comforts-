@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.api.tag;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagManager;
 
 import java.util.ArrayList;
@@ -30,7 +30,7 @@ public class MutableLoadResult<T> {
      * @param id  The id of the tag to add.
      * @param tag The tag to add.
      */
-    public void addTag(ResourceLocation id, Collection<Holder<T>> tag) {
+    public void addTag(Identifier id, Collection<Holder<T>> tag) {
         
         this.tagMap().put(id, tag);
     }
@@ -51,7 +51,7 @@ public class MutableLoadResult<T> {
      *
      * @return The tags of the load result.
      */
-    public Map<ResourceLocation, Collection<Holder<T>>> tagMap() {
+    public Map<Identifier, Collection<Holder<T>>> tagMap() {
         
         Objects.requireNonNull(result, "Cannot get tagMap before the result has been bound!");
         return result.tags();

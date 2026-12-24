@@ -10,7 +10,7 @@ import com.blamejared.crafttweaker.api.loot.condition.LootConditions;
 import com.blamejared.crafttweaker.api.util.NameUtil;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.LootContext;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -43,7 +43,7 @@ public class LootModifierManager {
     
     private LootModifierManager() {}
     
-    private final Supplier<Map<ResourceLocation, ILootModifier>> lootMap = Services.PLATFORM::getLootModifiersMap;
+    private final Supplier<Map<Identifier, ILootModifier>> lootMap = Services.PLATFORM::getLootModifiersMap;
     
     /**
      * Registers a new global loot modifier with the given name.
@@ -73,7 +73,7 @@ public class LootModifierManager {
     @ZenCodeType.Method
     public ILootModifier getByName(final String name) {
         
-        return this.lootMap.get().getOrDefault(ResourceLocation.parse(name), ILootModifier.DEFAULT);
+        return this.lootMap.get().getOrDefault(Identifier.parse(name), ILootModifier.DEFAULT);
     }
     
     /**
@@ -82,7 +82,7 @@ public class LootModifierManager {
      * @return A list with all the names of the currently registered loot modifiers.
      */
     @ZenCodeType.Method
-    public List<ResourceLocation> getAllNames() {
+    public List<Identifier> getAllNames() {
         
         return List.copyOf(this.lootMap.get().keySet());
     }
@@ -109,7 +109,7 @@ public class LootModifierManager {
     @ZenCodeType.Method
     public void removeByName(final String name) {
         
-        final ResourceLocation id = name.contains(":") ? ResourceLocation.parse(name) : CraftTweakerConstants.rl(name);
+        final Identifier id = name.contains(":") ? Identifier.parse(name) : CraftTweakerConstants.rl(name);
         CraftTweakerAPI.apply(new ActionRemoveLootModifier("with name '" + id + "'", entry -> entry.getKey()
                 .equals(id), this.lootMap));
     }
@@ -130,7 +130,7 @@ public class LootModifierManager {
      * Removes all loot modifiers whose name matches the given regular expression.
      *
      * <p>The entire name is taken into consideration for the match, effectively matching the format of a
-     * {@link ResourceLocation}.</p>
+     * {@link Identifier}.</p>
      *
      * @param regex The regular expression to match.
      */
@@ -160,7 +160,7 @@ public class LootModifierManager {
         return () -> (loot, context) -> condition.test(context) ? modifier.modify(loot, context) : loot;
     }
     
-    private ResourceLocation fromName(final String name) {
+    private Identifier fromName(final String name) {
         
         return NameUtil.fromFixedName(
                 name,

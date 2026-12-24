@@ -8,7 +8,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class TransformReplaceSerializer implements IIngredientTransformerSerializer<TransformReplace> {
     
@@ -33,7 +33,7 @@ public class TransformReplaceSerializer implements IIngredientTransformerSeriali
     }
     
     @Override
-    public ResourceLocation getType() {
+    public Identifier getType() {
         
         return CraftTweakerConstants.rl("transform_replace");
     }

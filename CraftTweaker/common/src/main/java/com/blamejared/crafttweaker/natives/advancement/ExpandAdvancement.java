@@ -10,7 +10,7 @@ import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.Map;
@@ -38,7 +38,7 @@ public class ExpandAdvancement {
      */
     @ZenCodeType.Nullable
     @ZenCodeType.Getter("parent")
-    public static ResourceLocation parent(Advancement internal) {
+    public static Identifier parent(Advancement internal) {
         
         return internal.parent().orElse(null);
     }

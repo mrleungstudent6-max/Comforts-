@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -28,12 +28,12 @@ public class RecipeList<T extends Recipe<?>> {
     
     private final RecipeType<T> recipeType;
     private final Collection<RecipeHolder<T>> recipes;
-    private final Map<ResourceLocation, RecipeHolder<T>> byName;
+    private final Map<Identifier, RecipeHolder<T>> byName;
     
     private final Collection<RecipeHolder<T>> unmodifiableRecipes;
-    private final Map<ResourceLocation, RecipeHolder<T>> unmodifiableByName;
+    private final Map<Identifier, RecipeHolder<T>> unmodifiableByName;
     
-    public RecipeList(RecipeType<T> recipeType, Collection<RecipeHolder<T>> recipes, Map<ResourceLocation, RecipeHolder<?>> byName) {
+    public RecipeList(RecipeType<T> recipeType, Collection<RecipeHolder<T>> recipes, Map<Identifier, RecipeHolder<?>> byName) {
         
         this.recipeType = recipeType;
         this.recipes = recipes;
@@ -78,7 +78,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @return Teh found recipe or null if not found.
      */
-    public RecipeHolder<T> get(ResourceLocation id) {
+    public RecipeHolder<T> get(Identifier id) {
         
         return getByName().get(id);
     }
@@ -92,7 +92,7 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public RecipeHolder<T> get(String id) {
         
-        return get(ResourceLocation.tryParse(id));
+        return get(Identifier.tryParse(id));
     }
     
     /**
@@ -102,7 +102,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @return True if the list has the recipe, false otherwise.
      */
-    public boolean has(ResourceLocation id) {
+    public boolean has(Identifier id) {
         
         return getByName().containsKey(id);
     }
@@ -116,7 +116,7 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public boolean has(String id) {
         
-        return has(ResourceLocation.tryParse(id));
+        return has(Identifier.tryParse(id));
     }
     
     /**
@@ -125,7 +125,7 @@ public class RecipeList<T extends Recipe<?>> {
      * @param id     The id of the recipe.
      * @param recipe The recipe to add.
      */
-    public void add(ResourceLocation id, RecipeHolder<T> recipe) {
+    public void add(Identifier id, RecipeHolder<T> recipe) {
         
         if(getByName().containsKey(recipe.id())) {
             CommonLoggers.api().warn(
@@ -143,7 +143,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @param id The id of the recipe to remove.
      */
-    public void remove(ResourceLocation id) {
+    public void remove(Identifier id) {
         
         recipes.removeIf(tRecipeHolder -> tRecipeHolder.id().equals(id));
         byName.remove(id);
@@ -172,7 +172,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @param idPredicate The predicate to check the recipe id against.
      */
-    public void removeByIdTest(Predicate<ResourceLocation> idPredicate) {
+    public void removeByIdTest(Predicate<Identifier> idPredicate) {
         
         removeByIdTest(idPredicate, s -> false);
     }
@@ -183,12 +183,12 @@ public class RecipeList<T extends Recipe<?>> {
      * @param idPredicate The predicate to check the recipe id against.
      * @param exclusions  A predicate to exclude certain recipes from removal.
      */
-    public void removeByIdTest(Predicate<ResourceLocation> idPredicate, Predicate<String> exclusions) {
+    public void removeByIdTest(Predicate<Identifier> idPredicate, Predicate<String> exclusions) {
         
         Iterator<RecipeHolder<T>> iterator = recipes.iterator();
         
         while(iterator.hasNext()) {
-            ResourceLocation next = iterator.next().id();
+            Identifier next = iterator.next().id();
             if(idPredicate.test(next) && !exclusions.test(next.getPath())) {
                 byName.remove(next);
                 iterator.remove();
@@ -230,7 +230,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @return An unmodifiable view of the byName map in this list.
      */
-    public Map<ResourceLocation, RecipeHolder<T>> getByName() {
+    public Map<Identifier, RecipeHolder<T>> getByName() {
         
         return unmodifiableByName;
     }

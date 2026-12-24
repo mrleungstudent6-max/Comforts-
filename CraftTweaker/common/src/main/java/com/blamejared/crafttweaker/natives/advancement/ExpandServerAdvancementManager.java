@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.ServerAdvancementManager;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -25,7 +25,7 @@ public class ExpandServerAdvancementManager {
     @ZenCodeType.Nullable
     @ZenCodeType.Method
     @ZenCodeType.Operator(ZenCodeType.OperatorType.INDEXGET)
-    public static AdvancementHolder getAdvancement(ServerAdvancementManager internal, ResourceLocation id) {
+    public static AdvancementHolder getAdvancement(ServerAdvancementManager internal, Identifier id) {
         
         return internal.get(id);
     }

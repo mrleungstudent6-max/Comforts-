@@ -9,7 +9,7 @@ import com.mojang.serialization.DataResult;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.java.ZenCodeType;
 
 /**
@@ -73,7 +73,7 @@ public class ExpandTypedDataComponent {
      * @return The registry name of the stored {@link DataComponentType}.
      */
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(TypedDataComponent internal) {
+    public static Identifier getRegistryName(TypedDataComponent internal) {
         
         return ExpandDataComponentType.getRegistryName(internal.type());
     }

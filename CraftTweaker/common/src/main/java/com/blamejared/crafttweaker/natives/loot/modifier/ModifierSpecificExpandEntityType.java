@@ -11,8 +11,8 @@ import com.blamejared.crafttweaker.natives.predicate.ExpandEntityEquipmentPredic
 import com.blamejared.crafttweaker.natives.predicate.ExpandEntityPredicate;
 import com.blamejared.crafttweaker.natives.predicate.ExpandItemPredicate;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.core.component.DataComponentPredicate;
+import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.core.component.predicates.DataComponentPredicate;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.storage.loot.LootContext;

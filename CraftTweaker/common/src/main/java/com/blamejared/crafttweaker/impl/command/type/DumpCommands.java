@@ -29,12 +29,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.trading.VillagerTrades;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.io.IOException;
@@ -118,7 +118,7 @@ public final class DumpCommands {
                             .map(it -> recipeManager.crafttweaker$getByType().get(it))
                             .flatMap(Collection::stream)
                             .map(RecipeHolder::id)
-                            .map(ResourceLocation::toString)
+                            .map(Identifier::toString)
                             .forEach(CommandUtilities.COMMAND_LOGGER::info);
                     
                     CommandUtilities.openLogFile(context.getSource(), Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes")), CommandUtilities.getFormattedLogFile())
@@ -155,7 +155,7 @@ public final class DumpCommands {
                             .lookupOrThrow(Registries.LOOT_TABLE)
                             .listElementIds()
                             .map(ResourceKey::location)
-                            .map(ResourceLocation::toString)
+                            .map(Identifier::toString)
                             .sorted()
                             .forEach(CommandUtilities.COMMAND_LOGGER::info);
                     
@@ -267,12 +267,12 @@ public final class DumpCommands {
                                             CommandUtilities.COMMAND_LOGGER.info("<tag:" + tagFolder + ":" + pair.getFirst()
                                                     .location() + ">");
                                             
-                                            Function<Holder<?>, ResourceLocation> keyExtractor = holder -> holder.unwrap()
+                                            Function<Holder<?>, Identifier> keyExtractor = holder -> holder.unwrap()
                                                     .map(ResourceKey::location, o -> registry.getKey(GenericUtil.uncheck(o)));
                                             pair.getSecond()
                                                     .stream()
                                                     .map(keyExtractor)
-                                                    .sorted(ResourceLocation::compareTo)
+                                                    .sorted(Identifier::compareTo)
                                                     .forEach(resourceLocation -> {
                                                         CommandUtilities.COMMAND_LOGGER.info("\t- {}", resourceLocation);
                                                     });
@@ -321,7 +321,7 @@ public final class DumpCommands {
     
     private static String getTagAsString(CommandSourceStack source, MCTag tag, Object o) {
         
-        if(o instanceof ResourceLocation) {
+        if(o instanceof Identifier) {
             return o.toString();
         } else {
             Optional<? extends Registry<Object>> foundRegistry = source.registryAccess()
@@ -329,7 +329,7 @@ public final class DumpCommands {
             if(foundRegistry.isPresent()) {
                 return foundRegistry
                         .map(objects -> objects.getKey(o))
-                        .map(ResourceLocation::toString)
+                        .map(Identifier::toString)
                         .orElse(o.toString());
             }
             

@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceReloadListenerKeys;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ReloadableServerResources;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -30,7 +30,7 @@ public final class ScriptReloadListenerAdapter implements IdentifiableResourceRe
     }
     
     @Override
-    public ResourceLocation getFabricId() {
+    public Identifier getFabricId() {
         
         return CraftTweakerConstants.rl("scripts");
     }
@@ -45,7 +45,7 @@ public final class ScriptReloadListenerAdapter implements IdentifiableResourceRe
     }
     
     @Override
-    public Collection<ResourceLocation> getFabricDependencies() {
+    public Collection<Identifier> getFabricDependencies() {
         
         return Set.of(
                 LootModifierManagerReloadListener.RELOAD_LISTENER_ID,

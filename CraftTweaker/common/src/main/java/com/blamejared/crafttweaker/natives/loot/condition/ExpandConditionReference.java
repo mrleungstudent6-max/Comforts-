@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.predicates.ConditionReference;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.openzen.zencode.java.ZenCodeType;
@@ -16,7 +16,7 @@ import org.openzen.zencode.java.ZenCodeType;
 public final class ExpandConditionReference {
     
     @ZenCodeType.StaticExpansionMethod
-    public static LootItemCondition.Builder create(final ResourceLocation name) {
+    public static LootItemCondition.Builder create(final Identifier name) {
         
         return ConditionReference.conditionReference(ResourceKey.create(Registries.PREDICATE, name));
     }
@@ -24,7 +24,7 @@ public final class ExpandConditionReference {
     @ZenCodeType.StaticExpansionMethod
     public static LootItemCondition.Builder create(final String name) {
         
-        return create(ResourceLocation.parse(name));
+        return create(Identifier.parse(name));
     }
     
 }

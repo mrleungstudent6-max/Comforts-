@@ -9,7 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class TransformCustomSerializer implements IIngredientTransformerSerializer<TransformCustom> {
     
@@ -34,7 +34,7 @@ public class TransformCustomSerializer implements IIngredientTransformerSerializ
     }
     
     @Override
-    public ResourceLocation getType() {
+    public Identifier getType() {
         
         return CraftTweakerConstants.rl("transform_custom");
     }

@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -13,25 +13,25 @@ import org.openzen.zencode.java.ZenCodeType;
 public class ExpandResourceKey {
     
     @ZenCodeType.StaticExpansionMethod
-    public static ResourceKey create(ResourceKey base, ResourceLocation location) {
+    public static ResourceKey create(ResourceKey base, Identifier location) {
         
         return ResourceKey.create(base, location);
     }
     
     @ZenCodeType.StaticExpansionMethod
-    public static ResourceKey createRegistryKey(ResourceLocation location) {
+    public static ResourceKey createRegistryKey(Identifier location) {
         
         return ResourceKey.createRegistryKey(location);
     }
     
     @ZenCodeType.Method
-    public static ResourceLocation location(ResourceKey internal) {
+    public static Identifier location(ResourceKey internal) {
         
         return internal.location();
     }
     
     @ZenCodeType.Method
-    public static ResourceLocation registry(ResourceKey internal) {
+    public static Identifier registry(ResourceKey internal) {
         
         return internal.registry();
     }

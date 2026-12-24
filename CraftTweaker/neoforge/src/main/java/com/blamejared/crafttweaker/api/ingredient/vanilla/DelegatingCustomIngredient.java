@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.CraftTweake
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.CraftTweakerVanillaIngredient;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import net.minecraft.MethodsReturnNonnullByDefault;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;

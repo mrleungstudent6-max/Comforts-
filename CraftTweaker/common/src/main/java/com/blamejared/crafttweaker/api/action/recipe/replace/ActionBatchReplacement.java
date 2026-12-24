@@ -13,7 +13,7 @@ import com.blamejared.crafttweaker.api.recipe.replacement.IReplacerRegistry;
 import com.blamejared.crafttweaker.api.recipe.replacement.ReplacementRequest;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -79,7 +79,7 @@ public final class ActionBatchReplacement extends CraftTweakerAction implements 
     private <C extends RecipeInput, T extends Recipe<C>> void replace(
             final IRecipeManager<? super T> manager,
             final IRecipeHandler<T> handler,
-            final ResourceLocation name,
+            final Identifier name,
             final IDecomposedRecipe recipe
     ) {
         
@@ -101,7 +101,7 @@ public final class ActionBatchReplacement extends CraftTweakerAction implements 
             final IDecomposedRecipe recipe,
             final IRecipeManager<? super T> manager,
             final IRecipeHandler<T> handler,
-            final ResourceLocation newName
+            final Identifier newName
     ) {
         
         return handler.recompose(manager, AccessibleElementsProvider.get().registryAccess(), recipe)

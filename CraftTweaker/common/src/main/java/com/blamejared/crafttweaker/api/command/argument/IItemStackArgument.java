@@ -18,7 +18,7 @@ import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zenscript.lexer.ParseException;
 
 import java.util.Collection;
@@ -28,7 +28,7 @@ import java.util.regex.Pattern;
 
 public class IItemStackArgument implements ArgumentType<IItemStack> {
     
-    public static final ResourceLocation ID = CraftTweakerConstants.rl("item");
+    public static final Identifier ID = CraftTweakerConstants.rl("item");
     private static final Collection<String> EXAMPLES = Lists.newArrayList("<item:minecraft:apple>", "<item:minecraft:diamond_pickaxe>.withJsonComponents({\"minecraft:max_stack_size\": 5, \"!minecraft:tool\": {}})");
     private static final DynamicCommandExceptionType MALFORMED_DATA = new DynamicCommandExceptionType(o -> new LiteralMessage(((ParseException) o).message));
     private static final DynamicCommandExceptionType UNKNOWN_ITEM = new DynamicCommandExceptionType(o -> new LiteralMessage("Unknown item: " + o));

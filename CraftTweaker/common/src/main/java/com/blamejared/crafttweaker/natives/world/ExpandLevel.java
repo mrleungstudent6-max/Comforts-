@@ -9,7 +9,7 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import com.google.common.base.Suppliers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -151,7 +151,7 @@ public class ExpandLevel {
      * @return The registry name of the dimension the world represents.
      */
     @ZenCodeType.Getter("dimension")
-    public static ResourceLocation getDimension(Level internal) {
+    public static Identifier getDimension(Level internal) {
         
         return internal.dimension().location();
     }

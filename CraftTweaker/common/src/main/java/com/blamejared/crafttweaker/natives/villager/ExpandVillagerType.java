@@ -5,8 +5,8 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.npc.VillagerType;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.npc.villager.VillagerType;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -17,7 +17,7 @@ public class ExpandVillagerType {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(VillagerType internal) {
+    public static Identifier getRegistryName(VillagerType internal) {
         
         return BuiltInRegistries.VILLAGER_TYPE.getKey(internal);
     }

@@ -8,7 +8,7 @@ import com.blamejared.crafttweaker.platform.helper.inventory.IInventoryWrapper;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -295,7 +295,7 @@ public class ExpandPlayer {
      * @param stat The stat to award.
      */
     @ZenCodeType.Method
-    public static void awardStat(Player internal, ResourceLocation stat) {
+    public static void awardStat(Player internal, Identifier stat) {
         
         internal.awardStat(stat);
     }
@@ -307,7 +307,7 @@ public class ExpandPlayer {
      * @param amount The amount to award.
      */
     @ZenCodeType.Method
-    public static void awardStat(Player internal, ResourceLocation stat, int amount) {
+    public static void awardStat(Player internal, Identifier stat, int amount) {
         
         internal.awardStat(stat, amount);
     }

@@ -11,7 +11,7 @@ import com.blamejared.crafttweaker.api.ingredient.transformer.IngredientTransfor
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientList;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 @Document("vanilla/api/ingredient/type/IIngredientList")
 public class IIngredientList implements IIngredient {
     
-    public static final ResourceLocation ID = CraftTweakerConstants.rl("list");
+    public static final Identifier ID = CraftTweakerConstants.rl("list");
     
     private final IIngredient[] ingredients;
     

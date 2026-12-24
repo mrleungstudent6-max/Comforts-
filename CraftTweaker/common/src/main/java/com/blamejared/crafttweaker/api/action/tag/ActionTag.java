@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker.api.tag.manager.ITagManager;
 import com.blamejared.crafttweaker.platform.Services;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.Logger;
 
 public abstract class ActionTag<T extends MCTag, U extends ITagManager<T>> extends CraftTweakerAction implements IRuntimeAction {
@@ -30,12 +30,12 @@ public abstract class ActionTag<T extends MCTag, U extends ITagManager<T>> exten
         return mcTag().manager().tagFolder();
     }
     
-    protected <V> Holder<V> makeHolder(Either<V, ResourceLocation> object) {
+    protected <V> Holder<V> makeHolder(Either<V, Identifier> object) {
         
         return Services.REGISTRY.makeHolder(manager().resourceKey(), object);
     }
     
-    public ResourceLocation id() {
+    public Identifier id() {
         
         return mcTag().id();
     }

@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.impl.registry.zencode;
 
 import com.blamejared.crafttweaker.api.zencode.IScriptLoader;
 import com.google.common.collect.ImmutableMap;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 
 public final class EnumBracketRegistry {
     
-    private record EnumData(Map<ResourceLocation, Class<? extends Enum<?>>> enums) {
+    private record EnumData(Map<Identifier, Class<? extends Enum<?>>> enums) {
         
         EnumData() {
             
@@ -25,12 +25,12 @@ public final class EnumBracketRegistry {
     
     private final Map<IScriptLoader, EnumData> data = new HashMap<>();
     
-    public <T extends Enum<T>> void register(final IScriptLoader loader, final ResourceLocation id, final Class<T> clazz) {
+    public <T extends Enum<T>> void register(final IScriptLoader loader, final Identifier id, final Class<T> clazz) {
         
         final EnumData data = this.data.computeIfAbsent(loader, it -> {
             throw new IllegalStateException("No data for loader " + loader + ": this cannot happen");
         });
-        final Map<ResourceLocation, Class<? extends Enum<?>>> enums = data.enums();
+        final Map<Identifier, Class<? extends Enum<?>>> enums = data.enums();
         final Class<? extends Enum<?>> old = enums.get(id);
         if(old != null) {
             throw new IllegalArgumentException("Attempted enum overriding on id " + id + ": old " + old.getName() + ", new " + clazz.getName());
@@ -51,14 +51,14 @@ public final class EnumBracketRegistry {
         this.data.putAll(inherited);
     }
     
-    public <T extends Enum<T>> Optional<Class<T>> getEnum(final IScriptLoader loader, final ResourceLocation type) {
+    public <T extends Enum<T>> Optional<Class<T>> getEnum(final IScriptLoader loader, final Identifier type) {
         
         return Optional.ofNullable(this.data.get(loader))
                 .flatMap(it -> Optional.ofNullable(it.enums().get(type)))
                 .map(it -> (Class<T>) it);
     }
     
-    public Map<ResourceLocation, Class<? extends Enum<?>>> getEnums(final IScriptLoader loader) {
+    public Map<Identifier, Class<? extends Enum<?>>> getEnums(final IScriptLoader loader) {
         
         return ImmutableMap.copyOf(this.data.getOrDefault(loader, new EnumData()).enums());
     }
@@ -84,8 +84,8 @@ public final class EnumBracketRegistry {
     
     private EnumData applyInheritanceRules(final IScriptLoader loader, final Map<IScriptLoader, EnumData> snapshot) {
         
-        final Map<ResourceLocation, Class<? extends Enum<?>>> inheritedData = new HashMap<>();
-        final Collection<Map<ResourceLocation, Class<? extends Enum<?>>>> inheritanceData = this.computeInheritanceData(loader, snapshot);
+        final Map<Identifier, Class<? extends Enum<?>>> inheritedData = new HashMap<>();
+        final Collection<Map<Identifier, Class<? extends Enum<?>>>> inheritanceData = this.computeInheritanceData(loader, snapshot);
         inheritanceData.forEach(it -> {
             try {
                 this.tryMerge(inheritedData, it);
@@ -96,7 +96,7 @@ public final class EnumBracketRegistry {
         return new EnumData(inheritedData);
     }
     
-    private Collection<Map<ResourceLocation, Class<? extends Enum<?>>>> computeInheritanceData(final IScriptLoader loader, final Map<IScriptLoader, EnumData> snapshot) {
+    private Collection<Map<Identifier, Class<? extends Enum<?>>>> computeInheritanceData(final IScriptLoader loader, final Map<IScriptLoader, EnumData> snapshot) {
         
         return Stream.concat(loader.allInheritedLoaders().stream(), Stream.of(loader))
                 .map(snapshot::get)
@@ -105,7 +105,7 @@ public final class EnumBracketRegistry {
                 .toList();
     }
     
-    private void tryMerge(final Map<ResourceLocation, Class<? extends Enum<?>>> loaderEnums, final Map<ResourceLocation, Class<? extends Enum<?>>> inheritedEnums) {
+    private void tryMerge(final Map<Identifier, Class<? extends Enum<?>>> loaderEnums, final Map<Identifier, Class<? extends Enum<?>>> inheritedEnums) {
         
         inheritedEnums.forEach((id, clazz) -> {
             if(loaderEnums.containsKey(id)) {

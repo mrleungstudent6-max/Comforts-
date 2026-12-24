@@ -5,11 +5,11 @@ import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.armortrim.ArmorTrim;
-import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.minecraft.world.item.armortrim.TrimPattern;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.trim.ArmorTrim;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.equipment.trim.TrimPattern;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -67,7 +67,7 @@ public class ExpandArmorTrim {
      * @return The inner texture of the armor trim.
      */
     @ZenCodeType.Method
-    public static ResourceLocation innerTexture(ArmorTrim internal, ArmorMaterial material) {
+    public static Identifier innerTexture(ArmorTrim internal, ArmorMaterial material) {
         
         return internal.innerTexture(Services.REGISTRY.holderOrThrow(Registries.ARMOR_MATERIAL, material));
     }
@@ -91,7 +91,7 @@ public class ExpandArmorTrim {
      * @return The outer texture of the armor trim.
      */
     @ZenCodeType.Method
-    public static ResourceLocation outerTexture(ArmorTrim internal, ArmorMaterial material) {
+    public static Identifier outerTexture(ArmorTrim internal, ArmorMaterial material) {
         
         return internal.outerTexture(Services.REGISTRY.holderOrThrow(Registries.ARMOR_MATERIAL, material));
     }

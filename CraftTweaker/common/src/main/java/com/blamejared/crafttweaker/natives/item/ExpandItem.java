@@ -19,7 +19,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
 import net.minecraft.world.LockCode;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -32,7 +32,7 @@ import net.minecraft.world.item.Instrument;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.armortrim.ArmorTrim;
+import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ChargedProjectiles;
@@ -396,7 +396,7 @@ public class ExpandItem {
     }
     
     @ZenCodeType.Setter("recipes")
-    public static void setRecipes(Item internal, List<ResourceLocation> recipes) {
+    public static void setRecipes(Item internal, List<Identifier> recipes) {
         
         setComponent(internal, DataComponents.RECIPES, recipes);
     }
@@ -426,7 +426,7 @@ public class ExpandItem {
     }
     
     @ZenCodeType.Setter("noteBlockSound")
-    public static void setNoteBlockSound(Item internal, ResourceLocation sound) {
+    public static void setNoteBlockSound(Item internal, Identifier sound) {
         
         setComponent(internal, DataComponents.NOTE_BLOCK_SOUND, sound);
     }
@@ -489,7 +489,7 @@ public class ExpandItem {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(Item internal) {
+    public static Identifier getRegistryName(Item internal) {
         
         return BuiltInRegistries.ITEM.getKey(internal);
     }

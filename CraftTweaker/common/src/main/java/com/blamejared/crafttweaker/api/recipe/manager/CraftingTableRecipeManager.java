@@ -13,7 +13,7 @@ import com.blamejared.crafttweaker.api.recipe.type.CTShapedRecipe;
 import com.blamejared.crafttweaker.api.recipe.type.CTShapelessRecipe;
 import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.openzen.zencode.java.ZenCodeGlobals;
@@ -80,7 +80,7 @@ public class CraftingTableRecipeManager implements IRecipeManager<CraftingRecipe
     @ZenCodeType.Method
     public void addShapeless(String recipeName, IItemStack output, IIngredient[] ingredients, @ZenCodeType.Optional RecipeFunction1D recipeFunction) {
         
-        ResourceLocation name = fixRecipeId(recipeName);
+        Identifier name = fixRecipeId(recipeName);
         CTShapelessRecipe.checkEmptyIngredient(name, ingredients);
         CraftTweakerAPI.apply(new ActionAddRecipe<>(this, createHolder(name, new CTShapelessRecipe(output, ingredients, recipeFunction)), "shapeless"));
     }

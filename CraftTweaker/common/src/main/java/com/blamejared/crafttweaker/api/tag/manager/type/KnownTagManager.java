@@ -16,7 +16,7 @@ import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagManager;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -39,7 +39,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     private final ResourceKey<? extends Registry<T>> resourceKey;
     private final Class<T> elementClass;
     private final MutableLoadResult<T> backingResult;
-    private Map<ResourceLocation, KnownTag<T>> tagCache;
+    private Map<Identifier, KnownTag<T>> tagCache;
     
     public KnownTagManager(ResourceKey<? extends Registry<T>> resourceKey, Class<T> elementClass) {
         
@@ -72,7 +72,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     }
     
     @Override
-    public void addId(KnownTag<T> to, ResourceLocation... values) {
+    public void addId(KnownTag<T> to, Identifier... values) {
         
         if(!exists(to)) {
             CraftTweakerAPI.apply(new ActionKnownTagCreate<>(to));
@@ -87,7 +87,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     }
     
     @ZenCodeType.Method
-    public final void removeId(KnownTag<T> from, ResourceLocation... values) {
+    public final void removeId(KnownTag<T> from, Identifier... values) {
         
         if(!exists(from)) {
             throw new IllegalArgumentException("Cannot remove elements from empty tag: " + from);
@@ -145,11 +145,11 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     @ZenCodeType.Method
     public KnownTag<T> tag(String id) {
         
-        return tag(ResourceLocation.parse(id));
+        return tag(Identifier.parse(id));
     }
     
     @ZenCodeType.Method
-    public KnownTag<T> tag(ResourceLocation id) {
+    public KnownTag<T> tag(Identifier id) {
         
         return tagMap().getOrDefault(id, new KnownTag<>(id, this));
     }
@@ -166,7 +166,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("tagMap")
-    public Map<ResourceLocation, KnownTag<T>> tagMap() {
+    public Map<Identifier, KnownTag<T>> tagMap() {
         
         if(this.tagCache.isEmpty()) {
             this.recalculate();
@@ -174,7 +174,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
         return tagCache;
     }
     
-    public Map<ResourceLocation, Collection<Holder<?>>> internalTags() {
+    public Map<Identifier, Collection<Holder<?>>> internalTags() {
         
         return GenericUtil.uncheck(Collections.unmodifiableMap(backingResult.tagMap()));
     }
@@ -193,13 +193,13 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     }
     
     @Override
-    public List<ResourceLocation> tagKeys() {
+    public List<Identifier> tagKeys() {
         
         return new ArrayList<>(tagMap().keySet());
     }
     
     @Override
-    public <U> void addTag(ResourceLocation id, Collection<Holder<U>> tag) {
+    public <U> void addTag(Identifier id, Collection<Holder<U>> tag) {
         
         this.backingResult.addTag(id, GenericUtil.uncheck(tag));
         recalculate();

@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.impl.loot;
 
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 
 import javax.annotation.Nonnull;
@@ -10,16 +10,16 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 
-public final class ForgeLootModifierMapAdapter extends AbstractMap<ResourceLocation, ILootModifier> {
+public final class ForgeLootModifierMapAdapter extends AbstractMap<Identifier, ILootModifier> {
     
-    private final Map<ResourceLocation, IGlobalLootModifier> wrapped;
+    private final Map<Identifier, IGlobalLootModifier> wrapped;
     
-    private ForgeLootModifierMapAdapter(final Map<ResourceLocation, IGlobalLootModifier> wrapped) {
+    private ForgeLootModifierMapAdapter(final Map<Identifier, IGlobalLootModifier> wrapped) {
         
         this.wrapped = wrapped;
     }
     
-    public static Map<ResourceLocation, ILootModifier> adapt(final Map<ResourceLocation, IGlobalLootModifier> map) {
+    public static Map<Identifier, ILootModifier> adapt(final Map<Identifier, IGlobalLootModifier> map) {
         
         return new ForgeLootModifierMapAdapter(map);
     }
@@ -65,7 +65,7 @@ public final class ForgeLootModifierMapAdapter extends AbstractMap<ResourceLocat
     }
     
     @Override
-    public ILootModifier put(final ResourceLocation key, final ILootModifier value) {
+    public ILootModifier put(final Identifier key, final ILootModifier value) {
         
         return ForgeLootModifierAdapter.adapt(this.wrapped.put(key, CraftTweakerLootModifierAdapter.adapt(value)));
     }
@@ -84,7 +84,7 @@ public final class ForgeLootModifierMapAdapter extends AbstractMap<ResourceLocat
     
     @Nonnull
     @Override
-    public Set<ResourceLocation> keySet() {
+    public Set<Identifier> keySet() {
         
         return this.wrapped.keySet();
     }
@@ -98,7 +98,7 @@ public final class ForgeLootModifierMapAdapter extends AbstractMap<ResourceLocat
     
     @Nonnull
     @Override
-    public Set<Entry<ResourceLocation, ILootModifier>> entrySet() {
+    public Set<Entry<Identifier, ILootModifier>> entrySet() {
         
         return ForgeLootModifierMapEntrySetAdapter.adapt(this.wrapped.entrySet());
     }

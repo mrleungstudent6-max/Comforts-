@@ -4,15 +4,15 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.Util;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Util;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import org.openzen.zencode.java.ZenCodeType;
@@ -30,17 +30,17 @@ import java.util.Map;
 @NativeTypeRegistration(value = LootContextParams.class, zenCodeName = "crafttweaker.api.loot.param.LootContextParams")
 public final class ExpandLootContextParams {
     
-    private static final Map<ResourceLocation, LootContextParam<?>> PRE_REGISTERED_PARAMS = Util.make(new HashMap<>(), (map) -> {
-        map.put(ResourceLocation.parse("this_entity"), LootContextParams.THIS_ENTITY);
-        map.put(ResourceLocation.parse("last_damage_player"), LootContextParams.LAST_DAMAGE_PLAYER);
-        map.put(ResourceLocation.parse("damage_source"), LootContextParams.DAMAGE_SOURCE);
-        map.put(ResourceLocation.parse("attacking_entity"), LootContextParams.ATTACKING_ENTITY);
-        map.put(ResourceLocation.parse("direct_attacking_entity"), LootContextParams.DIRECT_ATTACKING_ENTITY);
-        map.put(ResourceLocation.parse("origin"), LootContextParams.ORIGIN);
-        map.put(ResourceLocation.parse("block_state"), LootContextParams.BLOCK_STATE);
-        map.put(ResourceLocation.parse("block_entity"), LootContextParams.BLOCK_ENTITY);
-        map.put(ResourceLocation.parse("tool"), LootContextParams.TOOL);
-        map.put(ResourceLocation.parse("explosion_radius"), LootContextParams.EXPLOSION_RADIUS);
+    private static final Map<Identifier, ContextKey<?>> PRE_REGISTERED_PARAMS = Util.make(new HashMap<>(), (map) -> {
+        map.put(Identifier.parse("this_entity"), LootContextParams.THIS_ENTITY);
+        map.put(Identifier.parse("last_damage_player"), LootContextParams.LAST_DAMAGE_PLAYER);
+        map.put(Identifier.parse("damage_source"), LootContextParams.DAMAGE_SOURCE);
+        map.put(Identifier.parse("attacking_entity"), LootContextParams.ATTACKING_ENTITY);
+        map.put(Identifier.parse("direct_attacking_entity"), LootContextParams.DIRECT_ATTACKING_ENTITY);
+        map.put(Identifier.parse("origin"), LootContextParams.ORIGIN);
+        map.put(Identifier.parse("block_state"), LootContextParams.BLOCK_STATE);
+        map.put(Identifier.parse("block_entity"), LootContextParams.BLOCK_ENTITY);
+        map.put(Identifier.parse("tool"), LootContextParams.TOOL);
+        map.put(Identifier.parse("explosion_radius"), LootContextParams.EXPLOSION_RADIUS);
     });
     
     /**
@@ -49,7 +49,7 @@ public final class ExpandLootContextParams {
      * @return The 'this_entity' parameter.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<Entity> thisEntity() {
+    public static ContextKey<Entity> thisEntity() {
         
         return LootContextParams.THIS_ENTITY;
     }
@@ -60,7 +60,7 @@ public final class ExpandLootContextParams {
      * @return The 'last_damage_player' parameter.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<Player> lastDamagePlayer() {
+    public static ContextKey<Player> lastDamagePlayer() {
         
         return LootContextParams.LAST_DAMAGE_PLAYER;
     }
@@ -71,7 +71,7 @@ public final class ExpandLootContextParams {
      * @return The 'damage_source' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<DamageSource> damageSource() {
+    public static ContextKey<DamageSource> damageSource() {
         
         return LootContextParams.DAMAGE_SOURCE;
     }
@@ -82,7 +82,7 @@ public final class ExpandLootContextParams {
      * @return The 'attacking_entity' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<Entity> attackingEntity() {
+    public static ContextKey<Entity> attackingEntity() {
         
         return LootContextParams.ATTACKING_ENTITY;
     }
@@ -93,7 +93,7 @@ public final class ExpandLootContextParams {
      * @return The 'direct_attacking_entity' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<Entity> directAttackingEntity() {
+    public static ContextKey<Entity> directAttackingEntity() {
         
         return LootContextParams.DIRECT_ATTACKING_ENTITY;
     }
@@ -104,7 +104,7 @@ public final class ExpandLootContextParams {
      * @return The 'origin' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<Vec3> origin() {
+    public static ContextKey<Vec3> origin() {
         
         return LootContextParams.ORIGIN;
     }
@@ -115,7 +115,7 @@ public final class ExpandLootContextParams {
      * @return The 'block_state' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<BlockState> blockState() {
+    public static ContextKey<BlockState> blockState() {
         
         return LootContextParams.BLOCK_STATE;
     }
@@ -126,7 +126,7 @@ public final class ExpandLootContextParams {
      * @return The 'block_entity' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<BlockEntity> blockEntity() {
+    public static ContextKey<BlockEntity> blockEntity() {
         
         return LootContextParams.BLOCK_ENTITY;
     }
@@ -137,7 +137,7 @@ public final class ExpandLootContextParams {
      * @return The 'tool' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<ItemStack> tool() {
+    public static ContextKey<ItemStack> tool() {
         
         return LootContextParams.TOOL;
     }
@@ -148,7 +148,7 @@ public final class ExpandLootContextParams {
      * @return The 'explosion_radius' param.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParam<Float> explosionRadius() {
+    public static ContextKey<Float> explosionRadius() {
         
         return LootContextParams.EXPLOSION_RADIUS;
     }
@@ -164,9 +164,9 @@ public final class ExpandLootContextParams {
      * @docParam name "height"
      */
     @ZenCodeType.StaticExpansionMethod
-    public static <T> LootContextParam<T> getOrCreate(ResourceLocation name, Class<T> tClass) {
+    public static <T> ContextKey<T> getOrCreate(Identifier name, Class<T> tClass) {
         
-        return GenericUtil.uncheck(PRE_REGISTERED_PARAMS.computeIfAbsent(name, LootContextParam::new));
+        return GenericUtil.uncheck(PRE_REGISTERED_PARAMS.computeIfAbsent(name, ContextKey::new));
     }
     
 }

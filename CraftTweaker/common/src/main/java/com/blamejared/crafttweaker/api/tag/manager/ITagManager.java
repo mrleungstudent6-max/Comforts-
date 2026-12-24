@@ -9,7 +9,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.tags.TagManager;
 import org.openzen.zencode.java.ZenCodeType;
@@ -75,7 +75,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
      * @docParam id <resource:minecraft:wool>
      */
     @ZenCodeType.Method
-    T tag(ResourceLocation id);
+    T tag(Identifier id);
     
     /**
      * Gets a map of id to tag that this manager knows about.
@@ -84,7 +84,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("tagMap")
-    Map<ResourceLocation, T> tagMap();
+    Map<Identifier, T> tagMap();
     
     /**
      * Checks if a tag with the given id exists and is registered.
@@ -99,7 +99,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
     @ZenCodeType.Operator(ZenCodeType.OperatorType.CONTAINS)
     default boolean exists(String id) {
         
-        return exists(ResourceLocation.parse(id));
+        return exists(Identifier.parse(id));
     }
     
     /**
@@ -113,7 +113,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
      */
     @ZenCodeType.Method
     @ZenCodeType.Operator(ZenCodeType.OperatorType.CONTAINS)
-    default boolean exists(ResourceLocation id) {
+    default boolean exists(Identifier id) {
         
         return tagMap().containsKey(id);
     }
@@ -141,7 +141,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("tagKeys")
-    List<ResourceLocation> tagKeys();
+    List<Identifier> tagKeys();
     
     /**
      * Gets the command string of this manager.
@@ -160,14 +160,14 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
      * @param id  The id of the tag to add.
      * @param tag The tag to add
      */
-    <U> void addTag(ResourceLocation id, Collection<Holder<U>> tag);
+    <U> void addTag(Identifier id, Collection<Holder<U>> tag);
     
     /**
      * Gets the internal tags of this manager.
      *
      * @return a map of id to tag.
      */
-    Map<ResourceLocation, Collection<Holder<?>>> internalTags();
+    Map<Identifier, Collection<Holder<?>>> internalTags();
     
     /**
      * Binds this manager to the given load result.
@@ -192,7 +192,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
     }
     
     /**
-     * Adds the elements that correspond to the given {@link ResourceLocation} to the given tag.
+     * Adds the elements that correspond to the given {@link Identifier} to the given tag.
      *
      * @param to     The tag to add to.
      * @param values The registry key of the elements to add.
@@ -201,10 +201,10 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
      * @docParam values <resource:minecraft:diamond>
      */
     @ZenCodeType.Method
-    void addId(T to, ResourceLocation... values);
+    void addId(T to, Identifier... values);
     
     /**
-     * Removes the elements that correspond to the given {@link ResourceLocation} from the given tag.
+     * Removes the elements that correspond to the given {@link Identifier} from the given tag.
      *
      * @param from   The tag to remove from.
      * @param values The registry key of the elements to remove.
@@ -213,7 +213,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
      * @docParam values <resource:minecraft:diamond>
      */
     @ZenCodeType.Method
-    void removeId(T from, ResourceLocation... values);
+    void removeId(T from, Identifier... values);
     
     /**
      * Clears all values of the given tag.
@@ -226,16 +226,16 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
     void clear(T from);
     
     /**
-     * Gets the {@link ResourceLocation} ids of the elements in the given tag.
+     * Gets the {@link Identifier} ids of the elements in the given tag.
      *
      * @param of The tag to get the elements of.
      *
-     * @return A List of {@link ResourceLocation} ids of the elements in the given tag.
+     * @return A List of {@link Identifier} ids of the elements in the given tag.
      *
      * @docParam of <tag:item:minecraft:wool>
      */
     @ZenCodeType.Method
-    default List<ResourceLocation> idElements(T of) {
+    default List<Identifier> idElements(T of) {
         
         if(!exists(of)) {
             return List.of();
@@ -283,7 +283,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
      * @implNote This method needs to be overriden with a covariant return type and exposed to ZenCode.
      */
     @ZenCodeType.Method
-    default List<T> getTagsFor(ResourceLocation element) {
+    default List<T> getTagsFor(Identifier element) {
         
         return tags().stream().filter(tag -> tag.contains(element)).toList();
     }

@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.api.villager;
 
 
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.trading.VillagerTrades;
 
 public interface ITradeRemover {
     

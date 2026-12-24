@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.mixin.common.access.loot;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifierManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,8 +12,8 @@ import java.util.Map;
 public interface AccessLootModifierManager {
     
     @Accessor(value = "registeredLootModifiers", remap = false)
-    Map<ResourceLocation, IGlobalLootModifier> crafttweaker$getModifiers();
+    Map<Identifier, IGlobalLootModifier> crafttweaker$getModifiers();
     
     @Accessor(value = "registeredLootModifiers", remap = false)
-    void crafttweaker$setModifiers(final Map<ResourceLocation, IGlobalLootModifier> map);
+    void crafttweaker$setModifiers(final Map<Identifier, IGlobalLootModifier> map);
 }

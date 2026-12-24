@@ -6,7 +6,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class IngredientIItemStackSerializer implements CraftTweakerVanillaIngredientSerializer<IngredientIItemStack> {
     
@@ -20,7 +20,7 @@ public class IngredientIItemStackSerializer implements CraftTweakerVanillaIngred
     private IngredientIItemStackSerializer() {}
     
     @Override
-    public ResourceLocation getId() {
+    public Identifier getId() {
         
         return IItemStack.INGREDIENT_ID;
     }

@@ -33,7 +33,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -61,7 +61,7 @@ import java.util.function.UnaryOperator;
 @Document("vanilla/api/item/IItemStack")
 public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComponentHolder, ComponentAccess<IItemStack> {
     
-    ResourceLocation INGREDIENT_ID = CraftTweakerConstants.rl("iitemstack");
+    Identifier INGREDIENT_ID = CraftTweakerConstants.rl("iitemstack");
     
     Codec<IItemStack> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ItemStack.CODEC.fieldOf("item").forGetter(IItemStack::getInternal),
@@ -109,10 +109,10 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     String CRAFTTWEAKER_DATA_KEY = "CraftTweakerData";
     
     @ZenCodeType.Field
-    ResourceLocation BASE_ATTACK_DAMAGE_ID = Item.BASE_ATTACK_DAMAGE_ID;
+    Identifier BASE_ATTACK_DAMAGE_ID = Item.BASE_ATTACK_DAMAGE_ID;
     
     @ZenCodeType.Field
-    ResourceLocation BASE_ATTACK_SPEED_ID = Item.BASE_ATTACK_SPEED_ID;
+    Identifier BASE_ATTACK_SPEED_ID = Item.BASE_ATTACK_SPEED_ID;
     
     static IItemStack empty() {
         
@@ -166,7 +166,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
      * @return registry name of the Item this IItemStack represents
      */
     @ZenCodeType.Getter("registryName")
-    default ResourceLocation getRegistryName() {
+    default Identifier getRegistryName() {
         
         return BuiltInRegistries.ITEM.getKey(getInternal().getItem());
     }

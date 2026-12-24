@@ -9,7 +9,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import org.openzen.zencode.java.ZenCodeType;
@@ -40,7 +40,7 @@ public class ExpandFinalizeSpawnEvent {
     }
     
     @ZenCodeType.Getter("spawnType")
-    public static MobSpawnType getSpawnType(FinalizeSpawnEvent internal) {
+    public static EntitySpawnReason getSpawnType(FinalizeSpawnEvent internal) {
         
         return internal.getSpawnType();
     }

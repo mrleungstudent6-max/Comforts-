@@ -7,7 +7,7 @@ import com.mojang.serialization.MapCodec;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,7 +19,7 @@ record DelegatingCustomIngredientSerializer<T extends CraftTweakerVanillaIngredi
     private static final Map<StreamCodec<RegistryFriendlyByteBuf, ? extends CraftTweakerVanillaIngredient>, StreamCodec<RegistryFriendlyByteBuf, DelegatingCustomIngredient<?>>> STREAM_CODEC_CACHE = new HashMap<>();
     
     @Override
-    public ResourceLocation getIdentifier() {
+    public Identifier getIdentifier() {
         
         return internal.getId();
     }

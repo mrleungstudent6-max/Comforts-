@@ -10,7 +10,7 @@ import com.google.common.collect.Maps;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -131,7 +131,7 @@ public class ExpandEnchantment {
     }
     
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(Enchantment internal) {
+    public static Identifier getRegistryName(Enchantment internal) {
         
         return Services.REGISTRY.keyOrThrow(Registries.ENCHANTMENT, internal);
     }

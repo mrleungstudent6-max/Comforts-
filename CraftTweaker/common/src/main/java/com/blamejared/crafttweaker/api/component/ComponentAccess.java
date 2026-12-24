@@ -6,13 +6,13 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.google.common.collect.Lists;
-import net.minecraft.advancements.critereon.BlockPredicate;
+import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.util.Unit;
 import net.minecraft.world.LockCode;
@@ -25,7 +25,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.armortrim.ArmorTrim;
+import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ChargedProjectiles;
@@ -2405,21 +2405,21 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:recipes&gt;
-     * @return A {@link List<ResourceLocation>}.
+     * @return A {@link List<Identifier>}.
      */
     @ZenCodeType.Getter("recipes")
-    default List<ResourceLocation> getRecipes() {
+    default List<Identifier> getRecipes() {
         
         return _get(DataComponents.RECIPES);
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:recipes&gt; of the ComponentAccess to have the given {@link List<ResourceLocation>}
+     * Sets the &lt;componenttype:minecraft:recipes&gt; of the ComponentAccess to have the given {@link List<Identifier>}
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withRecipes(List<ResourceLocation> recipes) {
+    default T withRecipes(List<Identifier> recipes) {
         
         return _with(DataComponents.RECIPES, recipes);
     }
@@ -2637,21 +2637,21 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:note_block_sound&gt;
-     * @return A {@link ResourceLocation}.
+     * @return A {@link Identifier}.
      */
     @ZenCodeType.Getter("noteBlockSound")
-    default ResourceLocation getNoteBlockSound() {
+    default Identifier getNoteBlockSound() {
         
         return _get(DataComponents.NOTE_BLOCK_SOUND);
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:note_block_sound&gt; of the ComponentAccess to have the given {@link ResourceLocation}
+     * Sets the &lt;componenttype:minecraft:note_block_sound&gt; of the ComponentAccess to have the given {@link Identifier}
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withNoteBlockSound(ResourceLocation sound) {
+    default T withNoteBlockSound(Identifier sound) {
         
         return _with(DataComponents.NOTE_BLOCK_SOUND, sound);
     }

@@ -8,7 +8,7 @@ import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraftforge.event.entity.player.PlayerSetSpawnEvent;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -39,7 +39,7 @@ public class ExpandPlayerSetSpawnEvent {
     }
     
     @ZenCodeType.Getter("spawnLevel")
-    public static ResourceLocation getSpawnLevel(PlayerSetSpawnEvent internal) {
+    public static Identifier getSpawnLevel(PlayerSetSpawnEvent internal) {
         
         return internal.getSpawnLevel().location();
     }

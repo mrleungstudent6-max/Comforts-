@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.api.recipe.component;
 
 import com.google.gson.reflect.TypeToken;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Collection;
 import java.util.function.BiPredicate;
@@ -9,14 +9,14 @@ import java.util.function.Function;
 
 final class ListRecipeComponent<T> implements IRecipeComponent<T> {
     
-    private final ResourceLocation id;
+    private final Identifier id;
     private final TypeToken<T> objectType;
     private final BiPredicate<T, T> matcher;
     private final Function<T, Collection<T>> unwrappingFunction;
     private final Function<Collection<T>, T> wrapper;
     
     ListRecipeComponent(
-            final ResourceLocation id,
+            final Identifier id,
             final TypeToken<T> objectType,
             final BiPredicate<T, T> matcher,
             final Function<T, Collection<T>> unwrappingFunction,
@@ -31,7 +31,7 @@ final class ListRecipeComponent<T> implements IRecipeComponent<T> {
     }
     
     @Override
-    public ResourceLocation id() {
+    public Identifier id() {
         
         return this.id;
     }

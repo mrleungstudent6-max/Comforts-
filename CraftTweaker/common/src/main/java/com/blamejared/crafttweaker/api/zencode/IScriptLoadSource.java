@@ -1,12 +1,12 @@
 package com.blamejared.crafttweaker.api.zencode;
 
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * Identifies a script load source.
  *
- * <p>A script load source is uniquely identified by its id, represented by a {@link ResourceLocation}. A load source is
+ * <p>A script load source is uniquely identified by its id, represented by a {@link Identifier}. A load source is
  * used to identify who or what is responsible for the loading of scripts and which circumstances have lead to the
  * loading.</p>
  *
@@ -33,7 +33,7 @@ public interface IScriptLoadSource {
      * @throws IllegalArgumentException If no such load source was registered.
      * @since 9.1.0
      */
-    static IScriptLoadSource find(final ResourceLocation id) {
+    static IScriptLoadSource find(final Identifier id) {
         
         return CraftTweakerAPI.getRegistry().findLoadSource(id);
     }
@@ -45,6 +45,6 @@ public interface IScriptLoadSource {
      *
      * @since 9.1.0
      */
-    ResourceLocation id();
+    Identifier id();
     
 }

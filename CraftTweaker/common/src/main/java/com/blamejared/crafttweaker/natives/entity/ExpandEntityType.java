@@ -10,14 +10,14 @@ import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -48,7 +48,7 @@ public class ExpandEntityType {
      */
     @ZenCodeType.Method
     @ZenCodeType.Nullable
-    public static Entity spawn(EntityType<Entity> internal, ServerLevel level, @ZenCodeType.Nullable IItemStack spawnStack, @ZenCodeType.Nullable Player spawningPlayer, BlockPos position, MobSpawnType spawnType, boolean alignPosition, boolean invertY) {
+    public static Entity spawn(EntityType<Entity> internal, ServerLevel level, @ZenCodeType.Nullable IItemStack spawnStack, @ZenCodeType.Nullable Player spawningPlayer, BlockPos position, EntitySpawnReason spawnType, boolean alignPosition, boolean invertY) {
         
         return internal.spawn(level, spawnStack == null ? null : spawnStack.getInternal(), spawningPlayer, position, spawnType, alignPosition, invertY);
     }
@@ -64,7 +64,7 @@ public class ExpandEntityType {
      */
     @ZenCodeType.Method
     @ZenCodeType.Nullable
-    public static Entity spawn(EntityType<Entity> internal, ServerLevel level, BlockPos position, MobSpawnType spawnType) {
+    public static Entity spawn(EntityType<Entity> internal, ServerLevel level, BlockPos position, EntitySpawnReason spawnType) {
         
         return internal.spawn(level, position, spawnType);
     }
@@ -83,7 +83,7 @@ public class ExpandEntityType {
      */
     @ZenCodeType.Method
     @ZenCodeType.Nullable
-    public static Entity spawn(EntityType<Entity> internal, ServerLevel level, @ZenCodeType.Nullable Consumer<Entity> onSpawn, BlockPos position, MobSpawnType spawnType, boolean alignPosition, boolean invertY) {
+    public static Entity spawn(EntityType<Entity> internal, ServerLevel level, @ZenCodeType.Nullable Consumer<Entity> onSpawn, BlockPos position, EntitySpawnReason spawnType, boolean alignPosition, boolean invertY) {
         
         return internal.spawn(level, onSpawn, position, spawnType, alignPosition, invertY);
     }
@@ -180,7 +180,7 @@ public class ExpandEntityType {
      * @return The default loot table of the entity.
      */
     @ZenCodeType.Getter("defaultLootTable")
-    public static ResourceLocation getDefaultLootTable(EntityType<Entity> internal) {
+    public static Identifier getDefaultLootTable(EntityType<Entity> internal) {
         
         return internal.getDefaultLootTable().location();
     }
@@ -268,7 +268,7 @@ public class ExpandEntityType {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(EntityType<Entity> internal) {
+    public static Identifier getRegistryName(EntityType<Entity> internal) {
         
         return BuiltInRegistries.ENTITY_TYPE.getKey(internal);
     }

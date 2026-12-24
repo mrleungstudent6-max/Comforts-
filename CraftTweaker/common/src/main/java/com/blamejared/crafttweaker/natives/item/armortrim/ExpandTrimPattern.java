@@ -6,10 +6,10 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.minecraft.world.item.armortrim.TrimPattern;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.equipment.trim.TrimPattern;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -59,7 +59,7 @@ public class ExpandTrimPattern {
      * @return The asset ID of the trim pattern.
      */
     @ZenCodeType.Getter("assetId")
-    public static ResourceLocation assetId(TrimPattern internal) {
+    public static Identifier assetId(TrimPattern internal) {
         
         return internal.assetId();
     }
@@ -81,7 +81,7 @@ public class ExpandTrimPattern {
      * @return The registry name of the trim pattern.
      */
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(TrimPattern internal) {
+    public static Identifier getRegistryName(TrimPattern internal) {
         
         return Services.REGISTRY.keyOrThrow(Registries.TRIM_PATTERN, internal);
     }

@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.bracket.CommandStringDisplayable;
 import com.blamejared.crafttweaker.api.recipe.component.IRecipeComponent;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.function.Function;
@@ -26,7 +26,7 @@ import java.util.function.Function;
  * <p>This is a {@link FunctionalInterface} whose functional method is
  * {@link #castStrategy(IRecipeComponent, Object, Function)}.</p>
  *
- * @see #find(ResourceLocation)
+ * @see #find(Identifier)
  * @see com.blamejared.crafttweaker.api.plugin.ICraftTweakerPlugin#registerRecipeHandlers(com.blamejared.crafttweaker.api.plugin.IRecipeHandlerRegistrationHandler)
  * @since 10.0.0
  */
@@ -43,7 +43,7 @@ public interface ITargetingStrategy extends CommandStringDisplayable {
      *
      * @since 10.0.0
      */
-    ResourceLocation DEFAULT_STRATEGY_ID = CraftTweakerConstants.rl("shallow");
+    Identifier DEFAULT_STRATEGY_ID = CraftTweakerConstants.rl("shallow");
     
     /**
      * Obtains an {@link ITargetingStrategy} with the given id, if available.
@@ -58,7 +58,7 @@ public interface ITargetingStrategy extends CommandStringDisplayable {
      * @throws NullPointerException If no strategy with the given name exists
      * @since 10.0.0
      */
-    static ITargetingStrategy find(final ResourceLocation id) {
+    static ITargetingStrategy find(final Identifier id) {
         
         return CraftTweakerAPI.getRegistry().getReplacerRegistry().findStrategy(id);
     }
@@ -97,7 +97,7 @@ public interface ITargetingStrategy extends CommandStringDisplayable {
                 .stream()
                 .filter(it -> registry.findStrategy(it) == this)
                 .findFirst()
-                .map(ResourceLocation::toString)
+                .map(Identifier::toString)
                 .map("<targetingstrategy:%s>"::formatted)
                 .orElseThrow();
     }

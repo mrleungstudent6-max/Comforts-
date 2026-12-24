@@ -14,7 +14,7 @@ import com.mojang.serialization.DataResult;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
@@ -30,7 +30,7 @@ final class DefaultRecipeHandler implements IRecipeHandler<Recipe<?>> {
     public String dumpToCommandString(final IRecipeManager<? super Recipe<?>> manager, final RegistryAccess registryAccess, final RecipeHolder<Recipe<?>> holder) {
         
         final Recipe<?> recipe = holder.value();
-        final Optional<ResourceLocation> serializerKey = registryAccess.registry(Registries.RECIPE_SERIALIZER)
+        final Optional<Identifier> serializerKey = registryAccess.registry(Registries.RECIPE_SERIALIZER)
                 .map(recipeSerializers -> recipeSerializers.getKey(recipe.getSerializer()));
         
         final Supplier<String> fallback = () -> {

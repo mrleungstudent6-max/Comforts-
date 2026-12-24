@@ -1,13 +1,13 @@
 package com.blamejared.crafttweaker.api.action.tag.unknown;
 
 import com.blamejared.crafttweaker.api.tag.type.UnknownTag;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.List;
 
 public class ActionUnknownTagAdd extends ActionUnknownTagModify {
     
-    public ActionUnknownTagAdd(UnknownTag mcTag, List<ResourceLocation> values) {
+    public ActionUnknownTagAdd(UnknownTag mcTag, List<Identifier> values) {
         
         super(mcTag, values);
     }

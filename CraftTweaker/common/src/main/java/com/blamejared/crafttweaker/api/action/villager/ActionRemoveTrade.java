@@ -2,8 +2,8 @@ package com.blamejared.crafttweaker.api.action.villager;
 
 
 import com.blamejared.crafttweaker.api.villager.ITradeRemover;
-import net.minecraft.world.entity.npc.VillagerProfession;
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.item.trading.VillagerTrades;
 
 import java.util.ArrayList;
 import java.util.List;

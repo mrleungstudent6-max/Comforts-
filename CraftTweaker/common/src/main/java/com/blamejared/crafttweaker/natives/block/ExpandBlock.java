@@ -11,7 +11,7 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,11 +32,11 @@ public class ExpandBlock {
     /**
      * Gets the registry name of this block.
      *
-     * @return A ResourceLocation of the registry name of this block.
+     * @return A Identifier of the registry name of this block.
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(Block internal) {
+    public static Identifier getRegistryName(Block internal) {
         
         return BuiltInRegistries.BLOCK.getKey(internal);
     }

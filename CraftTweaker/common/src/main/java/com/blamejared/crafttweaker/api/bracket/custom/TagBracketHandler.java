@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker.api.tag.CraftTweakerTagRegistry;
 import com.blamejared.crafttweaker.api.tag.MCTag;
 import com.blamejared.crafttweaker.api.util.ParseUtil;
 import com.blamejared.crafttweaker.api.zencode.IScriptLoader;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.shared.CodePosition;
 import org.openzen.zenscript.lexer.ParseException;
 import org.openzen.zenscript.lexer.ZSTokenParser;
@@ -40,7 +40,7 @@ public class TagBracketHandler implements BracketExpressionParser {
         IScriptLoader loader = CraftTweakerAPI.getScriptRunManager().currentRunInfo().loader();
         
         final String tagName = ParseUtil.readBracketContent(position, tokens);
-        final ResourceLocation resourceLocation = ResourceLocation.tryParse(tagName);
+        final Identifier resourceLocation = Identifier.tryParse(tagName);
         if(resourceLocation == null) {
             throw new ParseException(position, "Invalid Tag Name '" + tagName + "', must be a valid resource location");
         }
@@ -48,7 +48,7 @@ public class TagBracketHandler implements BracketExpressionParser {
         return createTagCall(position, tagFolder, resourceLocation, loader);
     }
     
-    private ParsedExpression createTagCall(CodePosition position, String tagFolder, ResourceLocation location, IScriptLoader loader) throws ParseException {
+    private ParsedExpression createTagCall(CodePosition position, String tagFolder, Identifier location, IScriptLoader loader) throws ParseException {
         
         final ParsedExpression tagManager = TagManagerBracketHandler.createTagManagerCall(position, tagFolder, loader);
         final ParsedExpressionMember getTag = new ParsedExpressionMember(position, tagManager, "tag", null);

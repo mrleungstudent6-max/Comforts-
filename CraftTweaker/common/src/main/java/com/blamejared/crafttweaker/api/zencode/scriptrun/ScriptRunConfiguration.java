@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.api.zencode.scriptrun;
 
 import com.blamejared.crafttweaker.api.zencode.IScriptLoadSource;
 import com.blamejared.crafttweaker.api.zencode.IScriptLoader;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 /**
  * Holds information relative to the configuration for a specific {@link IScriptRun}.
@@ -19,13 +19,13 @@ public record ScriptRunConfiguration(IScriptLoader loader, IScriptLoadSource loa
      * Creates a {@link ScriptRunConfiguration} with the given info, performing lookups if necessary.
      *
      * @param loader     The name of the loader that will be used to execute the run.
-     * @param loadSource The {@link ResourceLocation} identifying the load source responsible for creating the run.
+     * @param loadSource The {@link Identifier} identifying the load source responsible for creating the run.
      * @param runKind    The {@linkplain RunKind kind of run} that will be executed.
      *
      * @throws IllegalArgumentException If the loader or the load source are not registered.
      * @since 9.1.0
      */
-    public ScriptRunConfiguration(final String loader, final ResourceLocation loadSource, final RunKind runKind) {
+    public ScriptRunConfiguration(final String loader, final Identifier loadSource, final RunKind runKind) {
         
         this(IScriptLoader.find(loader), IScriptLoadSource.find(loadSource), runKind);
     }

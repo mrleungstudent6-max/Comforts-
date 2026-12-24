@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.api.util;
 
 import com.blamejared.crafttweaker.natives.resource.ExpandResourceLocation;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.shared.CodePosition;
 import org.openzen.zencode.shared.LiteralSourceFile;
 import org.openzen.zenscript.lexer.ParseException;
@@ -69,7 +69,7 @@ public final class ParseUtil {
         return builder.toString();
     }
     
-    public static ParsedExpression createResourceLocationArgument(CodePosition position, ResourceLocation location) throws ParseException {
+    public static ParsedExpression createResourceLocationArgument(CodePosition position, Identifier location) throws ParseException {
         
         final List<ParsedExpression> arguments = new ArrayList<>(2);
         arguments.add(new ParsedExpressionString(position, location.getNamespace(), false));

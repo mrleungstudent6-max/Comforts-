@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -67,7 +67,7 @@ public class ExpandDisplayInfo {
      */
     @ZenCodeType.Nullable
     @ZenCodeType.Getter("background")
-    public static ResourceLocation getBackground(DisplayInfo internal) {
+    public static Identifier getBackground(DisplayInfo internal) {
         
         return internal.getBackground().orElse(null);
     }

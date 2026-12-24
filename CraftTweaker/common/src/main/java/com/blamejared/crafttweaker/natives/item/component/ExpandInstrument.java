@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Instrument;
 import org.openzen.zencode.java.ZenCodeType;
@@ -55,7 +55,7 @@ public class ExpandInstrument {
      * @return The registry name of the Instrument.
      */
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(Instrument internal) {
+    public static Identifier getRegistryName(Instrument internal) {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess(registryAccess -> registryAccess.registryOrThrow(Registries.INSTRUMENT)

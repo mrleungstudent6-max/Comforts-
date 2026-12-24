@@ -9,13 +9,13 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Objects;
 
 public record ClientBoundDataPacket(String id, IData data) implements CraftTweakerPacket {
     
-    public static final ResourceLocation ID = CraftTweakerConstants.rl("data");
+    public static final Identifier ID = CraftTweakerConstants.rl("data");
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientBoundDataPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8,
             ClientBoundDataPacket::id,

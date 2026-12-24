@@ -10,7 +10,7 @@ import com.blamejared.crafttweaker.api.ingredient.transformer.IngredientTransfor
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientAny;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -24,7 +24,7 @@ import org.openzen.zencode.java.ZenCodeType;
 @Document("vanilla/api/ingredient/type/IIngredientAny")
 public class IIngredientAny implements IIngredient {
     
-    public static final ResourceLocation ID = CraftTweakerConstants.rl("any");
+    public static final Identifier ID = CraftTweakerConstants.rl("any");
     public static final IIngredientAny INSTANCE = new IIngredientAny();
     private final IngredientConditions conditions = new IngredientConditions();
     private final IngredientTransformers transformers = new IngredientTransformers();

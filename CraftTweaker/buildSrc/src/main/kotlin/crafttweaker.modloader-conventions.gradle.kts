@@ -4,9 +4,6 @@ import org.gradle.jvm.tasks.Jar
 
 plugins {
     id("crafttweaker.java-conventions")
-    id("com.blamejared.gradle-mod-utils")
-    id("com.modrinth.minotaur")
-    id("net.darkhax.curseforgegradle")
 }
 
 configurations {
@@ -53,13 +50,3 @@ tasks {
 
 }
 
-versionTracker {
-    mcVersion.set(Versions.MINECRAFT)
-    homepage.set(Properties.CURSE_HOMEPAGE_LINK)
-    author.set(Properties.SIMPLE_AUTHOR)
-    projectName.set(Properties.MOD_NAME)
-}
-
-fun notNeoTask(task: Task): Boolean {
-    return !task.name.startsWith("neo")
-}

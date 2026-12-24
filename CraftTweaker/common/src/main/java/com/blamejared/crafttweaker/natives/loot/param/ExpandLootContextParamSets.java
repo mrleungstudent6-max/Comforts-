@@ -6,8 +6,8 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.mojang.serialization.DynamicOps;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -27,7 +27,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'empty' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet empty() {
+    public static ContextKeySet empty() {
         
         return LootContextParamSets.EMPTY;
     }
@@ -48,7 +48,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'chest' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet chest() {
+    public static ContextKeySet chest() {
         
         return LootContextParamSets.CHEST;
     }
@@ -69,7 +69,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'command' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet command() {
+    public static ContextKeySet command() {
         
         return LootContextParamSets.COMMAND;
     }
@@ -87,7 +87,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'selector' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet selector() {
+    public static ContextKeySet selector() {
         
         return LootContextParamSets.SELECTOR;
     }
@@ -109,7 +109,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'fishing' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet fishing() {
+    public static ContextKeySet fishing() {
         
         return LootContextParamSets.FISHING;
     }
@@ -134,7 +134,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'entity' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet entity() {
+    public static ContextKeySet entity() {
         
         return LootContextParamSets.ENTITY;
     }
@@ -151,7 +151,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'gift' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet gift() {
+    public static ContextKeySet gift() {
         
         return LootContextParamSets.GIFT;
     }
@@ -167,7 +167,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'barter' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet piglinBarter() {
+    public static ContextKeySet piglinBarter() {
         
         return LootContextParamSets.PIGLIN_BARTER;
     }
@@ -184,7 +184,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'advancement_reward' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet advancementReward() {
+    public static ContextKeySet advancementReward() {
         
         return LootContextParamSets.ADVANCEMENT_REWARD;
     }
@@ -201,7 +201,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'advancement_entity' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet advancementEntity() {
+    public static ContextKeySet advancementEntity() {
         
         return LootContextParamSets.ADVANCEMENT_ENTITY;
     }
@@ -218,7 +218,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'advancement_entity' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet advancementLocation() {
+    public static ContextKeySet advancementLocation() {
         
         return LootContextParamSets.ADVANCEMENT_LOCATION;
     }
@@ -243,7 +243,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'generic' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet allParams() {
+    public static ContextKeySet allParams() {
         
         return LootContextParamSets.ALL_PARAMS;
     }
@@ -268,7 +268,7 @@ public final class ExpandLootContextParamSets {
      * @return The 'block' param set.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet block() {
+    public static ContextKeySet block() {
         
         return LootContextParamSets.BLOCK;
     }
@@ -283,7 +283,7 @@ public final class ExpandLootContextParamSets {
      * @return The found param set or an exception if not registered.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static LootContextParamSet get(ResourceLocation name) {
+    public static ContextKeySet get(Identifier name) {
         
         return Optional.ofNullable(AccessLootContextParamSets.crafttweaker$getREGISTRY().get(name))
                 .orElseThrow(() -> new IllegalArgumentException("No loot context param set registered under the name: " + name));

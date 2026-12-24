@@ -14,7 +14,7 @@ import com.blamejared.crafttweaker.api.zencode.IZenClassRegistry;
 import com.blamejared.crafttweaker.api.zencode.scriptrun.IScriptRunModuleConfigurator;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import org.openzen.zenscript.parser.BracketExpressionParser;
@@ -73,7 +73,7 @@ public interface ICraftTweakerRegistry {
      * @throws IllegalArgumentException If the name does not identify a known load source.
      * @since 9.1.0
      */
-    IScriptLoadSource findLoadSource(final ResourceLocation id);
+    IScriptLoadSource findLoadSource(final Identifier id);
     
     /**
      * Gets the global {@link IZenClassRegistry}.
@@ -197,7 +197,7 @@ public interface ICraftTweakerRegistry {
      * @throws IllegalArgumentException If the name does not identify a valid recipe component.
      * @since 10.0.0
      */
-    <T> IRecipeComponent<T> findRecipeComponent(final ResourceLocation id);
+    <T> IRecipeComponent<T> findRecipeComponent(final Identifier id);
     
     /**
      * Obtains a {@link Collection} of all {@link IRecipeComponent}s known to CraftTweaker.
@@ -213,7 +213,7 @@ public interface ICraftTweakerRegistry {
      * looked up from the {@code <}{@code constant>} bracket handler.
      *
      * @param loader The {@link IScriptLoader} under which the enumeration should be queried.
-     * @param type   The {@link ResourceLocation} that uniquely identifies the enumeration.
+     * @param type   The {@link Identifier} that uniquely identifies the enumeration.
      * @param value  The value of the enumeration that should be obtained.
      * @param <T>    The type of the target enumeration.
      *
@@ -221,13 +221,13 @@ public interface ICraftTweakerRegistry {
      *
      * @since 9.1.0
      */
-    <T extends Enum<T>> T getEnumBracketValue(final IScriptLoader loader, final ResourceLocation type, final String value);
+    <T extends Enum<T>> T getEnumBracketValue(final IScriptLoader loader, final Identifier type, final String value);
     
     /**
      * Obtains the enumeration class that corresponds to the given id in the queried {@link IScriptLoader}.
      *
      * @param loader The {@link IScriptLoader} under which the enumeration should be queried.
-     * @param type   The {@link ResourceLocation} that uniquely identifies the enumeration.
+     * @param type   The {@link Identifier} that uniquely identifies the enumeration.
      * @param <T>    The type of the target enumeration.
      *
      * @return An {@link Optional} wrapping the {@link Class} of the enumeration if it can be identified, an
@@ -235,7 +235,7 @@ public interface ICraftTweakerRegistry {
      *
      * @since 9.1.0
      */
-    <T extends Enum<T>> Optional<Class<T>> getEnumBracketFor(final IScriptLoader loader, final ResourceLocation type);
+    <T extends Enum<T>> Optional<Class<T>> getEnumBracketFor(final IScriptLoader loader, final Identifier type);
     
     /**
      * Tries to find a taggable element for the given {@link ResourceKey}.

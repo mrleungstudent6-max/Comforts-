@@ -16,7 +16,7 @@ import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagManager;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -36,7 +36,7 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
     
     private final ResourceKey<? extends Registry<?>> resourceKey;
     private final MutableLoadResult<?> backingResult;
-    private Map<ResourceLocation, UnknownTag> tagCache;
+    private Map<Identifier, UnknownTag> tagCache;
     
     public UnknownTagManager(ResourceKey<? extends Registry<?>> resourceKey) {
         
@@ -52,7 +52,7 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
     }
     
     @ZenCodeType.Method
-    public final void addId(UnknownTag to, ResourceLocation... values) {
+    public final void addId(UnknownTag to, Identifier... values) {
         
         if(!exists(to)) {
             CraftTweakerAPI.apply(new ActionUnknownTagCreate(to));
@@ -62,7 +62,7 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
     }
     
     @ZenCodeType.Method
-    public final void removeId(UnknownTag from, ResourceLocation... values) {
+    public final void removeId(UnknownTag from, Identifier... values) {
         
         if(!exists(from)) {
             throw new IllegalArgumentException("Cannot remove elements from empty tag: " + from);
@@ -84,11 +84,11 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
     @ZenCodeType.Method
     public UnknownTag tag(String id) {
         
-        return tag(ResourceLocation.parse(id));
+        return tag(Identifier.parse(id));
     }
     
     @ZenCodeType.Method
-    public UnknownTag tag(ResourceLocation id) {
+    public UnknownTag tag(Identifier id) {
         
         return tagMap().getOrDefault(id, new UnknownTag(id, this));
     }
@@ -105,7 +105,7 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("tagMap")
-    public Map<ResourceLocation, UnknownTag> tagMap() {
+    public Map<Identifier, UnknownTag> tagMap() {
         
         if(this.tagCache.isEmpty()) {
             this.recalculate();
@@ -113,7 +113,7 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
         return tagCache;
     }
     
-    public Map<ResourceLocation, Collection<Holder<?>>> internalTags() {
+    public Map<Identifier, Collection<Holder<?>>> internalTags() {
         
         return GenericUtil.uncheck(Collections.unmodifiableMap(backingResult.tagMap()));
     }
@@ -126,13 +126,13 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
     }
     
     @Override
-    public List<ResourceLocation> tagKeys() {
+    public List<Identifier> tagKeys() {
         
         return new ArrayList<>(tagMap().keySet());
     }
     
     @Override
-    public <U> void addTag(ResourceLocation id, Collection<Holder<U>> tag) {
+    public <U> void addTag(Identifier id, Collection<Holder<U>> tag) {
     
         this.backingResult.addTag(id, GenericUtil.uncheck(tag));
         recalculate();

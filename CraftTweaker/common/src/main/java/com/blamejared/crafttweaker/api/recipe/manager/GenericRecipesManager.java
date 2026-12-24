@@ -25,10 +25,10 @@ import com.blamejared.crafttweaker.api.zencode.util.PositionUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.mojang.serialization.DataResult;
-import net.minecraft.ResourceLocationException;
-import net.minecraft.Util;
+import net.minecraft.IdentifierException;
+import net.minecraft.util.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -111,10 +111,10 @@ public class GenericRecipesManager {
         }
         
         
-        final ResourceLocation serializerKey = Util.make(() -> {
+        final Identifier serializerKey = Util.make(() -> {
             try {
-                return ResourceLocation.parse(requestedSerializer.getAsString());
-            } catch(final ClassCastException | IllegalStateException | ResourceLocationException ex) {
+                return Identifier.parse(requestedSerializer.getAsString());
+            } catch(final ClassCastException | IllegalStateException | IdentifierException ex) {
                 throw new IllegalArgumentException("Expected 'type' field to be a valid resource location", ex);
             }
         });
@@ -122,7 +122,7 @@ public class GenericRecipesManager {
         final RecipeSerializer<?> serializer = BuiltInRegistries.RECIPE_SERIALIZER.getOptional(serializerKey)
                 .orElseThrow(() -> new IllegalArgumentException("Recipe Serializer '%s' does not exist.".formatted(requestedSerializer)));
         
-        final ResourceLocation recipeName = CraftTweakerConstants.rl(fixedName);
+        final Identifier recipeName = CraftTweakerConstants.rl(fixedName);
         final Recipe<?> recipe = serializer.codec()
                 .codec()
                 .parse(IDataOps.INSTANCE.withTagAddingRegistryAccess(), data)
@@ -149,7 +149,7 @@ public class GenericRecipesManager {
     @ZenCodeType.Method
     public RecipeHolder<Recipe<RecipeInput>> getRecipeByName(String name) {
         
-        RecipeHolder<Recipe<RecipeInput>> recipe = getRecipeMap().get(ResourceLocation.parse(name));
+        RecipeHolder<Recipe<RecipeInput>> recipe = getRecipeMap().get(Identifier.parse(name));
         if(recipe == null) {
             throw new IllegalArgumentException("No recipe found with name: \"" + name + "\"");
         }
@@ -192,7 +192,7 @@ public class GenericRecipesManager {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("recipeMap")
-    public Map<ResourceLocation, RecipeHolder<Recipe<RecipeInput>>> getRecipeMap() {
+    public Map<Identifier, RecipeHolder<Recipe<RecipeInput>>> getRecipeMap() {
         
         return GenericUtil.uncheck(CraftTweakerAPI.getAccessibleElementsProvider()
                 .accessibleRecipeManager()
@@ -238,8 +238,8 @@ public class GenericRecipesManager {
     public void removeByName(String... names) {
         
         CraftTweakerAPI.apply(new ActionRemoveGenericRecipeByName(Arrays.stream(names)
-                .map(ResourceLocation::parse)
-                .toArray(ResourceLocation[]::new)));
+                .map(Identifier::parse)
+                .toArray(Identifier[]::new)));
     }
     
     /**

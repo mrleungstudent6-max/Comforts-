@@ -17,7 +17,6 @@ if (System.getenv('BUILD_NUMBER') != null) {
 	mavenVersion += '.' + System.getenv('BUILD_NUMBER')
 }
 
-sourceCompatibility = '1.8'
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
 repositories {
@@ -31,31 +30,7 @@ String mavenArtifactId = name
 
 group = mavenGroupId
 version = mavenVersion
-task sourcesJar(type: Jar, dependsOn: classes, description: 'Creates a jar from the source files.') {
-    classifier = 'sources'
-    from sourceSets.main.allSource
-}
-artifacts {
-    archives sourcesJar
-}
 
-publishing {
-	publications {
-		maven(MavenPublication) {
-			groupId = mavenGroupId
-			artifactId = mavenArtifactId
-			version = mavenVersion
-
-			from components.java
-		}
-	}
-	repositories {
-
-		maven {
-			url "file://" + System.getenv("local_maven")
-		}
-	}
-}
 
 task createFolders(description: 'Creates the source folders if they do not exist.') doLast {
     sourceSets*.allSource*.srcDirs*.each { File srcDir ->

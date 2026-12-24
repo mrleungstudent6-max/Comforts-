@@ -5,11 +5,11 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.java.ZenCodeType;
 
 /**
- * An AdvancementHolder links an {@link Advancement} to a {@link ResourceLocation}.
+ * An AdvancementHolder links an {@link Advancement} to a {@link Identifier}.
  */
 @ZenRegister
 @Document("vanilla/api/advancement/AdvancementHolder")
@@ -22,7 +22,7 @@ public class ExpandAdvancementHolder {
      * @return The id of this advancement holder.
      */
     @ZenCodeType.Getter("id")
-    public static ResourceLocation id(AdvancementHolder internal) {
+    public static Identifier id(AdvancementHolder internal) {
         
         return internal.id();
     }

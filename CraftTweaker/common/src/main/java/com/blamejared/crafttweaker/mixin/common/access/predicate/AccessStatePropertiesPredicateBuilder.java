@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.mixin.common.access.predicate;
 
 import com.google.common.collect.ImmutableList;
-import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 

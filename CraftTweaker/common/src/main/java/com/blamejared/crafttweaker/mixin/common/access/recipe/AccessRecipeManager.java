@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.mixin.common.access.recipe;
 
 import com.google.common.collect.Multimap;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -20,9 +20,9 @@ public interface AccessRecipeManager {
     void crafttweaker$setByType(Multimap<RecipeType<?>, RecipeHolder<?>> recipeMap);
     
     @Accessor("byName")
-    Map<ResourceLocation, RecipeHolder<?>> crafttweaker$getByName();
+    Map<Identifier, RecipeHolder<?>> crafttweaker$getByName();
     
     @Accessor("byName")
-    void crafttweaker$setByName(Map<ResourceLocation, RecipeHolder<?>> byName);
+    void crafttweaker$setByName(Map<Identifier, RecipeHolder<?>> byName);
     
 }

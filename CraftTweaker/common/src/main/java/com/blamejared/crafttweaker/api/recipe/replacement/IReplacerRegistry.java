@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.api.recipe.replacement;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Collection;
 
@@ -35,7 +35,7 @@ public interface IReplacerRegistry {
      * @throws NullPointerException If no strategy with the given id has been registered.
      * @since 10.0.0
      */
-    ITargetingStrategy findStrategy(final ResourceLocation id);
+    ITargetingStrategy findStrategy(final Identifier id);
     
     /**
      * Gets a {@link Collection} with all ids used to identify known {@link ITargetingStrategy}.
@@ -44,6 +44,6 @@ public interface IReplacerRegistry {
      *
      * @since 10.0.0
      */
-    Collection<ResourceLocation> allStrategyNames();
+    Collection<Identifier> allStrategyNames();
     
 }

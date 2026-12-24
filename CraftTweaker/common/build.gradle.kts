@@ -7,17 +7,13 @@ plugins {
 
 neoForge {
     neoFormVersion = Versions.NEO_FORM
-    accessTransformers.add(project.file("src/main/resources/META-INF/accesstransformer.cfg").absolutePath)
-    parchment {
-        minecraftVersion = Versions.PARCHMENT_MINECRAFT
-        mappingsVersion = Versions.PARCHMENT
-    }
+    accessTransformers.from(project.file("src/main/resources/META-INF/accesstransformer.cfg").absolutePath)
 }
 
 dependencies {
     compileOnly("org.spongepowered:mixin:${Versions.MIXIN}")
-    compileOnly("io.github.llamalad7:mixinextras-common:0.3.5")
-    annotationProcessor("io.github.llamalad7:mixinextras-common:0.3.5")
+    compileOnly("io.github.llamalad7:mixinextras-common:${Versions.MIXIN_EXTRAS}")
+    annotationProcessor("io.github.llamalad7:mixinextras-common:${Versions.MIXIN_EXTRAS}")
 }
 
 configurations {

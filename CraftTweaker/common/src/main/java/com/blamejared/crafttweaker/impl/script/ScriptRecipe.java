@@ -1,10 +1,10 @@
 package com.blamejared.crafttweaker.impl.script;
 
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
@@ -21,7 +21,7 @@ import java.util.function.Function;
 @ParametersAreNonnullByDefault
 public class ScriptRecipe implements Recipe<RecipeInput> {
     
-    private static final Function<ScriptRecipe, ResourceLocation> ID_GENERATOR = Util.memoize(scriptRecipe -> {
+    private static final Function<ScriptRecipe, Identifier> ID_GENERATOR = Util.memoize(scriptRecipe -> {
         final String sanitizedFileName = scriptRecipe.getFileName()
                 .toLowerCase(Locale.ENGLISH)
                 .replaceAll("[^a-z0-9_.-]", "_");
@@ -37,7 +37,7 @@ public class ScriptRecipe implements Recipe<RecipeInput> {
         this.content = content;
     }
     
-    public ResourceLocation getId() {
+    public Identifier getId() {
         
         return ID_GENERATOR.apply(this);
     }

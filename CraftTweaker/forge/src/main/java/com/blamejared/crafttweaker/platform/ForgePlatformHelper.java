@@ -33,17 +33,17 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
 import cpw.mods.modlauncher.api.INameMappingService;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.trading.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BucketItem;
@@ -236,17 +236,17 @@ public class ForgePlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public Map<ResourceLocation, ILootModifier> getLootModifiersMap() {
+    public Map<Identifier, ILootModifier> getLootModifiersMap() {
         
         try {
             final LootModifierManager rawManager = AccessForgeInternalHandler.crafttweaker$getLootModifierManager();
             final AccessLootModifierManager manager = GenericUtil.uncheck(rawManager);
             
-            Map<ResourceLocation, IGlobalLootModifier> map = manager.crafttweaker$getModifiers();
+            Map<Identifier, IGlobalLootModifier> map = manager.crafttweaker$getModifiers();
             
             // Someone else may make the map mutable, but I explicitly want CT stuff to go last
             if(!(map instanceof CraftTweakerPrivilegedLootModifierMap)) {
-                final Map<ResourceLocation, IGlobalLootModifier> newMap = CraftTweakerPrivilegedLootModifierMap.of(map);
+                final Map<Identifier, IGlobalLootModifier> newMap = CraftTweakerPrivilegedLootModifierMap.of(map);
                 manager.crafttweaker$setModifiers(newMap);
                 map = newMap;
             }

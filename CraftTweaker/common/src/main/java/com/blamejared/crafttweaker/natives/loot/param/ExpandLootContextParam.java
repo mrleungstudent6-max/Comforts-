@@ -3,8 +3,8 @@ package com.blamejared.crafttweaker.natives.loot.param;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.context.ContextKey;
 import org.openzen.zencode.java.ZenCodeType;
 
 /**
@@ -16,7 +16,7 @@ import org.openzen.zencode.java.ZenCodeType;
  */
 @ZenRegister
 @Document("vanilla/api/loot/param/LootContextParam")
-@NativeTypeRegistration(value = LootContextParam.class, zenCodeName = "crafttweaker.api.loot.param.LootContextParam")
+@NativeTypeRegistration(value = ContextKey.class, zenCodeName = "crafttweaker.api.loot.param.LootContextParam")
 public final class ExpandLootContextParam {
     
     /**
@@ -26,7 +26,7 @@ public final class ExpandLootContextParam {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("name")
-    public static ResourceLocation getName(LootContextParam internal) {
+    public static Identifier getName(ContextKey internal) {
         
         return internal.getName();
     }

@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.api.util;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.regex.Pattern;
@@ -28,13 +28,13 @@ public class StringUtil {
     }
     
     /**
-     * Quotes the given ResourceLocation in double quotes (") and escapes any control character.
+     * Quotes the given Identifier in double quotes (") and escapes any control character.
      *
-     * @param location ResourceLocation to quote and escape.
+     * @param location Identifier to quote and escape.
      *
-     * @return a new String with the ResourceLocation quoted and escaped.
+     * @return a new String with the Identifier quoted and escaped.
      */
-    public static String quoteAndEscape(ResourceLocation location) {
+    public static String quoteAndEscape(Identifier location) {
         
         return quoteAndEscape(location.toString());
     }

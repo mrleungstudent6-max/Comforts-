@@ -4,11 +4,11 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.mixin.common.access.loot.AccessLootContext;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.minecraft.util.context.ContextKeySet;
 import org.jetbrains.annotations.Nullable;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -73,9 +73,9 @@ public final class ExpandLootContextBuilder {
     }
     
     /**
-     * Creates a new {@link LootContext} with the given {@link LootContextParamSet}.
+     * Creates a new {@link LootContext} with the given {@link ContextKeySet}.
      *
-     * <p> The given {@link LootContextParamSet} is used to determine what values are required for the context to be used.
+     * <p> The given {@link ContextKeySet} is used to determine what values are required for the context to be used.
      *
      * @param key An optional random key used when no seed is provided.
      *
@@ -84,7 +84,7 @@ public final class ExpandLootContextBuilder {
      * @docParam contextParamSet LootContextParamSets.gift()
      */
     @ZenCodeType.Method
-    public static LootContext create(LootContext.Builder internal, @ZenCodeType.Optional @ZenCodeType.Nullable ResourceLocation key) {
+    public static LootContext create(LootContext.Builder internal, @ZenCodeType.Optional @ZenCodeType.Nullable Identifier key) {
         
         return internal.create(Optional.ofNullable(key));
     }

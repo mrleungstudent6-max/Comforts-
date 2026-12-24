@@ -8,12 +8,12 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.google.common.collect.Lists;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSet;
+import net.minecraft.util.context.ContextKeySet;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.List;
@@ -113,7 +113,7 @@ public final class ExpandLootTable {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("paramSet")
-    public static LootContextParamSet getParamSet(LootTable internal) {
+    public static ContextKeySet getParamSet(LootTable internal) {
         
         return internal.getParamSet();
     }
@@ -125,7 +125,7 @@ public final class ExpandLootTable {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("id")
-    public static ResourceLocation getId(LootTable internal) {
+    public static Identifier getId(LootTable internal) {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()

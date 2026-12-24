@@ -1,7 +1,6 @@
 import com.blamejared.crafttweaker.gradle.Dependencies
 import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
-import com.blamejared.gradle.mod.utils.GMUtils
 import org.gradle.jvm.tasks.Jar
 import java.nio.charset.StandardCharsets
 
@@ -13,11 +12,11 @@ plugins {
 }
 
 base.archivesName.set("${Properties.MOD_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
-version = GMUtils.updatingVersion(Versions.MOD)
+version = Versions.MOD
 group = Properties.GROUP
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(JavaVersion.VERSION_21.majorVersion))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(Versions.MOD_JAVA))
     withSourcesJar()
     withJavadocJar()
 }
@@ -72,10 +71,11 @@ tasks {
     named<JavaCompile>("compileJava").configure {
         options.compilerArgs.add("-Acrafttweaker.processor.document.output_directory=${project.rootProject.file(Properties.DOCS_OUTPUT_DIR)}")
         options.compilerArgs.add("-Acrafttweaker.processor.document.multi_source=true")
+        options.compilerArgs.addAll(listOf("-Xmaxerrs", "20000"))
         options.encoding = StandardCharsets.UTF_8.toString()
         options.release.set(Versions.MOD_JAVA.toInt())
         Dependencies.ZENCODE.forEach {
-            source(project(it).sourceSets.getByName("main").allSource)
+            source(project.evaluationDependsOn(it).extensions.getByType<SourceSetContainer>().getByName("main").java)
         }
     }
     named<Javadoc>("javadoc").configure {
@@ -89,12 +89,12 @@ tasks {
             }
         }
         Dependencies.ZENCODE.forEach {
-            source(project(it).sourceSets.getByName("main").allJava)
+            source(project(it).extensions.getByType<SourceSetContainer>().getByName("main").allJava)
         }
     }
     named<Jar>("sourcesJar").configure {
         Dependencies.ZENCODE.forEach {
-            from(project(it).sourceSets.getByName("main").allSource)
+            from(project(it).extensions.getByType<SourceSetContainer>().getByName("main").allSource)
         }
     }
     named<ProcessResources>("processResources").configure {

@@ -13,7 +13,7 @@ import com.blamejared.crafttweaker.impl.script.ScriptReloadListener;
 import com.blamejared.crafttweaker.platform.Services;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.entity.npc.VillagerTrades;
+import net.minecraft.world.item.trading.VillagerTrades;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraftforge.event.*;
 import net.minecraftforge.event.entity.player.*;

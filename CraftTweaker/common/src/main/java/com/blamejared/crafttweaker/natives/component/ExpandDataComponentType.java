@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import net.minecraft.core.component.DataComponentHolder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.java.ZenCodeType;
 
 /**
@@ -46,7 +46,7 @@ public class ExpandDataComponentType {
      * @return The registry name of the data component type.
      */
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(DataComponentType internal) {
+    public static Identifier getRegistryName(DataComponentType internal) {
         
         return Services.REGISTRY.keyOrThrow(Registries.DATA_COMPONENT_TYPE, internal);
     }

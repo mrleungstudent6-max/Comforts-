@@ -4,7 +4,7 @@ package com.blamejared.crafttweaker.api.bracket.custom;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.util.ParseUtil;
 import com.blamejared.crafttweaker.api.zencode.IScriptLoader;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.openzen.zencode.shared.CodePosition;
 import org.openzen.zenscript.lexer.ParseException;
 import org.openzen.zenscript.lexer.ZSTokenParser;
@@ -31,7 +31,7 @@ public class EnumConstantBracketHandler implements BracketExpressionParser {
         final String contents = ParseUtil.readBracketContent(position, tokens);
         String typeStr = contents.substring(0, contents.lastIndexOf(":"));
         String name = contents.substring(typeStr.length() + 1);
-        ResourceLocation type = ResourceLocation.tryParse(typeStr);
+        Identifier type = Identifier.tryParse(typeStr);
         
         if(type == null) {
             throw new ParseException(position, "Invalid ResourceLocation, expected: <constant:modid:location>");
@@ -58,7 +58,7 @@ public class EnumConstantBracketHandler implements BracketExpressionParser {
         return parsedExpression;
     }
     
-    private <T extends Enum<T>> ParsedExpression getCall(String location, Class<T> bracketEnum, ResourceLocation type, String value, CodePosition position) throws ParseException {
+    private <T extends Enum<T>> ParsedExpression getCall(String location, Class<T> bracketEnum, Identifier type, String value, CodePosition position) throws ParseException {
         
         final IScriptLoader loader = CraftTweakerAPI.getScriptRunManager().currentRunInfo().loader();
         String name = CraftTweakerAPI.getRegistry()

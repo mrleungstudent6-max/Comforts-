@@ -8,7 +8,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -115,13 +115,13 @@ public class ExpandBlockEntity {
     }
     
     /**
-     * Gets the {@link ResourceLocation} of the block entity type.
+     * Gets the {@link Identifier} of the block entity type.
      *
-     * @return The {@link ResourceLocation} of the block entity type.
+     * @return The {@link Identifier} of the block entity type.
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getRegistryName(BlockEntity internal) {
+    public static Identifier getRegistryName(BlockEntity internal) {
         
         return BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(internal.getType());
     }

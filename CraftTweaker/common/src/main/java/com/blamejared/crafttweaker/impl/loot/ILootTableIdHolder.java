@@ -1,14 +1,14 @@
 package com.blamejared.crafttweaker.impl.loot;
 
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public interface ILootTableIdHolder {
     interface Mutable extends ILootTableIdHolder {
-        void crafttweaker$tableId(final ResourceLocation id);
+        void crafttweaker$tableId(final Identifier id);
     }
     
-    ResourceLocation CRAFTTWEAKER$UNKNOWN_TABLE_ID = CraftTweakerConstants.rl("table_id/unknown.table");
+    Identifier CRAFTTWEAKER$UNKNOWN_TABLE_ID = CraftTweakerConstants.rl("table_id/unknown.table");
     
-    ResourceLocation crafttweaker$tableId();
+    Identifier crafttweaker$tableId();
 }

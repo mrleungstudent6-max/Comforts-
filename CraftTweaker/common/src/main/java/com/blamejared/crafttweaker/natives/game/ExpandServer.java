@@ -10,7 +10,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ServerLevel;
@@ -145,7 +145,7 @@ public class ExpandServer {
      */
     @ZenCodeType.Method
     @ZenCodeType.Nullable
-    public static ServerLevel getLevel(MinecraftServer internal, ResourceLocation location) {
+    public static ServerLevel getLevel(MinecraftServer internal, Identifier location) {
         
         return internal.getLevel(ResourceKey.create(Registries.DIMENSION, location));
     }
@@ -157,7 +157,7 @@ public class ExpandServer {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("levelKeys")
-    public static List<ResourceLocation> levelKeys(MinecraftServer internal) {
+    public static List<Identifier> levelKeys(MinecraftServer internal) {
         
         return internal.levelKeys().stream().map(ResourceKey::location).toList();
     }

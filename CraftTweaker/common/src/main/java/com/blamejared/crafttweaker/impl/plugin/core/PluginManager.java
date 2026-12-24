@@ -10,8 +10,8 @@ import com.blamejared.crafttweaker.api.zencode.IScriptLoader;
 import com.blamejared.crafttweaker.api.zencode.scriptrun.ScriptRunConfiguration;
 import com.blamejared.crafttweaker.impl.registry.CraftTweakerRegistry;
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.ResourceLocationException;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.IdentifierException;
+import net.minecraft.resources.Identifier;
 import org.apache.logging.log4j.Logger;
 
 import java.lang.reflect.InvocationTargetException;
@@ -83,30 +83,30 @@ public final class PluginManager {
     }
     
     @SuppressWarnings("unchecked")
-    private static Pair<ResourceLocation, Class<? extends ICraftTweakerPlugin>> checkAndCast(final Class<?> clazz) {
+    private static Pair<Identifier, Class<? extends ICraftTweakerPlugin>> checkAndCast(final Class<?> clazz) {
         
         if(!ICraftTweakerPlugin.class.isAssignableFrom(clazz)) {
             throw new IllegalArgumentException("Invalid plugin class annotated with @CraftTweakerPlugin: it must implement ICraftTweakerPlugin");
         }
         
-        final ResourceLocation id;
+        final Identifier id;
         try {
             final String targetId = Objects.requireNonNull(clazz.getAnnotation(CraftTweakerPlugin.class)).value();
-            id = ResourceLocation.parse(targetId);
+            id = Identifier.parse(targetId);
             if(id.getNamespace().equals("minecraft")) {
-                throw new ResourceLocationException("Illegal namespace 'minecraft'");
+                throw new IdentifierException("Illegal namespace 'minecraft'");
             }
-        } catch(final ResourceLocationException e) {
+        } catch(final IdentifierException e) {
             throw new IllegalArgumentException("Invalid plugin class ID: not a valid resource location", e);
         }
         
         return Pair.of(id, (Class<? extends ICraftTweakerPlugin>) clazz);
     }
     
-    private static DecoratedCraftTweakerPlugin initPlugin(final Pair<ResourceLocation, Class<? extends ICraftTweakerPlugin>> pluginData) {
+    private static DecoratedCraftTweakerPlugin initPlugin(final Pair<Identifier, Class<? extends ICraftTweakerPlugin>> pluginData) {
         
         try {
-            final ResourceLocation id = pluginData.getFirst();
+            final Identifier id = pluginData.getFirst();
             final ICraftTweakerPlugin plugin = pluginData.getSecond().getConstructor().newInstance();
             LOGGER.info("Successfully identified and loaded plugin {}", id);
             return new DecoratedCraftTweakerPlugin(id, plugin);

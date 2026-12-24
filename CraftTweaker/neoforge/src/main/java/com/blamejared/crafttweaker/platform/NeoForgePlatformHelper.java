@@ -29,14 +29,14 @@ import com.blamejared.crafttweaker.platform.services.IPlatformHelper;
 import com.google.common.base.Suppliers;
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Either;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
@@ -212,17 +212,17 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public Map<ResourceLocation, ILootModifier> getLootModifiersMap() {
+    public Map<Identifier, ILootModifier> getLootModifiersMap() {
         
         try {
             final LootModifierManager rawManager = AccessNeoForgeInternalHandler.crafttweaker$getLootModifierManager();
             final AccessLootModifierManager manager = GenericUtil.uncheck(rawManager);
             
-            Map<ResourceLocation, IGlobalLootModifier> map = manager.crafttweaker$getModifiers();
+            Map<Identifier, IGlobalLootModifier> map = manager.crafttweaker$getModifiers();
             
             // Someone else may make the map mutable, but I explicitly want CT stuff to go last
             if(!(map instanceof CraftTweakerPrivilegedLootModifierMap)) {
-                final Map<ResourceLocation, IGlobalLootModifier> newMap = CraftTweakerPrivilegedLootModifierMap.of(map);
+                final Map<Identifier, IGlobalLootModifier> newMap = CraftTweakerPrivilegedLootModifierMap.of(map);
                 manager.crafttweaker$setModifiers(newMap);
                 map = newMap;
             }

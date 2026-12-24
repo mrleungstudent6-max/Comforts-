@@ -14,7 +14,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -87,7 +87,7 @@ public final class InventoryCommands {
                             .filter(it -> !it.isEmpty())
                             .map(ItemStack::getItem)
                             .map(BuiltInRegistries.ITEM::getKey)
-                            .map(ResourceLocation::toString)
+                            .map(Identifier::toString)
                             .collect(Collectors.joining("\n", "Inventory items\n", ""));
                     
                     CommandUtilities.COMMAND_LOGGER.info(inventoryContents);

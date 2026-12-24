@@ -9,7 +9,7 @@ import com.blamejared.crafttweaker.api.tag.type.UnknownTag;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -50,17 +50,17 @@ public interface MCTag extends CommandStringDisplayable, Comparable<MCTag> {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("id")
-    ResourceLocation id();
+    Identifier id();
     
     /**
-     * Adds the elements that correspond to the given {@link ResourceLocation} to this tag.
+     * Adds the elements that correspond to the given {@link Identifier} to this tag.
      *
      * @param elements The registry key of the elements to add.
      *
      * @docParam elements <resource:minecraft:diamond>
      */
     @ZenCodeType.Method
-    default void addId(ResourceLocation... elements) {
+    default void addId(Identifier... elements) {
         
         manager().addId(GenericUtil.uncheck(this), elements);
     }
@@ -78,18 +78,18 @@ public interface MCTag extends CommandStringDisplayable, Comparable<MCTag> {
         addId(Arrays.stream(tags)
                 .map(MCTag::idElements)
                 .flatMap(List::stream)
-                .toArray(ResourceLocation[]::new));
+                .toArray(Identifier[]::new));
     }
     
     /**
-     * Removes the elements that correspond to the given {@link ResourceLocation} from this tag.
+     * Removes the elements that correspond to the given {@link Identifier} from this tag.
      *
      * @param elements The registry key of the elements to remove.
      *
      * @docParam elements <resource:minecraft:diamond>
      */
     @ZenCodeType.Method
-    default void removeId(ResourceLocation... elements) {
+    default void removeId(Identifier... elements) {
         
         manager().removeId(GenericUtil.uncheck(this), elements);
     }
@@ -107,7 +107,7 @@ public interface MCTag extends CommandStringDisplayable, Comparable<MCTag> {
         removeId(Arrays.stream(tags)
                 .map(MCTag::idElements)
                 .flatMap(List::stream)
-                .toArray(ResourceLocation[]::new));
+                .toArray(Identifier[]::new));
     }
     
     /**
@@ -130,7 +130,7 @@ public interface MCTag extends CommandStringDisplayable, Comparable<MCTag> {
      */
     @ZenCodeType.Method
     @ZenCodeType.Operator(ZenCodeType.OperatorType.CONTAINS)
-    default boolean contains(ResourceLocation id) {
+    default boolean contains(Identifier id) {
         
         return idElements().contains(id);
     }
@@ -142,7 +142,7 @@ public interface MCTag extends CommandStringDisplayable, Comparable<MCTag> {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("idElements")
-    default List<ResourceLocation> idElements() {
+    default List<Identifier> idElements() {
         
         return manager().idElements(GenericUtil.uncheck(this));
     }

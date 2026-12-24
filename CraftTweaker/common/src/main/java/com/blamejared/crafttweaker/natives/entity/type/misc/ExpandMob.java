@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.level.LevelAccessor;
@@ -186,7 +186,7 @@ public class ExpandMob {
     }
     
     /**
-     * Checks if the mob can spawn in the given {@link LevelAccessor level} with the given {@link MobSpawnType}.
+     * Checks if the mob can spawn in the given {@link LevelAccessor level} with the given {@link EntitySpawnReason}.
      *
      * @param level     The level to check.
      * @param spawnType The type of spawn.
@@ -194,7 +194,7 @@ public class ExpandMob {
      * @return Whether the mob can spawn in the given level.
      */
     @ZenCodeType.Method
-    public static boolean checkSpawnRules(Mob internal, LevelAccessor level, MobSpawnType spawnType) {
+    public static boolean checkSpawnRules(Mob internal, LevelAccessor level, EntitySpawnReason spawnType) {
         
         return internal.checkSpawnRules(level, spawnType);
     }

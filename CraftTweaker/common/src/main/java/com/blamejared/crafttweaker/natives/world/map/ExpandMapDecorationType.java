@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.BracketEnum;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -22,7 +22,7 @@ public class ExpandMapDecorationType {
     }
     
     @ZenCodeType.Getter("assetId")
-    public static ResourceLocation assetId(MapDecorationType internal) {
+    public static Identifier assetId(MapDecorationType internal) {
         
         return internal.assetId();
     }

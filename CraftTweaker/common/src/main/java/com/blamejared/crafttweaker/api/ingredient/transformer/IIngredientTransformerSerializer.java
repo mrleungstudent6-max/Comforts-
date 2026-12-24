@@ -5,7 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public interface IIngredientTransformerSerializer<T extends IIngredientTransformer> {
     
@@ -15,6 +15,6 @@ public interface IIngredientTransformerSerializer<T extends IIngredientTransform
     
     StreamCodec<RegistryFriendlyByteBuf, T> streamCodec();
     
-    ResourceLocation getType();
+    Identifier getType();
     
 }

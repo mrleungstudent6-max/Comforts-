@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.platform.registry;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.util.Optional;
 import java.util.Set;
@@ -8,19 +8,19 @@ import java.util.stream.Stream;
 
 public interface RegistryWrapper<T> {
     
-    Optional<T> getOptional(ResourceLocation location);
+    Optional<T> getOptional(Identifier location);
     
-    ResourceLocation getKey(T object);
+    Identifier getKey(T object);
     
-    T get(ResourceLocation location);
+    T get(Identifier location);
     
     Stream<T> stream();
     
-    Set<ResourceLocation> keySet();
+    Set<Identifier> keySet();
     
-    boolean containsKey(ResourceLocation location);
+    boolean containsKey(Identifier location);
     
-    default Stream<ResourceLocation> keyStream() {
+    default Stream<Identifier> keyStream() {
         
         return keySet().stream();
     }
