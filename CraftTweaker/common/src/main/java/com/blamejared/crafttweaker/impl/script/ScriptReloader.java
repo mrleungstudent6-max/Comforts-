@@ -7,7 +7,6 @@ import com.blamejared.crafttweaker.api.tag.CraftTweakerTagRegistry;
 import com.blamejared.crafttweaker.api.tag.TagLoadResult;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceManager;
-import com.blamejared.crafttweaker.api.villager.CTVillagerTrades;
 import com.blamejared.crafttweaker.api.zencode.scriptrun.IScriptRun;
 import com.blamejared.crafttweaker.api.zencode.scriptrun.ScriptDiscoveryConfiguration;
 import com.blamejared.crafttweaker.api.zencode.scriptrun.ScriptRunConfiguration;
@@ -107,7 +106,6 @@ public final class ScriptReloader {
     public static void runScripts(final ReloadableServerResources resources) {
         
         SequenceManager.clearSequences();
-        CTVillagerTrades.clear();
         
         final RegistryAccess registryAccess = (RegistryAccess) resources.fullRegistries().lookup();
         final IAccessibleServerElementsProvider asep = CraftTweakerAPI.getAccessibleElementsProvider().server();

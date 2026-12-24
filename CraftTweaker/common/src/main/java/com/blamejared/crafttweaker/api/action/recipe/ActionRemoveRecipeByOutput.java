@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.action.recipe;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
@@ -13,7 +14,7 @@ public class ActionRemoveRecipeByOutput<T extends Recipe<?>> extends ActionRemov
     
     public ActionRemoveRecipeByOutput(IRecipeManager<T> manager, IIngredient output) {
         
-        super(manager, recipe -> output.matches(IItemStack.ofMutable(AccessibleElementsProvider.get().registryAccess(recipe.value()::getResultItem))));
+        super(manager, recipe -> output.matches(IItemStack.ofMutable(RecipeUtil.getResultItem(recipe.value()))));
         this.output = output;
         describeDefaultRemoval(output);
     }

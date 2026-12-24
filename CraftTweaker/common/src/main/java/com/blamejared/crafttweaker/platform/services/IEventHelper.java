@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.platform.services;
 
+import net.minecraft.server.level.ServerPlayer;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
 import com.blamejared.crafttweaker.api.data.IData;
 import com.blamejared.crafttweaker.api.data.MapData;
@@ -69,15 +70,15 @@ public interface IEventHelper {
         BlockPos pos = hitResult.getBlockPos();
         
         if(BLOCK_INFO_PLAYERS.contains(player)) {
-            if(!world.isClientSide() && hand == InteractionHand.MAIN_HAND) {
+            if(player instanceof ServerPlayer serverPlayer && hand == InteractionHand.MAIN_HAND) {
                 BlockState state = world.getBlockState(pos);
                 sendAndLog(player, Component.translatable("crafttweaker.command.info.block.name", BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString()));
                 String blockCS = ExpandBlock.getCommandString(state.getBlock());
                 String blockStateCS = ExpandBlockState.getCommandString(state);
-                CommandUtilities.sendCopying(player.createCommandSourceStack(), Component.translatable("crafttweaker.command.misc.block")
+                CommandUtilities.sendCopying(serverPlayer.createCommandSourceStack(), Component.translatable("crafttweaker.command.misc.block")
                         .append(": ")
                         .append(Component.literal(blockCS).withStyle(ChatFormatting.GREEN)), blockCS);
-                CommandUtilities.sendCopying(player.createCommandSourceStack(), Component.translatable("crafttweaker.command.misc.blockstate")
+                CommandUtilities.sendCopying(serverPlayer.createCommandSourceStack(), Component.translatable("crafttweaker.command.misc.blockstate")
                         .append(": ")
                         .append(Component.literal(blockStateCS).withStyle(ChatFormatting.GREEN)), blockStateCS);
                 if(!state.getProperties().isEmpty()) {
@@ -105,7 +106,7 @@ public interface IEventHelper {
         Level world = player.level();
         
         if(ENTITY_INFO_PLAYERS.contains(player)) {
-            if(!world.isClientSide() && hand == InteractionHand.MAIN_HAND) {
+            if(player instanceof ServerPlayer serverPlayer && hand == InteractionHand.MAIN_HAND) {
                 sendAndLog(player, Component.translatable("crafttweaker.command.info.entity.name", ExpandEntity.getName(target)));
                 sendAndLog(player, Component.translatable("crafttweaker.command.info.entity.type.bracket", ExpandEntityType.getCommandString(GenericUtil.uncheck(target.getType()))));
                 

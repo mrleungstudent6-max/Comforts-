@@ -162,8 +162,7 @@ public class DataToTextComponentVisitor implements DataVisitor<Component> {
         
         if(data.isEmpty()) {
             return LIST_EMPTY;
-        } else if(INLINE_ELEMENT_TYPES.contains(data.getInternal()
-                .getElementType()) && data.length() <= INLINE_LIST_THRESHOLD) {
+        } else if(data.getInternal().stream().allMatch(it -> INLINE_ELEMENT_TYPES.contains(it.getId())) && data.length() <= INLINE_LIST_THRESHOLD) {
             String seperator = ELEMENT_SEPARATOR + ELEMENT_SPACING;
             MutableComponent component = Component.literal(LIST_OPEN);
             

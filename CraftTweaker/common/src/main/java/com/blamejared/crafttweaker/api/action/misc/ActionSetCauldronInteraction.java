@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.action.misc;
 
+import com.blamejared.crafttweaker.mixin.common.access.block.AccessCauldronInteractionDispatcher;
+import java.util.Map;
 import com.blamejared.crafttweaker.api.action.base.IUndoableAction;
 import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
 import net.minecraft.core.cauldron.CauldronInteraction;
@@ -7,12 +9,12 @@ import net.minecraft.world.item.Item;
 
 public class ActionSetCauldronInteraction extends CraftTweakerAction implements IUndoableAction {
     
-    private final CauldronInteraction.InteractionMap map;
+    private final CauldronInteraction.Dispatcher map;
     private final Item key;
     private final CauldronInteraction interaction;
     private CauldronInteraction previous;
     
-    public ActionSetCauldronInteraction(CauldronInteraction.InteractionMap map, Item key, CauldronInteraction interaction) {
+    public ActionSetCauldronInteraction(CauldronInteraction.Dispatcher map, Item key, CauldronInteraction interaction) {
         
         this.map = map;
         this.key = key;
@@ -23,10 +25,15 @@ public class ActionSetCauldronInteraction extends CraftTweakerAction implements 
     public void apply() {
         
         if(interaction == null) {
-            previous = map.map().remove(key);
+            previous = items().remove(key);
         } else {
-            previous = map.map().put(key, interaction);
+            previous = items().put(key, interaction);
         }
+    }
+    
+    private Map<Item, CauldronInteraction> items() {
+        
+        return ((AccessCauldronInteractionDispatcher) map).crafttweaker$getItems();
     }
     
     @Override
@@ -39,9 +46,9 @@ public class ActionSetCauldronInteraction extends CraftTweakerAction implements 
     public void undo() {
         
         if(previous == null) {
-            map.map().remove(key);
+            items().remove(key);
         } else {
-            map.map().put(key, previous);
+            items().put(key, previous);
         }
     }
     

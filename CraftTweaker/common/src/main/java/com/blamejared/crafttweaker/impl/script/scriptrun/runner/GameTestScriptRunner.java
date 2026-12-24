@@ -3,7 +3,6 @@ package com.blamejared.crafttweaker.impl.script.scriptrun.runner;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.zencode.scriptrun.IScriptRunInfo;
 import com.blamejared.crafttweaker.impl.logging.CraftTweakerLog4jEditor;
-import net.minecraft.gametest.framework.GameTestAssertException;
 import org.openzen.zencode.java.logger.ScriptingEngineLogger;
 import org.openzen.zencode.shared.SourceFile;
 import org.openzen.zenscript.codemodel.FunctionParameter;
@@ -34,7 +33,7 @@ final class GameTestScriptRunner extends ScriptRunner {
         if(!module.isValid()) {
             CraftTweakerCommon.logger().error("Scripts are invalid!");
             CraftTweakerLog4jEditor.queryGameTestLogger().dump();
-            throw new GameTestAssertException("Scripts are invalid!");
+            throw new IllegalStateException("Scripts are invalid!");
         }
         
         this.executeRunAction(module);

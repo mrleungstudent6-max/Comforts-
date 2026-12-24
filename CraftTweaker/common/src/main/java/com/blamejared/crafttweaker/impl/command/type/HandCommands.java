@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.command.type;
 
+import com.blamejared.crafttweaker.api.data.op.IDataOps;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker.api.data.visitor.DataToTextComponentVisitor;
@@ -94,7 +95,7 @@ public final class HandCommands {
             }
             
             sendCopyingHand(source, Component.translatable("crafttweaker.command.misc.data"), new MapData(stack.get(DataComponents.CUSTOM_DATA)
-                    .getUnsafe()).accept(new DataToTextComponentVisitor(" ", 0))
+                    .copyTag()).accept(new DataToTextComponentVisitor(" ", 0))
                     .getString());
             return Command.SINGLE_SUCCESS;
         }));
@@ -123,7 +124,7 @@ public final class HandCommands {
             sendBasicVanillaItemInformation(source, stack);
             
             if(stack.has(DataComponents.CUSTOM_DATA)) {
-                sendVanillaDataInformation(source, stack.get(DataComponents.CUSTOM_DATA).getUnsafe());
+                sendVanillaDataInformation(source, stack.get(DataComponents.CUSTOM_DATA).copyTag());
             }
             
             if(item instanceof BucketItem && Services.PLATFORM.getBucketContent(((BucketItem) item)) != Fluids.EMPTY) {
@@ -160,7 +161,7 @@ public final class HandCommands {
                         sendAttributePropertyInformation(source, "ID", attributeModifier.id().toString());
                         sendAttributePropertyInformation(source, "Operation", attributeModifier.operation().name());
                         sendAttributePropertyInformation(source, "Amount", String.valueOf(attributeModifier.amount()));
-                        sendAttributePropertyInformation(source, "IData", new MapData(attributeModifier.save()).asString());
+                        sendAttributePropertyInformation(source, "IData", AttributeModifier.CODEC.encodeStart(IDataOps.INSTANCE, attributeModifier).getOrThrow().asString());
                     });
                 });
             }

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.command.type.conflict;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.ItemStackUtil;
@@ -37,8 +38,7 @@ final class DescriptiveFilter implements Predicate<RecipeHolder<?>> {
     
     static DescriptiveFilter of(final ItemStack stack) {
         
-        return new DescriptiveFilter(it -> ItemStackUtil.areStacksTheSame(AccessibleElementsProvider.get()
-                .registryAccess(it.value()::getResultItem), stack), Component.translatable("crafttweaker.command.conflict.description.output", ItemStackUtil.getCommandString(stack)));
+        return new DescriptiveFilter(it -> ItemStackUtil.areStacksTheSame(RecipeUtil.getResultItem(it.value()), stack), Component.translatable("crafttweaker.command.conflict.description.output", ItemStackUtil.getCommandString(stack)));
     }
     
     @Override

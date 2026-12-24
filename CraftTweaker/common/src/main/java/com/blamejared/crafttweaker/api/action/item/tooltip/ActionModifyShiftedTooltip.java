@@ -1,8 +1,8 @@
 package com.blamejared.crafttweaker.api.action.item.tooltip;
 
+import net.minecraft.client.Minecraft;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.tooltip.ITooltipFunction;
-import net.minecraft.client.gui.screens.Screen;
 
 public class ActionModifyShiftedTooltip extends ActionTooltipBase {
     
@@ -13,7 +13,7 @@ public class ActionModifyShiftedTooltip extends ActionTooltipBase {
         super(stack);
         this.function = (stack1, tooltip, context, flag) -> {
             
-            if(Screen.hasShiftDown()) {
+            if(Minecraft.getInstance().hasShiftDown()) {
                 shiftedFunction.apply(stack1, tooltip, context, flag);
             } else {
                 if(unshiftedFunction != null) {

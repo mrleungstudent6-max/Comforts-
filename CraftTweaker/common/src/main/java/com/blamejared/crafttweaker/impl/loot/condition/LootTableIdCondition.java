@@ -8,7 +8,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
 public record LootTableIdCondition(Identifier tableId) implements LootItemCondition {
     
@@ -16,17 +15,15 @@ public record LootTableIdCondition(Identifier tableId) implements LootItemCondit
             Identifier.CODEC.fieldOf("table_id").forGetter(LootTableIdCondition::tableId)
     ).apply(instance, LootTableIdCondition::new));
     
-    public static final LootItemConditionType LOOT_TABLE_ID = new LootItemConditionType(CODEC);
-    
     public static Builder builder(final Identifier id) {
         
         return () -> new LootTableIdCondition(id);
     }
     
     @Override
-    public LootItemConditionType getType() {
+    public MapCodec<LootTableIdCondition> codec() {
         
-        return LOOT_TABLE_ID;
+        return CODEC;
     }
     
     @Override

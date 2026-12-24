@@ -51,7 +51,7 @@ public final class Mod {
         return Services.REGISTRY.registryOrThrow(registry)
                 .entrySet()
                 .stream()
-                .filter(resourceKeyTEntry -> resourceKeyTEntry.getKey().location().getNamespace().equals(id()))
+                .filter(resourceKeyTEntry -> resourceKeyTEntry.getKey().identifier().getNamespace().equals(id()))
                 .map(Map.Entry::getValue)
                 .toList();
     }

@@ -14,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
 import java.util.regex.Pattern;
 
@@ -23,8 +22,6 @@ public record LootTableIdRegexCondition(Pattern regex) implements LootItemCondit
     public static final MapCodec<LootTableIdRegexCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ExtraCodecs.PATTERN.fieldOf("pattern").forGetter(LootTableIdRegexCondition::regex)
     ).apply(instance, LootTableIdRegexCondition::new));
-    
-    public static final LootItemConditionType LOOT_TABLE_ID_REGEX = new LootItemConditionType(CODEC);
     
     public static Builder builder(final Pattern id) {
         
@@ -37,9 +34,9 @@ public record LootTableIdRegexCondition(Pattern regex) implements LootItemCondit
     }
     
     @Override
-    public LootItemConditionType getType() {
+    public MapCodec<LootTableIdRegexCondition> codec() {
         
-        return LOOT_TABLE_ID_REGEX;
+        return CODEC;
     }
     
     @Override

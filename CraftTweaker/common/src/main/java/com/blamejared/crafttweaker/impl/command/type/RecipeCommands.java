@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.impl.command.type;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
+import com.blamejared.crafttweaker.impl.recipe.RecipeMaps;
 import com.blamejared.crafttweaker.api.bracket.custom.RecipeTypeBracketHandler;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
 import com.blamejared.crafttweaker.api.command.argument.RecipeTypeArgument;
@@ -10,7 +12,6 @@ import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
-import com.blamejared.crafttweaker.mixin.common.access.recipe.AccessRecipeManager;
 import com.mojang.brigadier.Command;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -130,11 +131,10 @@ public final class RecipeCommands {
             
             CommandUtilities.COMMAND_LOGGER.info("Dumping all recipes that output {}!", ItemStackUtil.getCommandString(workingStack.getInternal()));
             
-            ((AccessRecipeManager) source.getLevel().getRecipeManager()).crafttweaker$getByType()
+            RecipeMaps.byType(source.getServer().getRecipeManager())
                     .asMap()
                     .forEach((recipeType, recipes) ->
-                            dumpRecipe(recipeType, recipes, it -> workingStack.matches(IItemStack.of(AccessibleElementsProvider.get()
-                                    .registryAccess(it.value()::getResultItem))), true));
+                            dumpRecipe(recipeType, recipes, it -> workingStack.matches(IItemStack.of(RecipeUtil.getResultItem(it.value()))), true));
         }
         CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes.list")), CommandUtilities.getFormattedLogFile())
                 .withStyle(ChatFormatting.GREEN));
@@ -143,7 +143,7 @@ public final class RecipeCommands {
     
     private static void dumpRecipes(final CommandSourceStack source, final Predicate<RecipeType<?>> typeFilter) {
         
-        ((AccessRecipeManager) source.getLevel().getRecipeManager()).crafttweaker$getByType()
+        RecipeMaps.byType(source.getServer().getRecipeManager())
                 .asMap()
                 .entrySet()
                 .stream()
@@ -161,7 +161,7 @@ public final class RecipeCommands {
         
         final String dumpResult = recipes.stream()
                 .filter(filter)
-                .sorted(Comparator.comparing(RecipeCommands::serializer).thenComparing(RecipeHolder::id))
+                .sorted(Comparator.comparing(RecipeCommands::serializer).thenComparing(it -> it.id().identifier()))
                 .map(it -> dump(GenericUtil.uncheck(manager), it))
                 .collect(Collectors.joining("\n  "));
         

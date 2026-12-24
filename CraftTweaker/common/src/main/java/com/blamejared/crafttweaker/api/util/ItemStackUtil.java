@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.util;
 
+import net.minecraft.core.component.DataComponentExactPredicate;
 import com.blamejared.crafttweaker.api.data.op.IDataOps;
 import com.blamejared.crafttweaker.api.data.visitor.DataToStringVisitor;
 import com.blamejared.crafttweaker.api.ingredient.condition.IngredientConditions;
@@ -77,7 +78,7 @@ public final class ItemStackUtil {
         if(first.getCount() > second.getCount()) {
             return false;
         }
-        return DataComponentPredicate.allOf(first.getComponents().filter(conditions.componentFilter())).test(second);
+        return DataComponentExactPredicate.allOf(first.getComponents().filter(conditions.componentFilter())).test(second);
     }
     
 }

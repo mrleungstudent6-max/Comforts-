@@ -4,7 +4,6 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.converter.tag.TagToDataConverter;
 import com.blamejared.crafttweaker.api.data.visitor.DataVisitor;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import com.google.common.collect.Lists;
 import net.minecraft.nbt.LongArrayTag;
 import net.minecraft.nbt.LongTag;
 import org.jetbrains.annotations.NotNull;
@@ -73,7 +72,7 @@ public class LongArrayData implements IData {
             return dataValues != null && containsList(dataValues);
         }
     
-        return getInternal().contains(LongTag.valueOf(other.asLong()));
+        return getInternal().stream().anyMatch(LongTag.valueOf(other.asLong())::equals);
     }
     
     @Override
@@ -91,7 +90,7 @@ public class LongArrayData implements IData {
     @Override
     public List<IData> asList() {
         
-        return Lists.transform(getInternal(), LongData::new);
+        return getInternal().stream().<IData> map(TagToDataConverter::convert).toList();
     }
     
     @Override

@@ -19,7 +19,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.valueproviders.FloatProviderType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -58,7 +57,7 @@ public class BracketHandlers {
     
     public static <T> T getRegistry(String tokens, ResourceKey<Registry<T>> registry, boolean includeTypeNamespace) {
         
-        String type = includeTypeNamespace ? registry.location().toString() : registry.location().getPath();
+        String type = includeTypeNamespace ? registry.identifier().toString() : registry.identifier().getPath();
         if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
             CommonLoggers.zenCode().warn("{} bracket <{}:{}> is not lowercase!", type, type, tokens);
         }
@@ -151,7 +150,7 @@ public class BracketHandlers {
     
     public static BlockState getBlockState(String name, String properties) {
         
-        return getBlockState(BuiltInRegistries.BLOCK.get(Identifier.parse(name)), properties);
+        return getBlockState(BuiltInRegistries.BLOCK.getValue(Identifier.parse(name)), properties);
     }
     
     public static BlockState getBlockState(Block block, String properties) {
@@ -436,7 +435,6 @@ public class BracketHandlers {
     @BracketResolver("trimmaterial")
     public static TrimMaterial getTrimMaterial(String tokens) {
         
-        FloatProviderType<?> registry = getRegistry(tokens, Registries.FLOAT_PROVIDER_TYPE);
         return getRegistry(tokens, Registries.TRIM_MATERIAL);
     }
     

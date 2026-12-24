@@ -10,6 +10,6 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface AccessAbstractCauldronBlock {
     
     @Accessor("interactions")
-    CauldronInteraction.InteractionMap crafttweaker$getInteractions();
+    CauldronInteraction.Dispatcher crafttweaker$getInteractions();
     
 }

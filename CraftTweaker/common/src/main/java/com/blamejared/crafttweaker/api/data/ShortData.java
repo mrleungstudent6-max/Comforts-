@@ -135,7 +135,7 @@ public class ShortData implements IData {
     @Override
     public short asShort() {
         
-        return getInternal().getAsShort();
+        return getInternal().shortValue();
     }
     
     @Override

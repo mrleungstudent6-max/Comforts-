@@ -1,41 +1,27 @@
 package com.blamejared.crafttweaker.api.villager;
 
+import net.minecraft.world.item.trading.VillagerTrade;
+import net.minecraft.world.item.Items;
+import java.util.function.Predicate;
+import java.util.function.BiFunction;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.villager.ActionAddTrade;
 import com.blamejared.crafttweaker.api.action.villager.ActionAddWanderingTrade;
 import com.blamejared.crafttweaker.api.action.villager.ActionRemoveTrade;
 import com.blamejared.crafttweaker.api.action.villager.ActionRemoveWanderingTrade;
-import com.blamejared.crafttweaker.api.action.villager.ActionTradeBase;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
-import com.blamejared.crafttweaker.api.plugin.IVillagerTradeRegistrationHandler;
-import com.blamejared.crafttweaker.api.villager.trade.type.BasicTradeListing;
-import com.blamejared.crafttweaker.api.villager.trade.type.CustomTradeListing;
-import com.blamejared.crafttweaker.api.villager.trade.type.IBasicItemListing;
-import com.blamejared.crafttweaker.mixin.common.access.villager.AccessDyedArmorForEmeralds;
-import com.blamejared.crafttweaker.mixin.common.access.villager.AccessEmeraldForItems;
-import com.blamejared.crafttweaker.mixin.common.access.villager.AccessEnchantedItemForEmeralds;
-import com.blamejared.crafttweaker.mixin.common.access.villager.AccessItemsAndEmeraldsToItems;
-import com.blamejared.crafttweaker.mixin.common.access.villager.AccessItemsForEmeralds;
-import com.blamejared.crafttweaker.mixin.common.access.villager.AccessTippedArrowForItemsAndEmeralds;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.item.trading.VillagerTrades;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.MerchantOffer;
 import org.openzen.zencode.java.ZenCodeGlobals;
 import org.openzen.zencode.java.ZenCodeType;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 
 /**
  * @docParam this villagerTrades
@@ -47,12 +33,6 @@ public class CTVillagerTrades {
     
     @ZenCodeGlobals.Global("villagerTrades")
     public static final CTVillagerTrades INSTANCE = new CTVillagerTrades();
-    public static final List<ActionTradeBase> ACTIONS_VILLAGER_TRADES = new ArrayList<>();
-    public static final List<ActionTradeBase> ACTION_WANDERING_TRADES = new ArrayList<>();
-    /**
-     * Use {@link com.blamejared.crafttweaker.api.plugin.ICraftTweakerPlugin#registerVillagerTradeConverters(IVillagerTradeRegistrationHandler)} to register custom trades to this list
-     */
-    public static final Map<Class<VillagerTrades.ItemListing>, Function<VillagerTrades.ItemListing, CTTradeObject>> TRADE_CONVERTER = new HashMap<>();
     
     /**
      * Adds a new custom trade with the selling and buying items determined by the custom MerchantOffer generator.
@@ -72,7 +52,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void addTrade(VillagerProfession profession, int villagerLevel, BiFunction<Entity, RandomSource, @ZenCodeType.Nullable MerchantOffer> offerGenerator) {
         
-        CustomTradeListing trade = new CustomTradeListing(offerGenerator);
+        VillagerTrade trade = new CustomVillagerTrade(offerGenerator);
         addTradeInternal(profession, villagerLevel, trade);
     }
     
@@ -98,7 +78,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void addTrade(VillagerProfession profession, int villagerLevel, int emeralds, ItemStack forSale, int maxTrades, int xp, @ZenCodeType.OptionalFloat(1.0f) float priceMult) {
         
-        BasicTradeListing trade = new BasicTradeListing(emeralds, forSale, maxTrades, xp, priceMult);
+        VillagerTrade trade = basic(emeralds, forSale, maxTrades, xp, priceMult);
         addTradeInternal(profession, villagerLevel, trade);
     }
     
@@ -124,7 +104,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void addTrade(VillagerProfession profession, int villagerLevel, ItemStack input1, ItemStack forSale, int maxTrades, int xp, @ZenCodeType.OptionalFloat(1.0f) float priceMult) {
         
-        BasicTradeListing trade = new BasicTradeListing(input1, forSale, maxTrades, xp, priceMult);
+        VillagerTrade trade = basic(input1, forSale, maxTrades, xp, priceMult);
         addTradeInternal(profession, villagerLevel, trade);
     }
     
@@ -152,12 +132,12 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void addTrade(VillagerProfession profession, int villagerLevel, ItemStack input1, ItemStack input2, ItemStack forSale, int maxTrades, int xp, @ZenCodeType.OptionalFloat(1.0f) float priceMult) {
         
-        BasicTradeListing trade = new BasicTradeListing(input1, input2, forSale, maxTrades, xp, priceMult);
+        VillagerTrade trade = basic(input1, input2, forSale, maxTrades, xp, priceMult);
         addTradeInternal(profession, villagerLevel, trade);
     }
     
     /**
-     * Adds the specified {@link VillagerTrades.ItemListing} trade.
+     * Adds the specified {@link VillagerTrade} trade.
      *
      * @param profession    What profession this trade should be for.
      * @param villagerLevel The level the Villager needs to be.
@@ -168,7 +148,7 @@ public class CTVillagerTrades {
      * @docParam trade TreasureMapForEmeralds.create(1, <resource:minecraft:ruined_portal>, "display Name", <constant:minecraft:world/map/decorationtype:mansion>, 16, 8)
      */
     @ZenCodeType.Method
-    public void addTrade(VillagerProfession profession, int villagerLevel, VillagerTrades.ItemListing trade) {
+    public void addTrade(VillagerProfession profession, int villagerLevel, VillagerTrade trade) {
         
         addTradeInternal(profession, villagerLevel, trade);
     }
@@ -189,21 +169,9 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeBasicTrade(VillagerProfession profession, int villagerLevel, IItemStack forSale, @ZenCodeType.Optional("<item:minecraft:air>") IItemStack price, @ZenCodeType.Optional("<item:minecraft:air>") IItemStack price2) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            if(trade instanceof IBasicItemListing basicTrade) {
-                boolean saleMatches = forSale.matches(IItemStack.ofMutable(basicTrade.getForSale()));
-                if(price.isEmpty() && price2.isEmpty()) {
-                    return saleMatches;
-                }
-                boolean priceMatches = price.matches(IItemStack.ofMutable(basicTrade.getPrice()));
-                if(!price.isEmpty() && price2.isEmpty()) {
-                    return saleMatches && priceMatches;
-                }
-                boolean price2Matches = price2.matches(IItemStack.ofMutable(basicTrade.getPrice2()));
-                return saleMatches && priceMatches && price2Matches;
-            }
-            return false;
-        });
+        removeTradeInternal(profession, villagerLevel, matching(trade -> forSale.matches(trade.getSellingStack())
+                && (price.isEmpty() || price.matches(trade.getBuyingStack()))
+                && (price2.isEmpty() || price2.matches(trade.getBuyingStackSecond()))));
     }
     
     /**
@@ -220,15 +188,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeEmeraldForItemsTrade(VillagerProfession profession, int villagerLevel, IItemStack tradeFor) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            if(trade instanceof VillagerTrades.EmeraldForItems) {
-                return tradeFor.matches(IItemStack.of(((AccessEmeraldForItems) trade).crafttweaker$getItemStack()
-                        .itemStack()));
-            } else if(trade instanceof IBasicItemListing basicTrade) {
-                return tradeFor.matches(IItemStack.of(basicTrade.getForSale()));
-            }
-            return false;
-        });
+        removeTradeInternal(profession, villagerLevel, matching(trade -> isEmerald(trade.getSellingStack()) && tradeFor.matches(trade.getBuyingStack())));
     }
     
     /**
@@ -245,14 +205,9 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeItemsForEmeraldsTrade(VillagerProfession profession, int villagerLevel, IItemStack sellingItem) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            if(trade instanceof VillagerTrades.ItemsForEmeralds) {
-                return sellingItem.matches(IItemStack.ofMutable(((AccessItemsForEmeralds) trade).crafttweaker$getItemStack()));
-            } else if(trade instanceof IBasicItemListing basicTrade) {
-                return IItemStack.ofMutable(basicTrade.getPrice()).matches(sellingItem);
-            }
-            return false;
-        });
+        removeTradeInternal(profession, villagerLevel, matching(trade -> isEmerald(trade.getBuyingStack())
+                && trade.getBuyingStackSecond().isEmpty()
+                && sellingItem.matches(trade.getSellingStack())));
     }
     
     /**
@@ -271,19 +226,9 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeItemsAndEmeraldsToItemsTrade(VillagerProfession profession, int villagerLevel, IItemStack sellingItem, IItemStack buyingItem) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            if(trade instanceof VillagerTrades.ItemsAndEmeraldsToItems) {
-                if(sellingItem.matches(IItemStack.ofMutable(((AccessItemsAndEmeraldsToItems) trade).crafttweaker$getToItem()))) {
-                    return buyingItem.matches(IItemStack.ofMutable(((AccessItemsAndEmeraldsToItems) trade).crafttweaker$getFromItem()
-                            .itemStack()));
-                }
-            } else if(trade instanceof IBasicItemListing basicTrade) {
-                if(sellingItem.matches(IItemStack.ofMutable(basicTrade.getPrice()))) {
-                    return buyingItem.matches(IItemStack.ofMutable(basicTrade.getForSale()));
-                }
-            }
-            return false;
-        });
+        removeTradeInternal(profession, villagerLevel, matching(trade -> sellingItem.matches(trade.getSellingStack())
+                && (isEmerald(trade.getBuyingStack()) && buyingItem.matches(trade.getBuyingStackSecond())
+                || isEmerald(trade.getBuyingStackSecond()) && buyingItem.matches(trade.getBuyingStack()))));
     }
     
     /**
@@ -302,14 +247,9 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeTippedArrowForItemsAndEmeraldsTrade(VillagerProfession profession, int villagerLevel, IItemStack potionStack, Item sellingItem) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            if(trade instanceof VillagerTrades.TippedArrowForItemsAndEmeralds) {
-                if(potionStack.matches(IItemStack.ofMutable(((AccessTippedArrowForItemsAndEmeralds) trade).crafttweaker$getToItem()))) {
-                    return sellingItem == ((AccessTippedArrowForItemsAndEmeralds) trade).crafttweaker$getFromItem();
-                }
-            }
-            return false;
-        });
+        // The potion is picked when the offer is created, so only the item itself is known
+        removeTradeInternal(profession, villagerLevel, matching(trade -> trade.getSellingStack().getDefinition() == potionStack.getDefinition()
+                && (trade.getBuyingStack().getDefinition() == sellingItem || trade.getBuyingStackSecond().getDefinition() == sellingItem)));
     }
     
     /**
@@ -326,12 +266,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeDyedArmorForEmeraldsTrade(VillagerProfession profession, int villagerLevel, Item buyingItem) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            if(trade instanceof VillagerTrades.DyedArmorForEmeralds) {
-                return ((AccessDyedArmorForEmeralds) trade).crafttweaker$getItem() == buyingItem;
-            }
-            return false;
-        });
+        removeTradeInternal(profession, villagerLevel, matching(trade -> trade.getSellingStack().getDefinition() == buyingItem).and(VillagerTradeUtil::isModified));
     }
     
     /**
@@ -346,7 +281,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeTreasureMapForEmeraldsTrade(VillagerProfession profession, int villagerLevel) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> trade instanceof VillagerTrades.TreasureMapForEmeralds);
+        removeTradeInternal(profession, villagerLevel, matching(trade -> trade.getSellingStack().getDefinition() == Items.MAP || trade.getSellingStack().getDefinition() == Items.FILLED_MAP).and(VillagerTradeUtil::isModified));
     }
     
     /**
@@ -361,7 +296,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeEnchantBookForEmeraldsTrade(VillagerProfession profession, int villagerLevel) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> trade instanceof VillagerTrades.EnchantBookForEmeralds);
+        removeTradeInternal(profession, villagerLevel, matching(trade -> trade.getSellingStack().getDefinition() == Items.BOOK || trade.getSellingStack().getDefinition() == Items.ENCHANTED_BOOK).and(VillagerTradeUtil::isModified));
     }
     
     /**
@@ -378,13 +313,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeEnchantedItemForEmeraldsTrade(VillagerProfession profession, int villagerLevel, IItemStack buyingItem) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            if(trade instanceof VillagerTrades.EnchantedItemForEmeralds) {
-                return buyingItem.matches(IItemStack.ofMutable(((AccessEnchantedItemForEmeralds) trade).crafttweaker$getItemStack()));
-            }
-            return false;
-        });
-        
+        removeTradeInternal(profession, villagerLevel, matching(trade -> buyingItem.matches(trade.getSellingStack())).and(VillagerTradeUtil::isModified));
     }
     
     /**
@@ -399,7 +328,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeSuspiciousStewForEmeraldTrade(VillagerProfession profession, int villagerLevel) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> trade instanceof VillagerTrades.SuspiciousStewForEmerald);
+        removeTradeInternal(profession, villagerLevel, matching(trade -> trade.getSellingStack().getDefinition() == Items.SUSPICIOUS_STEW));
     }
     
     /**
@@ -435,12 +364,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeTrade(VillagerProfession profession, int villagerLevel, IIngredient buying, IIngredient selling, @ZenCodeType.Optional("<item:minecraft:air>") IIngredient secondBuying) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            Function<VillagerTrades.ItemListing, CTTradeObject> tradeFunc = TRADE_CONVERTER.get(trade.getClass());
-            if(tradeFunc == null) {
-                return false;
-            }
-            CTTradeObject tradeObject = tradeFunc.apply(trade);
+        removeTradeInternal(profession, villagerLevel, matching(tradeObject -> {
             if(!buying.matches(tradeObject.getBuyingStack())) {
                 return false;
             }
@@ -448,7 +372,7 @@ public class CTVillagerTrades {
                 return false;
             }
             return secondBuying.matches(tradeObject.getBuyingStackSecond());
-        });
+        }));
     }
     
     /**
@@ -465,14 +389,9 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeTradesSelling(VillagerProfession profession, int villagerLevel, IIngredient selling) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            Function<VillagerTrades.ItemListing, CTTradeObject> tradeFunc = TRADE_CONVERTER.get(trade.getClass());
-            if(tradeFunc == null) {
-                return false;
-            }
-            CTTradeObject tradeObject = tradeFunc.apply(trade);
+        removeTradeInternal(profession, villagerLevel, matching(tradeObject -> {
             return selling.matches(tradeObject.getSellingStack());
-        });
+        }));
     }
     
     /**
@@ -489,14 +408,9 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeTradesBuying(VillagerProfession profession, int villagerLevel, IIngredient buying) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            Function<VillagerTrades.ItemListing, CTTradeObject> tradeFunc = TRADE_CONVERTER.get(trade.getClass());
-            if(tradeFunc == null) {
-                return false;
-            }
-            CTTradeObject tradeObject = tradeFunc.apply(trade);
+        removeTradeInternal(profession, villagerLevel, matching(tradeObject -> {
             return buying.matches(tradeObject.getBuyingStack());
-        });
+        }));
     }
     
     /**
@@ -515,21 +429,16 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeTradesBuying(VillagerProfession profession, int villagerLevel, IIngredient buying, IIngredient secondBuying) {
         
-        removeTradeInternal(profession, villagerLevel, trade -> {
-            Function<VillagerTrades.ItemListing, CTTradeObject> tradeFunc = TRADE_CONVERTER.get(trade.getClass());
-            if(tradeFunc == null) {
-                return false;
-            }
-            CTTradeObject tradeObject = tradeFunc.apply(trade);
+        removeTradeInternal(profession, villagerLevel, matching(tradeObject -> {
             if(!buying.matches(tradeObject.getBuyingStack())) {
                 return false;
             }
             return secondBuying.matches(tradeObject.getBuyingStackSecond());
-        });
+        }));
     }
     
     /**
-     * Adds the specific {@link VillagerTrades.ItemListing} trade to the Wandering Trader
+     * Adds the specific {@link VillagerTrade} trade to the Wandering Trader
      *
      * @param rarity The rarity of the Trade. Valid options are `1` or `2`. A Wandering Trader can only spawn with a single trade of rarity `2`.
      * @param trade  The trade to add.
@@ -538,7 +447,7 @@ public class CTVillagerTrades {
      * @docParam trade TreasureMapForEmeralds.create(1, <resource:minecraft:ruined_portal>, "display Name", <constant:minecraft:world/map/decorationtype:mansion>, 16, 8)
      */
     @ZenCodeType.Method
-    public void addWanderingTrade(int rarity, VillagerTrades.ItemListing trade) {
+    public void addWanderingTrade(int rarity, VillagerTrade trade) {
         
         addWanderingTradeInternal(rarity, trade);
     }
@@ -561,7 +470,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void addWanderingTrade(int rarity, int emeralds, ItemStack forSale, int maxTrades, int xp) {
         
-        BasicTradeListing trade = new BasicTradeListing(emeralds, forSale, maxTrades, xp, 1);
+        VillagerTrade trade = basic(emeralds, forSale, maxTrades, xp, 1);
         addWanderingTradeInternal(rarity, trade);
     }
     
@@ -583,7 +492,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void addWanderingTrade(int rarity, IItemStack price, IItemStack forSale, int maxTrades, int xp) {
         
-        BasicTradeListing trade = new BasicTradeListing(price.getInternal(), forSale.getInternal(), maxTrades, xp, 1);
+        VillagerTrade trade = basic(price.getInternal(), forSale.getInternal(), maxTrades, xp, 1);
         addWanderingTradeInternal(rarity, trade);
     }
     
@@ -599,14 +508,9 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void removeWanderingTrade(int rarity, IIngredient tradeFor) {
         
-        removeWanderingTradeInternal(rarity, trade -> {
-            Function<VillagerTrades.ItemListing, CTTradeObject> tradeFunc = TRADE_CONVERTER.get(trade.getClass());
-            if(tradeFunc == null) {
-                return false;
-            }
-            CTTradeObject tradeObject = tradeFunc.apply(trade);
+        removeWanderingTradeInternal(rarity, matching(tradeObject -> {
             return tradeFor.matches(tradeObject.getSellingStack());
-        });
+        }));
     }
     
     /**
@@ -620,40 +524,55 @@ public class CTVillagerTrades {
         removeWanderingTradeInternal(rarity, trade -> true);
     }
     
-    private void addTradeInternal(VillagerProfession profession, int villagerLevel, VillagerTrades.ItemListing trade) {
+    private void addTradeInternal(VillagerProfession profession, int villagerLevel, VillagerTrade trade) {
         
-        apply(new ActionAddTrade(profession, villagerLevel, trade), false);
+        CraftTweakerAPI.apply(new ActionAddTrade(profession, villagerLevel, trade));
     }
     
-    private void addWanderingTradeInternal(int villagerLevel, VillagerTrades.ItemListing trade) {
+    private void addWanderingTradeInternal(int rarity, VillagerTrade trade) {
         
-        apply(new ActionAddWanderingTrade(villagerLevel, trade), true);
+        CraftTweakerAPI.apply(new ActionAddWanderingTrade(rarity, trade));
     }
     
-    private void removeTradeInternal(VillagerProfession profession, int villagerLevel, ITradeRemover remover) {
+    private void removeTradeInternal(VillagerProfession profession, int villagerLevel, Predicate<VillagerTrade> remover) {
         
-        apply(new ActionRemoveTrade(profession, villagerLevel, remover), false);
+        CraftTweakerAPI.apply(new ActionRemoveTrade(profession, villagerLevel, remover));
     }
     
-    private void removeWanderingTradeInternal(int villagerLevel, ITradeRemover remover) {
+    private void removeWanderingTradeInternal(int rarity, Predicate<VillagerTrade> remover) {
         
-        apply(new ActionRemoveWanderingTrade(villagerLevel, remover), true);
+        CraftTweakerAPI.apply(new ActionRemoveWanderingTrade(rarity, remover));
     }
     
-    private void apply(ActionTradeBase action, boolean wandering) {
+    private static VillagerTrade basic(int emeralds, ItemStack forSale, int maxTrades, int xp, float priceMult) {
         
-        if(wandering) {
-            CTVillagerTrades.ACTION_WANDERING_TRADES.add(action);
-        } else {
-            CTVillagerTrades.ACTIONS_VILLAGER_TRADES.add(action);
-        }
-        CraftTweakerAPI.apply(action);
+        return basic(new ItemStack(Items.EMERALD, emeralds), forSale, maxTrades, xp, priceMult);
     }
     
-    public static void clear() {
+    private static VillagerTrade basic(ItemStack price, ItemStack forSale, int maxTrades, int xp, float priceMult) {
         
-        CTVillagerTrades.ACTIONS_VILLAGER_TRADES.clear();
-        CTVillagerTrades.ACTION_WANDERING_TRADES.clear();
+        return basic(price, ItemStack.EMPTY, forSale, maxTrades, xp, priceMult);
+    }
+    
+    private static VillagerTrade basic(ItemStack price, ItemStack secondPrice, ItemStack forSale, int maxTrades, int xp, float priceMult) {
+        
+        return VillagerTradeUtil.create(IItemStack.of(price), IItemStack.of(secondPrice), IItemStack.of(forSale), maxTrades, xp, priceMult);
+    }
+    
+    /**
+     * Matches trades by their items. Trades that create their offers with a function are never matched, since their items are not known.
+     */
+    private static Predicate<VillagerTrade> matching(Predicate<CTTradeObject> predicate) {
+        
+        return trade -> {
+            final CTTradeObject description = VillagerTradeUtil.describe(trade);
+            return description != null && predicate.test(description);
+        };
+    }
+    
+    private static boolean isEmerald(IItemStack stack) {
+        
+        return stack.getDefinition() == Items.EMERALD;
     }
     
 }

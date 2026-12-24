@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.entity;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.component.TypedEntityData;
 import com.blamejared.crafttweaker.api.util.ValueIoUtil;
 import net.minecraft.server.level.ServerLevel;
@@ -1280,8 +1281,11 @@ public class ExpandEntity {
      */
     @ZenCodeType.Method
     public static boolean isInvulnerableTo(Entity internal, DamageSource source) {
-        
-        return internal.isInvulnerableToBase(source);
+
+        if(internal instanceof LivingEntity living && internal.level() instanceof ServerLevel level) {
+                    return living.isInvulnerableTo(level, source);
+                }
+                return internal.isInvulnerable();
     }
     
     /**

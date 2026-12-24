@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.command.type.conflict;
 
+import com.blamejared.crafttweaker.impl.recipe.RecipeMaps;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.bracket.custom.RecipeTypeBracketHandler;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
@@ -8,8 +9,6 @@ import com.blamejared.crafttweaker.api.plugin.ICommandRegistrationHandler;
 import com.blamejared.crafttweaker.api.recipe.handler.IRecipeHandlerRegistry;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
-import com.blamejared.crafttweaker.mixin.common.access.recipe.AccessRecipeManager;
-import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.google.common.collect.MultimapBuilder;
 import com.mojang.brigadier.context.CommandContext;
@@ -101,7 +100,7 @@ public final class ConflictCommand {
                                 .withStyle(ChatFormatting.RED))
         );
         
-        runConflicts(source, source.getLevel().getRecipeManager(), filter);
+        runConflicts(source, source.getServer().getRecipeManager(), filter);
         
         return 0;
     }
@@ -110,7 +109,7 @@ public final class ConflictCommand {
         
         // Cloning the map to avoid /reload messing up with CMEs when looping on it from off-thread
         // Also, this deep copies only the two maps: the recipe type, RL, and recipe objects are not also deep copied
-        final Multimap<RecipeType<?>, RecipeHolder<?>> recipes = copyAndFilter(((AccessRecipeManager) manager).crafttweaker$getByType(), filter);
+        final Multimap<RecipeType<?>, RecipeHolder<?>> recipes = copyAndFilter(RecipeMaps.byType(manager), filter);
         CompletableFuture.supplyAsync(() -> computeConflicts(recipes), OFF_THREAD_SERVICE)
                 .thenAcceptAsync(message -> dispatchCompletionTo(message, source), OFF_THREAD_SERVICE)
                 .exceptionallyAsync(exception -> dispatchExceptionTo(exception, source), OFF_THREAD_SERVICE);
@@ -119,10 +118,9 @@ public final class ConflictCommand {
     private static Multimap<RecipeType<?>, RecipeHolder<?>> copyAndFilter(final Multimap<RecipeType<?>, RecipeHolder<?>> original, final DescriptiveFilter filter) {
         
         Multimap<RecipeType<?>, RecipeHolder<?>> build = MultimapBuilder.hashKeys().arrayListValues().build();
-        final Multimap<RecipeType<?>, RecipeHolder<?>> clone = HashMultimap.create();
         original.asMap().forEach((type, holders) -> build.putAll(type, holders.stream().filter(filter).toList()));
         
-        return clone;
+        return build;
     }
     
     private static String computeConflicts(final Multimap<RecipeType<?>, RecipeHolder<?>> recipes) {
@@ -172,8 +170,8 @@ public final class ConflictCommand {
             final Map.Entry<RecipeHolder<?>, RecipeHolder<?>> conflictNames
     ) {
         
-        final Identifier firstName = conflictNames.getKey().id();
-        final Identifier secondName = conflictNames.getValue().id();
+        final Identifier firstName = conflictNames.getKey().id().identifier();
+        final Identifier secondName = conflictNames.getValue().id().identifier();
         return String.format("Recipes '%s' and '%s' in type '%s' have conflicting inputs", firstName, secondName, manager.getCommandString());
     }
     

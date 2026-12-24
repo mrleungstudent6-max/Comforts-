@@ -4,7 +4,6 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.converter.tag.TagToDataConverter;
 import com.blamejared.crafttweaker.api.data.visitor.DataVisitor;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import com.google.common.collect.Lists;
 import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.IntTag;
 import org.jetbrains.annotations.NotNull;
@@ -66,7 +65,7 @@ public class IntArrayData implements IData {
             return dataValues != null && containsList(dataValues);
         }
         
-        return getInternal().contains(IntTag.valueOf(other.asInt()));
+        return getInternal().stream().anyMatch(IntTag.valueOf(other.asInt())::equals);
     }
     
     @Override
@@ -84,7 +83,7 @@ public class IntArrayData implements IData {
     @Override
     public List<IData> asList() {
         
-        return Lists.transform(getInternal(), IntData::new);
+        return getInternal().stream().<IData> map(TagToDataConverter::convert).toList();
     }
     
     @Override

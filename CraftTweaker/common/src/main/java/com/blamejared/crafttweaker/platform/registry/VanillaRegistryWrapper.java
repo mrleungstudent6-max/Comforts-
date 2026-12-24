@@ -31,7 +31,7 @@ public class VanillaRegistryWrapper<T> implements RegistryWrapper<T> {
     @Override
     public T get(Identifier location) {
         
-        return registry.get(location);
+        return registry.getValue(location);
     }
     
     @Override

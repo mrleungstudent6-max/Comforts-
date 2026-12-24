@@ -72,7 +72,7 @@ public class TagManagerBracketHandler implements BracketExpressionParser {
         
         final List<IParsedType> typeArguments = Collections.singletonList(ParseUtil.readParsedType(managerZCName, position));
         final ParsedCallArguments arguments = new ParsedCallArguments(typeArguments, List.of(ParseUtil.createResourceLocationArgument(position, manager.resourceKey()
-                .location())));
+                .identifier())));
         
         return new ParsedExpressionCall(position, member, arguments);
     }
@@ -102,7 +102,7 @@ public class TagManagerBracketHandler implements BracketExpressionParser {
         
         final List<IParsedType> typeArguments = Collections.singletonList(ParseUtil.readParsedType(managerZCName, position));
         final ParsedCallArguments arguments = new ParsedCallArguments(typeArguments, List.of(ParseUtil.createResourceLocationArgument(position, manager.resourceKey()
-                .location())));
+                .identifier())));
         
         return new ParsedExpressionCall(position, member, arguments);
     }

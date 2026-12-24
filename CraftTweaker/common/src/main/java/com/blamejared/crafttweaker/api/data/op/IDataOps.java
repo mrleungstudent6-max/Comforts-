@@ -169,7 +169,7 @@ public final class IDataOps implements DynamicOps<IData> {
         return switch(input.getType()) {
             case LIST -> {
                 final ListData data = GenericUtil.uncheck(input);
-                final boolean mightBeWrapper = data.getInternal().getElementType() == Tag.TAG_COMPOUND;
+                final boolean mightBeWrapper = data.getInternal().stream().anyMatch(it -> it.getId() == Tag.TAG_COMPOUND);
                 final Stream<IData> result = data.asList()
                         .stream()
                         .map(mightBeWrapper ? this::unwrapIfNeeded : Function.identity());
@@ -345,7 +345,7 @@ public final class IDataOps implements DynamicOps<IData> {
         return switch(input.getType()) {
             case LIST -> {
                 final ListData data = GenericUtil.uncheck(input);
-                final boolean mightBeWrapper = data.getInternal().getElementType() == Tag.TAG_COMPOUND;
+                final boolean mightBeWrapper = data.getInternal().stream().anyMatch(it -> it.getId() == Tag.TAG_COMPOUND);
                 final Stream<IData> dataStream = data.asList()
                         .stream()
                         .map(mightBeWrapper ? this::unwrapIfNeeded : Function.identity());

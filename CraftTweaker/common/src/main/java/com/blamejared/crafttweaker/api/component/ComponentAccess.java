@@ -1,5 +1,21 @@
 package com.blamejared.crafttweaker.api.component;
 
+import org.jetbrains.annotations.ApiStatus;
+import com.blamejared.crafttweaker.natives.item.component.ExpandLockCode;
+import com.blamejared.crafttweaker.api.util.GenericUtil;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.world.item.component.TypedEntityData;
+import net.minecraft.world.item.component.Bees;
+import net.minecraft.world.item.component.OminousBottleAmplifier;
+import net.minecraft.world.item.component.InstrumentComponent;
+import net.minecraft.world.item.component.DamageResistant;
+import net.minecraft.world.item.component.TooltipDisplay;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -46,7 +62,6 @@ import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.component.SeededContainerLoot;
 import net.minecraft.world.item.component.SuspiciousStewEffects;
 import net.minecraft.world.item.component.Tool;
-import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.item.component.WritableBookContent;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -314,9 +329,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return An {@link Unbreakable} containing the configuration of the Component.
      */
     @ZenCodeType.Getter("unbreakable")
-    default Unbreakable getUnbreakable() {
+    default boolean isUnbreakable() {
         
-        return _get(DataComponents.UNBREAKABLE);
+        return _has(DataComponents.UNBREAKABLE);
     }
     
     /**
@@ -330,22 +345,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withUnbreakable(@ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return withUnbreakable(new Unbreakable(showInTooltip));
+        return _with(DataComponents.UNBREAKABLE, Unit.INSTANCE)._showInTooltip(DataComponents.UNBREAKABLE, showInTooltip);
     }
     
-    /**
-     * Sets the &lt;componenttype:minecraft:unbreakable&gt; of the ComponentAccess.
-     * The existance of the component makes the ComponentAccess unbreakable.
-     *
-     * @param unbreakable The {@link Unbreakable} instance with the configured values.
-     *
-     * @return The new instance with the modified data.
-     */
-    @ZenCodeType.Method
-    default T withUnbreakable(Unbreakable unbreakable) {
-        
-        return _with(DataComponents.UNBREAKABLE, unbreakable);
-    }
     
     /**
      * Removes the &lt;componenttype:minecraft:unbreakable&gt; from the ComponentAccess
@@ -704,7 +706,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withCanPlaceOn(List<BlockPredicate> predicates, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return withCanPlaceOn(new AdventureModePredicate(predicates, showInTooltip));
+        return withCanPlaceOn(new AdventureModePredicate(predicates))._showInTooltip(DataComponents.CAN_PLACE_ON, showInTooltip);
     }
     
     /**
@@ -772,7 +774,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withCanBreak(List<BlockPredicate> predicates, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return withCanBreak(new AdventureModePredicate(predicates, showInTooltip));
+        return withCanBreak(new AdventureModePredicate(predicates))._showInTooltip(DataComponents.CAN_BREAK, showInTooltip);
     }
     
     /**
@@ -846,13 +848,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withAttributeModifiers(ItemAttributeModifiers.Entry modifier, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return _with(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(List.of(modifier), showInTooltip));
+        return _with(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(List.of(modifier)))._showInTooltip(DataComponents.ATTRIBUTE_MODIFIERS, showInTooltip);
     }
     
     @ZenCodeType.Method
     default T withAttributeModifiers(List<ItemAttributeModifiers.Entry> modifiers, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return _with(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(modifiers, showInTooltip));
+        return _with(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(modifiers))._showInTooltip(DataComponents.ATTRIBUTE_MODIFIERS, showInTooltip);
     }
     
     /**
@@ -903,7 +905,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withCustomModelData(int value) {
         
-        return withCustomModelData(new CustomModelData(value));
+        return withCustomModelData(new CustomModelData(List.of((float) value), List.of(), List.of(), List.of()));
     }
     
     /**
@@ -927,42 +929,21 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Gets the data in &lt;componenttype:minecraft:hide_additional_tooltip&gt;
+     * Hides the part of the tooltip that a component adds, or shows it again.
      *
-     * @return A boolean representing whether to hide the additional tooltip.
-     */
-    //</editor-fold>
-    // <editor-fold desc="HIDE_ADDITIONAL_TOOLTIP">
-    @ZenCodeType.Getter("hideAdditionalTooltip")
-    default boolean hideAdditionalTooltip() {
-        
-        return _has(DataComponents.HIDE_ADDITIONAL_TOOLTIP);
-    }
-    
-    /**
-     * Sets the &lt;componenttype:minecraft:hide_additional_tooltip&gt; of the ComponentAccess to exist.
+     * @param type   The component that adds to the tooltip.
+     * @param hidden Whether to hide it.
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withHideAdditionalTooltip() {
+    default T withHiddenComponentTooltip(DataComponentType<?> type, @ZenCodeType.OptionalBoolean(true) boolean hidden) {
         
-        return _with(DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
+        return _with(DataComponents.TOOLTIP_DISPLAY, _tooltipDisplay().withHidden(type, hidden));
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:hide_additional_tooltip&gt; from the ComponentAccess.
-     *
-     * @return The new instance with the modified data.
-     */
-    @ZenCodeType.Method
-    default T withoutHideAdditionalTooltip() {
-        
-        return _without(DataComponents.HIDE_ADDITIONAL_TOOLTIP);
-    }
-    
-    /**
-     * Gets the data in &lt;componenttype:minecraft:hide_tooltip&gt;
+     * Gets the data in &lt;componenttype:minecraft:tooltip_display&gt;
      *
      * @return A boolean representing whether to hide the tooltip.
      */
@@ -971,29 +952,29 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("hideTooltip")
     default boolean hideTooltip() {
         
-        return _has(DataComponents.HIDE_TOOLTIP);
+        return _tooltipDisplay().hideTooltip();
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:hide_tooltip&gt; of the ComponentAccess to exist.
+     * Sets the &lt;componenttype:minecraft:tooltip_display&gt; of the ComponentAccess to exist.
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withHideTooltip() {
         
-        return _with(DataComponents.HIDE_TOOLTIP, Unit.INSTANCE);
+        return _with(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, _tooltipDisplay().hiddenComponents()));
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:hide_tooltip&gt; from the ComponentAccess.
+     * Removes the &lt;componenttype:minecraft:tooltip_display&gt; from the ComponentAccess.
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withoutHideTooltip() {
         
-        return _without(DataComponents.HIDE_TOOLTIP);
+        return _with(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, _tooltipDisplay().hiddenComponents()));
     }
     
     //</editor-fold>
@@ -1227,35 +1208,37 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     // <editor-fold desc="FIRE_RESISTANT">
     
     /**
-     * Gets the data in &lt;componenttype:minecraft:fire_resistant&gt;
+     * Gets the data in &lt;componenttype:minecraft:damage_resistant&gt;
      * @return A boolean representing whether to resist fire.
      */
     @ZenCodeType.Getter("isFireResistant")
     default boolean isFireResistant() {
         
-        return _has(DataComponents.FIRE_RESISTANT);
+        return _has(DataComponents.DAMAGE_RESISTANT)
+                && this.<DamageResistant> _get(DataComponents.DAMAGE_RESISTANT).types().unwrapKey().filter(DamageTypeTags.IS_FIRE::equals).isPresent();
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:fire_resistant&gt; of the ComponentAccess to exist.
+     * Sets the &lt;componenttype:minecraft:damage_resistant&gt; of the ComponentAccess to exist.
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withFireResistant() {
         
-        return _with(DataComponents.FIRE_RESISTANT, Unit.INSTANCE);
+        return _with(DataComponents.DAMAGE_RESISTANT, new DamageResistant(Services.REGISTRY.registryOrThrow(Registries.DAMAGE_TYPE)
+                .getOrThrow(DamageTypeTags.IS_FIRE)));
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:fire_resistant&gt; from the ComponentAccess.
+     * Removes the &lt;componenttype:minecraft:damage_resistant&gt; from the ComponentAccess.
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withoutFireResistant() {
         
-        return _without(DataComponents.FIRE_RESISTANT);
+        return _without(DataComponents.DAMAGE_RESISTANT);
     }
     
     //</editor-fold>
@@ -1298,9 +1281,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withTool(List<Tool.Rule> rules, float defaultMiningSpeed, int damagePerBlock) {
+    default T withTool(List<Tool.Rule> rules, float defaultMiningSpeed, int damagePerBlock, @ZenCodeType.OptionalBoolean(true) boolean canDestroyBlocksInCreative) {
         
-        return withTool(new Tool(rules, defaultMiningSpeed, damagePerBlock));
+        return withTool(new Tool(rules, defaultMiningSpeed, damagePerBlock, canDestroyBlocksInCreative));
     }
     
     /**
@@ -1409,7 +1392,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withDyedColor(int rgb, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return withDyedColor(new DyedItemColor(rgb, showInTooltip));
+        return withDyedColor(new DyedItemColor(rgb))._showInTooltip(DataComponents.DYED_COLOR, showInTooltip);
     }
     
     /**
@@ -1694,7 +1677,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withChargedProjectiles(IItemStack item) {
         
-        return withChargedProjectiles(ChargedProjectiles.of(item.getInternal()));
+        return withChargedProjectiles(ChargedProjectiles.of(RecipeUtil.template(item)));
     }
     
     /**
@@ -1709,7 +1692,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withChargedProjectiles(List<IItemStack> items) {
         
-        return withChargedProjectiles(ChargedProjectiles.of(Lists.transform(items, IItemStack::getInternal)));
+        return withChargedProjectiles(new ChargedProjectiles(items.stream().map(RecipeUtil::template).toList()));
     }
     
     /**
@@ -1768,7 +1751,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withBundleContents(List<IItemStack> contents) {
         
-        return _with(DataComponents.BUNDLE_CONTENTS, new BundleContents(Lists.transform(contents, IItemStack::getInternal)));
+        return _with(DataComponents.BUNDLE_CONTENTS, new BundleContents(contents.stream().map(RecipeUtil::template).toList()));
     }
     
     /**
@@ -1850,7 +1833,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withPotionContents(Potion potion, List<MobEffectInstance> customEffects) {
         
-        return withPotionContents(new PotionContents(Optional.of(Services.REGISTRY.holderOrThrow(Registries.POTION, potion)), Optional.empty(), customEffects));
+        return withPotionContents(new PotionContents(Optional.of(Services.REGISTRY.holderOrThrow(Registries.POTION, potion)), Optional.empty(), customEffects, Optional.empty()));
     }
     
     /**
@@ -1870,7 +1853,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withPotionContents(Potion potion, int customColor, List<MobEffectInstance> customEffects) {
         
-        return withPotionContents(new PotionContents(Optional.of(Services.REGISTRY.holderOrThrow(Registries.POTION, potion)), Optional.of(customColor), customEffects));
+        return withPotionContents(new PotionContents(Optional.of(Services.REGISTRY.holderOrThrow(Registries.POTION, potion)), Optional.of(customColor), customEffects, Optional.empty()));
     }
     
     /**
@@ -2156,7 +2139,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("entityData")
     default CustomData getEntityData() {
         
-        return _get(DataComponents.ENTITY_DATA);
+        return CustomData.of(this.<TypedEntityData<EntityType<?>>> _get(DataComponents.ENTITY_DATA).copyTagWithoutId());
     }
     
     /**
@@ -2165,9 +2148,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withEntityData(MapData data) {
+    default T withEntityData(EntityType<Entity> type, MapData data) {
         
-        return withEntityData(CustomData.of(data.getInternal()));
+        return withEntityData(type, CustomData.of(data.getInternal()));
     }
     
     /**
@@ -2176,9 +2159,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withEntityData(CustomData data) {
+    default T withEntityData(EntityType<Entity> type, CustomData data) {
         
-        return _with(DataComponents.ENTITY_DATA, data);
+        return _with(DataComponents.ENTITY_DATA, TypedEntityData.of(GenericUtil.uncheck(type), data.copyTag()));
     }
     
     /**
@@ -2265,7 +2248,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("blockEntityData")
     default CustomData getBlockEntityData() {
         
-        return _get(DataComponents.BLOCK_ENTITY_DATA);
+        return CustomData.of(this.<TypedEntityData<BlockEntityType<?>>> _get(DataComponents.BLOCK_ENTITY_DATA).copyTagWithoutId());
     }
     
     /**
@@ -2274,9 +2257,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withBlockEntityData(MapData data) {
+    default T withBlockEntityData(BlockEntityType<BlockEntity> type, MapData data) {
         
-        return withBlockEntityData(CustomData.of(data.getInternal()));
+        return withBlockEntityData(type, CustomData.of(data.getInternal()));
     }
     
     /**
@@ -2285,9 +2268,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withBlockEntityData(CustomData data) {
+    default T withBlockEntityData(BlockEntityType<BlockEntity> type, CustomData data) {
         
-        return _with(DataComponents.BLOCK_ENTITY_DATA, data);
+        return _with(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(GenericUtil.uncheck(type), data.copyTag()));
     }
     
     /**
@@ -2319,7 +2302,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("instrument")
     default Instrument getInstrument() {
         
-        return _get(DataComponents.INSTRUMENT).value();
+        return this.<InstrumentComponent> _get(DataComponents.INSTRUMENT).instrument().value();
     }
     
     /**
@@ -2330,7 +2313,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withInstrument(Instrument instrument) {
         
-        return _with(DataComponents.INSTRUMENT, Services.REGISTRY.holderOrThrow(Registries.INSTRUMENT, instrument));
+        return _with(DataComponents.INSTRUMENT, new InstrumentComponent(Services.REGISTRY.holderOrThrow(Registries.INSTRUMENT, instrument)));
     }
     
     /**
@@ -2363,7 +2346,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("ominousBottleAmplifier")
     default int getOminousBottleAmplifier() {
         
-        return _get(DataComponents.OMINOUS_BOTTLE_AMPLIFIER);
+        return this.<OminousBottleAmplifier> _get(DataComponents.OMINOUS_BOTTLE_AMPLIFIER).value();
     }
     
     /**
@@ -2374,7 +2357,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withOminousBottleAmplifier(int amplifier) {
         
-        return _with(DataComponents.OMINOUS_BOTTLE_AMPLIFIER, amplifier);
+        return _with(DataComponents.OMINOUS_BOTTLE_AMPLIFIER, new OminousBottleAmplifier(amplifier));
     }
     
     /**
@@ -2410,7 +2393,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("recipes")
     default List<Identifier> getRecipes() {
         
-        return _get(DataComponents.RECIPES);
+        return this.<List<ResourceKey<Recipe<?>>>> _get(DataComponents.RECIPES).stream().map(ResourceKey::identifier).toList();
     }
     
     /**
@@ -2421,7 +2404,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withRecipes(List<Identifier> recipes) {
         
-        return _with(DataComponents.RECIPES, recipes);
+        return _with(DataComponents.RECIPES, recipes.stream().map(RecipeUtil::key).toList());
     }
     
     /**
@@ -2943,7 +2926,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("bees")
     default List<BeehiveBlockEntity.Occupant> getBees() {
         
-        return _get(DataComponents.BEES);
+        return this.<Bees> _get(DataComponents.BEES).bees();
     }
     
     /**
@@ -2954,7 +2937,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withBees(List<BeehiveBlockEntity.Occupant> occupants) {
         
-        return _with(DataComponents.BEES, occupants);
+        return _with(DataComponents.BEES, new Bees(occupants));
     }
     
     /**
@@ -2998,7 +2981,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withLock(String code) {
         
-        return withLock(new LockCode(code));
+        return withLock(ExpandLockCode.of(code));
     }
     
     /**
@@ -3079,6 +3062,25 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     //</editor-fold>
+    
+    private TooltipDisplay _tooltipDisplay() {
+        
+        final TooltipDisplay display = _has(DataComponents.TOOLTIP_DISPLAY) ? _get(DataComponents.TOOLTIP_DISPLAY) : null;
+        return display == null ? TooltipDisplay.DEFAULT : display;
+    }
+    
+    /**
+     * Hides the tooltip of a component when needed. This returns the same instance if nothing has to change.
+     */
+    @ApiStatus.Internal
+    default T _showInTooltip(DataComponentType<?> type, boolean show) {
+        
+        final TooltipDisplay display = _tooltipDisplay();
+        if(show && !display.hiddenComponents().contains(type)) {
+            return GenericUtil.uncheck(this);
+        }
+        return _with(DataComponents.TOOLTIP_DISPLAY, display.withHidden(type, !show));
+    }
     
     <U> U _get(DataComponentType<? extends U> componentType);
     

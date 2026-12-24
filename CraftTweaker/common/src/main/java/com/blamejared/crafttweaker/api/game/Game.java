@@ -48,7 +48,7 @@ public class Game {
     @ZenCodeType.Getter("enchantments")
     public Collection<Enchantment> getEnchantments() {
         
-        return Services.REGISTRY.lookupOrThrow(Registries.ENCHANTMENT).stream().toList();
+        return Services.REGISTRY.registryOrThrow(Registries.ENCHANTMENT).stream().toList();
     }
     
     @ZenCodeType.Method

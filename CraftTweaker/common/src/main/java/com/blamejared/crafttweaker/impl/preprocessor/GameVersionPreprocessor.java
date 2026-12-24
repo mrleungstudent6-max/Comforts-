@@ -35,7 +35,7 @@ public final class GameVersionPreprocessor implements IPreprocessor {
     @Override
     public boolean apply(final IScriptFile file, final List<String> preprocessedContents, final IMutableScriptRunInfo runInfo, final List<Match> matches) {
         
-        final String gameVersion = SharedConstants.getCurrentVersion().getName();
+        final String gameVersion = SharedConstants.getCurrentVersion().name();
         return matches.stream()
                 .map(Match::content)
                 .map(it -> it.split(SPACE))

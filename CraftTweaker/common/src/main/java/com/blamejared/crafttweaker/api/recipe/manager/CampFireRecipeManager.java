@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.recipe.manager;
 
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
@@ -29,7 +31,7 @@ public class CampFireRecipeManager implements ICookingRecipeManager<CampfireCook
     @Override
     public RecipeHolder<CampfireCookingRecipe> makeRecipe(String name, CookingBookCategory category, IItemStack output, IIngredient input, float xp, int cookTime) {
         
-        return createHolder(fixRecipeId(name), new CampfireCookingRecipe("", category, input.asVanillaIngredient(), output.getInternal(), xp, cookTime));
+        return createHolder(fixRecipeId(name), new CampfireCookingRecipe(RecipeUtil.commonInfo(), new AbstractCookingRecipe.CookingBookInfo(category, ""), input.asVanillaIngredient(), RecipeUtil.template(output), xp, cookTime));
     }
     
     @Override

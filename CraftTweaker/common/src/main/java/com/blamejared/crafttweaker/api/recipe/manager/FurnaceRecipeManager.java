@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.recipe.manager;
 
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -30,7 +32,7 @@ public class FurnaceRecipeManager implements ICookingRecipeManager<SmeltingRecip
     @Override
     public RecipeHolder<SmeltingRecipe> makeRecipe(String name, CookingBookCategory category, IItemStack output, IIngredient input, float xp, int cookTime) {
         
-        return createHolder(fixRecipeId(name), new SmeltingRecipe("", category, input.asVanillaIngredient(), output.getInternal(), xp, cookTime));
+        return createHolder(fixRecipeId(name), new SmeltingRecipe(RecipeUtil.commonInfo(), new AbstractCookingRecipe.CookingBookInfo(category, ""), input.asVanillaIngredient(), RecipeUtil.template(output), xp, cookTime));
     }
     
     @Override

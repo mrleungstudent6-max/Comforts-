@@ -1,21 +1,21 @@
 package com.blamejared.crafttweaker.api.level;
 
+import com.blamejared.crafttweaker.api.CraftTweakerConstants;
+import net.minecraft.util.datafix.DataFixTypes;
+import net.minecraft.world.level.saveddata.SavedDataType;
+import java.util.HashSet;
+import java.util.List;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import com.mojang.serialization.Codec;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.IData;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.StringTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
-import org.jetbrains.annotations.NotNull;
 import org.openzen.zencode.java.ZenCodeType;
 
 import javax.annotation.Nonnull;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * Data that is saved and loaded with the world when it is saved and loaded from disk.
@@ -41,16 +41,13 @@ public class CraftTweakerSavedData extends SavedData {
         this.data = data;
     }
     
-    public static CraftTweakerSavedData load(CompoundTag tag, HolderLookup.Provider lookup) {
-        
-        CompoundTag dataTag = tag.getCompound("data");
-        Set<String> booleanKeys = tag.getList("booleanKeys", Tag.TAG_STRING)
-                .stream()
-                .map(Tag::getAsString)
-                .collect(Collectors.toSet());
-        
-        return new CraftTweakerSavedData(new MapData(dataTag, booleanKeys));
-    }
+    public static final Codec<CraftTweakerSavedData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            CompoundTag.CODEC.optionalFieldOf("data", new CompoundTag()).forGetter(it -> it.data.getInternal()),
+            Codec.STRING.listOf().optionalFieldOf("booleanKeys", List.of()).forGetter(it -> List.copyOf(it.data.boolDataKeys()))
+    ).apply(instance, (data, booleanKeys) -> new CraftTweakerSavedData(new MapData(data.copy(), new HashSet<>(booleanKeys)))));
+    
+    public static final SavedDataType<CraftTweakerSavedData> TYPE = new SavedDataType<>(CraftTweakerConstants.rl("saved_data"), CraftTweakerSavedData::new, CODEC, DataFixTypes.OPTIONS);
+    
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("data")
@@ -70,17 +67,6 @@ public class CraftTweakerSavedData extends SavedData {
     public void updateData(IData data) {
         
         this.data = (MapData) this.data.merge(data);
-    }
-    
-    @Override
-    public @NotNull CompoundTag save(CompoundTag tag, HolderLookup.Provider lookup) {
-        
-        ListTag booleanKeys = new ListTag();
-        data.boolDataKeys().stream().map(StringTag::valueOf).forEach(booleanKeys::add);
-        
-        tag.put("data", data.getInternal());
-        tag.put("booleanKeys", booleanKeys);
-        return tag;
     }
     
     @Override

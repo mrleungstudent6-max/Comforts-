@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.action.recipe;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
@@ -20,7 +21,7 @@ public class ActionAddRecipe<T extends Recipe<?>> extends ActionRecipeBase<T> {
         super(recipeManager);
         this.holder = holder;
         this.subType = subType;
-        this.describeOutputsFunction = r -> ItemStackUtil.getCommandString(AccessibleElementsProvider.get().registryAccess(r.value()::getResultItem));
+        this.describeOutputsFunction = r -> ItemStackUtil.getCommandString(RecipeUtil.getResultItem(r.value()));
     }
     
     public ActionAddRecipe(IRecipeManager<T> recipeManager, RecipeHolder<T> holder) {
@@ -31,7 +32,7 @@ public class ActionAddRecipe<T extends Recipe<?>> extends ActionRecipeBase<T> {
     @Override
     public void apply() {
         
-        getRecipeMutator().add(holder.id(), holder);
+        getRecipeMutator().add(holder.id().identifier(), holder);
     }
     
     @Override

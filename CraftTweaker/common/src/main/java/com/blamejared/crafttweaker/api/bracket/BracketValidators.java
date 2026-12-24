@@ -107,7 +107,7 @@ public class BracketValidators {
         }
         
         final Identifier key = Identifier.fromNamespaceAndPath(split[0], split[1]);
-        if(!Services.REGISTRY.lookupOrThrow(Registries.ENCHANTMENT).containsKey(key)) {
+        if(!Services.REGISTRY.registryOrThrow(Registries.ENCHANTMENT).containsKey(key)) {
             CommonLoggers.zenCode().error("Could not get enchantment '{}': the enchantment isn't registered", tokens);
             return false;
         }

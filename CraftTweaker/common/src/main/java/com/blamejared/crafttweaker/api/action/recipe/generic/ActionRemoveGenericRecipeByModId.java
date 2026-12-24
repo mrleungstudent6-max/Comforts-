@@ -28,7 +28,7 @@ public class ActionRemoveGenericRecipeByModId extends ActionRemoveGenericRecipeB
     @Override
     protected boolean shouldRemove(RecipeHolder<?> holder) {
         
-        final Identifier id = holder.id();
+        final Identifier id = holder.id().identifier();
         if(!id.getNamespace().equals(modId)) {
             return false;
         }

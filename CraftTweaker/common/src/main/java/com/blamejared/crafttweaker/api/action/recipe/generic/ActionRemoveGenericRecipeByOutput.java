@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.action.recipe.generic;
 
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -25,7 +26,7 @@ public class ActionRemoveGenericRecipeByOutput extends ActionRemoveGenericRecipe
     @Override
     protected boolean shouldRemove(RecipeHolder<?> holder) {
         
-        return output.matches(IItemStack.of(AccessibleElementsProvider.get().registryAccess(holder.value()::getResultItem)));
+        return output.matches(IItemStack.of(RecipeUtil.getResultItem(holder.value())));
     }
     
 }

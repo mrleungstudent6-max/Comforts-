@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.api.action.recipe;
 
+import net.minecraft.world.item.crafting.Ingredient;
+import java.util.List;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
@@ -16,10 +19,14 @@ public class ActionRemoveRecipeByOutputInput<T extends Recipe<?>> extends Action
     public ActionRemoveRecipeByOutputInput(IRecipeManager<T> manager, IIngredient output, IIngredient input) {
         
         super(manager, holder -> {
-            ItemStack recipeOutput = AccessibleElementsProvider.get().registryAccess(holder.value()::getResultItem);
+            ItemStack recipeOutput = RecipeUtil.getResultItem(holder.value());
             if(output.matches(IItemStack.ofMutable(recipeOutput))) {
+                final List<Ingredient> ingredients = RecipeUtil.getIngredients(holder.value());
+                if(ingredients.isEmpty()) {
+                    return false;
+                }
                 for(IItemStack item : input.getItems()) {
-                    if(holder.value().getIngredients().get(0).test(item.getInternal())) {
+                    if(ingredients.getFirst().test(item.getInternal())) {
                         return true;
                     }
                 }

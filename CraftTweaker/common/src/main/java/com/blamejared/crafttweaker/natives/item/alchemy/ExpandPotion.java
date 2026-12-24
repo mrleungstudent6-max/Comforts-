@@ -5,7 +5,6 @@ import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
-import net.minecraft.Optionull;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -43,7 +42,7 @@ public class ExpandPotion {
     @ZenCodeType.StaticExpansionMethod
     public static String getName(String prefix, @ZenCodeType.Optional @ZenCodeType.Nullable Potion potion) {
         
-        return Potion.getName(Optional.ofNullable(Optionull.map(potion, potion1 -> Services.REGISTRY.holderOrThrow(Registries.POTION, potion1))), prefix);
+        return prefix + (potion == null ? "empty" : potion.name());
     }
     
     /**

@@ -45,7 +45,7 @@ public class LootTableManager {
     @ZenCodeType.Method
     public LootTable getTable(Identifier name) {
         
-        return getLootData().get(name);
+        return getLootData().getValue(name);
     }
     
     /**

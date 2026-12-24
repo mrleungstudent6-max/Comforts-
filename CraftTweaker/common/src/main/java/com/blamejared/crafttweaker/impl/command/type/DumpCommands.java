@@ -1,5 +1,12 @@
 package com.blamejared.crafttweaker.impl.command.type;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.entity.npc.villager.VillagerData;
+import net.minecraft.world.item.trading.TradeSet;
+import com.blamejared.crafttweaker.impl.recipe.RecipeMaps;
+import com.blamejared.crafttweaker.api.action.villager.ActionTradeBase;
+import com.blamejared.crafttweaker.api.villager.VillagerTradeUtil;
+import com.blamejared.crafttweaker.api.villager.CTTradeObject;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
@@ -9,16 +16,13 @@ import com.blamejared.crafttweaker.api.tag.CraftTweakerTagRegistry;
 import com.blamejared.crafttweaker.api.tag.MCTag;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.PathUtil;
-import com.blamejared.crafttweaker.api.villager.CTVillagerTrades;
 import com.blamejared.crafttweaker.impl.command.CtCommands;
 import com.blamejared.crafttweaker.mixin.common.access.level.damage.AccessDamageSources;
-import com.blamejared.crafttweaker.mixin.common.access.recipe.AccessRecipeManager;
 import com.blamejared.crafttweaker.natives.villager.ExpandVillagerProfession;
 import com.blamejared.crafttweaker.natives.world.biome.ExpandBiome;
 import com.blamejared.crafttweaker.platform.Services;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.Holder;
@@ -33,8 +37,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.item.trading.VillagerTrades;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.io.IOException;
@@ -111,15 +113,12 @@ public final class DumpCommands {
                 Component.translatable("crafttweaker.command.description.dump.recipes"),
                 builder -> builder.executes(context -> {
                     CommandSourceStack source = context.getSource();
-                    ServerLevel level = source.getLevel();
-                    AccessRecipeManager recipeManager = (AccessRecipeManager) level.getRecipeManager();
-                    recipeManager.crafttweaker$getByType().keySet().stream()
-                            .peek(type -> CommandUtilities.COMMAND_LOGGER.info(type.toString()))
-                            .map(it -> recipeManager.crafttweaker$getByType().get(it))
-                            .flatMap(Collection::stream)
-                            .map(RecipeHolder::id)
-                            .map(Identifier::toString)
-                            .forEach(CommandUtilities.COMMAND_LOGGER::info);
+                    RecipeMaps.byType(source.getServer().getRecipeManager()).asMap().forEach((type, recipes) -> {
+                        CommandUtilities.COMMAND_LOGGER.info(type.toString());
+                        recipes.stream()
+                                .map(it -> it.id().identifier().toString())
+                                .forEach(CommandUtilities.COMMAND_LOGGER::info);
+                    });
                     
                     CommandUtilities.openLogFile(context.getSource(), Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes")), CommandUtilities.getFormattedLogFile())
                             .withStyle(ChatFormatting.GREEN));
@@ -173,7 +172,7 @@ public final class DumpCommands {
                     
                     CommandSourceStack source = context.getSource();
                     final MinecraftServer server = source.getServer();
-                    server.registryAccess().registry(Registries.BIOME).ifPresent(biomes -> {
+                    server.registryAccess().lookup(Registries.BIOME).ifPresent(biomes -> {
                         biomes.stream()
                                 .map(ExpandBiome::getCommandString)
                                 .sorted()
@@ -192,24 +191,12 @@ public final class DumpCommands {
                 Component.translatable("crafttweaker.command.description.dump.villager.trades"),
                 builder -> builder.executes(context -> {
                     CommandSourceStack source = context.getSource();
-                    VillagerTrades.TRADES.forEach((villagerProfession, levelToTrades) -> {
-                        CommandUtilities.COMMAND_LOGGER.info("Trades for: " + ExpandVillagerProfession.getCommandString(villagerProfession));
-                        levelToTrades.keySet()
-                                .intStream()
-                                .sorted()
-                                .filter(level -> levelToTrades.getOrDefault(level, new VillagerTrades.ItemListing[0]).length > 0)
-                                .peek(level -> CommandUtilities.COMMAND_LOGGER.info("Level " + level + " trades"))
-                                .mapToObj(level -> levelToTrades.getOrDefault(level, new VillagerTrades.ItemListing[0]))
-                                .flatMap(Arrays::stream)
-                                .forEach(iTrade -> {
-                                    String tradeStr = " - Unable to display trade.";
-                                    if(CTVillagerTrades.TRADE_CONVERTER.containsKey(iTrade.getClass())) {
-                                        tradeStr = CTVillagerTrades.TRADE_CONVERTER.get(iTrade.getClass())
-                                                .apply(iTrade)
-                                                .toString();
-                                    }
-                                    CommandUtilities.COMMAND_LOGGER.info(iTrade.getClass().getSimpleName() + tradeStr);
-                                });
+                    final Registry<TradeSet> tradeSets = source.registryAccess().lookupOrThrow(Registries.TRADE_SET);
+                    source.registryAccess().lookupOrThrow(Registries.VILLAGER_PROFESSION).forEach(profession -> {
+                        CommandUtilities.COMMAND_LOGGER.info("Trades for: " + ExpandVillagerProfession.getCommandString(profession));
+                        for(int level = VillagerData.MIN_VILLAGER_LEVEL; level <= VillagerData.MAX_VILLAGER_LEVEL; level++) {
+                            dumpTrades(tradeSets, level, profession.getTrades(level));
+                        }
                     });
                     CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.villager.trades")), CommandUtilities.getFormattedLogFile())
                             .withStyle(ChatFormatting.GREEN));
@@ -223,23 +210,10 @@ public final class DumpCommands {
                 builder -> builder.executes(context -> {
                     CommandSourceStack source = context.getSource();
                     CommandUtilities.COMMAND_LOGGER.info("Wandering Trader Trades");
-                    VillagerTrades.WANDERING_TRADER_TRADES.keySet()
-                            .intStream()
-                            .sorted()
-                            .filter(level -> VillagerTrades.WANDERING_TRADER_TRADES.getOrDefault(level, new VillagerTrades.ItemListing[0]).length > 0)
-                            .peek(level -> CommandUtilities.COMMAND_LOGGER.info("Level " + level + " trades"))
-                            .mapToObj(level -> VillagerTrades.WANDERING_TRADER_TRADES.getOrDefault(level, new VillagerTrades.ItemListing[0]))
-                            .flatMap(Arrays::stream)
-                            .forEach(iTrade -> {
-                                String tradeStr = " - Unable to display trade.";
-                                if(CTVillagerTrades.TRADE_CONVERTER.containsKey(iTrade.getClass())) {
-                                    tradeStr = CTVillagerTrades.TRADE_CONVERTER.get(iTrade.getClass())
-                                            .apply(iTrade)
-                                            .toString();
-                                }
-                                CommandUtilities.COMMAND_LOGGER.info(iTrade.getClass().getSimpleName() + tradeStr);
-                            });
-                    
+                    final Registry<TradeSet> tradeSets = source.registryAccess().lookupOrThrow(Registries.TRADE_SET);
+                    for(int rarity = 1; rarity <= 3; rarity++) {
+                        dumpTrades(tradeSets, rarity, ActionTradeBase.wanderingTradeSet(rarity));
+                    }
                     CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.wandering.trades")), CommandUtilities.getFormattedLogFile())
                             .withStyle(ChatFormatting.GREEN));
                     return Command.SINGLE_SUCCESS;
@@ -255,21 +229,19 @@ public final class DumpCommands {
                     CommandUtilities.COMMAND_LOGGER.info("All Tag Contents");
                     RegistryAccess registryAccess = context.getSource().registryAccess();
                     registryAccess.registries()
-                            .sorted(Comparator.comparing(o -> o.key().location()))
+                            .sorted(Comparator.comparing(o -> o.key().identifier()))
                             .forEach(entry -> {
                                 Registry<?> registry = entry.value();
                                 String tagFolder = CraftTweakerTagRegistry.INSTANCE.makeTagFolder(registry.key());
                                 CommandUtilities.COMMAND_LOGGER.info("Contents of '{}' tags:", tagFolder);
                                 registry.getTags()
-                                        .sorted(Comparator.comparing((Pair<? extends TagKey<?>, ? extends HolderSet.Named<?>> o) -> o.getFirst()
-                                                .location()))
-                                        .forEach(pair -> {
-                                            CommandUtilities.COMMAND_LOGGER.info("<tag:" + tagFolder + ":" + pair.getFirst()
-                                                    .location() + ">");
+                                        .sorted(Comparator.comparing((HolderSet.Named<?> o) -> o.key().location()))
+                                        .forEach(tag -> {
+                                            CommandUtilities.COMMAND_LOGGER.info("<tag:" + tagFolder + ":" + tag.key().location() + ">");
                                             
                                             Function<Holder<?>, Identifier> keyExtractor = holder -> holder.unwrap()
                                                     .map(ResourceKey::identifier, o -> registry.getKey(GenericUtil.uncheck(o)));
-                                            pair.getSecond()
+                                            tag
                                                     .stream()
                                                     .map(keyExtractor)
                                                     .sorted(Identifier::compareTo)
@@ -308,7 +280,7 @@ public final class DumpCommands {
             builder.executes(context -> {
                 
                 Services.PLATFORM.fakePlayers()
-                        .map(it -> it.getName() + " -> " + it.getId())
+                        .map(it -> it.name() + " -> " + it.id())
                         .forEach(it -> CraftTweakerCommon.logger().info(it));
                 
                 CommandUtilities.openLogFile(context.getSource(), Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.fake_players")), CommandUtilities.getFormattedLogFile())
@@ -319,13 +291,27 @@ public final class DumpCommands {
         });
     }
     
+    private static void dumpTrades(Registry<TradeSet> tradeSets, int level, @Nullable ResourceKey<TradeSet> key) {
+        
+        final TradeSet tradeSet = key == null ? null : tradeSets.getValue(key);
+        if(tradeSet == null || tradeSet.getTrades().size() == 0) {
+            return;
+        }
+        CommandUtilities.COMMAND_LOGGER.info("Level " + level + " trades");
+        tradeSet.getTrades().stream().forEach(holder -> {
+            final CTTradeObject trade = VillagerTradeUtil.describe(holder.value());
+            final String name = holder.unwrapKey().map(it -> it.identifier().toString()).orElse("script");
+            CommandUtilities.COMMAND_LOGGER.info(" - " + name + ": " + (trade == null ? "Unable to display trade." : trade));
+        });
+    }
+    
     private static String getTagAsString(CommandSourceStack source, MCTag tag, Object o) {
         
         if(o instanceof Identifier) {
             return o.toString();
         } else {
             Optional<? extends Registry<Object>> foundRegistry = source.registryAccess()
-                    .registry(tag.manager().resourceKey());
+                    .lookup(tag.manager().resourceKey());
             if(foundRegistry.isPresent()) {
                 return foundRegistry
                         .map(objects -> objects.getKey(o))

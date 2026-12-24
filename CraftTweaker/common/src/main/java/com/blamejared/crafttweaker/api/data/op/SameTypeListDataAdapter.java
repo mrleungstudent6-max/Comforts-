@@ -1,5 +1,9 @@
 package com.blamejared.crafttweaker.api.data.op;
 
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.LongArrayTag;
+import net.minecraft.nbt.IntArrayTag;
+import net.minecraft.nbt.ByteArrayTag;
 import com.blamejared.crafttweaker.api.data.IData;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import net.minecraft.nbt.CollectionTag;
@@ -26,9 +30,20 @@ final class SameTypeListDataAdapter<T extends IData> implements ListDataAdapter 
         return GenericUtil.uncheck(adapter.apply(data));
     }
     
+    private static byte elementType(final CollectionTag tag) {
+        
+        return switch(tag) {
+            case ByteArrayTag ignored -> Tag.TAG_BYTE;
+            case IntArrayTag ignored -> Tag.TAG_INT;
+            case LongArrayTag ignored -> Tag.TAG_LONG;
+            // Lists can contain different types, but they are only created by this adapter if the types match
+            case ListTag list -> list.isEmpty() ? Tag.TAG_END : list.getFirst().getId();
+        };
+    }
+    
     private static IData.Type typeFromCollectionType(final IData data) {
-        final CollectionTag<?> tag = GenericUtil.uncheck(data.getInternal());
-        return switch(tag.getElementType()) {
+        final byte elementType = elementType(GenericUtil.uncheck(data.getInternal()));
+        return switch(elementType) {
             case Tag.TAG_END -> IData.Type.EMPTY;
             case Tag.TAG_BYTE -> IData.Type.BYTE;
             case Tag.TAG_SHORT -> IData.Type.SHORT;
@@ -42,7 +57,7 @@ final class SameTypeListDataAdapter<T extends IData> implements ListDataAdapter 
             case Tag.TAG_COMPOUND -> IData.Type.MAP;
             case Tag.TAG_INT_ARRAY -> IData.Type.INT_ARRAY;
             case Tag.TAG_LONG_ARRAY -> IData.Type.LONG_ARRAY;
-            default -> throw new IllegalStateException("Unexpected value: " + tag.getElementType());
+            default -> throw new IllegalStateException("Unexpected value: " + elementType);
         };
     }
     
@@ -56,7 +71,8 @@ final class SameTypeListDataAdapter<T extends IData> implements ListDataAdapter 
     public ListDataAdapter apply(final IData data) {
         
         if (data.getType() == this.type) {
-            GenericUtil.<CollectionTag<?>>uncheck(this.data.getInternal()).add(GenericUtil.uncheck(data.getInternal()));
+            final CollectionTag tag = GenericUtil.uncheck(this.data.getInternal());
+            tag.addTag(tag.size(), data.getInternal());
             return this;
         }
         

@@ -2,7 +2,6 @@ package com.blamejared.crafttweaker.gametest.logging.appender;
 
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.google.common.collect.Lists;
-import net.minecraft.gametest.framework.GameTestAssertException;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.Appender;
 import org.apache.logging.log4j.core.Core;
@@ -88,7 +87,7 @@ public class GameTestLoggerAppender extends AbstractAppender {
             
             if(this.log.stream().anyMatch(logMessage -> logMessage.level() == Level.ERROR)) {
                 dump();
-                throw new GameTestAssertException("Expected no errors but errors were found!");
+                throw new IllegalStateException("Expected no errors but errors were found!");
             }
         }
         
@@ -96,7 +95,7 @@ public class GameTestLoggerAppender extends AbstractAppender {
             
             if(this.log.stream().anyMatch(logMessage -> logMessage.level() == Level.WARN)) {
                 dump();
-                throw new GameTestAssertException("Expected no warnings but errors were found!");
+                throw new IllegalStateException("Expected no warnings but errors were found!");
             }
         }
         
@@ -122,17 +121,17 @@ public class GameTestLoggerAppender extends AbstractAppender {
         private void assertOutputFor(final int index, final Supplier<String> what, final Predicate<String> checker) {
             
             if(index >= this.log.size()) {
-                throw new GameTestAssertException("Expected line " + index + " to " + what.get() + ", but the line does not exist");
+                throw new IllegalStateException("Expected line " + index + " to " + what.get() + ", but the line does not exist");
             }
             
             final LogMessage logMessage = this.log.get(index);
             if(logMessage == null) {
-                throw new GameTestAssertException("Expected line " + index + " to " + what.get() + ", but the line was logged as 'null': this is critical!");
+                throw new IllegalStateException("Expected line " + index + " to " + what.get() + ", but the line was logged as 'null': this is critical!");
             }
             
             final String message = logMessage.message();
             if(!checker.test(message)) {
-                throw new GameTestAssertException("Expected line " + index + " to " + what.get() + ", but found '" + message + '\'');
+                throw new IllegalStateException("Expected line " + index + " to " + what.get() + ", but found '" + message + '\'');
             }
         }
         

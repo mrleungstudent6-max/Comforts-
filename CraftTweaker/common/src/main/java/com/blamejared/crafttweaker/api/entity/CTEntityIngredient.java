@@ -93,7 +93,7 @@ public abstract class CTEntityIngredient implements CommandStringDisplayable {
         @Override
         public boolean matches(TagKey<EntityType<?>> tag) {
             
-            return this.entityType.is(tag);
+            return this.entityType.builtInRegistryHolder().is(tag);
         }
         
         @Override
