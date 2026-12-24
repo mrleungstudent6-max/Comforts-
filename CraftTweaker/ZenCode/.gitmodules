@@ -1,0 +1,3 @@
+[submodule "StdLibs"]
+	path = StdLibs
+	url = https://github.com/ZenCodeLang/StdLibs.git
