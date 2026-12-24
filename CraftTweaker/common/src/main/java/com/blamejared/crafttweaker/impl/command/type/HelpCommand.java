@@ -4,14 +4,13 @@ import com.blamejared.crafttweaker.api.command.CommandUtilities;
 import com.blamejared.crafttweaker.impl.command.CommandImpl;
 import com.blamejared.crafttweaker.impl.command.CtCommands;
 import com.mojang.brigadier.Command;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 import java.util.List;
 import java.util.Map;
@@ -35,7 +34,7 @@ public final class HelpCommand {
                 Component.translatable("crafttweaker.command.description.help"),
                 builder -> {
                     builder.executes(context -> executeHelp(commands, context, 1));
-                    builder.then(Commands.argument("page", IntegerArgumentType.integer(1))
+                    builder.then(Commands.argument("page", IntegerArgument.integer(1))
                             .executes(context -> executeHelp(commands, context, context.getArgument("page", int.class))));
                 }
         );
@@ -53,7 +52,7 @@ public final class HelpCommand {
         
         final int maxPages = (int) Math.ceil(((double) allowedToUseCommands.size()) / COMMANDS_PER_PAGE);
         
-        int clampedPage = Mth.clamp(currentPage, 1, maxPages);
+        int clampedPage = Math.clamp(currentPage, 1, maxPages);
         
         int minIndex = (clampedPage - 1) * COMMANDS_PER_PAGE;
         

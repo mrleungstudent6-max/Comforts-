@@ -71,7 +71,7 @@ public final class ExpandLootContextParamSets {
     @ZenCodeType.StaticExpansionMethod
     public static ContextKeySet command() {
         
-        return LootContextParamSets.COMMAND;
+        return LootContextParamSets.COMMAND_PREDICATE;
     }
     
     

@@ -14,7 +14,6 @@
     "common.access.entity.AccessLightningBolt",
     "common.access.food.AccessFoodData",
     "common.access.item.AccessIngredient",
-    "common.access.level.damage.AccessDamageSources",
     "common.access.loot.AccessLootContext",
     "common.access.loot.AccessLootContextBuilder",
     "common.access.loot.AccessLootTable",

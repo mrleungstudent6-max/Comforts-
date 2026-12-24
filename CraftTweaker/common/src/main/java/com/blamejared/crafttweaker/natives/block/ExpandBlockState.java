@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.natives.block;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.block.ActionSetBlockProperty;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -12,7 +15,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import org.openzen.zencode.java.ZenCodeType;
@@ -43,9 +45,12 @@ public class ExpandBlockState {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("soundType")
-    public static SoundType getSoundType(BlockState internal) {
+    public static BlockSoundSet getSoundType(BlockState internal) {
         
-        return internal.getSoundType();
+        return internal.getSounds()
+                .flatMap(key -> CraftTweakerAPI.getAccessibleElementsProvider().registryAccess().lookupOrThrow(Registries.BLOCK_SOUND_SET).get(key))
+                .map(Holder::value)
+                .orElse(BlockSoundSet.EMPTY);
     }
     
     /**

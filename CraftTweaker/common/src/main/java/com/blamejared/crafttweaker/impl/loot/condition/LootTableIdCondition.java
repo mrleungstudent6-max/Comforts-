@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.impl.loot.condition;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import org.jetbrains.annotations.Nullable;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.impl.loot.ILootTableIdHolder;
 import com.mojang.serialization.Codec;
@@ -26,10 +28,21 @@ public record LootTableIdCondition(Identifier tableId) implements LootItemCondit
         return CODEC;
     }
     
+    // Only known when it is tested
+    @Nullable
+    @Override
+    public Boolean constantValue(final LootItemCondition.ConstantConditionEvaluationContext context) {
+        
+        return null;
+    }
+    
     @Override
     public boolean test(final LootContext lootContext) {
         
         return this.tableId().equals(GenericUtil.<ILootTableIdHolder> uncheck(lootContext).crafttweaker$tableId());
     }
+    
+    @Override
+    public void validate(final ValidationContext context) {}
     
 }

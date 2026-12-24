@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.fluid;
 
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.material.FlowingFluid;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.tag.type.KnownTag;
@@ -55,7 +57,7 @@ public class ExpandFluid {
     @ZenCodeType.Getter("bucket")
     public static Item getBucket(Fluid internal) {
         
-        return internal.getBucket();
+        return BuiltInRegistries.ITEM.getValueOrThrow(internal.getBucket());
     }
     
     /**
@@ -69,7 +71,7 @@ public class ExpandFluid {
     @ZenCodeType.Operator(ZenCodeType.OperatorType.EQUALS)
     public static boolean isSame(Fluid internal, Fluid other) {
         
-        return internal.isSame(other);
+        return internal == other || kind(internal) == kind(other);
     }
     
     /**
@@ -82,7 +84,7 @@ public class ExpandFluid {
     @ZenCodeType.Method
     public static boolean isIn(Fluid internal, KnownTag<Fluid> tag) {
         
-        return internal.is(tag.getTagKey());
+        return internal.builtInRegistryHolder().is((TagKey<Fluid>) tag.getTagKey());
     }
     
     /**
@@ -107,6 +109,12 @@ public class ExpandFluid {
     public static String getCommandString(Fluid internal) {
         
         return "<fluid:" + BuiltInRegistries.FLUID.getKey(internal) + ">.definition";
+    }
+    
+    // The source and the flowing version are the same fluid
+    private static Fluid kind(Fluid fluid) {
+        
+        return fluid instanceof FlowingFluid flowing ? flowing.getSource().getType() : fluid;
     }
     
 }

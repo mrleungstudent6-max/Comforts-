@@ -2,7 +2,6 @@ package com.blamejared.crafttweaker.natives.ingredient;
 
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.crafting.SimpleFluidIngredient;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.fluid.CTFluidIngredient;
@@ -78,7 +77,7 @@ public class ExpandFluidIngredient {
     @ZenCodeType.Getter("stacks")
     public static FluidStack[] getStacks(FluidIngredient internal) {
         
-        return internal.fluids().stream().map(it -> new FluidStack(it, FluidType.BUCKET_VOLUME)).toArray(FluidStack[]::new);
+        return internal.fluids().stream().map(it -> new FluidStack(it, 1000)).toArray(FluidStack[]::new);
     }
     
     @ZenCodeType.Caster(implicit = true)

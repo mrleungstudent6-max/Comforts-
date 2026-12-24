@@ -1,19 +1,19 @@
 package com.blamejared.crafttweaker.api.command.argument;
 
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.arguments.SerializableArgument;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.bracket.custom.RecipeTypeBracketHandler;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.google.common.collect.Lists;
 import com.mojang.brigadier.LiteralMessage;
 import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.resources.Identifier;
 
 import java.util.Collection;
@@ -21,8 +21,10 @@ import java.util.concurrent.CompletableFuture;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class RecipeTypeArgument implements ArgumentType<IRecipeManager> {
+public class RecipeTypeArgument implements SerializableArgument.ContextFree<IRecipeManager> {
     
+    private static final RecipeTypeArgument INSTANCE = new RecipeTypeArgument();
+    public static final SerializableArgument.Type<RecipeTypeArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
     public static final Identifier ID = CraftTweakerConstants.rl("recipe_type");
     
     private static final Collection<String> EXAMPLES = Lists.newArrayList("<recipetype:minecraft:crafting>", "<recipetype:minecraft:blasting>");
@@ -52,9 +54,9 @@ public class RecipeTypeArgument implements ArgumentType<IRecipeManager> {
     }
     
     @Override
-    public <S> CompletableFuture<Suggestions> listSuggestions(final CommandContext<S> context, final SuggestionsBuilder builder) {
+    public CompletableFuture<Suggestions> listSuggestions(final CommandContext<? extends SuggestionContext> context, final SuggestionsBuilder builder) {
         
-        return SharedSuggestionProvider.suggest(RecipeTypeBracketHandler.getManagerInstances()
+        return SuggestionContext.suggest(RecipeTypeBracketHandler.getManagerInstances()
                 .stream()
                 .map(IRecipeManager::getCommandString), builder);
     }
@@ -67,9 +69,15 @@ public class RecipeTypeArgument implements ArgumentType<IRecipeManager> {
     }
     
     
+    @Override
+    public SerializableArgument.Type<RecipeTypeArgument> type() {
+        
+        return TYPE;
+    }
+    
     public static RecipeTypeArgument get() {
         
-        return new RecipeTypeArgument();
+        return INSTANCE;
     }
     
 }

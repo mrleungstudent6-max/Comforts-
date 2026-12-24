@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.loot.condition;
 
+import net.minecraft.world.level.storage.loot.ValidationContext;
+import org.jetbrains.annotations.Nullable;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +20,14 @@ public record ReferenceCondition(ResourceKey<LootItemCondition> key) implements 
         throw new UnsupportedOperationException("References made by scripts can not be saved");
     }
     
+    // Only known when it is tested
+    @Nullable
+    @Override
+    public Boolean constantValue(final LootItemCondition.ConstantConditionEvaluationContext context) {
+        
+        return null;
+    }
+    
     @Override
     public boolean test(final LootContext context) {
         
@@ -28,5 +38,8 @@ public record ReferenceCondition(ResourceKey<LootItemCondition> key) implements 
                 .filter(it -> it.test(context))
                 .isPresent();
     }
+    
+    @Override
+    public void validate(final ValidationContext context) {}
     
 }

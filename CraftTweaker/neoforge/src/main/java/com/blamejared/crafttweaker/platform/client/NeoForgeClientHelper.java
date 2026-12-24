@@ -4,7 +4,6 @@ import com.blamejared.crafttweaker.platform.services.IClientHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.MouseHandler;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 
@@ -19,13 +18,7 @@ public class NeoForgeClientHelper implements IClientHelper {
             if(key.getType() == InputConstants.Type.KEYBOARD) {
                 return InputConstants.isKeyDown(keyCode);
             }
-            final MouseHandler mouse = Minecraft.getInstance().mouseHandler;
-            return switch(keyCode) {
-                case InputConstants.MOUSE_BUTTON_LEFT -> mouse.isLeftPressed();
-                case InputConstants.MOUSE_BUTTON_MIDDLE -> mouse.isMiddlePressed();
-                case InputConstants.MOUSE_BUTTON_RIGHT -> mouse.isRightPressed();
-                default -> keyBinding.isDown();
-            };
+            return keyBinding.isDown();
         }
         return false;
     }

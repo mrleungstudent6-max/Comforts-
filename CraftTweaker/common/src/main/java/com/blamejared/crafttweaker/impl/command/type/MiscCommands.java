@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.command.type;
 
+import net.minecraft.commands.CommandPermissionLevels;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
 import com.blamejared.crafttweaker.api.command.argument.IItemStackArgument;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -29,8 +30,8 @@ public final class MiscCommands {
         handler.registerRootCommand(
                 "give",
                 Component.translatable("crafttweaker.command.description.give"),
-                builder -> builder.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)) // TODO("Permission API")
-                        .then(Commands.argument("item", IItemStackArgument.get())
+                builder -> builder.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS)) // TODO("Permission API")
+                        .then(Commands.argument("item", IItemStackArgument.get().toBrigadier())
                                 .executes(context -> {
                                     ExpandPlayer.give(context.getSource()
                                             .getPlayerOrException(), context.getArgument("item", IItemStack.class), -1);

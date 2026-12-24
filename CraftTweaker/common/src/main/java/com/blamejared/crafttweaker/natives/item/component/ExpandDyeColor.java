@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.item.component;
 
+import net.minecraft.world.item.component.FireworkExplosion;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.BracketEnum;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -21,7 +22,25 @@ public class ExpandDyeColor {
     @ZenCodeType.Getter("textColor")
     public static int getTextColor(DyeColor internal) {
         
-        return internal.getTextColor();
+        // The game only has these on the client
+        return switch(internal) {
+            case WHITE -> 0xFFFFFF;
+            case ORANGE -> 0xFF681F;
+            case MAGENTA -> 0xFF00FF;
+            case LIGHT_BLUE -> 0x9AC0CD;
+            case YELLOW -> 0xFFFF00;
+            case LIME -> 0xBFFF00;
+            case PINK -> 0xFF69B4;
+            case GRAY -> 0x808080;
+            case LIGHT_GRAY -> 0xD3D3D3;
+            case CYAN -> 0x00FFFF;
+            case PURPLE -> 0xA020F0;
+            case BLUE -> 0x0000FF;
+            case BROWN -> 0x8B4513;
+            case GREEN -> 0x00FF00;
+            case RED -> 0xFF0000;
+            case BLACK -> 0x000000;
+        };
     }
     
     /**
@@ -32,7 +51,7 @@ public class ExpandDyeColor {
     @ZenCodeType.Getter("fireworkColor")
     public static int getFireworkColor(DyeColor internal) {
         
-        return internal.getFireworkColor();
+        return FireworkExplosion.defaultFireworkTint(internal);
     }
     
 }

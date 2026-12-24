@@ -100,6 +100,12 @@ Minecraft 本身改咗好多嘢，以下係冇辦法保留舊寫法嘅。
 - NeoForge 刪咗 `IItemHandler`、`IFluidHandler`、`IEnergyStorage`，本 fork 自己補返同名 script 類型，寫法照舊；`IFluidHandlerItem` 冇咗。`PotionBrewEvent.setItem` 只有 `Pre` 用得。
 - Forge 冇咗 `BlockToolModificationEvent`、`EnderEntityTeleportEvent`。
 
+**由 26.3 升去 26.4.1**
+- 方塊聲音而家喺 data pack：`SoundType` 名照舊，但係各個聲音可以係 `null`。
+- `Explosion.playerKnockbackMap` 冇咗；`LevelEvent` 冇 `SOUND_DISPENSER_PROJECTILE_LAUNCH`、`SOUND_FIREWORK_SHOOT`、`SOUND_WIND_CHARGE_SHOOT`。
+- NeoForge 嘅 `ArrowLooseEvent` 冇 `ammo`。
+- NeoForge 26.4.1 只有 beta（26.4.1.5-beta），正式版出咗要再試。
+
 Game test 冇移植。
 
 ## Roadmap

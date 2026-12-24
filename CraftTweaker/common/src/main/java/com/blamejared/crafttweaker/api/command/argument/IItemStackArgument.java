@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.command.argument;
 
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.arguments.SerializableArgument;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.bracket.BracketHandlers;
 import com.blamejared.crafttweaker.api.data.IData;
@@ -9,14 +11,12 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.google.common.collect.Lists;
 import com.mojang.brigadier.LiteralMessage;
 import com.mojang.brigadier.StringReader;
-import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.suggestion.SuggestionsBuilder;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import org.openzen.zenscript.lexer.ParseException;
@@ -26,8 +26,10 @@ import java.util.concurrent.CompletableFuture;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-public class IItemStackArgument implements ArgumentType<IItemStack> {
+public class IItemStackArgument implements SerializableArgument.ContextFree<IItemStack> {
     
+    private static final IItemStackArgument INSTANCE = new IItemStackArgument();
+    public static final SerializableArgument.Type<IItemStackArgument> TYPE = SerializableArgument.singletonType(INSTANCE);
     public static final Identifier ID = CraftTweakerConstants.rl("item");
     private static final Collection<String> EXAMPLES = Lists.newArrayList("<item:minecraft:apple>", "<item:minecraft:diamond_pickaxe>.withJsonComponents({\"minecraft:max_stack_size\": 5, \"!minecraft:tool\": {}})");
     private static final DynamicCommandExceptionType MALFORMED_DATA = new DynamicCommandExceptionType(o -> new LiteralMessage(((ParseException) o).message));
@@ -57,9 +59,9 @@ public class IItemStackArgument implements ArgumentType<IItemStack> {
     }
     
     @Override
-    public <S> CompletableFuture<Suggestions> listSuggestions(final CommandContext<S> context, final SuggestionsBuilder builder) {
+    public CompletableFuture<Suggestions> listSuggestions(final CommandContext<? extends SuggestionContext> context, final SuggestionsBuilder builder) {
         
-        return SharedSuggestionProvider.suggest(BuiltInRegistries.ITEM.keySet()
+        return SuggestionContext.suggest(BuiltInRegistries.ITEM.keySet()
                 .stream()
                 .map(it -> String.format("<item:%s>", it)), builder);
     }
@@ -93,9 +95,15 @@ public class IItemStackArgument implements ArgumentType<IItemStack> {
         return stack;
     }
     
+    @Override
+    public SerializableArgument.Type<IItemStackArgument> type() {
+        
+        return TYPE;
+    }
+    
     public static IItemStackArgument get() {
         
-        return new IItemStackArgument();
+        return INSTANCE;
     }
     
 }

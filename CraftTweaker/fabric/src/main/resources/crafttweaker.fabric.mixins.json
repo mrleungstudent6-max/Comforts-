@@ -6,7 +6,8 @@
   "mixins": [
     "common.access.fabric.AccessFakePlayer",
     "common.access.item.AccessBucketItem",
-    "common.transform.loot.MixinLootTableFabric"
+    "common.transform.loot.MixinLootTableFabric",
+    "common.transform.tag.MixinScriptedPendingTagsLookup"
   ],
   "client": [
     "client.access.AccessKeyMapping",

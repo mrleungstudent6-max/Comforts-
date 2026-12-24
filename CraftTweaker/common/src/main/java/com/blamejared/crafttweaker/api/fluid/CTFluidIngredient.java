@@ -99,7 +99,7 @@ public abstract class CTFluidIngredient implements CommandStringDisplayable {
         @Override
         public boolean matches(TagKey<Fluid> fluidTag) {
             
-            return this.fluidStack.getFluid().is(fluidTag);
+            return this.fluidStack.getFluid().builtInRegistryHolder().is(fluidTag);
         }
         
         @Override

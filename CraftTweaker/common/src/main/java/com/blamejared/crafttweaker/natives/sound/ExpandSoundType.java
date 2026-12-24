@@ -1,64 +1,70 @@
 package com.blamejared.crafttweaker.natives.sound;
 
+import net.minecraft.core.Holder;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
 @Document("vanilla/api/sound/SoundType")
-@NativeTypeRegistration(value = SoundType.class, zenCodeName = "crafttweaker.api.sound.SoundType")
+@NativeTypeRegistration(value = BlockSoundSet.class, zenCodeName = "crafttweaker.api.sound.SoundType")
 public class ExpandSoundType {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("volume")
-    public static float getVolume(SoundType internal) {
+    public static float getVolume(BlockSoundSet internal) {
         
-        return internal.getVolume();
+        return internal.volume();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("pitch")
-    public static float getPitch(SoundType internal) {
+    public static float getPitch(BlockSoundSet internal) {
         
-        return internal.getPitch();
+        return internal.pitch();
     }
     
+    @ZenCodeType.Nullable
     @ZenCodeType.Method
     @ZenCodeType.Getter("breakSound")
-    public static SoundEvent getBreakSound(SoundType internal) {
+    public static SoundEvent getBreakSound(BlockSoundSet internal) {
         
-        return internal.getBreakSound();
+        return internal.breakSound().map(Holder::value).orElse(null);
     }
     
+    @ZenCodeType.Nullable
     @ZenCodeType.Method
     @ZenCodeType.Getter("stepSound")
-    public static SoundEvent getStepSound(SoundType internal) {
+    public static SoundEvent getStepSound(BlockSoundSet internal) {
         
-        return internal.getStepSound();
+        return internal.stepSound().map(Holder::value).orElse(null);
     }
     
+    @ZenCodeType.Nullable
     @ZenCodeType.Method
     @ZenCodeType.Getter("placeSound")
-    public static SoundEvent getPlaceSound(SoundType internal) {
+    public static SoundEvent getPlaceSound(BlockSoundSet internal) {
         
-        return internal.getPlaceSound();
+        return internal.placeSound().map(Holder::value).orElse(null);
     }
     
+    @ZenCodeType.Nullable
     @ZenCodeType.Method
     @ZenCodeType.Getter("hitSound")
-    public static SoundEvent getHitSound(SoundType internal) {
+    public static SoundEvent getHitSound(BlockSoundSet internal) {
         
-        return internal.getHitSound();
+        return internal.hitSound().map(Holder::value).orElse(null);
     }
     
+    @ZenCodeType.Nullable
     @ZenCodeType.Method
     @ZenCodeType.Getter("fallSound")
-    public static SoundEvent getFallSound(SoundType internal) {
+    public static SoundEvent getFallSound(BlockSoundSet internal) {
         
-        return internal.getFallSound();
+        return internal.fallSound().map(Holder::value).orElse(null);
     }
     
 }

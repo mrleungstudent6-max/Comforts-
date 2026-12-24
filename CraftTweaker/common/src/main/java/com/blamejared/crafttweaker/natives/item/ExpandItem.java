@@ -225,7 +225,7 @@ public class ExpandItem {
 
         final TooltipDisplay display = internal.components()
                 .getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
-        setComponent(internal, DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(hideTooltip, display.hiddenComponents()));
+        setComponent(internal, DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(display.splitLines(), hideTooltip, display.hiddenComponents()));
     }
     
     /**

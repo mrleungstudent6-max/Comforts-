@@ -29,27 +29,7 @@ final class ScriptedPendingTags<T> implements Registry.PendingTags<T> {
         
         this.registry = registry;
         this.delegate = delegate;
-        this.lookup = new HolderLookup.RegistryLookup.Delegate<>() {
-            
-            @Override
-            public HolderLookup.RegistryLookup<T> parent() {
-                
-                return delegate.lookup();
-            }
-            
-            @Override
-            public Optional<HolderSet.Named<T>> get(final TagKey<T> id) {
-                
-                return ScriptedPendingTags.this.applied ? registry.get(id) : this.parent().get(id);
-            }
-            
-            @Override
-            public Stream<HolderSet.Named<T>> listTags() {
-                
-                return ScriptedPendingTags.this.applied ? registry.listTags() : this.parent().listTags();
-            }
-            
-        };
+        this.lookup = new Lookup();
     }
     
     @Override
@@ -95,6 +75,31 @@ final class ScriptedPendingTags<T> implements Registry.PendingTags<T> {
     public List<Holder<T>> getPending(final TagKey<T> key) {
         
         return List.copyOf(this.contents().getOrDefault(key, List.of()));
+    }
+    
+    /**
+     * Fabric has a mixin for this class.
+     */
+    private final class Lookup implements HolderLookup.RegistryLookup.Delegate<T> {
+        
+        @Override
+        public HolderLookup.RegistryLookup<T> parent() {
+            
+            return ScriptedPendingTags.this.delegate.lookup();
+        }
+        
+        @Override
+        public Optional<HolderSet.Named<T>> get(final TagKey<T> id) {
+            
+            return ScriptedPendingTags.this.applied ? ScriptedPendingTags.this.registry.get(id) : this.parent().get(id);
+        }
+        
+        @Override
+        public Stream<HolderSet.Named<T>> listTags() {
+            
+            return ScriptedPendingTags.this.applied ? ScriptedPendingTags.this.registry.listTags() : this.parent().listTags();
+        }
+        
     }
     
 }

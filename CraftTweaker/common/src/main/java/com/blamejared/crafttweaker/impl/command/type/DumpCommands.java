@@ -17,7 +17,6 @@ import com.blamejared.crafttweaker.api.tag.MCTag;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.PathUtil;
 import com.blamejared.crafttweaker.impl.command.CtCommands;
-import com.blamejared.crafttweaker.mixin.common.access.level.damage.AccessDamageSources;
 import com.blamejared.crafttweaker.natives.villager.ExpandVillagerProfession;
 import com.blamejared.crafttweaker.natives.world.biome.ExpandBiome;
 import com.blamejared.crafttweaker.platform.Services;
@@ -191,8 +190,8 @@ public final class DumpCommands {
                 Component.translatable("crafttweaker.command.description.dump.villager.trades"),
                 builder -> builder.executes(context -> {
                     CommandSourceStack source = context.getSource();
-                    final Registry<TradeSet> tradeSets = source.registryAccess().lookupOrThrow(Registries.TRADE_SET);
-                    source.registryAccess().lookupOrThrow(Registries.VILLAGER_PROFESSION).forEach(profession -> {
+                    final Registry<TradeSet> tradeSets = source.getServer().registryAccess().lookupOrThrow(Registries.TRADE_SET);
+                    source.getServer().registryAccess().lookupOrThrow(Registries.VILLAGER_PROFESSION).forEach(profession -> {
                         CommandUtilities.COMMAND_LOGGER.info("Trades for: " + ExpandVillagerProfession.getCommandString(profession));
                         for(int level = VillagerData.MIN_VILLAGER_LEVEL; level <= VillagerData.MAX_VILLAGER_LEVEL; level++) {
                             dumpTrades(tradeSets, level, profession.getTrades(level));
@@ -210,7 +209,7 @@ public final class DumpCommands {
                 builder -> builder.executes(context -> {
                     CommandSourceStack source = context.getSource();
                     CommandUtilities.COMMAND_LOGGER.info("Wandering Trader Trades");
-                    final Registry<TradeSet> tradeSets = source.registryAccess().lookupOrThrow(Registries.TRADE_SET);
+                    final Registry<TradeSet> tradeSets = source.getServer().registryAccess().lookupOrThrow(Registries.TRADE_SET);
                     for(int rarity = 1; rarity <= 3; rarity++) {
                         dumpTrades(tradeSets, rarity, ActionTradeBase.wanderingTradeSet(rarity));
                     }
@@ -227,7 +226,7 @@ public final class DumpCommands {
                     CommandSourceStack source = context.getSource();
                     
                     CommandUtilities.COMMAND_LOGGER.info("All Tag Contents");
-                    RegistryAccess registryAccess = context.getSource().registryAccess();
+                    RegistryAccess registryAccess = context.getSource().getServer().registryAccess();
                     registryAccess.registries()
                             .sorted(Comparator.comparing(o -> o.key().identifier()))
                             .forEach(entry -> {
@@ -263,7 +262,8 @@ public final class DumpCommands {
                     
                     CommandSourceStack source = context.getSource();
                     //TODO what format should this print in??
-                    ((AccessDamageSources) source.getLevel().damageSources()).crafttweaker$getDamageTypes()
+                    source.getServer().registryAccess()
+                            .lookupOrThrow(Registries.DAMAGE_TYPE)
                             .keySet()
                             .stream()
                             .sorted()
@@ -310,7 +310,7 @@ public final class DumpCommands {
         if(o instanceof Identifier) {
             return o.toString();
         } else {
-            Optional<? extends Registry<Object>> foundRegistry = source.registryAccess()
+            Optional<? extends Registry<Object>> foundRegistry = source.getServer().registryAccess()
                     .lookup(tag.manager().resourceKey());
             if(foundRegistry.isPresent()) {
                 return foundRegistry

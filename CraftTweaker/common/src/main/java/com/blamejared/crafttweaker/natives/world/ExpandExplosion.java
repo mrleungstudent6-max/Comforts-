@@ -75,22 +75,6 @@ public class ExpandExplosion {
     }
     
     /**
-     * Gets the player knockback map for this Explosion.
-     *
-     * This map is only populated in {@link Explosion#explode()} so calling it before will return nothing.
-     *
-     * This map is used to calculate the vectors that players around the explosion will be pushed back by.
-     *
-     * @return A Map of PlayerEntity to Vector3d depicting knockback vectors.
-     */
-    @ZenCodeType.Method
-    @ZenCodeType.Getter("playerKnockbackMap")
-    public static Map<Player, Vec3> getHitPlayers(Explosion internal) {
-        
-        return internal instanceof ServerExplosion explosion ? explosion.getHitPlayers() : Map.of();
-    }
-    
-    /**
      * Gets the LivingEntity that caused this Explosion.
      *
      * For example:

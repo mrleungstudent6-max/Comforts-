@@ -19,9 +19,7 @@ import com.blamejared.crafttweaker.api.recipe.serializer.CTShapelessRecipeSerial
 import com.blamejared.crafttweaker.impl.loot.condition.LootTableIdCondition;
 import com.blamejared.crafttweaker.impl.loot.condition.LootTableIdRegexCondition;
 import com.blamejared.crafttweaker.platform.services.IRegistryHelper;
-import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 
@@ -44,8 +42,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
         CustomIngredientSerializer.register(CraftTweakerIngredients.Serializers.IITEMSTACK);
         
         
-        ArgumentTypeRegistry.registerArgumentType(RecipeTypeArgument.ID, RecipeTypeArgument.class, SingletonArgumentInfo.contextFree(RecipeTypeArgument::get));
-        ArgumentTypeRegistry.registerArgumentType(IItemStackArgument.ID, IItemStackArgument.class, SingletonArgumentInfo.contextFree(IItemStackArgument::get));
+        Registry.register(BuiltInRegistries.COMMAND_ARGUMENT_TYPE, RecipeTypeArgument.ID, RecipeTypeArgument.TYPE);
+        Registry.register(BuiltInRegistries.COMMAND_ARGUMENT_TYPE, IItemStackArgument.ID, IItemStackArgument.TYPE);
         
         Registry.register(CraftTweakerRegistries.TRANSFORMER_SERIALIZER, TransformReplaceSerializer.INSTANCE.getType(), TransformReplaceSerializer.INSTANCE);
         Registry.register(CraftTweakerRegistries.TRANSFORMER_SERIALIZER, TransformDamageSerializer.INSTANCE.getType(), TransformDamageSerializer.INSTANCE);

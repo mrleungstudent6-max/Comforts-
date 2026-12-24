@@ -81,7 +81,7 @@ public final class RecipeCommands {
                 "recipes",
                 "manager",
                 Component.translatable("crafttweaker.command.description.recipes.manager"),
-                builder -> builder.then(Commands.argument("type", RecipeTypeArgument.get()).executes(context -> {
+                builder -> builder.then(Commands.argument("type", RecipeTypeArgument.get().toBrigadier()).executes(context -> {
                     CommandSourceStack source = context.getSource();
                     return dumpRecipes(source, context.getArgument("type", IRecipeManager.class));
                 }))

@@ -23,8 +23,6 @@ import com.blamejared.crafttweaker.api.recipe.serializer.CTShapedRecipeSerialize
 import com.blamejared.crafttweaker.api.recipe.serializer.CTShapelessRecipeSerializer;
 import com.blamejared.crafttweaker.impl.loot.condition.LootTableIdRegexCondition;
 import com.blamejared.crafttweaker.platform.services.IRegistryHelper;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -58,8 +56,8 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
                 });
             } else if(Registries.COMMAND_ARGUMENT_TYPE.equals(event.getRegistryKey())) {
                 event.register(Registries.COMMAND_ARGUMENT_TYPE, helper -> {
-                    helper.register(RecipeTypeArgument.ID, ArgumentTypeInfos.registerByClass(RecipeTypeArgument.class, SingletonArgumentInfo.contextFree(RecipeTypeArgument::get)));
-                    helper.register(IItemStackArgument.ID, ArgumentTypeInfos.registerByClass(IItemStackArgument.class, SingletonArgumentInfo.contextFree(IItemStackArgument::get)));
+                    helper.register(RecipeTypeArgument.ID, RecipeTypeArgument.TYPE);
+                    helper.register(IItemStackArgument.ID, IItemStackArgument.TYPE);
                 });
             } else if(NeoForgeRegistries.Keys.INGREDIENT_TYPES.equals(event.getRegistryKey())) {
                 event.register(NeoForgeRegistries.Keys.INGREDIENT_TYPES, helper -> {

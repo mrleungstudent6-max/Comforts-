@@ -963,7 +963,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withHideTooltip() {
         
-        return _with(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, _tooltipDisplay().hiddenComponents()));
+        return _with(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(_tooltipDisplay().splitLines(), true, _tooltipDisplay().hiddenComponents()));
     }
     
     /**
@@ -974,7 +974,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withoutHideTooltip() {
         
-        return _with(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, _tooltipDisplay().hiddenComponents()));
+        return _with(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(_tooltipDisplay().splitLines(), false, _tooltipDisplay().hiddenComponents()));
     }
     
     //</editor-fold>

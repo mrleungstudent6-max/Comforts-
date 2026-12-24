@@ -62,7 +62,7 @@ public final class ConflictCommand {
                 Component.translatable("crafttweaker.command.description.conflicts"),
                 builder ->
                         builder
-                                .then(Commands.argument("type", RecipeTypeArgument.get())
+                                .then(Commands.argument("type", RecipeTypeArgument.get().toBrigadier())
                                         .executes(context -> conflicts(
                                                 context.getSource(),
                                                 DescriptiveFilter.of(context.getArgument("type", IRecipeManager.class))

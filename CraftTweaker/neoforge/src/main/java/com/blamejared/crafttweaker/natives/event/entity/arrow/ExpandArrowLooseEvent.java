@@ -37,12 +37,6 @@ public class ExpandArrowLooseEvent {
         return internal.getLevel();
     }
     
-    @ZenCodeType.Getter("ammo")
-    public static boolean hasAmmo(ArrowLooseEvent internal) {
-        
-        return internal.hasAmmo();
-    }
-    
     @ZenCodeType.Getter("charge")
     public static int getCharge(ArrowLooseEvent internal) {
         

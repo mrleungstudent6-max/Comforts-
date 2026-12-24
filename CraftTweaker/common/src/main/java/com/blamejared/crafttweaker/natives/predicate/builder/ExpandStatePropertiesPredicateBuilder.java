@@ -16,7 +16,7 @@ public final class ExpandStatePropertiesPredicateBuilder {
     @ZenCodeType.Method
     public static StatePropertiesPredicate build(final StatePropertiesPredicate.Builder internal) {
         
-        return internal.build().orElseThrow(() -> new RuntimeException("Error while building StatePropertiesPredicate!"));
+        return internal.build();
     }
     
 }

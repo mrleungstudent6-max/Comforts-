@@ -434,7 +434,7 @@ public class ExpandPlayer {
     @ZenCodeType.Getter("isHurt")
     public static boolean isHurt(Player internal) {
         
-        return internal.isHurt();
+        return internal.getHealth() > 0.0F && internal.getHealth() < internal.getMaxHealth();
     }
     
     /**

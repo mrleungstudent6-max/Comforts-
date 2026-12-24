@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.game;
 
+import net.minecraft.commands.ParseContext;
+import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -8,7 +10,6 @@ import com.blamejared.crafttweaker.api.level.CraftTweakerSavedData;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedDataHolder;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import com.mojang.brigadier.ParseResults;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -580,8 +581,7 @@ public class ExpandServer {
     
     private static void executeCommandInternal(MinecraftServer internal, String command, CommandSourceStack source) {
         
-        ParseResults<CommandSourceStack> parsedResults = internal.getCommands().getDispatcher().parse(command, source);
-        internal.getCommands().performCommand(parsedResults, command);
+        Commands.performCommand(source, internal.getCommands().parseBox().parse(command, ParseContext.of(source)), command);
     }
     
 }
