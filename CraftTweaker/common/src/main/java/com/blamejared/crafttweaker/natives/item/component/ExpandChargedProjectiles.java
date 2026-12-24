@@ -68,7 +68,7 @@ public class ExpandChargedProjectiles {
     @ZenCodeType.Getter("items")
     public static List<IItemStack> getItems(ChargedProjectiles internal) {
         
-        return Lists.transform(internal.itemCopies(), IItemStack::of);
+        return internal.itemCopies().map(IItemStack::of).toList();
     }
     
     /**

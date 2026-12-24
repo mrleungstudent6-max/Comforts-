@@ -40,14 +40,14 @@ public final class ExpandLootParams {
     @ZenCodeType.Method
     public static <T> T getOptionalParameter(LootParams internal, Class<T> tClass, ContextKey<T> param) {
         
-        return internal.contextMap().getOptional(param);
+        return internal.contextMap().get(param);
     }
     
     @ZenCodeType.Nullable
     @ZenCodeType.Method
     public static <T> T getParamOrNull( LootParams internal, Class<T> tClass, ContextKey<T> param) {
         
-        return internal.contextMap().getOptional(param);
+        return internal.contextMap().get(param);
     }
     
     @ZenCodeType.Method

@@ -10,7 +10,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.minecraft.server.ReloadableServerResources;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.blamejared.crafttweaker.api.capability.IItemHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.ResourceHandler;
@@ -62,8 +62,6 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.data.loading.DatagenModLoader;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.registries.datamaps.builtin.Compostable;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforgespi.language.ModFileScanData;
 import net.neoforged.neoforgespi.locating.IModFile;
 import org.objectweb.asm.Type;
@@ -353,22 +351,6 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
         } else {
             CraftTweakerCommon.logger().info(message.getString());
         }
-    }
-    
-    @Override
-    public void setCompostable(IItemStack stack, Optional<Float> value, boolean undoing) {
-        // Still change the vanilla map, since some mods may check that
-        IPlatformHelper.super.setCompostable(stack, value, undoing);
-        
-        // The data maps are rebuilt before scripts are loaded, so only the vanilla map has to be restored
-        if(undoing) {
-            return;
-        }
-        final AccessBaseMappedRegistry<Item> registry = GenericUtil.uncheck(BuiltInRegistries.ITEM);
-        final Map<ResourceKey<Item>, Compostable> compostables = new IdentityHashMap<>(BuiltInRegistries.ITEM.getDataMap(NeoForgeDataMaps.COMPOSTABLES));
-        final ResourceKey<Item> key = Services.REGISTRY.resourceKeyOrThrow(Registries.ITEM, stack.getInternal().getItem());
-        value.ifPresentOrElse(it -> compostables.put(key, new Compostable(it)), () -> compostables.remove(key));
-        registry.crafttweaker$getDataMaps().put(NeoForgeDataMaps.COMPOSTABLES, Collections.unmodifiableMap(compostables));
     }
     
 }

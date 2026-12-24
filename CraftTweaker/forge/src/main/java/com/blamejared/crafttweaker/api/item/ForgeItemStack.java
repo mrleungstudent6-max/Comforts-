@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.item;
 
+import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.item.ActionSetBurnTime;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -30,7 +31,7 @@ public interface ForgeItemStack extends IItemStack {
     @ZenCodeType.Method
     default int getBurnTime(IRecipeManager<?> manager) {
         
-        return getInternal().getBurnTime(manager.getRecipeType());
+        return Services.EVENT.getBurnTime(this, manager.getRecipeType());
     }
     
 }

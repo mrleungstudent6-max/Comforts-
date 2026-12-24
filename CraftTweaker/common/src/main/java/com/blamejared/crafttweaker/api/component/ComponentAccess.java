@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.component;
 
+import com.blamejared.crafttweaker.natives.item.component.ExpandPotDecorations;
 import org.jetbrains.annotations.ApiStatus;
 import com.blamejared.crafttweaker.natives.item.component.ExpandLockCode;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
@@ -56,7 +57,6 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.item.component.MapDecorations;
-import net.minecraft.world.item.component.MapItemColor;
 import net.minecraft.world.item.component.MapPostProcessing;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.component.SeededContainerLoot;
@@ -1418,65 +1418,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     //</editor-fold>
-    // <editor-fold desc="MAP_COLOR">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:map_color&gt;
-     * @return Whether the componenttype is stored.
-     */
-    @ZenCodeType.Getter("hasMapColor")
-    default boolean hasMapColor() {
-        
-        return _has(DataComponents.MAP_COLOR);
-    }
-    
-    /**
-     * Gets the data in &lt;componenttype:minecraft:map_color&gt;
-     * @return A {@link MapItemColor} that stores an RGB color..
-     */
-    @ZenCodeType.Getter("mapColor")
-    default MapItemColor getMapColor() {
-        
-        return _get(DataComponents.MAP_COLOR);
-    }
-    
-    /**
-     * Sets the &lt;componenttype:minecraft:map_color&gt; of the ComponentAccess.
-     *
-     * @param rgb The new map colour
-     *
-     * @docParam rgb 0xFF0000
-     *
-     * @return The new instance with the modified data.
-     */
-    @ZenCodeType.Method
-    default T withMapColor(int rgb) {
-        
-        return withMapColor(new MapItemColor(rgb));
-    }
-    
-    /**
-     * Sets the &lt;componenttype:minecraft:map_color&gt; of the ComponentAccess to have the given {@link MapItemColor}
-     *
-     * @return The new instance with the modified data.
-     */
-    @ZenCodeType.Method
-    default T withMapColor(MapItemColor color) {
-        
-        return _with(DataComponents.MAP_COLOR, color);
-    }
-    
-    /**
-     * Removes the &lt;componenttype:minecraft:map_color&gt; from the ComponentAccess.
-     *
-     * @return The new instance with the modified data.
-     */
-    @ZenCodeType.Method
-    default T withoutMapColor() {
-        
-        return _without(DataComponents.MAP_COLOR);
-    }
-    
-    //</editor-fold>
     // <editor-fold desc="MAP_ID">
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:map_id&gt;
@@ -2783,7 +2724,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withPotDecorations(Item back, Item left, Item right, Item front) {
         
-        return withPotDecorations(new PotDecorations(back, left, right, front));
+        return withPotDecorations(ExpandPotDecorations.of(back, left, right, front));
     }
     
     /**

@@ -73,7 +73,7 @@ public final class ExpandItemPredicateBuilder {
     public static ItemPredicate.Builder potion(final ItemPredicate.Builder internal, final Potion potion) {
         
         return internal.withComponents(DataComponentMatchers.Builder.components()
-                        .partial(DataComponentPredicates.POTIONS, new PotionsPredicate(HolderSet.direct(Services.REGISTRY.holderOrThrow(Registries.POTION, potion))))
+                        .partial(DataComponentPredicates.POTIONS, PotionsPredicate.ofPotion(Services.REGISTRY.holderOrThrow(Registries.POTION, potion)))
                         .build());
     }
     

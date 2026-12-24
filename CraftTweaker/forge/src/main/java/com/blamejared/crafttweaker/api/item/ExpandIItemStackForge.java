@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.item;
 
+import com.blamejared.crafttweaker.platform.Services;
 import net.minecraft.core.Direction;
 import net.minecraftforge.common.capabilities.Capability;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
@@ -31,7 +32,7 @@ public class ExpandIItemStackForge {
     @ZenCodeType.Method
     public static int getBurnTime(IItemStack internal, IRecipeManager<?> manager) {
         
-        return internal.getInternal().getBurnTime(manager.getRecipeType());
+        return Services.EVENT.getBurnTime(internal, manager.getRecipeType());
     }
     
     @ZenCodeType.Nullable

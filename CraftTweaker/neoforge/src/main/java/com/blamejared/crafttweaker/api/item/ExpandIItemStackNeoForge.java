@@ -31,7 +31,7 @@ public class ExpandIItemStackNeoForge {
     @ZenCodeType.Method
     public static int getBurnTime(IItemStack internal, IRecipeManager<?> manager) {
         
-        return internal.getInternal().getBurnTime(manager.getRecipeType(), Services.EVENT.fuelValues());
+        return Services.EVENT.getBurnTime(internal, manager.getRecipeType());
     }
     
     @ZenCodeType.Nullable

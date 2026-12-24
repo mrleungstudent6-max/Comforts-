@@ -1,5 +1,13 @@
 package com.blamejared.crafttweaker.api.villager;
 
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.trading.MerchantOffer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import java.util.function.BiFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.mixin.common.access.villager.AccessVillagerTrade;
@@ -9,7 +17,6 @@ import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.VillagerTrade;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -21,16 +28,19 @@ public final class VillagerTradeUtil {
     
     public static VillagerTrade create(IItemStack price, IItemStack secondPrice, IItemStack forSale, int maxTrades, int xp, float priceMult) {
         
-        return new VillagerTrade(
-                cost(price.getInternal()),
-                secondPrice.isEmpty() ? Optional.empty() : Optional.of(cost(secondPrice.getInternal())),
-                RecipeUtil.template(forSale),
-                maxTrades,
-                xp,
-                priceMult,
-                Optional.empty(),
-                List.of()
-        );
+        final VillagerTrade.Builder builder = VillagerTrade.builder(cost(price.getInternal()), RecipeUtil.template(forSale), maxTrades, xp, priceMult);
+        if(!secondPrice.isEmpty()) {
+            builder.additionalWants(cost(secondPrice.getInternal()));
+        }
+        return builder.build();
+    }
+    
+    public static VillagerTrade scripted(BiFunction<Entity, RandomSource, MerchantOffer> offerGenerator) {
+        
+        // The items are never used, since the offer is not built from them
+        final VillagerTrade trade = VillagerTrade.builder(new TradeCost(Items.EMERALD, 1), new ItemStackTemplate(Items.EMERALD), 1, 0, 0).build();
+        ((ScriptedOfferTrade) trade).crafttweaker$setOfferGenerator(offerGenerator);
+        return trade;
     }
     
     /**
@@ -39,7 +49,7 @@ public final class VillagerTradeUtil {
     @Nullable
     public static CTTradeObject describe(VillagerTrade trade) {
         
-        if(trade instanceof CustomVillagerTrade) {
+        if(((ScriptedOfferTrade) trade).crafttweaker$getOfferGenerator() != null) {
             return null;
         }
         final AccessVillagerTrade access = (AccessVillagerTrade) trade;
@@ -55,7 +65,7 @@ public final class VillagerTradeUtil {
      */
     public static boolean isModified(VillagerTrade trade) {
         
-        return !((AccessVillagerTrade) trade).crafttweaker$getGivenItemModifiers().isEmpty();
+        return ((AccessVillagerTrade) trade).crafttweaker$getGivenItemModifier().isPresent();
     }
     
     private static TradeCost cost(ItemStack stack) {
@@ -65,7 +75,7 @@ public final class VillagerTradeUtil {
         }
         final DataComponentMap.Builder changed = DataComponentMap.builder();
         stack.getComponentsPatch().split().added().forEach(it -> set(changed, it));
-        return new TradeCost(stack.typeHolder(), ConstantValue.exactly(stack.getCount()), DataComponentExactPredicate.allOf(changed.build()));
+        return new TradeCost(stack.typeHolder(), ContextIntProviders.exactly(stack.getCount()), DataComponentExactPredicate.allOf(changed.build()));
     }
     
     private static <T> void set(DataComponentMap.Builder builder, TypedDataComponent<T> component) {
@@ -76,7 +86,7 @@ public final class VillagerTradeUtil {
     private static IItemStack stack(TradeCost cost) {
         
         // Only constant counts are known up front
-        final int count = cost.count() instanceof ConstantValue constant ? Math.max(1, Math.round(constant.value())) : 1;
+        final int count = cost.count().value() instanceof ConstantValue constant ? Math.max(1, constant.value()) : 1;
         return IItemStack.of(new ItemStack(cost.item(), count, cost.components().asPatch()));
     }
     

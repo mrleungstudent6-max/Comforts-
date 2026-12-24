@@ -1,12 +1,13 @@
 package com.blamejared.crafttweaker.api.loot.condition;
 
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.AllOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemConditions;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.Arrays;
@@ -51,7 +52,7 @@ public class LootConditions {
     @ZenCodeType.Method
     public static LootConditions allOf(final LootItemCondition... conditions) {
         
-        return new LootConditions(AllOfCondition.allOf(Arrays.asList(conditions)));
+        return new LootConditions(AllOfCondition.allOf(HolderSet.direct(Holder::direct, conditions)));
     }
     
     @ZenCodeType.Method

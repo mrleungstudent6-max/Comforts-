@@ -1,10 +1,21 @@
 package com.blamejared.crafttweaker.api.recipe;
 
-import com.blamejared.crafttweaker.api.action.brewing.ActionAddBrewingRecipe;
-import com.blamejared.crafttweaker.api.action.brewing.ActionRemoveBrewingRecipe;
-import com.blamejared.crafttweaker.impl.brewing.ScriptedBrewing;
+import java.util.function.Predicate;
+import java.util.UUID;
+import java.util.Optional;
+import java.nio.charset.StandardCharsets;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.core.component.predicates.PotionsPredicate;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.PotionIngredient;
+import net.minecraft.world.item.crafting.BrewingRecipe;
+import com.blamejared.crafttweaker.api.util.RecipeUtil;
+import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
+import com.blamejared.crafttweaker.api.action.recipe.ActionRemoveRecipe;
+import com.blamejared.crafttweaker.api.action.recipe.ActionAddRecipe;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.ItemStack;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
@@ -20,7 +31,7 @@ import org.openzen.zencode.java.ZenCodeType;
 @ZenRegister
 @ZenCodeType.Name("crafttweaker.api.recipe.Brewing")
 @Document("vanilla/api/recipe/brewing/Brewing")
-public final class CTBrewing {
+public final class CTBrewing implements IRecipeManager<BrewingRecipe> {
     
     @ZenCodeGlobals.Global("brewing")
     public static final CTBrewing INSTANCE = new CTBrewing();
@@ -43,7 +54,28 @@ public final class CTBrewing {
     @ZenCodeType.Method
     public void addRecipe(IItemStack output, IIngredient reagent, IIngredient input) {
         
-        CraftTweakerAPI.apply(new ActionAddBrewingRecipe(new ScriptedBrewing.Addition(output.asImmutable(), reagent, input)));
+        final String content = output.getCommandString() + "|" + reagent.getCommandString() + "|" + input.getCommandString();
+        this.addRecipe("brewing/" + UUID.nameUUIDFromBytes(content.getBytes(StandardCharsets.UTF_8)), output, reagent, input);
+    }
+    
+    /**
+     * Adds a new brewing recipe with a name to the Brewing Stand.
+     *
+     * @param recipeName The name of the recipe.
+     * @param output     The item that the recipe outputs.
+     * @param reagent    The reagent that is put in the top slot of the Brewing Stand.
+     * @param input      The Ingredient that get brewed into the output. E.G. a Water bottle getting brewed into a Thick Potion.
+     *
+     * @docParam recipeName "recipe_name"
+     * @docParam output <item:minecraft:dirt>
+     * @docParam reagent <item:minecraft:apple>
+     * @docParam input <item:minecraft:arrow>
+     */
+    @ZenCodeType.Method
+    public void addRecipe(String recipeName, IItemStack output, IIngredient reagent, IIngredient input) {
+        
+        final BrewingRecipe recipe = new BrewingRecipe(new PotionIngredient(input.asVanillaIngredient(), Optional.empty()), new PotionIngredient(reagent.asVanillaIngredient(), Optional.empty()), RecipeUtil.template(output));
+        CraftTweakerAPI.apply(new ActionAddRecipe<>(this, createHolder(fixRecipeId(recipeName), recipe)));
     }
     
     /**
@@ -60,9 +92,9 @@ public final class CTBrewing {
     @ZenCodeType.Method
     public void removeRecipe(Potion output, IItemStack reagent, Potion input) {
         
-        CraftTweakerAPI.apply(new ActionRemoveBrewingRecipe(ScriptedBrewing.Removal.ofPotions((inputStack, reagentStack, outputStack) -> is(outputStack, output)
-                && is(inputStack, input)
-                && reagent.matches(IItemStack.of(reagentStack))), "an input of: " + name(input) + ", output of: " + name(output) + " and a reagent of: " + reagent.getCommandString()));
+        this.removeMatching(recipe -> changesPotion(recipe) && outputs(recipe, output)
+                && accepts(recipe, input)
+                && recipe.getReagent().test(reagent.getInternal()), "an input of: " + name(input) + ", output of: " + name(output) + " and a reagent of: " + reagent.getCommandString());
     }
     
     /**
@@ -79,9 +111,9 @@ public final class CTBrewing {
     @ZenCodeType.Method
     public void removeRecipe(IItemStack output, IItemStack reagent, IItemStack input) {
         
-        CraftTweakerAPI.apply(new ActionRemoveBrewingRecipe((inputStack, reagentStack, outputStack) -> output.matches(IItemStack.of(outputStack))
-                && input.matches(IItemStack.of(inputStack))
-                && reagent.matches(IItemStack.of(reagentStack)), "an input of: " + input.getCommandString() + ", output of: " + output.getCommandString() + " and a reagent of: " + reagent.getCommandString()));
+        this.removeMatching(recipe -> output.matches(IItemStack.of(recipe.getOutput().create()))
+                && recipe.getInput().test(input.getInternal())
+                && recipe.getReagent().test(reagent.getInternal()), "an input of: " + input.getCommandString() + ", output of: " + output.getCommandString() + " and a reagent of: " + reagent.getCommandString());
     }
     
     /**
@@ -94,7 +126,7 @@ public final class CTBrewing {
     @ZenCodeType.Method
     public void removeRecipeByReagent(IItemStack reagent) {
         
-        CraftTweakerAPI.apply(new ActionRemoveBrewingRecipe((inputStack, reagentStack, outputStack) -> reagent.matches(IItemStack.of(reagentStack)), "a reagent of: " + reagent.getCommandString()));
+        this.removeMatching(recipe -> recipe.getReagent().test(reagent.getInternal()), "a reagent of: " + reagent.getCommandString());
     }
     
     /**
@@ -107,7 +139,7 @@ public final class CTBrewing {
     @ZenCodeType.Method
     public void removeRecipeByInput(IItemStack input) {
         
-        CraftTweakerAPI.apply(new ActionRemoveBrewingRecipe((inputStack, reagentStack, outputStack) -> input.matches(IItemStack.of(inputStack)), "an input of: " + input.getCommandString()));
+        this.removeMatching(recipe -> recipe.getInput().test(input.getInternal()), "an input of: " + input.getCommandString());
     }
     
     /**
@@ -120,7 +152,7 @@ public final class CTBrewing {
     @ZenCodeType.Method
     public void removeRecipeByOutputPotion(Potion output) {
         
-        CraftTweakerAPI.apply(new ActionRemoveBrewingRecipe(ScriptedBrewing.Removal.ofPotions((inputStack, reagentStack, outputStack) -> is(outputStack, output)), "an output of: " + name(output)));
+        this.removeMatching(recipe -> changesPotion(recipe) && outputs(recipe, output), "an output of: " + name(output));
     }
     
     /**
@@ -134,12 +166,45 @@ public final class CTBrewing {
     @ZenCodeType.Method
     public void removeRecipeByInputPotion(Potion input) {
         
-        CraftTweakerAPI.apply(new ActionRemoveBrewingRecipe(ScriptedBrewing.Removal.ofPotions((inputStack, reagentStack, outputStack) -> is(inputStack, input)), "an input of: " + name(input)));
+        this.removeMatching(recipe -> changesPotion(recipe) && accepts(recipe, input), "an input of: " + name(input));
     }
     
-    private static boolean is(ItemStack stack, Potion potion) {
+    private void removeMatching(Predicate<BrewingRecipe> predicate, String description) {
         
-        return ScriptedBrewing.potionOf(stack).filter(it -> it.value() == potion).isPresent();
+        CraftTweakerAPI.apply(new ActionRemoveRecipe<>(this, holder -> predicate.test(holder.value()), action -> "Removing Brewing recipes that have " + description));
+    }
+    
+    /**
+     * Recipes like the ones for splash potions keep the potion and only change the item.
+     */
+    private static boolean changesPotion(BrewingRecipe recipe) {
+        
+        return potionOf(recipe).filter(it -> accepts(recipe, it)).isEmpty();
+    }
+    
+    private static boolean outputs(BrewingRecipe recipe, Potion potion) {
+        
+        return potionOf(recipe).filter(it -> it == potion).isPresent();
+    }
+    
+    private static boolean accepts(BrewingRecipe recipe, Potion potion) {
+        
+        return recipe.getInput()
+                .potions()
+                .flatMap(PotionsPredicate::potions)
+                .filter(potions -> potions.stream().anyMatch(it -> it.value() == potion))
+                .isPresent();
+    }
+    
+    private static Optional<Potion> potionOf(BrewingRecipe recipe) {
+        
+        return recipe.getOutput().create().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).potion().map(Holder::value);
+    }
+    
+    @Override
+    public RecipeType<BrewingRecipe> getRecipeType() {
+        
+        return RecipeType.BREWING;
     }
     
     private static String name(Potion potion) {

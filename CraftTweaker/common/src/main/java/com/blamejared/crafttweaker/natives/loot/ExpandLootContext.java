@@ -27,69 +27,69 @@ public final class ExpandLootContext {
     @ZenCodeType.Nullable
     public static Entity getThisEntity(final LootContext internal) {
         
-        return internal.getOptionalParameter(LootContextParams.THIS_ENTITY);
+        return internal.getOptional(LootContextParams.THIS_ENTITY);
     }
     
     @ZenCodeType.Getter("lastDamagePlayer")
     @ZenCodeType.Nullable
     public static Player getLastDamagePlayer(final LootContext internal) {
         
-        return internal.getOptionalParameter(LootContextParams.LAST_DAMAGE_PLAYER);
+        return internal.getOptional(LootContextParams.LAST_DAMAGE_PLAYER);
     }
     
     @ZenCodeType.Getter("damageSource")
     @ZenCodeType.Nullable
     public static DamageSource getDamageSource(final LootContext internal) {
         
-        return internal.getOptionalParameter(LootContextParams.DAMAGE_SOURCE);
+        return internal.getOptional(LootContextParams.DAMAGE_SOURCE);
     }
     
     @ZenCodeType.Getter("attackingEntity")
     @ZenCodeType.Nullable
     public static Entity getAttackingEntity(final LootContext internal) {
         
-        return internal.getOptionalParameter(LootContextParams.ATTACKING_ENTITY);
+        return internal.getOptional(LootContextParams.ATTACKING_ENTITY);
     }
     
     @ZenCodeType.Getter("directAttackingEntity")
     @ZenCodeType.Nullable
     public static Entity getDirectAttackingEntity(final LootContext internal) {
         
-        return internal.getOptionalParameter(LootContextParams.DIRECT_ATTACKING_ENTITY);
+        return internal.getOptional(LootContextParams.DIRECT_ATTACKING_ENTITY);
     }
     
     @ZenCodeType.Getter("origin")
     @ZenCodeType.Nullable
     public static Vec3 getOrigin(final LootContext internal) {
         
-        return internal.getOptionalParameter(LootContextParams.ORIGIN);
+        return internal.getOptional(LootContextParams.ORIGIN);
     }
     
     @ZenCodeType.Getter("blockState")
     @ZenCodeType.Nullable
     public static BlockState getBlockState(final LootContext internal) {
         
-        return internal.getOptionalParameter(LootContextParams.BLOCK_STATE);
+        return internal.getOptional(LootContextParams.BLOCK_STATE);
     }
     
     @ZenCodeType.Getter("blockEntity")
     @ZenCodeType.Nullable
     public static BlockEntity getTileEntity(final LootContext internal) {
         
-        return internal.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
+        return internal.getOptional(LootContextParams.BLOCK_ENTITY);
     }
     
     @ZenCodeType.Getter("tool")
     public static IItemStack getTool(final LootContext internal) {
         
-        final ItemStack nativeTool = internal.getOptionalParameter(LootContextParams.TOOL) instanceof ItemStack stack ? stack : null;
+        final ItemStack nativeTool = internal.getOptional(LootContextParams.TOOL) instanceof ItemStack stack ? stack : null;
         return ExpandItemStack.asIItemStack(nativeTool == null ? ItemStack.EMPTY : nativeTool);
     }
     
     @ZenCodeType.Getter("explosionRadius")
     public static float getExplosionRadius(final LootContext internal) {
         
-        final Float nativeRadius = internal.getOptionalParameter(LootContextParams.EXPLOSION_RADIUS);
+        final Float nativeRadius = internal.getOptional(LootContextParams.EXPLOSION_RADIUS);
         return nativeRadius == null ? 0.0F : nativeRadius;
     }
     

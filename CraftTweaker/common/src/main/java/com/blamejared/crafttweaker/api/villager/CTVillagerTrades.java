@@ -52,7 +52,7 @@ public class CTVillagerTrades {
     @ZenCodeType.Method
     public void addTrade(VillagerProfession profession, int villagerLevel, BiFunction<Entity, RandomSource, @ZenCodeType.Nullable MerchantOffer> offerGenerator) {
         
-        VillagerTrade trade = new CustomVillagerTrade(offerGenerator);
+        VillagerTrade trade = VillagerTradeUtil.scripted(offerGenerator);
         addTradeInternal(profession, villagerLevel, trade);
     }
     

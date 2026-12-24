@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.capability;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import com.blamejared.crafttweaker.api.capability.IEnergyStorage;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import org.openzen.zencode.java.ZenCodeType;
 

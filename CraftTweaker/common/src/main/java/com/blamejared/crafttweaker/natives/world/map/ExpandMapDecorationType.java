@@ -15,28 +15,10 @@ import org.openzen.zencode.java.ZenCodeType;
 public class ExpandMapDecorationType {
     
     
-    @ZenCodeType.Getter("hasMapColor")
-    public static boolean hasMapColor(MapDecorationType internal) {
-        
-        return internal.hasMapColor();
-    }
-    
     @ZenCodeType.Getter("assetId")
     public static Identifier assetId(MapDecorationType internal) {
         
         return internal.assetId();
-    }
-    
-    @ZenCodeType.Getter("explorationMapElement")
-    public static boolean explorationMapElement(MapDecorationType internal) {
-        
-        return internal.explorationMapElement();
-    }
-    
-    @ZenCodeType.Getter("mapColor")
-    public static int mapColor(MapDecorationType internal) {
-        
-        return internal.mapColor();
     }
     
     @ZenCodeType.Getter("showOnItemFrame")

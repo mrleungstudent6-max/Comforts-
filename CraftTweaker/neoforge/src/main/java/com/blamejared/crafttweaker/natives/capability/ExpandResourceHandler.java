@@ -4,8 +4,8 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.blamejared.crafttweaker.api.capability.IFluidHandler;
+import com.blamejared.crafttweaker.api.capability.IItemHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import org.openzen.zencode.java.ZenCodeType;
 

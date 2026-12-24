@@ -14,7 +14,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 import java.util.List;
@@ -44,18 +43,6 @@ public class CTCommonEventHandler {
         if(Services.EVENT.onEntityInteract(e.getEntity(), e.getHand(), e.getTarget())) {
             e.setCanceled(true);
         }
-    }
-    
-    @SubscribeEvent
-    public static void burnTimeTweaker(FurnaceFuelBurnTimeEvent e) {
-        
-        final RecipeType<?> recipeType = e.getRecipeType() != null ? e.getRecipeType() : RecipeType.SMELTING;
-        Services.EVENT.getBurnTimes()
-                .getOrDefault(recipeType, List.of())
-                .stream()
-                .filter(pair -> pair.getFirst().matches(IItemStack.of(e.getItemStack())))
-                // This should use the burn time of the last matching ingredient
-                .forEach(pair -> e.setBurnTime(pair.getSecond()));
     }
     
     @SubscribeEvent

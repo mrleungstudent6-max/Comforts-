@@ -70,10 +70,4 @@ public class ExpandPlayerList {
         return internal.getPlayer(uuid);
     }
     
-    @ZenCodeType.Getter("allowCommandsForAllPlayers")
-    public static boolean isAllowCommandsForAllPlayers(PlayerList internal) {
-        
-        return internal.isAllowCommandsForAllPlayers();
-    }
-    
 }

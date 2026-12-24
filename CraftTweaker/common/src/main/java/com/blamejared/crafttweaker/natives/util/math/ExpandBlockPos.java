@@ -18,13 +18,20 @@ import org.openzen.zencode.java.ZenCodeType;
                 @NativeConstructor.ConstructorParameter(name = "x", type = int.class, description = "The x value of the blockpos", examples = "0"),
                 @NativeConstructor.ConstructorParameter(name = "y", type = int.class, description = "The y value of the blockpos", examples = "1"),
                 @NativeConstructor.ConstructorParameter(name = "z", type = int.class, description = "The z value of the blockpos", examples = "2")
-        }, description = "Creates a new BlockPos using the provided values."),
-        @NativeConstructor(value = {
-                @NativeConstructor.ConstructorParameter(name = "vector", type = Vec3i.class, description = "The vector to copy the values of.", examples = "new BlockPos(0, 1, 2)"),
-        }, description = "Creates a new BlockPos using the values of the given vector.")
+        }, description = "Creates a new BlockPos using the provided values.")
 })
 public class ExpandBlockPos {
     
+    /**
+     * Creates a new BlockPos using the values of the given vector.
+     *
+     * @docParam vector new BlockPos(0, 1, 2)
+     */
+    @ZenCodeType.StaticExpansionMethod
+    public static BlockPos of(Vec3i vector) {
+        
+        return new BlockPos(vector.getX(), vector.getY(), vector.getZ());
+    }
     
     @ZenCodeType.StaticExpansionMethod
     public static BlockPos containing(double x, double y, double z) {

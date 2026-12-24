@@ -17,18 +17,6 @@ import org.openzen.zencode.java.ZenCodeType;
 public class ExpandDisplayInfo {
     
     /**
-     * Sets the location of the display info.
-     *
-     * @param x The x coordinate of the display info.
-     * @param y The y coordinate of the display info.
-     */
-    @ZenCodeType.Method
-    public static void setLocation(DisplayInfo internal, float x, float y) {
-        
-        internal.setLocation(x, y);
-    }
-    
-    /**
      * Gets the title of the display info.
      *
      * @return The title of the display info.
@@ -36,7 +24,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("title")
     public static Component getTitle(DisplayInfo internal) {
         
-        return internal.getTitle();
+        return internal.title();
     }
     
     /**
@@ -47,7 +35,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("description")
     public static Component getDescription(DisplayInfo internal) {
         
-        return internal.getDescription();
+        return internal.description();
     }
     
     /**
@@ -58,7 +46,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("icon")
     public static ItemStack getIcon(DisplayInfo internal) {
         
-        return internal.getIcon().create();
+        return internal.icon().create();
     }
     
     /**
@@ -70,7 +58,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("background")
     public static Identifier getBackground(DisplayInfo internal) {
         
-        return internal.getBackground().map(ClientAsset.ResourceTexture::id).orElse(null);
+        return internal.background().map(ClientAsset.ResourceTexture::id).orElse(null);
     }
     
     /**
@@ -81,29 +69,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("type")
     public static AdvancementType getFrame(DisplayInfo internal) {
         
-        return internal.getType();
-    }
-    
-    /**
-     * Gets the x coordinate of the display info.
-     *
-     * @return The x coordinate of the display info.
-     */
-    @ZenCodeType.Getter("x")
-    public static float getX(DisplayInfo internal) {
-        
-        return internal.getX();
-    }
-    
-    /**
-     * Gets the y coordinate of the display info.
-     *
-     * @return The y coordinate of the display info.
-     */
-    @ZenCodeType.Getter("y")
-    public static float getY(DisplayInfo internal) {
-        
-        return internal.getY();
+        return internal.type();
     }
     
     /**
@@ -114,7 +80,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("shouldShowToast")
     public static boolean shouldShowToast(DisplayInfo internal) {
         
-        return internal.shouldShowToast();
+        return internal.showToast();
     }
     
     /**
@@ -125,7 +91,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("shouldAnnounceChat")
     public static boolean shouldAnnounceChat(DisplayInfo internal) {
         
-        return internal.shouldAnnounceChat();
+        return internal.announceToChat();
     }
     
     /**
@@ -136,7 +102,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("isHidden")
     public static boolean isHidden(DisplayInfo internal) {
         
-        return internal.isHidden();
+        return internal.hidden();
     }
     
 }

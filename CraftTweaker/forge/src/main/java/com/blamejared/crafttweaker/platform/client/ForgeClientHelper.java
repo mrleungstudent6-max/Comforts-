@@ -1,13 +1,12 @@
 package com.blamejared.crafttweaker.platform.client;
 
-import com.mojang.blaze3d.platform.Window;
 import com.blamejared.crafttweaker.platform.services.IClientHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.client.settings.KeyModifier;
-import org.lwjgl.glfw.GLFW;
 
 public class ForgeClientHelper implements IClientHelper {
     
@@ -17,15 +16,16 @@ public class ForgeClientHelper implements IClientHelper {
         InputConstants.Key key = keyBinding.getKey();
         int keyCode = key.getValue();
         if(keyCode != InputConstants.UNKNOWN.getValue()) {
-            Window window = Minecraft.getInstance().getWindow();
-            try {
-                if(key.getType() == InputConstants.Type.KEYSYM) {
-                    return InputConstants.isKeyDown(window, keyCode);
-                } else if(key.getType() == InputConstants.Type.MOUSE) {
-                    return GLFW.glfwGetMouseButton(window.handle(), keyCode) == GLFW.GLFW_PRESS;
-                }
-            } catch(Exception ignored) {
+            if(key.getType() == InputConstants.Type.KEYBOARD) {
+                return InputConstants.isKeyDown(keyCode);
             }
+            final MouseHandler mouse = Minecraft.getInstance().mouseHandler;
+            return switch(keyCode) {
+                case InputConstants.MOUSE_BUTTON_LEFT -> mouse.isLeftPressed();
+                case InputConstants.MOUSE_BUTTON_MIDDLE -> mouse.isMiddlePressed();
+                case InputConstants.MOUSE_BUTTON_RIGHT -> mouse.isRightPressed();
+                default -> keyBinding.isDown();
+            };
         }
         return false;
     }

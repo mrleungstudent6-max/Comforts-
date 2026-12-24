@@ -30,7 +30,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.material.Fluid;
 
 import java.lang.annotation.Annotation;
@@ -153,14 +152,6 @@ public interface IPlatformHelper {
     
     boolean isFakePlayer(Player player);
     
-    
-    
-    default void setCompostable(IItemStack stack, Optional<Float> value, boolean undoing) {
-        
-        Item item = stack.getInternal().getItem();
-        value.ifPresentOrElse(val -> ComposterBlock.COMPOSTABLES.put(item, val.floatValue()), () -> ComposterBlock.COMPOSTABLES.removeFloat(item));
-        
-    }
     
     /**
      * Tells the players that scripts are reloading, or logs it when there are no players yet.

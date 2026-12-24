@@ -43,7 +43,7 @@ public class ExpandBundleContents {
     @ZenCodeType.Getter("items")
     public static Iterable<ItemStack> items(BundleContents internal) {
         
-        return internal.itemCopyStream().toList();
+        return internal.itemCopies().toList();
     }
     
     /**
@@ -87,7 +87,7 @@ public class ExpandBundleContents {
         @ZenCodeType.StaticExpansionMethod
         public static BundleContents.Mutable of(BundleContents contents) {
             
-            return new BundleContents.Mutable(contents);
+            return contents.asMutable();
         }
         
         /**

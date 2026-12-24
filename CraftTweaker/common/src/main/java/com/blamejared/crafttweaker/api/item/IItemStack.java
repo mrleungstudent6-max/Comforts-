@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.api.item;
 
-import org.apache.commons.lang3.mutable.MutableObject;
-import org.apache.commons.lang3.mutable.Mutable;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.component.ComponentAccess;
@@ -45,7 +45,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.entity.DecoratedPotPattern;
-import net.minecraft.world.level.block.entity.DecoratedPotPatterns;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.openzen.zencode.java.ZenCodeType;
@@ -521,14 +520,8 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     @ZenCodeType.Nullable
     default ResourceKey<DecoratedPotPattern> getPotPatternId() {
         
-        final ResourceKey<Item> item = BuiltInRegistries.ITEM.getResourceKey(getInternal().getItem()).orElse(null);
-        final Mutable<ResourceKey<DecoratedPotPattern>> result = new MutableObject<>();
-        DecoratedPotPatterns.itemToPatternMappings((key, pattern) -> {
-            if(key == item) {
-                result.setValue(pattern);
-            }
-        });
-        return result.getValue();
+        final Holder<DecoratedPotPattern> pattern = getInternal().get(DataComponents.PROVIDES_POTTERY_PATTERN);
+        return pattern == null ? null : pattern.unwrapKey().orElse(null);
     }
     
     @ZenCodeType.Method
@@ -536,8 +529,8 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     @ZenCodeType.Nullable
     default DecoratedPotPattern getPotPattern() {
         
-        final ResourceKey<DecoratedPotPattern> id = this.getPotPatternId();
-        return id == null ? null : BuiltInRegistries.DECORATED_POT_PATTERN.getValue(id);
+        final Holder<DecoratedPotPattern> pattern = getInternal().get(DataComponents.PROVIDES_POTTERY_PATTERN);
+        return pattern == null ? null : pattern.value();
     }
     
     @ZenCodeType.Method

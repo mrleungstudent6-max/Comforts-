@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.item.MCItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.blamejared.crafttweaker.api.capability.IItemHandler;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister

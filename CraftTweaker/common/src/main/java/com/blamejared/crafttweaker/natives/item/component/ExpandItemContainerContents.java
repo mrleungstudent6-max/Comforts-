@@ -42,7 +42,7 @@ public class ExpandItemContainerContents {
     @ZenCodeType.Getter("items")
     public static List<IItemStack> stream(ItemContainerContents internal) {
         
-        return internal.allItemsCopyStream().map(IItemStack::of).toList();
+        return internal.itemCopies().map(IItemStack::of).toList();
     }
     
     @ZenCodeType.Getter("nonEmptyItems")

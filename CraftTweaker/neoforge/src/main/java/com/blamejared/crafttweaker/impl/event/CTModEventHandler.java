@@ -39,7 +39,7 @@ public class CTModEventHandler {
     public static void gatherData(GatherDataEvent.Server event) {
         
         final List<TagLoadResult<?>> loadResults = new ArrayList<>();
-        for(RegistryDataLoader.RegistryData<?> data : RegistryDataLoader.WORLDGEN_REGISTRIES) {
+        for(RegistryDataLoader.RegistryData<?> data : RegistryDataLoader.WORLD_REGISTRIES) {
             loadResults.add(new TagLoadResult<>(data.key(), new HashMap<>()));
         }
         for(Registry<?> registry : BuiltInRegistries.REGISTRY) {

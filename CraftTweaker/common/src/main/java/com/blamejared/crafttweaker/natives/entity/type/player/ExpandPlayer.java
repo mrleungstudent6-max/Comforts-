@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.entity.type.player;
 
+import net.minecraft.util.Prediction;
 import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -121,7 +122,7 @@ public class ExpandPlayer {
     @ZenCodeType.Method
     public static ItemEntity drop(Player internal, ItemStack stack, boolean traceItem) {
         
-        return internal.drop(stack, traceItem);
+        return internal.drop(stack, traceItem, Prediction.SERVER_ONLY);
     }
     
     /**
@@ -648,7 +649,7 @@ public class ExpandPlayer {
         
         // Drop into the world
         if(!leftOvers.isEmpty() && !level.isClientSide()) {
-            ItemEntity itemEntity = internal.drop(leftOvers, true, true);
+            ItemEntity itemEntity = internal.drop(leftOvers, true, Prediction.SERVER_ONLY);
             if(itemEntity != null) {
                 itemEntity.setNoPickUpDelay();
             }

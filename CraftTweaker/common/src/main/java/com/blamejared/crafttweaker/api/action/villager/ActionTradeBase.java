@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.action.villager;
 
+import java.util.concurrent.ConcurrentHashMap;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
 import com.blamejared.crafttweaker.api.action.base.IUndoableAction;
@@ -16,11 +17,9 @@ import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.WeakHashMap;
 
 /**
  * Changes the trades of a {@link TradeSet}.
@@ -30,8 +29,8 @@ import java.util.WeakHashMap;
  */
 public abstract class ActionTradeBase extends CraftTweakerAction implements IUndoableAction {
     
-    // TradeSet has no equals, so this compares by identity
-    private static final Map<TradeSet, HolderSet<VillagerTrade>> ORIGINAL_TRADES = Collections.synchronizedMap(new WeakHashMap<>());
+    // Trade sets are compared by their content, so they can not be a key
+    private static final Map<ResourceKey<TradeSet>, OriginalTrades> ORIGINAL_TRADES = new ConcurrentHashMap<>();
     
     @Nullable
     private final ResourceKey<TradeSet> tradeSet;
@@ -73,11 +72,11 @@ public abstract class ActionTradeBase extends CraftTweakerAction implements IUnd
     public void apply() {
         
         this.findTradeSet().ifPresent(set -> {
-            final HolderSet<VillagerTrade> current = set.getTrades();
+            final HolderSet<VillagerTrade> current = set.trades();
             final List<Holder<VillagerTrade>> trades = new ArrayList<>(current.stream().toList());
             this.apply(trades);
-            ORIGINAL_TRADES.putIfAbsent(set, current);
-            ((AccessTradeSet) set).crafttweaker$setTrades(HolderSet.direct(trades));
+            ORIGINAL_TRADES.compute(this.tradeSet, (key, original) -> original != null && original.set() == set ? original : new OriginalTrades(set, current));
+            ((AccessTradeSet) (Object) set).crafttweaker$setTrades(HolderSet.direct(trades));
         });
     }
     
@@ -86,9 +85,9 @@ public abstract class ActionTradeBase extends CraftTweakerAction implements IUnd
         
         // All the actions are undone together, so the first one restores everything
         this.findTradeSet().ifPresent(set -> {
-            final HolderSet<VillagerTrade> original = ORIGINAL_TRADES.remove(set);
-            if(original != null) {
-                ((AccessTradeSet) set).crafttweaker$setTrades(original);
+            final OriginalTrades original = ORIGINAL_TRADES.remove(this.tradeSet);
+            if(original != null && original.set() == set) {
+                ((AccessTradeSet) (Object) set).crafttweaker$setTrades(original.trades());
             }
         });
     }
@@ -112,5 +111,7 @@ public abstract class ActionTradeBase extends CraftTweakerAction implements IUnd
                         .lookupOrThrow(Registries.TRADE_SET)
                         .getOptional(it));
     }
+    
+    private record OriginalTrades(TradeSet set, HolderSet<VillagerTrade> trades) {}
     
 }

@@ -1,32 +1,42 @@
 package com.blamejared.crafttweaker.api.action.misc;
 
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.item.component.Compostable;
+import net.minecraft.world.item.Item;
+import net.minecraft.core.component.DataComponents;
+import com.blamejared.crafttweaker.impl.composter.ScriptedComposting;
+import com.blamejared.crafttweaker.api.action.item.ActionSetItemProperty;
 import com.blamejared.crafttweaker.api.action.base.IUndoableAction;
 import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.zencode.IScriptLoadSource;
-import com.blamejared.crafttweaker.platform.Services;
-import net.minecraft.world.level.block.ComposterBlock;
 import org.apache.logging.log4j.Logger;
 
-import java.util.Optional;
 
 public class ActionSetCompostable extends CraftTweakerAction implements IUndoableAction {
     
     private final IItemStack stack;
     private final float newValue;
-    private final float oldValue;
+    private final String oldValue;
+    @Nullable
+    private final Compostable compostable;
+    private final ActionSetItemProperty<Compostable> action;
     
     public ActionSetCompostable(IItemStack stack, float newValue) {
         
+        final Item item = stack.getInternal().getItem();
+        final Compostable current = item.components().get(DataComponents.COMPOSTABLE);
         this.stack = stack;
         this.newValue = newValue;
-        this.oldValue = ComposterBlock.COMPOSTABLES.getOrDefault(stack.getInternal().getItem(), -1);
+        this.oldValue = current == null ? "none" : ScriptedComposting.chance(current).stream().mapToObj(String::valueOf).findFirst().orElse("unknown");
+        this.compostable = newValue > 0 ? ScriptedComposting.create(newValue) : null;
+        this.action = new ActionSetItemProperty<>(item, DataComponents.COMPOSTABLE, this.compostable);
     }
     
     @Override
     public void apply() {
         
-        Services.PLATFORM.setCompostable(stack, Optional.of(newValue).filter(aFloat -> aFloat > 0), false);
+        this.action.apply();
     }
     
     @Override
@@ -38,7 +48,10 @@ public class ActionSetCompostable extends CraftTweakerAction implements IUndoabl
     @Override
     public void undo() {
         
-        Services.PLATFORM.setCompostable(stack, Optional.of(oldValue).filter(aFloat -> aFloat > 0), true);
+        this.action.undo();
+        if(this.compostable != null) {
+            ScriptedComposting.forget(this.compostable);
+        }
     }
     
     @Override

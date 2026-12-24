@@ -138,7 +138,7 @@ public class ExpandLevelEventConstants {
     @ZenCodeType.Field
     public static final int PARTICLES_ELECTRIC_SPARK = LevelEvent.PARTICLES_ELECTRIC_SPARK;
     @ZenCodeType.Field
-    public static final int PARTICLES_AND_SOUND_WAX_ON = LevelEvent.PARTICLES_AND_SOUND_WAX_ON;
+    public static final int PARTICLES_AND_SOUND_WAX_ON = LevelEvent.PARTICLES_WAX_ON;
     @ZenCodeType.Field
     public static final int PARTICLES_WAX_OFF = LevelEvent.PARTICLES_WAX_OFF;
     @ZenCodeType.Field

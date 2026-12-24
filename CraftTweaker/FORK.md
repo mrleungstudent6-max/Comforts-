@@ -85,11 +85,20 @@ Minecraft 本身改咗好多嘢，以下係冇辦法保留舊寫法嘅。
 - `ItemAttributeModifierEvent` 同 `EntityInteractEvent` 喺 Forge 已經唔存在，後者用 `EntityInteractSpecificEvent`。
 - `PlayerDestroyItemEvent.hand` 改做 `slot`；掉落事件冇 `lootingLevel`；`FinalizeMobSpawnEvent` 冇 `spawnTag`。
 - Forge 冇假玩家 class：`isFakePlayer` 靠「唔係原版 ServerPlayer class」判斷。
-- 已知 Forge 自己嘅行為：釀造台一格成功時，同一座入面唔啱嘅樽會消失。呢個係 Forge 嘅 `PotionBrewing.mix`，唔係本 fork 造成。
 
 **由 26.1.2 升去 26.2**
 - NeoForge 冇咗 `EntityInteractSpecificEvent`，用 `EntityInteractEvent`，佢多咗 `localPos`。
 - `InstantenousMobEffect`、`SlimePredicate` 喺遊戲入面改咗名，script 名照舊。
+
+**由 26.2 升去 26.3**
+- 釀造而家係正式配方：`brewing` 同其他 recipe manager 一樣，可以 `remove(...)`、按名刪除，`addRecipe` 可以加名做第一個參數。
+- 燃料同堆肥而家係物品 component。`burnTime`、`composter.setValue` 寫法照舊；堆肥機率除咗 0.3／0.5／0.65／0.85／1 之外都得。
+- NeoForge 冇咗 `FurnaceFuelBurnTimeEvent`，直接用 `burnTime`。
+- Loot：`NumberProvider`、`IntRange` 背後換咗 class，script 名同寫法照舊；`ConditionReference` 每次用先查 data pack。
+- `new BlockPos(vector)` 改做 `BlockPos.of(vector)`。
+- 冇咗：`MapItemColor` 同 `setMapColor`、`DisplayInfo` 嘅 `x`／`y`／`setLocation`、`MapDecorationType` 嘅顏色相關 getter、`PlayerList.isAllowCommandsForAllPlayers`。
+- NeoForge 刪咗 `IItemHandler`、`IFluidHandler`、`IEnergyStorage`，本 fork 自己補返同名 script 類型，寫法照舊；`IFluidHandlerItem` 冇咗。`PotionBrewEvent.setItem` 只有 `Pre` 用得。
+- Forge 冇咗 `BlockToolModificationEvent`、`EnderEntityTeleportEvent`。
 
 Game test 冇移植。
 

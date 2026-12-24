@@ -82,7 +82,8 @@ public final class ScriptSynchronizer {
         final ByteBuf buffer = Unpooled.buffer();
         try(final ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             final FriendlyByteBuf friendly = new FriendlyByteBuf(buffer);
-            friendly.writeCollection(scripts, (buf, script) -> SyncedScript.STREAM_CODEC.encode((FriendlyByteBuf) buf, script));
+            friendly.writeVarInt(scripts.size());
+            scripts.forEach(script -> SyncedScript.STREAM_CODEC.encode(friendly, script));
             try(final GZIPOutputStream gzip = new GZIPOutputStream(out)) {
                 buffer.readBytes(gzip, buffer.readableBytes());
             }
@@ -108,7 +109,12 @@ public final class ScriptSynchronizer {
             throw new IOException("Scripts are too big");
         }
         final FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.wrappedBuffer(data));
-        return buffer.readCollection(ArrayList::new, buf -> SyncedScript.STREAM_CODEC.decode((FriendlyByteBuf) buf));
+        final int count = buffer.readVarInt();
+        final List<SyncedScript> scripts = new ArrayList<>();
+        for(int i = 0; i < count; i++) {
+            scripts.add(SyncedScript.STREAM_CODEC.decode(buffer));
+        }
+        return scripts;
     }
     
     private static List<ClientBoundScriptsPacket> split(final byte[] data) {

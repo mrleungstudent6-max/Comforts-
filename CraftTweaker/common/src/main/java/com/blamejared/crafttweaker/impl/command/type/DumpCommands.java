@@ -294,11 +294,11 @@ public final class DumpCommands {
     private static void dumpTrades(Registry<TradeSet> tradeSets, int level, @Nullable ResourceKey<TradeSet> key) {
         
         final TradeSet tradeSet = key == null ? null : tradeSets.getValue(key);
-        if(tradeSet == null || tradeSet.getTrades().size() == 0) {
+        if(tradeSet == null || tradeSet.trades().size() == 0) {
             return;
         }
         CommandUtilities.COMMAND_LOGGER.info("Level " + level + " trades");
-        tradeSet.getTrades().stream().forEach(holder -> {
+        tradeSet.trades().stream().forEach(holder -> {
             final CTTradeObject trade = VillagerTradeUtil.describe(holder.value());
             final String name = holder.unwrapKey().map(it -> it.identifier().toString()).orElse("script");
             CommandUtilities.COMMAND_LOGGER.info(" - " + name + ": " + (trade == null ? "Unable to display trade." : trade));

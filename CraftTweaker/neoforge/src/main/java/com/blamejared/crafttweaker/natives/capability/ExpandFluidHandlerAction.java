@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.BracketEnum;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import com.blamejared.crafttweaker.api.capability.IFluidHandler;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister

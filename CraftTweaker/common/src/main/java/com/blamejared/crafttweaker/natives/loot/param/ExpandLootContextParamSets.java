@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.natives.loot.param;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
-import com.blamejared.crafttweaker.mixin.AccessLootContextParamSets;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.mojang.serialization.DynamicOps;
@@ -285,7 +285,7 @@ public final class ExpandLootContextParamSets {
     @ZenCodeType.StaticExpansionMethod
     public static ContextKeySet get(Identifier name) {
         
-        return Optional.ofNullable(AccessLootContextParamSets.crafttweaker$getREGISTRY().get(name))
+        return Optional.ofNullable(BuiltInRegistries.CONTEXT_KEY_SET.getValue(name))
                 .orElseThrow(() -> new IllegalArgumentException("No loot context param set registered under the name: " + name));
     }
     

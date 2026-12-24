@@ -2,7 +2,6 @@ package com.blamejared.crafttweaker.platform.helper;
 
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.ReloadableServerResources;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 
 import java.util.function.Consumer;
 

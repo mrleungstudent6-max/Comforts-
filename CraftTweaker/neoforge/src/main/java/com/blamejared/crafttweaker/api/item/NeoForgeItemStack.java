@@ -31,7 +31,7 @@ public interface NeoForgeItemStack extends IItemStack {
     @ZenCodeType.Method
     default int getBurnTime(IRecipeManager<?> manager) {
         
-        return getInternal().getBurnTime(manager.getRecipeType(), Services.EVENT.fuelValues());
+        return Services.EVENT.getBurnTime(this, manager.getRecipeType());
     }
     
 }

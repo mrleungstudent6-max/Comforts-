@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.ingredient.vanilla;
 
+import net.minecraft.network.codec.StreamCodec;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.CraftTweakerVanillaIngredient;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.CraftTweakerVanillaIngredientSerializer;
 import net.minecraft.core.Holder;
@@ -78,15 +79,9 @@ public final class DelegatingCustomIngredient<T extends CraftTweakerVanillaIngre
         }
         
         @Override
-        public void write(RegistryFriendlyByteBuf buffer, DelegatingCustomIngredient<T> value) {
+        public StreamCodec<RegistryFriendlyByteBuf, DelegatingCustomIngredient<T>> streamCodec() {
             
-            this.delegate().streamCodec().encode(buffer, value.internal());
-        }
-        
-        @Override
-        public DelegatingCustomIngredient<T> read(RegistryFriendlyByteBuf buffer) {
-            
-            return CraftTweakerIngredients.Ingredients.of(this.delegate().streamCodec().decode(buffer));
+            return this.delegate().streamCodec().map(CraftTweakerIngredients.Ingredients::of, DelegatingCustomIngredient::internal);
         }
         
     }

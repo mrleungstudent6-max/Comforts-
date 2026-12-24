@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.platform.helper.inventory;
 
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.IItemHandler;
+import com.blamejared.crafttweaker.api.capability.IItemHandler;
 
 import javax.annotation.Nonnull;
 

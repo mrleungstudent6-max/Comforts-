@@ -22,12 +22,6 @@ public class ExpandPotionBrewEvent {
         return IItemStack.of(internal.getItem(index));
     }
     
-    @ZenCodeType.Method
-    public static void setItem(PotionBrewEvent internal, int index, IItemStack stack) {
-        
-        internal.setItem(index, stack.getInternal());
-    }
-    
     @ZenCodeType.Getter("length")
     public static int getLength(PotionBrewEvent internal) {
         
@@ -46,6 +40,12 @@ public class ExpandPotionBrewEvent {
                 NeoForgeEventBusWire.of(),
                 NeoForgeEventCancellationCarrier.of()
         );
+        
+        @ZenCodeType.Method
+        public static void setItem(PotionBrewEvent.Pre internal, int index, IItemStack stack) {
+            
+            internal.setItem(index, stack.getInternal());
+        }
         
     }
     

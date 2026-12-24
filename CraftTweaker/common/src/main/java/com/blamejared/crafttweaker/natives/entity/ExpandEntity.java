@@ -1308,7 +1308,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void setInvulnerable(Entity internal, boolean invulnerable) {
         
-        internal.setInvulnerable(invulnerable);
+        internal.setPermanentlyInvulnerable(invulnerable);
     }
     
     /**

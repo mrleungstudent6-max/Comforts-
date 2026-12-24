@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.entity;
 
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.resources.ResourceKey;
@@ -291,7 +292,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Method
     public static double getVisibilityPercent(LivingEntity internal, @ZenCodeType.Nullable Entity lookingEntity) {
         
-        return internal.getVisibilityPercent(lookingEntity);
+        return internal.level() instanceof ServerLevel level ? internal.getVisibilityPercent(level, lookingEntity) : 1.0D;
     }
     
     /**
@@ -701,7 +702,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Method
     public static void swing(LivingEntity internal, InteractionHand hand) {
         
-        internal.swing(hand);
+        swing(internal, hand, false);
     }
     
     /**
@@ -713,7 +714,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Method
     public static void swing(LivingEntity internal, InteractionHand hand, boolean updateSelf) {
         
-        internal.swing(hand, updateSelf);
+        internal.swing(hand, internal.getItemInHand(hand).getOrDefault(DataComponents.ATTACK_ANIMATION, SwingAnimation.DEFAULT), updateSelf);
     }
     
     /**

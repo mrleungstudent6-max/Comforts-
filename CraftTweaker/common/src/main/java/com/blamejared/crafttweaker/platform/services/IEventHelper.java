@@ -1,8 +1,10 @@
 package com.blamejared.crafttweaker.platform.services;
 
+import net.minecraft.world.item.ItemStack;
+import java.util.OptionalInt;
+import com.blamejared.crafttweaker.impl.fuel.FuelUtil;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.server.level.ServerPlayer;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
 import com.blamejared.crafttweaker.api.data.IData;
@@ -55,15 +57,46 @@ public interface IEventHelper {
         getBurnTimes().computeIfAbsent(type, recipeType -> new ArrayList<>()).add(Pair.of(ingredient, burnTime));
     }
     
-    int getBurnTime(IItemStack stack);
+    default int getBurnTime(IItemStack stack) {
+        
+        return this.getBurnTime(stack, RecipeType.SMELTING);
+    }
+    
+    default int getBurnTime(IItemStack stack, RecipeType<?> type) {
+        
+        return this.findBurnTime(stack.getInternal(), type).orElseGet(() -> isFast(type) ? FuelUtil.burnTime(stack.getInternal()) / 2 : FuelUtil.burnTime(stack.getInternal()));
+    }
     
     /**
-     * Gets the burn times that are currently known, including the ones that were already changed by scripts if the loader
-     * applies them to the vanilla values.
+     * Finds the burn time that scripts gave to an item. The last one that matches is used.
      */
-    default FuelValues fuelValues() {
+    default OptionalInt findBurnTime(ItemStack stack, RecipeType<?> type) {
         
-        return FuelValues.vanillaBurnTimes(CraftTweakerAPI.getAccessibleElementsProvider().registryAccess(), FeatureFlags.VANILLA_SET);
+        final OptionalInt exact = this.findExactBurnTime(stack, type);
+        if(exact.isPresent() || !isFast(type)) {
+            return exact;
+        }
+        // Items last half as long in these, unless a script says something else
+        final OptionalInt smelting = this.findExactBurnTime(stack, RecipeType.SMELTING);
+        return smelting.isPresent() ? OptionalInt.of(smelting.getAsInt() / 2) : smelting;
+    }
+    
+    private OptionalInt findExactBurnTime(ItemStack stack, RecipeType<?> type) {
+        
+        final List<Pair<IIngredient, Integer>> times = this.getBurnTimes().getOrDefault(type, List.of());
+        if(times.isEmpty()) {
+            return OptionalInt.empty();
+        }
+        final IItemStack wrapped = IItemStack.of(stack);
+        return times.stream()
+                .filter(it -> it.getFirst().matches(wrapped))
+                .mapToInt(Pair::getSecond)
+                .reduce((first, second) -> second);
+    }
+    
+    private static boolean isFast(RecipeType<?> type) {
+        
+        return type == RecipeType.BLASTING || type == RecipeType.SMOKING;
     }
     
     default Map<RecipeType<?>, List<Pair<IIngredient, Integer>>> getBurnTimes() {

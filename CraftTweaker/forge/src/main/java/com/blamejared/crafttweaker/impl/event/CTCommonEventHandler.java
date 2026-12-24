@@ -50,12 +50,7 @@ public class CTCommonEventHandler {
     public static void burnTimeTweaker(FurnaceFuelBurnTimeEvent e) {
         
         final RecipeType<?> recipeType = e.getRecipeType() != null ? e.getRecipeType() : RecipeType.SMELTING;
-        Services.EVENT.getBurnTimes()
-                .getOrDefault(recipeType, List.of())
-                .stream()
-                .filter(pair -> pair.getFirst().matches(IItemStack.of(e.getItemStack())))
-                // This should use the burn time of the last matching ingredient
-                .forEach(pair -> e.setBurnTime(pair.getSecond()));
+        Services.EVENT.findBurnTime(e.getItemStack(), recipeType).ifPresent(e::setBurnTime);
     }
     
     public static void playerLogin(PlayerEvent.PlayerLoggedInEvent event) {

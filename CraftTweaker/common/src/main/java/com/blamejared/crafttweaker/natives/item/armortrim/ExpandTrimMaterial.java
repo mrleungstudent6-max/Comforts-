@@ -38,7 +38,8 @@ public class ExpandTrimMaterial {
     @ZenCodeType.Getter("assetName")
     public static String assetName(TrimMaterial internal) {
         
-        return internal.assets().base().suffix();
+        final String path = internal.paletteId().getPath();
+        return path.substring(path.lastIndexOf('/') + 1);
     }
     
     /**

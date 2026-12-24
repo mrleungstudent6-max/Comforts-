@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.util;
 
+import net.minecraft.world.item.crafting.BrewingRecipe;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import java.util.Optional;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
@@ -170,13 +171,17 @@ public class RecipeUtil {
      */
     public static ItemStack getResultItem(final Recipe<?> recipe) {
         
+        if(recipe instanceof BrewingRecipe brewing) {
+            // These have no display
+            return brewing.getOutput().create();
+        }
         final List<RecipeDisplay> displays = recipe.display();
         if(displays.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        final ContextMap context = new ContextMap.Builder()
-                .withParameter(SlotDisplayContext.REGISTRIES, CraftTweakerAPI.getAccessibleElementsProvider().registryAccess())
-                .create(SlotDisplayContext.CONTEXT);
+        final ContextMap context = ContextMap.builder()
+                .set(SlotDisplayContext.REGISTRIES, CraftTweakerAPI.getAccessibleElementsProvider().registryAccess())
+                .buildAndValidate(SlotDisplayContext.CONTEXT);
         return displays.getFirst().result().resolveForFirstStack(context);
     }
     
@@ -187,6 +192,9 @@ public class RecipeUtil {
      */
     public static List<Ingredient> getIngredients(final Recipe<?> recipe) {
         
+        if(recipe instanceof BrewingRecipe brewing) {
+            return List.of(brewing.getInput().ingredient(), brewing.getReagent().ingredient());
+        }
         return recipe.placementInfo().ingredients();
     }
     

@@ -61,7 +61,6 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.item.component.MapDecorations;
-import net.minecraft.world.item.component.MapItemColor;
 import net.minecraft.world.item.component.MapPostProcessing;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.component.SeededContainerLoot;
@@ -311,12 +310,6 @@ public class ExpandItem {
     public static void setDyedColor(Item internal, DyedItemColor color) {
         
         setComponent(internal, DataComponents.DYED_COLOR, color);
-    }
-    
-    @ZenCodeType.Setter("mapColor")
-    public static void setMapColor(Item internal, MapItemColor mapColor) {
-        
-        setComponent(internal, DataComponents.MAP_COLOR, mapColor);
     }
     
     @ZenCodeType.Setter("mapId")

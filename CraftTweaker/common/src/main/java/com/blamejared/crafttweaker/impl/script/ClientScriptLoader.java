@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.impl.script;
 
+import com.mojang.serialization.Lifecycle;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.core.MappedRegistry;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
@@ -46,7 +49,7 @@ public final class ClientScriptLoader {
         CraftTweakerTagRegistry.INSTANCE.bind(registryAccess);
         
         // The client does not know the recipes of the server, recipe actions are run on an empty manager
-        final RecipeManager manager = new RecipeManager(registryAccess);
+        final RecipeManager manager = emptyRecipeManager();
         RecipeMaps.makeMutable(manager);
         CraftTweakerAPI.getAccessibleElementsProvider().recipeManager(manager);
         
@@ -70,6 +73,14 @@ public final class ClientScriptLoader {
             final Path root = fs.getRootDirectories().iterator().next();
             CraftTweakerAPI.getScriptRunManager().createScriptRun(root, configuration).execute();
         }
+    }
+    
+    /**
+     * Recipes are not sent to clients, so scripts work on a manager that starts empty.
+     */
+    private static RecipeManager emptyRecipeManager() {
+        
+        return new RecipeManager(new RegistryAccess.ImmutableRegistryAccess(List.of(new MappedRegistry<>(Registries.RECIPE, Lifecycle.stable()).freeze())));
     }
     
 }

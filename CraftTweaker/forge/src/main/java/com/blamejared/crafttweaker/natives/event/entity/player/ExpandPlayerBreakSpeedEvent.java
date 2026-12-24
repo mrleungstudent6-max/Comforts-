@@ -53,7 +53,7 @@ public class ExpandPlayerBreakSpeedEvent {
     @ZenCodeType.Getter("position")
     public static BlockPos getPosition(PlayerEvent.BreakSpeed internal) {
         
-        return internal.getPosition().orElse(null);
+        return internal.getPosition();
     }
     
 }
