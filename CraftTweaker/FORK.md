@@ -31,7 +31,10 @@ Submodule 已經變成普通檔案，唔使再行 `git submodule update`。
 無序／有序配方、`reuse`、`transformDamage`、配方 function、刪除配方、熔爐配方同燃料、loot modifier、script 加嘅 tag、
 改 item 預設 component、堆肥桶、釀造（加、刪、原版不變）、`/reload`、`IData.copy()`。
 
-**未驗證**：真正 client（tooltip、名牌、script 同步去 client、設定畫面）、村民交易同鐵砧喺遊戲入面嘅操作、JEI/REI 整合。
+`dev_scripts/verify/client.zs` 要用真 client 連入伺服器睇：script 同步、`addTooltip`、`modifyTooltip`、名牌、村民交易（普通同 function）。
+以上兩份喺 Fabric、NeoForge、Forge 都試過。
+
+**未驗證**：鐵砧、切石機、鍛造台喺遊戲入面嘅操作、設定畫面、JEI/REI 整合、同其他 mod 一齊用。
 
 ## 比 upstream 好咗嘅地方
 
@@ -84,13 +87,16 @@ Minecraft 本身改咗好多嘢，以下係冇辦法保留舊寫法嘅。
 - Forge 冇假玩家 class：`isFakePlayer` 靠「唔係原版 ServerPlayer class」判斷。
 - 已知 Forge 自己嘅行為：釀造台一格成功時，同一座入面唔啱嘅樽會消失。呢個係 Forge 嘅 `PotionBrewing.mix`，唔係本 fork 造成。
 
+**由 26.1.2 升去 26.2**
+- NeoForge 冇咗 `EntityInteractSpecificEvent`，用 `EntityInteractEvent`，佢多咗 `localPos`。
+- `InstantenousMobEffect`、`SlimePredicate` 喺遊戲入面改咗名，script 名照舊。
+
 Game test 冇移植。
 
 ## Roadmap
 
 Issue 編號全部指 CraftTweaker/CraftTweaker。
 
-- [ ] 喺真 client 試一次（Fabric、NeoForge、Forge）
 - [ ] GitHub Actions：三個 loader build 加自動行 `verify`
 - [ ] Replacer 遇到 null tag 會 crash（#1840，未重現）
 - [ ] 自訂村民交易重複（#1884，未重現）
