@@ -20,31 +20,25 @@ package com.illusivesoulworks.comforts;
 import com.illusivesoulworks.comforts.common.CapabilitySleepData;
 import com.illusivesoulworks.comforts.common.ComfortsCommonEventsListener;
 import com.illusivesoulworks.comforts.common.ComfortsRegistry;
-import com.illusivesoulworks.comforts.common.capability.ISleepData;
 import com.illusivesoulworks.comforts.common.network.ComfortsForgeNetwork;
 import com.illusivesoulworks.comforts.common.registry.RegistryObject;
-import com.illusivesoulworks.comforts.data.ComfortsRecipeProvider;
 import com.illusivesoulworks.comforts.data.HammockEnabledCondition;
 import com.illusivesoulworks.comforts.data.SleepingBagEnabledCondition;
 import com.mojang.serialization.MapCodec;
-import java.util.concurrent.CompletableFuture;
+import java.lang.invoke.MethodHandles;
 import java.util.function.Supplier;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.crafting.conditions.ICondition;
-import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
@@ -63,31 +57,18 @@ public class ComfortsForgeMod {
     ComfortsCommonMod.initConfig();
     BusGroup busGroup = context.getModBusGroup();
     CONDITIONS.register(busGroup);
-    FMLCommonSetupEvent.getBus(busGroup).addListener(this::setup);
-    RegisterCapabilitiesEvent.getBus(busGroup).addListener(this::registerCapabilities);
-    BuildCreativeModeTabContentsEvent.getBus(busGroup).addListener(this::creativeTab);
-    GatherDataEvent.getBus(busGroup).addListener(this::gatherData);
-  }
 
-  private void gatherData(GatherDataEvent evt) {
-    DataGenerator generator = evt.getGenerator();
-
-    if (evt.includeServer()) {
-      CompletableFuture<HolderLookup.Provider> lookupProvider = evt.getLookupProvider();
-      DataGenerator gen = evt.getGenerator();
-      PackOutput packOutput = gen.getPackOutput();
-      generator.addProvider(true, new ComfortsRecipeProvider.Runner(packOutput, lookupProvider));
+    if (FMLEnvironment.dist == Dist.CLIENT) {
+      ComfortsForgeClientMod.init(busGroup);
     }
+    FMLCommonSetupEvent.getBus(busGroup).addListener(this::setup);
+    BuildCreativeModeTabContentsEvent.BUS.addListener(this::creativeTab);
   }
 
   private void setup(final FMLCommonSetupEvent evt) {
-    MinecraftForge.EVENT_BUS.register(new ComfortsCommonEventsListener());
-    MinecraftForge.EVENT_BUS.register(new CapabilitySleepData.CapabilityEvents());
+    BusGroup.DEFAULT.register(MethodHandles.lookup(), new ComfortsCommonEventsListener());
+    BusGroup.DEFAULT.register(MethodHandles.lookup(), new CapabilitySleepData.CapabilityEvents());
     ComfortsForgeNetwork.setup();
-  }
-
-  private void registerCapabilities(final RegisterCapabilitiesEvent evt) {
-    evt.register(ISleepData.class);
   }
 
   private void creativeTab(final BuildCreativeModeTabContentsEvent evt) {

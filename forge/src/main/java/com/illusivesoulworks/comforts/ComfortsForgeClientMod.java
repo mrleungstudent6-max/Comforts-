@@ -17,32 +17,47 @@
 
 package com.illusivesoulworks.comforts;
 
+import java.lang.invoke.MethodHandles;
 import com.illusivesoulworks.comforts.client.ComfortsClientEventsListener;
 import com.illusivesoulworks.comforts.client.renderer.BaseComfortsBlockEntityRenderer;
 import com.illusivesoulworks.comforts.client.renderer.HammockBlockEntityRenderer;
 import com.illusivesoulworks.comforts.client.renderer.SleepingBagBlockEntityRenderer;
 import com.illusivesoulworks.comforts.common.ComfortsRegistry;
+import com.illusivesoulworks.comforts.common.registry.RegistryObject;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BedRenderState;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.registries.DeferredRegister;
 
 @Mod.EventBusSubscriber(modid = ComfortsConstants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public class ComfortsForgeClientMod {
 
-  @SubscribeEvent
-  public static void clientSetup(final FMLClientSetupEvent evt) {
-    MinecraftForge.EVENT_BUS.register(new ComfortsClientEventsListener());
-  }
+  private static final DeferredRegister<BlockEntityRendererProvider<?, ?>> BLOCK_ENTITY_RENDERERS =
+      DeferredRegister.create(ClientRegistries.BLOCK_ENTITY_RENDERER, ComfortsConstants.MOD_ID);
 
   @SubscribeEvent
-  public static void entityRenderers(final EntityRenderersEvent.RegisterRenderers evt) {
-    evt.registerBlockEntityRenderer(ComfortsRegistry.SLEEPING_BAG_BLOCK_ENTITY.get(),
-                                    SleepingBagBlockEntityRenderer::new);
-    evt.registerBlockEntityRenderer(ComfortsRegistry.HAMMOCK_BLOCK_ENTITY.get(),
-                                    HammockBlockEntityRenderer::new);
+  public static void clientSetup(final FMLClientSetupEvent evt) {
+    BusGroup.DEFAULT.register(MethodHandles.lookup(), new ComfortsClientEventsListener());
+  }
+
+  public static void init(final BusGroup busGroup) {
+    registerRenderer(ComfortsRegistry.SLEEPING_BAG_BLOCK_ENTITY, SleepingBagBlockEntityRenderer::new);
+    registerRenderer(ComfortsRegistry.HAMMOCK_BLOCK_ENTITY, HammockBlockEntityRenderer::new);
+    BLOCK_ENTITY_RENDERERS.register(busGroup);
+  }
+
+  // Block entity renderers are matched to their block entity types by registry name
+  private static <T extends BlockEntity> void registerRenderer(
+      RegistryObject<BlockEntityType<T>> type, BlockEntityRendererProvider<T, BedRenderState> renderer) {
+    BLOCK_ENTITY_RENDERERS.register(type.getId().getPath(), () -> renderer);
   }
 
   @SubscribeEvent

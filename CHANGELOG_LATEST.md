@@ -2,8 +2,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 This is a copy of the changelog for the most recent version. For the full version history, see [CHANGELOG.md](CHANGELOG.md).
 
-## [18.0.0+26.4.1] - 2026.12.23
+## [18.1.0+26.4.1] - 2026.12.24
 Unofficial port, not released or supported by Illusive Soulworks.
+### Added
+- Added Forge support
 ### Changed
 - Updated to Minecraft 26.4 / 26.4.1
 - SpectreLib is now built from the ported source in `spectrelib/` and bundled in the jar
