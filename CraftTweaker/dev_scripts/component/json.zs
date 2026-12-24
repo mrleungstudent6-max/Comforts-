@@ -11,9 +11,9 @@ println(<item:minecraft:iron_sword>.withJsonComponent(<componenttype:minecraft:c
 println(<item:minecraft:iron_sword>.with<CustomData>(<componenttype:minecraft:custom_data>, CustomData.of({foo: 1})).commandString);
 
 
-println(<item:minecraft:sponge>.withJsonComponent(<componenttype:minecraft:food>, {saturation: 1.0, nutrition: 3, can_always_eat: true, eat_seconds: 2.4}).commandString);
+println(<item:minecraft:sponge>.withJsonComponent(<componenttype:minecraft:food>, {saturation: 1.0, nutrition: 3, can_always_eat: true}).commandString);
 // is the same as
-var food = FoodProperties.create(3, 1, true, 2.4);
+var food = FoodProperties.create(3, 1, true);
 println(<item:minecraft:sponge>.with<FoodProperties>(<componenttype:minecraft:food>, food).commandString);
 
 

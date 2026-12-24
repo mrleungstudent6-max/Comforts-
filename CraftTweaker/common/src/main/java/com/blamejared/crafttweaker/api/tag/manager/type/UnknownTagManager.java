@@ -2,6 +2,7 @@ package com.blamejared.crafttweaker.api.tag.manager.type;
 
 import com.blamejared.crafttweaker.api.tag.TagLoadResult;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
+import com.blamejared.crafttweaker.api.tag.CraftTweakerTagRegistry;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.action.tag.unknown.ActionUnknownTagAdd;
 import com.blamejared.crafttweaker.api.action.tag.unknown.ActionUnknownTagClear;
@@ -59,6 +60,7 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
         }
         CraftTweakerAPI.apply(new ActionUnknownTagAdd(to, List.of(values)));
         recalculate();
+        CraftTweakerTagRegistry.INSTANCE.onTagsChanged(resourceKey());
     }
     
     @ZenCodeType.Method
@@ -69,6 +71,7 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
         }
         CraftTweakerAPI.apply(new ActionUnknownTagRemove(from, List.of(values)));
         recalculate();
+        CraftTweakerTagRegistry.INSTANCE.onTagsChanged(resourceKey());
     }
     
     @Override
@@ -79,6 +82,7 @@ public class UnknownTagManager implements ITagManager<UnknownTag> {
         }
         CraftTweakerAPI.apply(new ActionUnknownTagClear(from));
         recalculate();
+        CraftTweakerTagRegistry.INSTANCE.onTagsChanged(resourceKey());
     }
     
     @ZenCodeType.Method

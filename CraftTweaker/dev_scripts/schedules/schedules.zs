@@ -14,7 +14,7 @@
 */
 
 import crafttweaker.api.data.MapData;
-import crafttweaker.api.world.ItemInteractionResult;
+import crafttweaker.api.world.InteractionResult;
 import crafttweaker.api.entity.MobSpawnType;
 import crafttweaker.api.util.sequence.SequenceType;
 import crafttweaker.api.world.Level;
@@ -70,8 +70,8 @@ cauldron.addEmptyInteraction(<item:minecraft:dirt>, (blockState, cLevel, bPos, p
                 // Start the sequence
                 .start();
     }
-    // return ItemInteractionResult.SUCCESS on the server, but CONSUME on the client.
-    return ItemInteractionResult.sidedSuccess(cLevel.isClientSide);
+    // return InteractionResult.SUCCESS on the server, but CONSUME on the client.
+    return InteractionResult.sidedSuccess(cLevel.isClientSide);
 });
 
 
@@ -197,8 +197,8 @@ cauldron.addEmptyInteraction(<item:minecraft:diamond>, (blockState, cLevel, bPos
                 // Start the sequence
                 .start();
     }
-    // return ItemInteractionResult.SUCCESS on the server, but CONSUME on the client.
-    return ItemInteractionResult.sidedSuccess(cLevel.isClientSide);
+    // return InteractionResult.SUCCESS on the server, but CONSUME on the client.
+    return InteractionResult.sidedSuccess(cLevel.isClientSide);
 });
 
 
@@ -262,6 +262,6 @@ cauldron.addEmptyInteraction(<item:minecraft:stick>, (blockState, cLevel, bPos, 
                 // Start the sequence
                 .start();
     }
-    // return ItemInteractionResult.SUCCESS on the server, but CONSUME on the client.
-    return ItemInteractionResult.sidedSuccess(cLevel.isClientSide);
+    // return InteractionResult.SUCCESS on the server, but CONSUME on the client.
+    return InteractionResult.sidedSuccess(cLevel.isClientSide);
 });

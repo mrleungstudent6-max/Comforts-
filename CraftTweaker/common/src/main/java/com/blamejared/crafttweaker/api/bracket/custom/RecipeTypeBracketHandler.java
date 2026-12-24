@@ -228,7 +228,7 @@ public class RecipeTypeBracketHandler implements BracketExpressionParser {
     
     private static RecipeType<Recipe<?>> lookup(final Identifier location) {
         
-        return GenericUtil.uncheck(BuiltInRegistries.RECIPE_TYPE.get(location));
+        return GenericUtil.uncheck(BuiltInRegistries.RECIPE_TYPE.getValue(location));
     }
     
     public static Supplier<Stream<String>> getDumperData() {

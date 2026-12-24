@@ -8,6 +8,7 @@ import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.natives.block.ExpandBlock;
 import com.blamejared.crafttweaker.natives.block.entity.ExpandBannerPattern;
+import com.blamejared.crafttweaker.natives.block.entity.ExpandBlockEntityType;
 import com.blamejared.crafttweaker.natives.block.entity.ExpandDecoratedPotPattern;
 import com.blamejared.crafttweaker.natives.component.ExpandDataComponentType;
 import com.blamejared.crafttweaker.natives.entity.ExpandEntityType;
@@ -74,6 +75,13 @@ public class BracketDumpers {
     public static Collection<String> getEnchantmentDump() {
         
         return dumpRegistry(Registries.ENCHANTMENT, ExpandEnchantment::getCommandString);
+    }
+    
+    @ZenCodeType.Method
+    @BracketDumper("blockentitytype")
+    public static Collection<String> getBlockEntityTypeDump() {
+        
+        return dumpRegistry(Registries.BLOCK_ENTITY_TYPE, ExpandBlockEntityType::rawGetCommandString);
     }
     
     @ZenCodeType.Method

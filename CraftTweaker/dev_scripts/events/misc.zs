@@ -4,7 +4,7 @@ import crafttweaker.neoforge.api.event.brewing.PotionBrewEventPost;
 import crafttweaker.neoforge.api.event.conversion.LivingConversionPreEvent;
 import crafttweaker.neoforge.api.event.entity.arrow.ArrowNockEvent;
 import crafttweaker.api.item.IItemStack;
-import crafttweaker.api.world.InteractionResultHolder;
+import crafttweaker.api.world.InteractionResult;
 import crafttweaker.neoforge.api.event.item.ItemTossEvent;
 import crafttweaker.neoforge.api.event.interact.RightClickBlockEvent;
 import crafttweaker.api.world.RandomizableContainer;
@@ -33,8 +33,7 @@ events.register<LivingConversionPreEvent>(event => {
 });
 
 events.register<ArrowNockEvent>(event => {
-    event.action = InteractionResultHolder<IItemStack>.success<IItemStack>(<item:minecraft:dirt>);
-    println(event.action.result);
+    event.action = InteractionResult.success();
 });
 
 events.register<RightClickBlockEvent>(event => {

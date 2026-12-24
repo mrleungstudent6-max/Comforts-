@@ -28,7 +28,7 @@ craftingTable.addShaped("infinite_attributes", <item:minecraft:iron_sword>, [
 
             // Create and add the new bonus attribute
             var newModifier = AttributeModifier.create(modifierID, bonus, <constant:minecraft:attribute/operation:add_value>);
-            builder.add(<attribute:minecraft:generic.attack_damage>, newModifier, <constant:minecraft:equipmentslot/group:mainhand>);
+            builder.add(<attribute:minecraft:attack_damage>, newModifier, <constant:minecraft:equipmentslot/group:mainhand>);
 
             return inputSword.withAttributeModifiers(builder.build());
 });

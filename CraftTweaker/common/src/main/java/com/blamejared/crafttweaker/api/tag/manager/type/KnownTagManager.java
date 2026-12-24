@@ -2,6 +2,7 @@ package com.blamejared.crafttweaker.api.tag.manager.type;
 
 import com.blamejared.crafttweaker.api.tag.TagLoadResult;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
+import com.blamejared.crafttweaker.api.tag.CraftTweakerTagRegistry;
 import com.blamejared.crafttweaker.api.action.tag.known.ActionKnownTagAdd;
 import com.blamejared.crafttweaker.api.action.tag.known.ActionKnownTagClear;
 import com.blamejared.crafttweaker.api.action.tag.known.ActionKnownTagCreate;
@@ -69,6 +70,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
         }
         CraftTweakerAPI.apply(new ActionKnownTagAdd<>(to, List.of(values)));
         recalculate();
+        CraftTweakerTagRegistry.INSTANCE.onTagsChanged(resourceKey());
     }
     
     @Override
@@ -84,6 +86,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
                 .toList();
         CraftTweakerAPI.apply(new ActionKnownTagAdd<>(to, actualValues));
         recalculate();
+        CraftTweakerTagRegistry.INSTANCE.onTagsChanged(resourceKey());
     }
     
     @ZenCodeType.Method
@@ -100,6 +103,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
         
         CraftTweakerAPI.apply(new ActionKnownTagRemove<>(from, actualValues));
         recalculate();
+        CraftTweakerTagRegistry.INSTANCE.onTagsChanged(resourceKey());
     }
     
     @Override
@@ -111,6 +115,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
         
         CraftTweakerAPI.apply(new ActionKnownTagClear<>(from));
         recalculate();
+        CraftTweakerTagRegistry.INSTANCE.onTagsChanged(resourceKey());
     }
     
     /**
@@ -140,6 +145,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
         }
         CraftTweakerAPI.apply(new ActionKnownTagRemove<>(from, List.of(values)));
         recalculate();
+        CraftTweakerTagRegistry.INSTANCE.onTagsChanged(resourceKey());
     }
     
     @ZenCodeType.Method

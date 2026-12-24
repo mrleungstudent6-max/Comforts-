@@ -116,6 +116,19 @@ public class BracketValidators {
     }
     
     @ZenCodeType.Method
+    @BracketValidator("blockentitytype")
+    public static boolean validateBlockEntityType(String tokens) {
+        
+        if(Identifier.tryParse(tokens) == null) {
+            CommonLoggers.zenCode()
+                    .error("Invalid Bracket Syntax: <blockentitytype:{}>! Syntax is <blockentitytype:modid:block_entity_type_name>", tokens);
+            return false;
+        }
+        
+        return validateBracket("blockentitytype", tokens, BracketHandlers::getBlockEntityType);
+    }
+    
+    @ZenCodeType.Method
     @BracketValidator("entitytype")
     public static boolean validateEntityType(String tokens) {
         

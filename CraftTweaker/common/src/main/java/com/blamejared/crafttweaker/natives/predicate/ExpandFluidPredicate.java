@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.predicate;
 
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.tag.type.KnownTag;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -30,7 +32,7 @@ public final class ExpandFluidPredicate {
     @ZenCodeType.StaticExpansionMethod
     public static FluidPredicate.Builder create(final KnownTag<Fluid> tag) {
         
-        return create().of(tag.getTagKey());
+        return create().of(BuiltInRegistries.FLUID.getOrThrow(tag.<TagKey<Fluid>> getTagKey()));
     }
     
     @ZenCodeType.Method

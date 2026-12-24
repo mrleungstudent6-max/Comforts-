@@ -39,7 +39,7 @@ public final class ExpandItemPredicate {
     @ZenCodeType.StaticExpansionMethod
     public static ItemPredicate.Builder create(final KnownTag<Item> tag) {
         
-        return create().of(tag.getTagKey());
+        return create().of(BuiltInRegistries.ITEM, tag.getTagKey());
     }
     
     

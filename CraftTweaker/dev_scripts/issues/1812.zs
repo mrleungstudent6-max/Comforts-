@@ -9,4 +9,4 @@ function applyModifier(itemDef as ItemDefinition, attribute as Attribute, value 
     itemDef.addAttributeModifier(attribute, modifier, slot);
 }
 
-applyModifier(<item:minecraft:netherite_chestplate>, <attribute:minecraft:generic.armor>, 2.0, <constant:minecraft:attribute/operation:add_value>, <constant:minecraft:equipmentslot/group:chest>);
+applyModifier(<item:minecraft:netherite_chestplate>, <attribute:minecraft:armor>, 2.0, <constant:minecraft:attribute/operation:add_value>, <constant:minecraft:equipmentslot/group:chest>);

@@ -12,6 +12,8 @@ import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.natives.block.ExpandBlockState;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -201,6 +203,22 @@ public class BracketHandlers {
     public static Enchantment getEnchantment(String tokens) {
         
         return getRegistry(tokens, Registries.ENCHANTMENT);
+    }
+    
+    /**
+     * Gets the block entity type based on registry name. Throws an exception if it can't find the block entity type.
+     *
+     * @param tokens The block entity type's resource location
+     *
+     * @return The found block entity type
+     *
+     * @docParam tokens "minecraft:chest"
+     */
+    @ZenCodeType.Method
+    @BracketResolver("blockentitytype")
+    public static BlockEntityType<BlockEntity> getBlockEntityType(String tokens) {
+        
+        return GenericUtil.uncheck(getRegistry(tokens, Registries.BLOCK_ENTITY_TYPE));
     }
     
     /**

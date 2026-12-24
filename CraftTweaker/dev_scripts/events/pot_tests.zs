@@ -1,6 +1,5 @@
 #modloader neoforge
 import crafttweaker.api.item.IItemStack;
-import crafttweaker.api.world.InteractionResultHolder;
 import crafttweaker.neoforge.api.event.interact.RightClickBlockEvent;
 import crafttweaker.api.block.entity.BlockEntity;
 import crafttweaker.api.block.entity.type.DecoratedPotBlockEntity;

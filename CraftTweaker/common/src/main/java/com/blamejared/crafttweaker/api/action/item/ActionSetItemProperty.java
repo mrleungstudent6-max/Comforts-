@@ -4,7 +4,6 @@ import com.blamejared.crafttweaker.api.action.base.IUndoableAction;
 import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.zencode.IScriptLoadSource;
-import com.blamejared.crafttweaker.mixin.common.access.item.AccessItem;
 import com.blamejared.crafttweaker.natives.item.ExpandItem;
 import com.blamejared.crafttweaker.platform.Services;
 import net.minecraft.core.component.DataComponentMap;
@@ -30,7 +29,7 @@ public class ActionSetItemProperty<T> extends CraftTweakerAction implements IUnd
     @Override
     public void apply() {
         // components are interned on Item, and we don't want to change *all* items
-        ((AccessItem) item).crafttweaker$setComponents(DataComponentMap.builder()
+        item.builtInRegistryHolder().bindComponents(DataComponentMap.builder()
                 .addAll(item.components())
                 .build());
         
@@ -58,7 +57,7 @@ public class ActionSetItemProperty<T> extends CraftTweakerAction implements IUnd
     @Override
     public void undo() {
         
-        ((AccessItem) item).crafttweaker$setComponents(DataComponentMap.builder()
+        item.builtInRegistryHolder().bindComponents(DataComponentMap.builder()
                 .addAll(item.components())
                 .build());
         

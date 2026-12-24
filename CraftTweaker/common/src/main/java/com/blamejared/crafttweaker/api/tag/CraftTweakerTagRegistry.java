@@ -19,6 +19,8 @@ import net.minecraft.resources.Identifier;
 import org.openzen.zencode.java.ZenCodeGlobals;
 import org.openzen.zencode.java.ZenCodeType;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -30,6 +32,7 @@ import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -50,6 +53,8 @@ public final class CraftTweakerTagRegistry {
     public static final CraftTweakerTagRegistry INSTANCE = new CraftTweakerTagRegistry();
     
     private CraftTweakerTagRegistry() {}
+    
+    private Consumer<ResourceKey<? extends Registry<?>>> changeListener = key -> {};
     
     private final Map<ResourceKey<? extends Registry<?>>, ITagManager<?>> registeredManagers = new HashMap<>();
     private final Set<ResourceKey<? extends Registry<?>>> knownManagers = new HashSet<>();
@@ -262,6 +267,24 @@ public final class CraftTweakerTagRegistry {
             }
             
         }
+    }
+    
+    /**
+     * Sets what is called after the tags of a registry were changed.
+     *
+     * @param listener Receives the key of the registry. Does nothing if it is null.
+     */
+    public void changeListener(@Nullable Consumer<ResourceKey<? extends Registry<?>>> listener) {
+        
+        this.changeListener = listener == null ? key -> {} : listener;
+    }
+    
+    /**
+     * Has to be called after the tags of a registry were changed, so that the game sees the change.
+     */
+    public void onTagsChanged(ResourceKey<? extends Registry<?>> key) {
+        
+        this.changeListener.accept(key);
     }
     
     public String makeTagFolder(ResourceKey<? extends Registry<?>> key) {

@@ -97,7 +97,16 @@ public final class ScriptReloader {
         tracked.stream()
                 .filter(TrackedTags::changed)
                 .forEach(it -> tagsByRegistry.put(it.registry().key(), it.prepare()));
-        return List.copyOf(tagsByRegistry.values());
+        return tagsByRegistry.values()
+                .stream()
+                .<Registry.PendingTags<?>> map(it -> wrap(registryAccess, it))
+                .toList();
+    }
+    
+    private static <T> Registry.PendingTags<T> wrap(final RegistryAccess registryAccess, final Registry.PendingTags<T> pendingTags) {
+        
+        final Registry<T> registry = registryAccess.lookupOrThrow(GenericUtil.uncheck(pendingTags.key()));
+        return new ScriptedPendingTags<>(registry, pendingTags);
     }
     
     /**
@@ -120,12 +129,16 @@ public final class ScriptReloader {
         
         Services.PLATFORM.sendReloadFeedback(Component.translatable("crafttweaker.reload.start"));
         final RunPreparation preparation = prepareRun();
+        CraftTweakerTagRegistry.INSTANCE.changeListener(key -> tracked.stream()
+                .filter(it -> it.registry().key().equals(key))
+                .forEach(it -> it.prepare().apply()));
         try {
             preparation.run().execute();
         } catch(final Throwable e) {
             CraftTweakerCommon.logger().error("Unable to execute script run", e);
             return;
         } finally {
+            CraftTweakerTagRegistry.INSTANCE.changeListener(null);
             tracked.stream()
                     .filter(TrackedTags::changed)
                     .map(TrackedTags::prepare)

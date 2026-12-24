@@ -35,5 +35,5 @@ cauldron.addEmptyInteraction(<item:minecraft:arrow>, (blockState, level, pos, pl
                 // Build and register the schedule
                 .start();
     }
-    return crafttweaker.api.world.ItemInteractionResult.sidedSuccess(level.isClientSide);
+    return crafttweaker.api.world.InteractionResult.sidedSuccess(level.isClientSide);
 });

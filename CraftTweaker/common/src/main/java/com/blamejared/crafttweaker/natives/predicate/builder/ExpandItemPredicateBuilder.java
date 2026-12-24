@@ -52,7 +52,7 @@ public final class ExpandItemPredicateBuilder {
     @ZenCodeType.Method
     public static ItemPredicate.Builder tag(final ItemPredicate.Builder internal, final KnownTag<Item> tag) {
         
-        return internal.of(tag.getTagKey());
+        return internal.of(BuiltInRegistries.ITEM, tag.getTagKey());
     }
     
     @ZenCodeType.Method

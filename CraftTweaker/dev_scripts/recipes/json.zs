@@ -4,9 +4,7 @@ craftingTable.addJsonRecipe("json_recipe_test",
   "category": "misc",
   "group": "boat",
   "key": {
-    "#": {
-      "item": "minecraft:diamond"
-    }
+    "#": "minecraft:diamond"
   },
   "pattern": [
     "# #",
