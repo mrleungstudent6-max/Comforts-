@@ -42,4 +42,4 @@ println("verify: " + (<item:minecraft:sponge> in <tag:item:c:verify>.asIIngredie
 val original = {value: 1} as MapData;
 val copied = original.copy();
 copied.put("value", 2);
-println("verify: copy " + original + " " + copied);
+println("verify: copy " + original.getAsString() + " " + copied.getAsString());
