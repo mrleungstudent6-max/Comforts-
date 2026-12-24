@@ -1,6 +1,7 @@
 /*
     Used together with the commands in verify.txt to check on a dedicated server that the changes really work.
 */
+import crafttweaker.api.data.MapData;
 import crafttweaker.api.loot.condition.BlockStatePropertyLootCondition;
 import crafttweaker.api.loot.condition.LootConditions;
 import crafttweaker.api.loot.modifier.CommonLootModifiers;
@@ -36,3 +37,9 @@ brewing.addRecipe(<item:minecraft:golden_apple>, <item:minecraft:stick>, <item:m
 brewing.removeRecipeByOutputPotion(<potion:minecraft:awkward>);
 
 println("verify: " + (<item:minecraft:sponge> in <tag:item:c:verify>.asIIngredient()));
+
+// Copies of data are independent
+val original = {value: 1} as MapData;
+val copied = original.copy();
+copied.put("value", 2);
+println("verify: copy " + original + " " + copied);

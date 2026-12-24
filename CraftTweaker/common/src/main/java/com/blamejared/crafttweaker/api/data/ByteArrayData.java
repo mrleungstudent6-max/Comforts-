@@ -141,7 +141,7 @@ public class ByteArrayData implements IData {
     @Override
     public ByteArrayData copy() {
         
-        return new ByteArrayData(getInternal());
+        return this.copyInternal();
     }
     
     @Override

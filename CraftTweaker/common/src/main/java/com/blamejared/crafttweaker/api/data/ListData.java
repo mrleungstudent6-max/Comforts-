@@ -191,7 +191,7 @@ public class ListData implements IData {
     @Override
     public IData copy() {
         
-        return new ListData(getInternal());
+        return this.copyInternal();
     }
     
     @Override

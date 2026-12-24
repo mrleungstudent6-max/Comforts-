@@ -683,6 +683,11 @@ public interface IData extends Comparable<IData>, Iterable<IData> {
      */
     Tag getInternal();
     
+    /**
+     * Makes an independent copy of this IData, so changes to the copy do not change this IData.
+     *
+     * @return a copy of this IData.
+     */
     @ZenCodeType.Method
     IData copy();
     

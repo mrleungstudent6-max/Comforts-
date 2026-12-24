@@ -1,4 +1,4 @@
-# CraftTweaker fork：來源同 roadmap
+# CraftTweaker fork：來源、移植紀錄同 roadmap
 
 非官方 fork，原作者係 CraftTweaker team（MIT）。請保留各個 `LICENSE`；問題唔好報去 upstream。
 正式發佈前要改名、改 mod id 顯示名同 logo，避免令人以為係官方版。
@@ -13,27 +13,90 @@
 
 Submodule 已經變成普通檔案，唔使再行 `git submodule update`。
 
+## 分支
+
+每個 Minecraft 版本一條分支 `claude/crafttweaker-<版本>`，入面有 `common`、`fabric`、`neoforge`、`forge` 四個 module。
+`claude/crafttweaker-fork` 係未改過嘅 upstream 1.21.1。
+
+## Build
+
+- JDK 25 行 Gradle；ForgeGradle 嘅 mavenizer 仲要 JDK 8（設 `JAVA_HOME_8`，或者俾 Gradle 自己下載）。
+- `./gradlew :fabric:build :neoforge:build :forge:build`，jar 喺各 module 嘅 `build/libs/`。
+- Forge 嘅 Mixin 0.8.7 最高只識 `JAVA_21` 級別，所以 Forge jar 入面嘅 mixin 設定會自動由 `JAVA_25` 改低。
+- 1.21.1 原版 build 唔到驗證：parchment 會轉址去一個當時網絡唔准連嘅 host。
+
+## 點樣驗證
+
+`dev_scripts/verify/verify.zs` 放入 `scripts/`，再喺平坦世界嘅專用伺服器逐行打 `verify.txt` 嘅指令，會實際測試：
+無序／有序配方、`reuse`、`transformDamage`、配方 function、刪除配方、熔爐配方同燃料、loot modifier、script 加嘅 tag、
+改 item 預設 component、堆肥桶、釀造（加、刪、原版不變）、`/reload`、`IData.copy()`。
+
+**未驗證**：真正 client（tooltip、名牌、script 同步去 client、設定畫面）、村民交易同鐵砧喺遊戲入面嘅操作、JEI/REI 整合。
+
+## 比 upstream 好咗嘅地方
+
+- **釀造**：upstream NeoForge 版成個檔 comment 咗（#1769），Fabric 從來冇。而家全域 `brewing` 喺三個 loader 都用得，
+  加刪即時生效，`/reload` 會還原。寫法照舊 Forge 版。限制：input 唔係藥水或者玻璃樽嘅話，要逐個擺入去，shift-click 唔會放入。
+- `IData.copy()` 真係獨立副本（#1896）。
+- Script 加嘅 tag 即時生效，指令同 JSON 都認得。
+- Fabric 同 Forge 都有生物名牌 function（upstream 只有 Forge 系）；只試過編譯同 mixin 對位，未喺畫面睇過。
+- NeoForge 同 Forge 嘅 `/ct` dump 多咗 block entity type。
+- 專用伺服器上，某個 class 引用咗 client 專用 class 時，唔會再令成個 script 執行失敗。
+
+## Script API 嘅改動（由 1.21.1 script 升級要睇）
+
+Minecraft 本身改咗好多嘢，以下係冇辦法保留舊寫法嘅。
+
+**配方同物品**
+- JSON ingredient 而家係純字串（`"minecraft:diamond"`、`"#minecraft:wool"`），舊嘅 `{item: …}` 會失敗。
+- 空 ingredient 或者空 output 會報錯；同一個 id 再加一次會覆蓋。
+- 切石機配方冇 group；鍛造紋飾配方一定要有 pattern。
+- `InteractionResultHolder`、`ItemInteractionResult` 冇咗，統一用 `InteractionResult`。
+- `ArmorItem`、`TieredItem`、`SwordItem`、`Equipable`、`Tiers` 冇咗；`Tier` 變 `ToolMaterial`。
+- `Recipe` 冇 `canCraftInDimensions`、`toastSymbol`。
+
+**Component**
+- 個別 component 冇 `showInTooltip`，改用 `hideComponentTooltip(type, hidden)`；`hideAdditionalTooltip` 改用 `withHiddenComponentTooltip`。
+- `unbreakable` 而家係 `definition.unbreakable = true`／`isUnbreakable`。
+- `withEntityData`、`withBlockEntityData` 要俾 type。
+- `FoodProperties.create` 得三個參數；食用時間同效果搬去 `Consumable`。
+- `CustomModelData` 係四個 list；`LockCode` 用 predicate。
+- Attribute 名冇 `generic.`、`player.`、`zombie.` 開頭。
+- Forge 嘅液體冇 data component，只可以用 `minecraft:custom_data`（即係舊 NBT tag），用第二啲會報錯。
+
+**世界同生物**
+- 改天氣同時間嘅 method 搬咗去 `ServerLevel`；`Explosion` 用 `Explosion.create(...)`。
+- `Player.respawn`、`Player.sweepAttack`、`LivingEntity.isDamageSourceBlocked`、`FoodData.lastFoodLevel` 冇咗。
+
+**村民交易**
+- 交易而家係 data pack 資料。`crafttweaker.api.villager.trade.VillagerTrade` 取代舊 `ItemListing` 各個 class 同 plugin converter。
+- 用 function 寫嘅交易唔會被「刪除配對交易」揀中。
+
+**NeoForge**
+- Capability 跟新 transfer API：`ResourceHandler`、`EnergyHandler`、`ItemAccess`；有 `asItemHandler()`、`asFluidHandler()`、`asEnergyStorage()` 轉返舊式。
+- `AnvilRepairEvent` 變 `AnvilCraftEvent.Post`，冇 `breakChance`；`TriState` 搬去 `crafttweaker.api.util.TriState`。
+
+**Forge**（EventBus 7）
+- 事件基類 `Event` 冇咗：可取消嘅事件用 `event.cancel()`／`event.canceled`，取消咗唔可以反悔；有結果嘅用 `event.result`。
+- `TickEvent` 嘅 `phase`、`type` 改做 `event.isStart`／`event.isEnd`。
+- `ItemAttributeModifierEvent` 同 `EntityInteractEvent` 喺 Forge 已經唔存在，後者用 `EntityInteractSpecificEvent`。
+- `PlayerDestroyItemEvent.hand` 改做 `slot`；掉落事件冇 `lootingLevel`；`FinalizeMobSpawnEvent` 冇 `spawnTag`。
+- Forge 冇假玩家 class：`isFakePlayer` 靠「唔係原版 ServerPlayer class」判斷。
+- 已知 Forge 自己嘅行為：釀造台一格成功時，同一座入面唔啱嘅樽會消失。呢個係 Forge 嘅 `PotionBrewing.mix`，唔係本 fork 造成。
+
+Game test 冇移植。
+
 ## Roadmap
 
 Issue 編號全部指 CraftTweaker/CraftTweaker。
 
-### 0. 基礎
-- [ ] 喺 1.21.1 原封不動 build 到、test 過（未做）
-- [ ] GitHub Actions：build、`check`、gametest（upstream 嘅 Jenkinsfile 註明 1.21 gametest 停用咗）
-
-### 1. 修 1.21.1 已知問題
-- [ ] `IData.copy()` 唔係獨立副本（#1896 報喺 1.16.5；1.21.1 嘅 `MapData`、`ListData` 同 array 類仍然共用內部資料）
-- [ ] 還原 NeoForge Brewing API（#1769；`CTBrewing.java` 成個檔被 comment 咗），再加 Fabric 版
+- [ ] 喺真 client 試一次（Fabric、NeoForge、Forge）
+- [ ] GitHub Actions：三個 loader build 加自動行 `verify`
 - [ ] Replacer 遇到 null tag 會 crash（#1840，未重現）
 - [ ] 自訂村民交易重複（#1884，未重現）
-
-### 2. 移植 26.4（Fabric + NeoForge）
-- [ ] 先移植核心：script loader、recipes、tags、commands
-- [ ] 再移植 events、loot、villager trades、JEI/REI
-
-### 3. 超越 upstream 嘅功能
 - [ ] 進服時通知玩家／OP script 有錯（#1508）
 - [ ] 由 datapack 載入 scripts（#1729）
 - [ ] 直接加減 loot table 內容（#1283）
+- [ ] 一個 script 出錯唔好連累其他 script
 - [ ] VS Code 自動完成同錯誤提示
 - [ ] Reload 計時：先量度，後優化

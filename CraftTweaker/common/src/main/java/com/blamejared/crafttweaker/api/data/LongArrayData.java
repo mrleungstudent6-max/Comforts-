@@ -142,7 +142,7 @@ public class LongArrayData implements IData {
     @Override
     public IData copy() {
         
-        return new LongArrayData(getInternal());
+        return this.copyInternal();
     }
     
     @Override

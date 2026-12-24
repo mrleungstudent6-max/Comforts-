@@ -206,7 +206,7 @@ public class MapData implements IData {
     @Override
     public IData copy() {
         
-        return new MapData(getInternal(), boolDataKeys);
+        return this.copyInternal();
     }
     
     @Override
