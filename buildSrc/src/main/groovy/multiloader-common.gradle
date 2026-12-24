@@ -29,10 +29,6 @@ repositories {
         name = 'Illusive Soulworks'
         url = 'https://maven.theillusivec4.top'
     }
-    maven {
-        name = 'ParchmentMC'
-        url = 'https://maven.parchmentmc.org'
-    }
 }
 
 sourcesJar {
@@ -81,6 +77,8 @@ processResources {
             "description"                : project.description,
             "neoforge_version"           : neoforge_version,
             "neoforge_version_range"     : neoforge_version_range,
+            "forge_version"              : forge_version,
+            "forge_version_range"        : forge_version_range,
             "java_version"               : java_version
     ]
     var jsonExpandProps = expandProps.collectEntries {
