@@ -1,6 +1,6 @@
-# TripleTweaker 2.1.0 — Copyright notices / 版權頁
+# Modpack Change & Resolve 4-in-1 2.1.0 — Copyright notices / 版權頁
 
-TripleTweaker puts four features in one mod: CraftTweaker (scripts), LootTweaker (loot table changes), TmCrashes
+Modpack Change & Resolve 4-in-1 puts four features in one mod: CraftTweaker (scripts), LootTweaker (loot table changes), TmCrashes
 (the mod conflict report), and Custom Main Menu (your own title screen).
 將四個功能放入一個模組：CraftTweaker（script）、LootTweaker（改戰利品表）、TmCrashes（模組衝突報告）、
 Custom Main Menu（自訂標題畫面）。

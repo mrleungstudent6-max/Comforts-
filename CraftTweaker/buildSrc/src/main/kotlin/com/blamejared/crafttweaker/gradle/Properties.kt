@@ -3,7 +3,8 @@ package com.blamejared.crafttweaker.gradle
 object Properties {
 
     const val GROUP = "com.blamejared.crafttweaker"
-    const val MOD_NAME = "TripleTweaker"
+    const val MOD_NAME = "Modpack Change & Resolve 4-in-1"
+    const val FILE_NAME = "ModpackChangeResolve"
     const val MOD_ID = "crafttweaker"
     const val MOD_AUTHOR = "mrleungstudent6-max (fork, TmCrashes), Jaredlll08, Kindlich, StanHebben and TheSilkMiner (CraftTweaker), Daomephsta (LootTweaker design), lumien231 (Custom Main Menu)"
     const val SIMPLE_AUTHOR = "mrleungstudent6-max"
