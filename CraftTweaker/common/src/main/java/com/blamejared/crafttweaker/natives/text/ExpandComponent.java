@@ -114,7 +114,7 @@ public class ExpandComponent {
     @ZenCodeType.Caster(implicit = true)
     public static IData asIData(Component internal) {
         
-        return ComponentSerialization.CODEC.encodeStart(IDataOps.INSTANCE.withRegistryAccess(), internal)
+        return ComponentSerialization.FLAT_CODEC.encodeStart(IDataOps.INSTANCE.withRegistryAccess(), internal)
                 .getOrThrow(IllegalArgumentException::new);
     }
     
