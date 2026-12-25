@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.event.tick;
 
+import com.blamejared.crafttweaker_annotations.annotations.BracketEnum;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -28,6 +29,46 @@ public class ExpandTickEvent {
     public static boolean isEnd(TickEvent internal) {
         
         return !isStart(internal);
+    }
+    
+    @ZenCodeType.Getter("type")
+    public static TickEvent.Type getType(TickEvent internal) {
+        
+        return internal.type;
+    }
+    
+    @ZenCodeType.Getter("phase")
+    public static TickEvent.Phase getPhase(TickEvent internal) {
+        
+        return internal.phase;
+    }
+    
+    @ZenRegister
+    @Document("forge/api/event/tick/TickEventType")
+    @NativeTypeRegistration(value = TickEvent.Type.class, zenCodeName = "crafttweaker.forge.api.event.tick.TickEventType")
+    @BracketEnum("forge:event/tick/type")
+    public static class ExpandTickEventType {
+    
+    }
+    
+    @ZenRegister
+    @Document("forge/api/event/tick/TickEventPhase")
+    @NativeTypeRegistration(value = TickEvent.Phase.class, zenCodeName = "crafttweaker.forge.api.event.tick.TickEventPhase")
+    @BracketEnum("forge:event/tick/phase")
+    public static class ExpandTickEventPhase {
+        
+        @ZenCodeType.Getter("isStart")
+        public static boolean isStart(TickEvent.Phase internal) {
+            
+            return internal == TickEvent.Phase.START;
+        }
+        
+        @ZenCodeType.Getter("isEnd")
+        public static boolean isEnd(TickEvent.Phase internal) {
+            
+            return internal == TickEvent.Phase.END;
+        }
+        
     }
     
 }
