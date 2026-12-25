@@ -373,7 +373,7 @@ public final class LootTableEditor {
             
             final ProblemReporter.Collector problems = new ProblemReporter.Collector();
             decoded.validate(new ValidationContext(problems, table.getParamSet()));
-            if(problems.hasAnyProblems()) {
+            if(!problems.isEmpty()) {
                 CraftTweakerAPI.getLogger("LootTweaker").warn("The pool '{}' may not work as intended: {}", this.name, problems.getReport());
             }
             this.pool = decoded;

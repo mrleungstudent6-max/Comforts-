@@ -265,9 +265,7 @@ public final class ReportScreen extends Screen {
       return Math.max(0, lines.size() * this.lineH() - visible);
    }
 
-   public void extractRenderState(GuiGraphicsExtractor g) {
-      int mouseX = g.mouseX();
-      int mouseY = g.mouseY();
+   public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
       g.fill(0, 0, this.width, this.height, -535818224);
       TmCrashes.Summary s = TmCrashes.last;
       g.centeredText(this.font, Component.literal("TmCrashes - Mod Conflict Report"), this.width / 2, 8, -1);
@@ -313,7 +311,7 @@ public final class ReportScreen extends Screen {
          g.fill(r - 6, by, r - 3, by + bar, -7699848);
       }
 
-      super.extractRenderState(g);
+      super.extractRenderState(g, mouseX, mouseY, partialTick);
       if (!l2Done && "true".equals(System.getProperty("tmcrashes.exitOnReport"))) {
          l2Done = true;
          TmCrashes.LOG.info("[TmCrashes] L2 check: report screen rendered ({} lines)", lines.size());

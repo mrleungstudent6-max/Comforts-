@@ -6,11 +6,9 @@ import com.blamejared.crafttweaker.impl.loot.tweak.LootTableEditor;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.suggestions.SuggestionContext;
-import net.minecraft.commands.suggestions.SuggestionProviders;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -29,13 +27,13 @@ public final class LootTableCommands {
         handler.registerRootCommand(
                 "loot_table",
                 Component.translatable("crafttweaker.command.description.loot_table"),
-                builder -> builder.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
+                builder -> builder.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("table", IdentifierArgument.id())
-                                .suggests(SuggestionProviders.serverOnly((server, context, suggestions) -> SuggestionContext.suggestResource(server.reloadableRegistries()
+                                .suggests((context, suggestions) -> SharedSuggestionProvider.suggestResource(context.getSource().getServer().reloadableRegistries()
                                         .lookup()
                                         .lookupOrThrow(Registries.LOOT_TABLE)
                                         .listElementIds()
-                                        .map(ResourceKey::identifier), suggestions)))
+                                        .map(ResourceKey::identifier), suggestions))
                                 .executes(LootTableCommands::show))
         );
     }
