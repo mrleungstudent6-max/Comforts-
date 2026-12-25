@@ -43,6 +43,8 @@ reward.addPool("table", 1, 1).addLootTableEntry("minecraft:entities/sheep/white"
 reward.addPool("empty", 1, 1).addEmptyEntry(1);
 reward.addPool("raw", 2, 2).addEntry({type: "minecraft:item", name: "minecraft:clay_ball"}).addFunctions(Functions.of({type: "minecraft:set_count", count: 4}));
 reward.addPool("when", 1, 1).addItemEntry(<item:minecraft:arrow>, 1, 0, [Functions.setCount(9, 9).when(Conditions.randomChance(0.0))]);
+reward.getPool("when").addFunctions(Functions.zenscript((stack, context) => stack * 9).when(Conditions.randomChance(0.0)));
+reward.addPool("whenyes", 1, 1).addItemEntry(<item:minecraft:bow>, 1, 0, [Functions.zenscript((stack, context) => stack * 2).when(Conditions.randomChance(1.0))]);
 println("CTTEST new " + LootTweaker.hasTable("cttest:reward") + " " + reward.pools.length);
 
 // Mistakes are reported, and the rest still works
