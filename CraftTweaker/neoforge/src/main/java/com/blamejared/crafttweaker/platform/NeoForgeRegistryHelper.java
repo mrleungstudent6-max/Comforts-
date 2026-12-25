@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.platform;
 
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
 import com.blamejared.crafttweaker.CraftTweakerRegistries;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.command.argument.IItemStackArgument;
@@ -52,6 +54,8 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
                         CraftTweakerConstants.rl("loot_table_id_regex"),
                         LootTableIdRegexCondition.LOOT_TABLE_ID_REGEX
                 );
+                Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootCondition.TYPE);
+                Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootFunction.TYPE);
             } else if(Registries.RECIPE_SERIALIZER.equals(event.getRegistryKey())) {
                 event.register(Registries.RECIPE_SERIALIZER, helper -> {
                     helper.register(CraftTweakerConstants.rl("shapeless"), CTShapelessRecipeSerializer.INSTANCE);

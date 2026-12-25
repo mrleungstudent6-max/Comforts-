@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker;
 
+import com.tmcrashes.TmCrashes;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceManager;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceType;
 import com.blamejared.crafttweaker.impl.network.packet.ClientBoundPackets;
@@ -44,6 +45,7 @@ public class CraftTweakerFabric implements ModInitializer {
         CraftTweakerCommon.getPluginManager().broadcastSetupEnd(); // TODO("Another place?")
         
         CraftTweakerCommon.loadInitScripts();
+        TmCrashes.init();
         
         for(ClientBoundPackets packet : ClientBoundPackets.values()) {
             PayloadTypeRegistry.playS2C().register(packet.type(), packet.streamCodec());

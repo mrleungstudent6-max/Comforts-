@@ -24,7 +24,7 @@ import com.blamejared.crafttweaker.mixin.common.access.item.AccessBucketItem;
 import com.blamejared.crafttweaker.platform.helper.inventory.IInventoryWrapper;
 import com.blamejared.crafttweaker.platform.helper.world.inventory.TAInventoryWrapper;
 import com.blamejared.crafttweaker.platform.services.IPlatformHelper;
-import com.faux.customentitydata.api.CustomDataHelper;
+import com.blamejared.crafttweaker.impl.entity.EntityDataHolder;
 import com.google.common.base.Suppliers;
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Either;
@@ -301,13 +301,13 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public CompoundTag getCustomData(Entity entity) {
         
-        return CustomDataHelper.getCustomData(entity);
+        return ((EntityDataHolder) entity).crafttweaker$customData();
     }
     
     @Override
     public CompoundTag getPersistentData(ServerPlayer player) {
         
-        return CustomDataHelper.getPersistentData(player);
+        return ((EntityDataHolder) player).crafttweaker$persistentData();
     }
     
     @Override
