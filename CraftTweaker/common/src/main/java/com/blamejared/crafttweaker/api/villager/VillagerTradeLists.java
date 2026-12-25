@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.api.villager;
 
-import com.blamejared.crafttweaker.mixin.common.access.villager.AccessVillagerTrades;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -8,12 +7,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.npc.VillagerData;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
-import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -38,7 +34,7 @@ public final class VillagerTradeLists {
     }
     
     /**
-     * @param rarity 1 for common items, 2 for special items and 3 for the items that the trader buys.
+     * @param rarity 1 for common items and 2 for special items.
      */
     public static Key wandering(int rarity) {
         
@@ -48,7 +44,7 @@ public final class VillagerTradeLists {
     public static boolean exists(Key key) {
         
         if(key.profession() == null) {
-            return wanderingIndex(key) >= 0;
+            return VillagerTrades.WANDERING_TRADER_TRADES.containsKey(key.level());
         }
         return key.level() >= VillagerData.MIN_VILLAGER_LEVEL && key.level() <= VillagerData.MAX_VILLAGER_LEVEL;
     }
@@ -56,9 +52,9 @@ public final class VillagerTradeLists {
     public static VillagerTrades.ItemListing[] get(Key key) {
         
         if(key.profession() == null) {
-            return exists(key) ? VillagerTrades.WANDERING_TRADER_TRADES.get(wanderingIndex(key)).getLeft() : new VillagerTrades.ItemListing[0];
+            return exists(key) ? VillagerTrades.WANDERING_TRADER_TRADES.get(key.level()) : new VillagerTrades.ItemListing[0];
         }
-        final Int2ObjectMap<VillagerTrades.ItemListing[]> levels = VillagerTrades.TRADES.get(key.profession());
+        final Int2ObjectMap<VillagerTrades.ItemListing[]> levels = VillagerTrades.TRADES.get(profession(key));
         final VillagerTrades.ItemListing[] trades = levels == null ? null : levels.get(key.level());
         return trades == null ? new VillagerTrades.ItemListing[0] : trades;
     }
@@ -87,26 +83,22 @@ public final class VillagerTradeLists {
     private static void set(Key key, VillagerTrades.ItemListing[] trades) {
         
         if(key.profession() == null) {
-            final List<Pair<VillagerTrades.ItemListing[], Integer>> pools = new ArrayList<>(VillagerTrades.WANDERING_TRADER_TRADES);
-            pools.set(wanderingIndex(key), Pair.of(trades, pools.get(wanderingIndex(key)).getRight()));
-            AccessVillagerTrades.crafttweaker$setWanderingTraderTrades(pools);
+            VillagerTrades.WANDERING_TRADER_TRADES.put(key.level(), trades);
             return;
         }
         // The maps of the game can be immutable
         final Int2ObjectMap<VillagerTrades.ItemListing[]> levels = new Int2ObjectOpenHashMap<>();
-        final Int2ObjectMap<VillagerTrades.ItemListing[]> current = VillagerTrades.TRADES.get(key.profession());
+        final Int2ObjectMap<VillagerTrades.ItemListing[]> current = VillagerTrades.TRADES.get(profession(key));
         if(current != null) {
             levels.putAll(current);
         }
         levels.put(key.level(), trades);
-        VillagerTrades.TRADES.put(key.profession(), levels);
+        VillagerTrades.TRADES.put(profession(key), levels);
     }
     
-    // The game starts with the items that are bought, then the special ones, then the common ones
-    private static int wanderingIndex(Key key) {
+    private static VillagerProfession profession(Key key) {
         
-        final int index = 3 - key.level();
-        return index >= 0 && index < VillagerTrades.WANDERING_TRADER_TRADES.size() ? index : -1;
+        return BuiltInRegistries.VILLAGER_PROFESSION.getValueOrThrow(key.profession());
     }
     
 }

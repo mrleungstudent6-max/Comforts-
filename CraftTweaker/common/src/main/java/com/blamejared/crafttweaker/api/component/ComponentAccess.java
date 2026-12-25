@@ -13,11 +13,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.item.component.Bees;
 import net.minecraft.world.item.component.OminousBottleAmplifier;
-import net.minecraft.world.item.component.InstrumentComponent;
 import net.minecraft.world.item.component.DamageResistant;
-import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.component.Unbreakable;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -331,9 +329,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return An {@link Unbreakable} containing the configuration of the Component.
      */
     @ZenCodeType.Getter("unbreakable")
-    default boolean isUnbreakable() {
+    default Unbreakable getUnbreakable() {
         
-        return _has(DataComponents.UNBREAKABLE);
+        return _get(DataComponents.UNBREAKABLE);
     }
     
     /**
@@ -347,7 +345,21 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withUnbreakable(@ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return _with(DataComponents.UNBREAKABLE, Unit.INSTANCE)._showInTooltip(DataComponents.UNBREAKABLE, showInTooltip);
+        return withUnbreakable(new Unbreakable(showInTooltip));
+    }
+    
+    /**
+     * Sets the &lt;componenttype:minecraft:unbreakable&gt; of the ComponentAccess.
+     * The existance of the component makes the ComponentAccess unbreakable.
+     *
+     * @param unbreakable The {@link Unbreakable} instance with the configured values.
+     *
+     * @return The new instance with the modified data.
+     */
+    @ZenCodeType.Method
+    default T withUnbreakable(Unbreakable unbreakable) {
+        
+        return _with(DataComponents.UNBREAKABLE, unbreakable);
     }
     
     
@@ -708,7 +720,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withCanPlaceOn(List<BlockPredicate> predicates, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return withCanPlaceOn(new AdventureModePredicate(predicates))._showInTooltip(DataComponents.CAN_PLACE_ON, showInTooltip);
+        return withCanPlaceOn(new AdventureModePredicate(predicates, showInTooltip));
     }
     
     /**
@@ -776,7 +788,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withCanBreak(List<BlockPredicate> predicates, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return withCanBreak(new AdventureModePredicate(predicates))._showInTooltip(DataComponents.CAN_BREAK, showInTooltip);
+        return withCanBreak(new AdventureModePredicate(predicates, showInTooltip));
     }
     
     /**
@@ -850,13 +862,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withAttributeModifiers(ItemAttributeModifiers.Entry modifier, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return _with(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(List.of(modifier)))._showInTooltip(DataComponents.ATTRIBUTE_MODIFIERS, showInTooltip);
+        return _with(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(List.of(modifier), showInTooltip));
     }
     
     @ZenCodeType.Method
     default T withAttributeModifiers(List<ItemAttributeModifiers.Entry> modifiers, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return _with(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(modifiers))._showInTooltip(DataComponents.ATTRIBUTE_MODIFIERS, showInTooltip);
+        return _with(DataComponents.ATTRIBUTE_MODIFIERS, new ItemAttributeModifiers(modifiers, showInTooltip));
     }
     
     /**
@@ -931,21 +943,42 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Hides the part of the tooltip that a component adds, or shows it again.
+     * Gets the data in &lt;componenttype:minecraft:hide_additional_tooltip&gt;
      *
-     * @param type   The component that adds to the tooltip.
-     * @param hidden Whether to hide it.
+     * @return A boolean representing whether to hide the additional tooltip.
+     */
+    //</editor-fold>
+    // <editor-fold desc="HIDE_ADDITIONAL_TOOLTIP">
+    @ZenCodeType.Getter("hideAdditionalTooltip")
+    default boolean hideAdditionalTooltip() {
+        
+        return _has(DataComponents.HIDE_ADDITIONAL_TOOLTIP);
+    }
+    
+    /**
+     * Sets the &lt;componenttype:minecraft:hide_additional_tooltip&gt; of the ComponentAccess to exist.
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withHiddenComponentTooltip(DataComponentType<?> type, @ZenCodeType.OptionalBoolean(true) boolean hidden) {
+    default T withHideAdditionalTooltip() {
         
-        return _with(DataComponents.TOOLTIP_DISPLAY, _tooltipDisplay().withHidden(type, hidden));
+        return _with(DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
     }
     
     /**
-     * Gets the data in &lt;componenttype:minecraft:tooltip_display&gt;
+     * Removes the &lt;componenttype:minecraft:hide_additional_tooltip&gt; from the ComponentAccess.
+     *
+     * @return The new instance with the modified data.
+     */
+    @ZenCodeType.Method
+    default T withoutHideAdditionalTooltip() {
+        
+        return _without(DataComponents.HIDE_ADDITIONAL_TOOLTIP);
+    }
+    
+    /**
+     * Gets the data in &lt;componenttype:minecraft:hide_tooltip&gt;
      *
      * @return A boolean representing whether to hide the tooltip.
      */
@@ -954,29 +987,29 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("hideTooltip")
     default boolean hideTooltip() {
         
-        return _tooltipDisplay().hideTooltip();
+        return _has(DataComponents.HIDE_TOOLTIP);
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:tooltip_display&gt; of the ComponentAccess to exist.
+     * Sets the &lt;componenttype:minecraft:hide_tooltip&gt; of the ComponentAccess to exist.
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withHideTooltip() {
         
-        return _with(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, _tooltipDisplay().hiddenComponents()));
+        return _with(DataComponents.HIDE_TOOLTIP, Unit.INSTANCE);
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:tooltip_display&gt; from the ComponentAccess.
+     * Removes the &lt;componenttype:minecraft:hide_tooltip&gt; from the ComponentAccess.
      *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withoutHideTooltip() {
         
-        return _with(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, _tooltipDisplay().hiddenComponents()));
+        return _without(DataComponents.HIDE_TOOLTIP);
     }
     
     //</editor-fold>
@@ -1282,9 +1315,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
-    default T withTool(List<Tool.Rule> rules, float defaultMiningSpeed, int damagePerBlock, @ZenCodeType.OptionalBoolean(true) boolean canDestroyBlocksInCreative) {
+    default T withTool(List<Tool.Rule> rules, float defaultMiningSpeed, int damagePerBlock) {
         
-        return withTool(new Tool(rules, defaultMiningSpeed, damagePerBlock, canDestroyBlocksInCreative));
+        return withTool(new Tool(rules, defaultMiningSpeed, damagePerBlock));
     }
     
     /**
@@ -1393,7 +1426,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withDyedColor(int rgb, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
         
-        return withDyedColor(new DyedItemColor(rgb))._showInTooltip(DataComponents.DYED_COLOR, showInTooltip);
+        return withDyedColor(new DyedItemColor(rgb, showInTooltip));
     }
     
     /**
@@ -2347,10 +2380,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("instrument")
     default Instrument getInstrument() {
         
-        return this.<InstrumentComponent> _get(DataComponents.INSTRUMENT)
-                .unwrap(CraftTweakerAPI.getAccessibleElementsProvider().registryAccess())
-                .map(Holder::value)
-                .orElse(null);
+        return _get(DataComponents.INSTRUMENT).value();
     }
     
     /**
@@ -2361,7 +2391,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withInstrument(Instrument instrument) {
         
-        return _with(DataComponents.INSTRUMENT, new InstrumentComponent(Services.REGISTRY.holderOrThrow(Registries.INSTRUMENT, instrument)));
+        return _with(DataComponents.INSTRUMENT, Services.REGISTRY.holderOrThrow(Registries.INSTRUMENT, instrument));
     }
     
     /**
@@ -2974,7 +3004,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("bees")
     default List<BeehiveBlockEntity.Occupant> getBees() {
         
-        return this.<Bees> _get(DataComponents.BEES).bees();
+        return _get(DataComponents.BEES);
     }
     
     /**
@@ -2985,7 +3015,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withBees(List<BeehiveBlockEntity.Occupant> occupants) {
         
-        return _with(DataComponents.BEES, new Bees(occupants));
+        return _with(DataComponents.BEES, occupants);
     }
     
     /**
@@ -3110,25 +3140,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     //</editor-fold>
-    
-    private TooltipDisplay _tooltipDisplay() {
-        
-        final TooltipDisplay display = _has(DataComponents.TOOLTIP_DISPLAY) ? _get(DataComponents.TOOLTIP_DISPLAY) : null;
-        return display == null ? TooltipDisplay.DEFAULT : display;
-    }
-    
-    /**
-     * Hides the tooltip of a component when needed. This returns the same instance if nothing has to change.
-     */
-    @ApiStatus.Internal
-    default T _showInTooltip(DataComponentType<?> type, boolean show) {
-        
-        final TooltipDisplay display = _tooltipDisplay();
-        if(show && !display.hiddenComponents().contains(type)) {
-            return GenericUtil.uncheck(this);
-        }
-        return _with(DataComponents.TOOLTIP_DISPLAY, display.withHidden(type, !show));
-    }
     
     <U> U _get(DataComponentType<? extends U> componentType);
     

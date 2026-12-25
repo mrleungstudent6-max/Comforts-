@@ -12,7 +12,7 @@ public final class SmithingRecipeConflictChecker {
     public static boolean doesConflict(final IRecipeManager<?> manager, final SmithingRecipe first, final SmithingRecipe second) {
         
         return canConflict(first.templateIngredient(), second.templateIngredient())
-                && IngredientUtil.canConflict(first.baseIngredient(), second.baseIngredient())
+                && canConflict(first.baseIngredient(), second.baseIngredient())
                 && canConflict(first.additionIngredient(), second.additionIngredient());
     }
     

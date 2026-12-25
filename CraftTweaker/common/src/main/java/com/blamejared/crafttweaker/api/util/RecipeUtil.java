@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.api.util;
 
-import net.minecraft.world.item.crafting.TransmuteResult;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import java.util.Optional;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
@@ -199,12 +198,6 @@ public class RecipeUtil {
             throw new IllegalArgumentException("The result of a recipe cannot be empty");
         }
         return stack.getInternal().copy();
-    }
-    
-    public static TransmuteResult transmuteResult(final IItemStack stack) {
-        
-        final ItemStack result = template(stack);
-        return new TransmuteResult(result.getItemHolder(), result.getCount(), result.getComponentsPatch());
     }
     
 }

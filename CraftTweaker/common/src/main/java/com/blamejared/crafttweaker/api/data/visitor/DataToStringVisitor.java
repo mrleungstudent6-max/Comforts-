@@ -50,13 +50,13 @@ public enum DataToStringVisitor implements DataVisitor<String> {
         StringBuilder result = new StringBuilder();
         result.append("[");
         boolean first = true;
-        for(byte value : data.getInternal().getAsByteArray()) {
+        for(ByteTag nbt : data.getInternal()) {
             if(first) {
                 first = false;
             } else {
                 result.append(", ");
             }
-            result.append(value);
+            result.append(nbt.getAsByte());
         }
         result.append("]");
         return result.toString();
@@ -65,19 +65,19 @@ public enum DataToStringVisitor implements DataVisitor<String> {
     @Override
     public String visitByte(ByteData data) {
         
-        return Byte.toString(data.getInternal().byteValue());
+        return Byte.toString(data.getInternal().getAsByte());
     }
     
     @Override
     public String visitDouble(DoubleData data) {
         
-        return Double.toString(data.getInternal().doubleValue());
+        return Double.toString(data.getInternal().getAsDouble());
     }
     
     @Override
     public String visitFloat(FloatData data) {
         
-        return Float.toString(data.getInternal().floatValue());
+        return Float.toString(data.getInternal().getAsFloat());
     }
     
     @Override
@@ -86,13 +86,13 @@ public enum DataToStringVisitor implements DataVisitor<String> {
         StringBuilder result = new StringBuilder();
         result.append('[');
         boolean first = true;
-        for(int value : data.getInternal().getAsIntArray()) {
+        for(IntTag nbt : data.getInternal()) {
             if(first) {
                 first = false;
             } else {
                 result.append(", ");
             }
-            result.append(value);
+            result.append(nbt.getAsInt());
         }
         result.append(']');
         return result.toString();
@@ -101,7 +101,7 @@ public enum DataToStringVisitor implements DataVisitor<String> {
     @Override
     public String visitInt(IntData data) {
         
-        return Integer.toString(data.getInternal().intValue());
+        return Integer.toString(data.getInternal().getAsInt());
     }
     
     @Override
@@ -129,13 +129,13 @@ public enum DataToStringVisitor implements DataVisitor<String> {
         StringBuilder result = new StringBuilder();
         result.append('[');
         boolean first = true;
-        for(long value : data.getInternal().getAsLongArray()) {
+        for(LongTag nbt : data.getInternal()) {
             if(first) {
                 first = false;
             } else {
                 result.append(", ");
             }
-            result.append(value);
+            result.append(nbt.getAsLong());
         }
         result.append(']');
         return result.toString();
@@ -144,7 +144,7 @@ public enum DataToStringVisitor implements DataVisitor<String> {
     @Override
     public String visitLong(LongData data) {
         
-        return Long.toString(data.getInternal().longValue());
+        return Long.toString(data.getInternal().getAsLong());
     }
     
     @Override
@@ -153,7 +153,7 @@ public enum DataToStringVisitor implements DataVisitor<String> {
         StringBuilder result = new StringBuilder();
         result.append('{');
         boolean first = true;
-        for(String key : data.getInternal().keySet()) {
+        for(String key : data.getInternal().getAllKeys()) {
             IData value = data.getAt(key);
             if(first) {
                 first = false;
@@ -178,13 +178,13 @@ public enum DataToStringVisitor implements DataVisitor<String> {
     @Override
     public String visitShort(ShortData data) {
         
-        return Short.toString(data.getInternal().shortValue());
+        return Short.toString(data.getInternal().getAsShort());
     }
     
     @Override
     public String visitString(StringData data) {
     
-        String internalString = data.getInternal().value();
+        String internalString = data.getInternal().getAsString();
         return escapeString ? StringUtil.quoteAndEscape(internalString) : internalString;
     }
     

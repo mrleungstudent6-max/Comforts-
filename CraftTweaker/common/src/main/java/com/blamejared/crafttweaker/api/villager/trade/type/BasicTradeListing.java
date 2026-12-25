@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
-import net.minecraft.core.component.DataComponentExactPredicate;
+import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.npc.VillagerTrades;
@@ -71,7 +71,7 @@ public class BasicTradeListing implements VillagerTrades.ItemListing, IBasicItem
         
         final DataComponentMap.Builder changed = DataComponentMap.builder();
         stack.getComponentsPatch().split().added().forEach(it -> set(changed, it));
-        return new ItemCost(stack.getItemHolder(), stack.getCount(), DataComponentExactPredicate.allOf(changed.build()), stack);
+        return new ItemCost(stack.getItemHolder(), stack.getCount(), DataComponentPredicate.allOf(changed.build()), stack);
     }
     
     private static <T> void set(DataComponentMap.Builder builder, TypedDataComponent<T> component) {

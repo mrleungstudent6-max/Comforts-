@@ -9,11 +9,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.item.component.Bees;
 import net.minecraft.world.item.component.OminousBottleAmplifier;
-import net.minecraft.world.item.component.InstrumentComponent;
 import net.minecraft.world.item.component.DamageResistant;
-import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.component.Unbreakable;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.item.ActionSetItemProperty;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -139,13 +137,9 @@ public class ExpandItem {
     }
     
     @ZenCodeType.Setter("unbreakable")
-    public static void setUnbreakable(Item internal, boolean unbreakable) {
+    public static void setUnbreakable(Item internal, Unbreakable unbreakable) {
         
-        if(unbreakable) {
-            setComponent(internal, DataComponents.UNBREAKABLE, Unit.INSTANCE);
-        } else {
-            remove(internal, DataComponents.UNBREAKABLE);
-        }
+        setComponent(internal, DataComponents.UNBREAKABLE, unbreakable);
     }
     
     @ZenCodeType.Setter("customName")
@@ -223,27 +217,22 @@ public class ExpandItem {
     
     @ZenCodeType.Setter("hideTooltip")
     public static void setHideTooltip(Item internal, boolean hideTooltip) {
-
-        final TooltipDisplay display = internal.components()
-                .getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
-        setComponent(internal, DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(hideTooltip, display.hiddenComponents()));
+        
+        if(hideTooltip) {
+            setComponent(internal, DataComponents.HIDE_TOOLTIP, Unit.INSTANCE);
+        } else {
+            remove(internal, DataComponents.HIDE_TOOLTIP);
+        }
     }
     
-    /**
-     * Hides or shows the tooltip lines that are added by a specific component.
-     *
-     * @param type   The component whose tooltip lines should be changed.
-     * @param hidden Whether the lines should be hidden.
-     *
-     * @docParam type <componenttype:minecraft:enchantments>
-     * @docParam hidden true
-     */
-    @ZenCodeType.Method
-    public static void hideComponentTooltip(Item internal, DataComponentType<?> type, @ZenCodeType.OptionalBoolean(true) boolean hidden) {
+    @ZenCodeType.Setter("hideAdditionalTooltip")
+    public static void setHideAdditionalTooltip(Item internal, boolean hideAdditionalTooltip) {
         
-        setComponent(internal, DataComponents.TOOLTIP_DISPLAY, internal.components()
-                .getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
-                .withHidden(type, hidden));
+        if(hideAdditionalTooltip) {
+            setComponent(internal, DataComponents.HIDE_ADDITIONAL_TOOLTIP, Unit.INSTANCE);
+        } else {
+            remove(internal, DataComponents.HIDE_ADDITIONAL_TOOLTIP);
+        }
     }
     
     @ZenCodeType.Setter("repairCost")
@@ -417,7 +406,7 @@ public class ExpandItem {
     @ZenCodeType.Setter("instrument")
     public static void setInstrument(Item internal, Instrument instrument) {
         
-        setComponent(internal, DataComponents.INSTRUMENT, new InstrumentComponent(Services.REGISTRY.holderOrThrow(Registries.INSTRUMENT, instrument)));
+        setComponent(internal, DataComponents.INSTRUMENT, Services.REGISTRY.holderOrThrow(Registries.INSTRUMENT, instrument));
     }
     
     @ZenCodeType.Setter("ominousBottleAmplifier")
@@ -497,7 +486,7 @@ public class ExpandItem {
     @ZenCodeType.Setter("bees")
     public static void setBees(Item internal, List<BeehiveBlockEntity.Occupant> occupants) {
         
-        setComponent(internal, DataComponents.BEES, new Bees(occupants));
+        setComponent(internal, DataComponents.BEES, occupants);
     }
     
     @ZenCodeType.Setter("lockCode")

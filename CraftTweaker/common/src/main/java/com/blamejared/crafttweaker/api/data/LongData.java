@@ -147,7 +147,7 @@ public class LongData implements IData {
     @Override
     public long asLong() {
         
-        return getInternal().longValue();
+        return getInternal().getAsLong();
     }
     
     @Override

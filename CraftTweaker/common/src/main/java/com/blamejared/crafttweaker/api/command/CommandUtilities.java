@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.api.command;
 
-import java.net.URI;
 
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
@@ -85,18 +84,18 @@ public final class CommandUtilities {
     public static Component copy(MutableComponent base, String toCopy) {
         
         Style style = base.getStyle();
-        style = style.withHoverEvent(new HoverEvent.ShowText(Component.translatable("crafttweaker.command.click.copy", Component.literal(toCopy)
+        style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("crafttweaker.command.click.copy", Component.literal(toCopy)
                 .withStyle(ChatFormatting.GOLD))));
-        style = style.withClickEvent(new ClickEvent.CopyToClipboard(toCopy));
+        style = style.withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, toCopy));
         return base.setStyle(style);
     }
     
     public static Component run(MutableComponent base, String command) {
         
         Style style = base.getStyle();
-        style = style.withHoverEvent(new HoverEvent.ShowText(Component.translatable("crafttweaker.command.click.run", Component.literal(command)
+        style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("crafttweaker.command.click.run", Component.literal(command)
                 .withStyle(ChatFormatting.GOLD))));
-        style = style.withClickEvent(new ClickEvent.RunCommand(command));
+        style = style.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, command));
         
         return base.setStyle(style);
     }
@@ -106,8 +105,8 @@ public final class CommandUtilities {
         
         MutableComponent component = Component.translatable("crafttweaker.command.click.goto", Component.literal(url)
                 .withStyle(ChatFormatting.GOLD));
-        return base.withStyle(style -> style.withHoverEvent(new HoverEvent.ShowText(component))
-                .withClickEvent(new ClickEvent.OpenUrl(URI.create(url))));
+        return base.withStyle(style -> style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, component))
+                .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, url)));
     }
     
     public static MutableComponent getFormattedLogFile() {

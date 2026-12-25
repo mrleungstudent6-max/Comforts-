@@ -117,7 +117,7 @@ public class ByteData implements IData {
     @Override
     public byte asByte() {
         
-        return getInternal().byteValue();
+        return getInternal().getAsByte();
     }
     
     @Override

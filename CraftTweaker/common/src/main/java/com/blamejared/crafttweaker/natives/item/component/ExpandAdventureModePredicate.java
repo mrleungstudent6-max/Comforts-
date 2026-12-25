@@ -28,9 +28,9 @@ public class ExpandAdventureModePredicate {
      * @return The new AdventureModePredicate.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static AdventureModePredicate of(List<BlockPredicate> predicates) {
+    public static AdventureModePredicate of(List<BlockPredicate> predicates, boolean showInTooltip) {
         
-        return new AdventureModePredicate(predicates);
+        return new AdventureModePredicate(predicates, showInTooltip);
     }
     
     /**
@@ -42,11 +42,11 @@ public class ExpandAdventureModePredicate {
      * @return The new AdventureModePredicate.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static AdventureModePredicate ofBlocks(List<Block> predicates) {
+    public static AdventureModePredicate ofBlocks(List<Block> predicates, boolean showInTooltip) {
         
         return new AdventureModePredicate(Lists.transform(predicates, input -> BlockPredicate.Builder.block()
                 .of(BuiltInRegistries.BLOCK, input)
-                .build()));
+                .build()), showInTooltip);
     }
     
     /**
@@ -58,11 +58,35 @@ public class ExpandAdventureModePredicate {
      * @return The new AdventureModePredicate.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static AdventureModePredicate ofTags(List<KnownTag<Block>> predicates) {
+    public static AdventureModePredicate ofTags(List<KnownTag<Block>> predicates, boolean showInTooltip) {
         
         return new AdventureModePredicate(Lists.transform(predicates, input -> BlockPredicate.Builder.block()
                 .of(BuiltInRegistries.BLOCK, input.<TagKey<Block>> getTagKey())
-                .build()));
+                .build()), showInTooltip);
+    }
+    
+    /**
+     * Gets whether the predicate should show in the tooltip.
+     *
+     * @return Whether the predicate should show in the tooltip.
+     */
+    @ZenCodeType.Getter("showInTooltip")
+    public static boolean showInTooltip(AdventureModePredicate internal) {
+        
+        return internal.showInTooltip();
+    }
+    
+    /**
+     * Sets whether the predicate should show in the tooltip.
+     *
+     * @param tooltip Whether the predicate should show in the tooltip.
+     *
+     * @return The new AdventureModePredicate.
+     */
+    @ZenCodeType.Method
+    public static AdventureModePredicate withTooltip(AdventureModePredicate internal, boolean tooltip) {
+        
+        return internal.withTooltip(tooltip);
     }
     
 }

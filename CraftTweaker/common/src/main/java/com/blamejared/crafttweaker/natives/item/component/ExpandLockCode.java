@@ -2,8 +2,7 @@ package com.blamejared.crafttweaker.natives.item.component;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.component.DataComponentExactPredicate;
-import net.minecraft.advancements.critereon.DataComponentMatchers;
+import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -27,9 +26,7 @@ public class ExpandLockCode {
     public static LockCode of(String name) {
 
         return new LockCode(ItemPredicate.Builder.item()
-                .withComponents(DataComponentMatchers.Builder.components()
-                        .exact(DataComponentExactPredicate.expect(DataComponents.CUSTOM_NAME, Component.literal(name)))
-                        .build())
+                .hasComponents(DataComponentPredicate.builder().expect(DataComponents.CUSTOM_NAME, Component.literal(name)).build())
                 .build());
     }
     

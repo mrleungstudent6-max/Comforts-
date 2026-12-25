@@ -34,9 +34,9 @@ public class ExpandTool {
      * @return A new Tool instance.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static Tool of(List<Tool.Rule> rules, float defaultMiningSpeed, int damagePerBlock, @ZenCodeType.OptionalBoolean(true) boolean canDestroyBlocksInCreative) {
+    public static Tool of(List<Tool.Rule> rules, float defaultMiningSpeed, int damagePerBlock) {
         
-        return new Tool(rules, defaultMiningSpeed, damagePerBlock, canDestroyBlocksInCreative);
+        return new Tool(rules, defaultMiningSpeed, damagePerBlock);
     }
     
     /**

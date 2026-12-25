@@ -25,7 +25,7 @@ public abstract class ActionTradeBase extends CraftTweakerAction implements IUnd
     protected ActionTradeBase(VillagerProfession profession, int level) {
         
         this.key = VillagerTradeLists.villager(profession, level);
-        this.target = "Villager trade for Profession: '%s' and Level: '%s'".formatted(profession.name().getString(), level);
+        this.target = "Villager trade for Profession: '%s' and Level: '%s'".formatted(profession.name(), level);
     }
     
     protected ActionTradeBase(int rarity) {

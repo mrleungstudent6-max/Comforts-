@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.natives.item.armortrim;
 
+import java.util.stream.Collectors;
+import net.minecraft.resources.ResourceLocation;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -38,7 +40,29 @@ public class ExpandTrimMaterial {
     @ZenCodeType.Getter("assetName")
     public static String assetName(TrimMaterial internal) {
         
-        return internal.assets().base().suffix();
+        return internal.assetName();
+    }
+    
+    /**
+     * Gets the ingredient of the trim material.
+     *
+     * @return The ingredient of the trim material.
+     */
+    @ZenCodeType.Getter("ingredient")
+    public static Item ingredient(TrimMaterial internal) {
+        
+        return internal.ingredient().value();
+    }
+    
+    /**
+     * Gets the asset names that are used instead of the normal one, by the equipment asset of the armor.
+     *
+     * @return The override asset names of the trim material.
+     */
+    @ZenCodeType.Getter("overrideArmorAssets")
+    public static Map<ResourceLocation, String> overrideArmorAssets(TrimMaterial internal) {
+        
+        return internal.overrideArmorAssets().entrySet().stream().collect(Collectors.toMap(it -> it.getKey().location(), Map.Entry::getValue));
     }
     
     /**

@@ -84,14 +84,14 @@ public class ExpandLevel {
     @ZenCodeType.Getter("isDay")
     public static boolean isDay(Level internal) {
         
-        return internal.isBrightOutside();
+        return internal.isDay();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("isNight")
     public static boolean isNight(Level internal) {
         
-        return internal.isDarkOutside();
+        return internal.isNight();
     }
     
     @ZenCodeType.Method

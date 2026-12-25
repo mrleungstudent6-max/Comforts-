@@ -20,9 +20,20 @@ public class ExpandDyedItemColor {
      * @return The new DyedItemColor.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static DyedItemColor of(int rgb) {
+    public static DyedItemColor of(int rgb, boolean showInTooltip) {
         
-        return new DyedItemColor(rgb);
+        return new DyedItemColor(rgb, showInTooltip);
+    }
+    
+    /**
+     * Gets whether the DyedItemColor should show in the tooltip.
+     *
+     * @return Whether the DyedItemColor should show in the tooltip.
+     */
+    @ZenCodeType.Getter("showInTooltip")
+    public static boolean showInTooltip(DyedItemColor internal) {
+        
+        return internal.showInTooltip();
     }
     
     /**
@@ -34,6 +45,19 @@ public class ExpandDyedItemColor {
     public static int rgb(DyedItemColor internal) {
         
         return internal.rgb();
+    }
+    
+    /**
+     * Sets whether the DyedItemColor should show in the tooltip.
+     *
+     * @param tooltip Whether the DyedItemColor should show in the tooltip.
+     *
+     * @return The DyedItemColor with the new tooltip setting.
+     */
+    @ZenCodeType.Method
+    public static DyedItemColor withTooltip(DyedItemColor internal, boolean tooltip) {
+        
+        return internal.withTooltip(tooltip);
     }
     
 }

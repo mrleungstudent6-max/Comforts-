@@ -2,7 +2,6 @@ package com.blamejared.crafttweaker.natives.entity.effect;
 
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.server.level.ServerLevel;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.MapData;
 import com.blamejared.crafttweaker.platform.Services;
@@ -142,7 +141,7 @@ public class ExpandMobEffectInstance {
         if(onFinish == null) {
             onFinish = () -> {};
         }
-        return entity.level() instanceof ServerLevel level && internal.tickServer(level, entity, onFinish);
+        return internal.tick(entity, onFinish);
     }
     
     /**

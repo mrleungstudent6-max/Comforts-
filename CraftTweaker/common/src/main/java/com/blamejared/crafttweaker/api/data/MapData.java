@@ -97,7 +97,7 @@ public class MapData implements IData {
     public IData getAt(String key) {
         
         if(boolDataKeys.contains(key)) {
-            return getInternal().getByteOr(key, (byte) 0) == 1 ? BoolData.TRUE : BoolData.FALSE;
+            return getInternal().getByte(key) == 1 ? BoolData.TRUE : BoolData.FALSE;
         }
         
         return TagToDataConverter.convert(getInternal().get(key));
@@ -173,7 +173,7 @@ public class MapData implements IData {
     @Override
     public Map<String, IData> asMap() {
         
-        return getInternal().keySet()
+        return getInternal().getAllKeys()
                 .stream()
                 .map(s -> Pair.of(s, getAt(s)))
                 .collect(Collectors.toMap(Pair::getFirst, Pair::getSecond));
@@ -188,13 +188,13 @@ public class MapData implements IData {
     @Override
     public Set<String> getKeys() {
         
-        return getInternal().keySet();
+        return getInternal().getAllKeys();
     }
     
     @Override
     public @NotNull Iterator<IData> iterator() {
         
-        return getInternal().keySet().stream().<IData>map(StringData::new).iterator();
+        return getInternal().getAllKeys().stream().<IData>map(StringData::new).iterator();
     }
     
     @Override

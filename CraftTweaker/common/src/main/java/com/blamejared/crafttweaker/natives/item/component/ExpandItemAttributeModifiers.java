@@ -22,15 +22,21 @@ import java.util.function.BiConsumer;
 public class ExpandItemAttributeModifiers {
     
     @ZenCodeType.StaticExpansionMethod
-    public static ItemAttributeModifiers of(List<ItemAttributeModifiers.Entry> modifiers) {
+    public static ItemAttributeModifiers of(List<ItemAttributeModifiers.Entry> modifiers, boolean showInTooltip) {
         
-        return new ItemAttributeModifiers(modifiers);
+        return new ItemAttributeModifiers(modifiers, showInTooltip);
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static ItemAttributeModifiers.Builder builder() {
         
         return ItemAttributeModifiers.builder();
+    }
+    
+    @ZenCodeType.Method
+    public static ItemAttributeModifiers withTooltip(ItemAttributeModifiers internal, boolean showInTooltip) {
+        
+        return internal.withTooltip(showInTooltip);
     }
     
     @ZenCodeType.Method
@@ -56,7 +62,13 @@ public class ExpandItemAttributeModifiers {
         
         // The game adds up the modifiers of all attributes, so keep the ones of this attribute
         final Holder<Attribute> holder = Services.REGISTRY.holderOrThrow(Registries.ATTRIBUTE, attribute);
-        return new ItemAttributeModifiers(internal.modifiers().stream().filter(it -> it.attribute().equals(holder)).toList()).compute(baseValue, slot);
+        return new ItemAttributeModifiers(internal.modifiers().stream().filter(it -> it.attribute().equals(holder)).toList(), internal.showInTooltip()).compute(baseValue, slot);
+    }
+    
+    @ZenCodeType.Getter("showInTooltip")
+    public static boolean showInTooltip(ItemAttributeModifiers internal) {
+        
+        return internal.showInTooltip();
     }
     
     @ZenRegister

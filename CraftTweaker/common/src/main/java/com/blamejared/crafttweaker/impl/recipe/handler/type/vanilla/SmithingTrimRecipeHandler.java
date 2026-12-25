@@ -1,9 +1,5 @@
 package com.blamejared.crafttweaker.impl.recipe.handler.type.vanilla;
 
-import com.blamejared.crafttweaker.api.recipe.manager.SmithingRecipeManager;
-import net.minecraft.core.registries.Registries;
-import com.blamejared.crafttweaker.platform.Services;
-import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.recipe.component.BuiltinRecipeComponents;
 import com.blamejared.crafttweaker.api.recipe.component.IDecomposedRecipe;
@@ -54,7 +50,7 @@ public final class SmithingTrimRecipeHandler implements IRecipeHandler<SmithingT
     @Override
     public Optional<IDecomposedRecipe> decompose(final IRecipeManager<? super SmithingTrimRecipe> manager, final RegistryAccess registryAccess,final SmithingTrimRecipe recipe) {
         
-                final IIngredient template = IIngredient.fromIngredient(recipe.templateIngredient());
+        final IIngredient template = IIngredient.fromIngredient(recipe.templateIngredient());
         final IIngredient base = IIngredient.fromIngredient(recipe.baseIngredient());
         final IIngredient addition = IIngredient.fromIngredient(recipe.additionIngredient());
         final IDecomposedRecipe decomposed = IDecomposedRecipe.builder()
@@ -75,10 +71,10 @@ public final class SmithingTrimRecipeHandler implements IRecipeHandler<SmithingT
         if(ingredients.stream().anyMatch(IIngredient::isEmpty)) {
             throw new IllegalArgumentException("Invalid inputs: empty ingredients");
         }
-        final Ingredient template = ingredients.get(0).asVanillaIngredient();
-        final Ingredient base = ingredients.get(1).asVanillaIngredient();
-        final Ingredient addition = ingredients.get(2).asVanillaIngredient();
-        return Optional.of(new SmithingTrimRecipe(template, base, addition, Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, SmithingRecipeManager.findPattern(ingredients.get(0)))));
+        final Optional<Ingredient> template = ingredients.get(0).asOptionalVanillaIngredient();
+        final Optional<Ingredient> base = ingredients.get(1).asOptionalVanillaIngredient();
+        final Optional<Ingredient> addition = ingredients.get(2).asOptionalVanillaIngredient();
+        return Optional.of(new SmithingTrimRecipe(template, base, addition));
     }
     
 }

@@ -33,9 +33,9 @@ public record ClientBoundSendOpenFileMessagePacket(Component chatComponent, Comp
         // this.component is what is printed in chat and what is
         
         MutableComponent component = this.chatComponent().copy()
-                .withStyle(style -> style.withHoverEvent(new HoverEvent.ShowText(this.hoverComponent()
+                .withStyle(style -> style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, this.hoverComponent()
                         .copy())))
-                .withStyle(style -> style.withClickEvent(new ClickEvent.OpenFile(this.path())));
+                .withStyle(style -> style.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_FILE, this.path())));
         
         Minecraft.getInstance().player.displayClientMessage(component, false);
         if(!component.getString().isBlank()) {

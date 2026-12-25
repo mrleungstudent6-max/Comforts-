@@ -1,12 +1,12 @@
 package com.blamejared.crafttweaker.api.util;
 
-import net.minecraft.core.component.DataComponentExactPredicate;
+import net.minecraft.core.component.DataComponentPredicate;
 import com.blamejared.crafttweaker.api.data.op.IDataOps;
 import com.blamejared.crafttweaker.api.data.visitor.DataToStringVisitor;
 import com.blamejared.crafttweaker.api.ingredient.condition.IngredientConditions;
 import com.blamejared.crafttweaker.natives.component.ExpandDataComponentType;
 import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
@@ -78,7 +78,7 @@ public final class ItemStackUtil {
         if(first.getCount() > second.getCount()) {
             return false;
         }
-        return DataComponentExactPredicate.allOf(first.getComponents().filter(conditions.componentFilter())).test(second);
+        return DataComponentPredicate.allOf(first.getComponents().filter(conditions.componentFilter())).test(second);
     }
     
 }

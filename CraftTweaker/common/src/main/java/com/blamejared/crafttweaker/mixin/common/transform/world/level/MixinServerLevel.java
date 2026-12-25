@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.mixin.common.transform.world.level;
 
+import net.minecraft.util.datafix.DataFixTypes;
+import net.minecraft.world.level.saveddata.SavedData;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedData;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedDataHolder;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +25,7 @@ public abstract class MixinServerLevel implements CraftTweakerSavedDataHolder {
     @Inject(method = "<init>", at = @At("TAIL"))
     private void crafttweaker$init(CallbackInfo ci) {
         
-        this.crafttweaker$crafttweakerSavedData = this.getDataStorage().computeIfAbsent(CraftTweakerSavedData.TYPE);
+        this.crafttweaker$crafttweakerSavedData = this.getDataStorage().computeIfAbsent(new SavedData.Factory<>(CraftTweakerSavedData::new, CraftTweakerSavedData::load, DataFixTypes.OPTIONS), "crafttweaker_saved_data");
     }
     
     @Override

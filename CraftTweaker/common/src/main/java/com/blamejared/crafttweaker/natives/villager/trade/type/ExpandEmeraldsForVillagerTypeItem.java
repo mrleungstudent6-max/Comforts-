@@ -39,7 +39,7 @@ public class ExpandEmeraldsForVillagerTypeItem {
         
         return new VillagerTrades.EmeraldsForVillagerTypeItem(cost, maxUses, villagerXp, trades.entrySet()
                 .stream()
-                .collect(Collectors.toMap(o -> Services.REGISTRY.resourceKeyOrThrow(Registries.VILLAGER_TYPE, o.getKey()), o -> o.getValue()
+                .collect(Collectors.toMap(Map.Entry::getKey, o -> o.getValue()
                         .getDefinition(), (o, o2) -> o.asItem())));
     }
     

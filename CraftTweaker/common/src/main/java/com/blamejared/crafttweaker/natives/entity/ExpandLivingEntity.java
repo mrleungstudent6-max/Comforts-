@@ -4,7 +4,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import java.util.List;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.platform.Services;
@@ -52,7 +51,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Getter("handSlots")
     public static Iterable<ItemStack> getHandSlots(LivingEntity internal) {
         
-        return List.of(internal.getMainHandItem(), internal.getOffhandItem());
+        return internal.getHandSlots();
     }
     
     /**
@@ -64,7 +63,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Getter("armorSlots")
     public static Iterable<ItemStack> getArmorSlots(LivingEntity internal) {
         
-        return EquipmentSlotGroup.ARMOR.slots().stream().filter(slot -> slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR).map(internal::getItemBySlot).toList();
+        return internal.getArmorSlots();
     }
     
     /**
@@ -76,7 +75,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Getter("allSlots")
     public static Iterable<ItemStack> getAllSlots(LivingEntity internal) {
         
-        return EquipmentSlot.VALUES.stream().map(internal::getItemBySlot).toList();
+        return internal.getAllSlots();
     }
     
     /**
@@ -185,7 +184,7 @@ public class ExpandLivingEntity {
     @ZenCodeType.Method
     public static void setLastHurtByPlayer(LivingEntity internal, @ZenCodeType.Nullable Player player) {
         
-        internal.setLastHurtByPlayer(player, 100);
+        internal.setLastHurtByPlayer(player);
     }
     
     /**
@@ -1321,6 +1320,19 @@ public class ExpandLivingEntity {
     public static boolean isCurrentlyGlowing(LivingEntity internal) {
         
         return internal.isCurrentlyGlowing();
+    }
+    
+    /**
+     * Determines whether the entity can block the damage source based on the damage source's location, whether the damage source is blockable, and whether the entity is blocking.
+     *
+     * @param source The damage source to check.
+     *
+     * @return True if the entity can block the damage source, false otherwise.
+     */
+    @ZenCodeType.Method
+    public static boolean isDamageSourceBlocked(LivingEntity internal, DamageSource source) {
+        
+        return internal.isDamageSourceBlocked(source);
     }
     
 }

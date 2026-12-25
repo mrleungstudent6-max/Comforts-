@@ -511,7 +511,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void moveTo(Entity internal, Vec3 vec) {
         
-        internal.snapTo(vec);
+        internal.moveTo(vec);
     }
     
     /**
@@ -524,7 +524,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void moveTo(Entity internal, double x, double y, double z) {
         
-        internal.snapTo(x, y, z);
+        internal.moveTo(x, y, z);
     }
     
     /**
@@ -537,7 +537,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void moveTo(Entity internal, BlockPos pos, float yaw, float pitch) {
         
-        internal.snapTo(pos, yaw, pitch);
+        internal.moveTo(pos, yaw, pitch);
     }
     
     /**
@@ -552,7 +552,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void moveTo(Entity internal, double x, double y, double z, float yaw, float pitch) {
         
-        internal.snapTo(x, y, z, yaw, pitch);
+        internal.moveTo(x, y, z, yaw, pitch);
     }
     
     /**

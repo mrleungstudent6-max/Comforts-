@@ -761,7 +761,7 @@ public interface IData extends Comparable<IData>, Iterable<IData> {
     
     default boolean containsList(List<IData> dataValues) {
         
-        if(getInternal() instanceof CollectionTag internal) {
+        if(getInternal() instanceof CollectionTag<?> internal) {
             outer:
             for(IData dataValue : dataValues) {
                 for(Tag value : internal) {

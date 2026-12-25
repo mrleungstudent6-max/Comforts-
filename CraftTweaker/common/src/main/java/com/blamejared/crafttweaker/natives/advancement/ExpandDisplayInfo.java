@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.natives.advancement;
 
-import net.minecraft.core.ClientAsset;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -70,7 +69,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("background")
     public static ResourceLocation getBackground(DisplayInfo internal) {
         
-        return internal.getBackground().map(ClientAsset::id).orElse(null);
+        return internal.getBackground().orElse(null);
     }
     
     /**

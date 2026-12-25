@@ -147,7 +147,7 @@ public class FloatData implements IData {
     @Override
     public float asFloat() {
         
-        return getInternal().floatValue();
+        return getInternal().getAsFloat();
     }
     
     @Override

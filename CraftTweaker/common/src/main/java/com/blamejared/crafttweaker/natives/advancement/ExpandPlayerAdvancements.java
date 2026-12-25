@@ -50,7 +50,7 @@ public class ExpandPlayerAdvancements {
     @ZenCodeType.Method
     public static void flushDirty(PlayerAdvancements internal, ServerPlayer player) {
         
-        internal.flushDirty(player, false);
+        internal.flushDirty(player);
     }
     
     /**

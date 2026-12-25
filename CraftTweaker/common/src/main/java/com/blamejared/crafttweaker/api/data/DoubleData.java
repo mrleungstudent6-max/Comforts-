@@ -123,7 +123,7 @@ public class DoubleData implements IData {
     @Override
     public double asDouble() {
         
-        return getInternal().doubleValue();
+        return getInternal().getAsDouble();
     }
     
     private DoubleData of(double value) {

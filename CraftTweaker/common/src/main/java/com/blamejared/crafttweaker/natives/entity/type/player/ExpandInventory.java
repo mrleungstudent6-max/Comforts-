@@ -25,7 +25,7 @@ public class ExpandInventory {
     @ZenCodeType.Getter("selected")
     public static ItemStack getSelected(Inventory internal) {
         
-        return internal.getSelectedItem();
+        return internal.getSelected();
     }
     
     /**
@@ -48,7 +48,7 @@ public class ExpandInventory {
     @ZenCodeType.Method
     public static void setPickedItem(Inventory internal, ItemStack stack) {
         
-        internal.setSelectedItem(stack);
+        internal.setItem(internal.selected, stack);
     }
     
     /**

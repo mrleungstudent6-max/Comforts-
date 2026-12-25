@@ -1,9 +1,8 @@
 package com.blamejared.crafttweaker.natives.loot.modifier;
 
-import net.minecraft.core.component.predicates.EnchantmentsPredicate;
-import net.minecraft.core.component.predicates.DataComponentPredicates;
-import net.minecraft.core.component.DataComponentExactPredicate;
-import net.minecraft.advancements.critereon.DataComponentMatchers;
+import net.minecraft.advancements.critereon.ItemEnchantmentsPredicate;
+import net.minecraft.advancements.critereon.ItemSubPredicates;
+import net.minecraft.core.component.DataComponentPredicate;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.loot.LootManager;
@@ -20,7 +19,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
-import net.minecraft.core.component.predicates.DataComponentPredicate;
+import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.state.BlockState;
@@ -89,12 +88,10 @@ public final class ModifierSpecificExpandBlockState {
                 LootConditions.allOf(
                         ExpandLootItemBlockStatePropertyCondition.create(internal.getBlock()).setProperties(properties),
                         ExpandInvertedLootItemCondition.create(ExpandMatchTool.create(ExpandItemPredicate.create()
-                                .withComponents(DataComponentMatchers.Builder.components()
-                        .partial(DataComponentPredicates.ENCHANTMENTS,
-                                        EnchantmentsPredicate.enchantments(List.of(
+                                .withSubPredicate(ItemSubPredicates.ENCHANTMENTS,
+                                        ItemEnchantmentsPredicate.enchantments(List.of(
                                                 ExpandEnchantmentPredicate.create(
-                                                        Services.REGISTRY.getOrThrow(Registries.ENCHANTMENT, Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1)))))
-                        .build())))
+                                                        Services.REGISTRY.getOrThrow(Registries.ENCHANTMENT, Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1)))))))
                 ),
                 
                 modifier
@@ -138,9 +135,7 @@ public final class ModifierSpecificExpandBlockState {
         final ItemPredicate.Builder predicateBuilder = ExpandItemPredicate.create(tool);
         
         if(matchComponents) {
-            predicateBuilder.withComponents(DataComponentMatchers.Builder.components()
-                    .exact(DataComponentExactPredicate.allOf(tool.getComponents()))
-                    .build());
+            predicateBuilder.hasComponents(DataComponentPredicate.allOf(tool.getComponents()));
         }
         
         LootManager.INSTANCE.getModifierManager().register(

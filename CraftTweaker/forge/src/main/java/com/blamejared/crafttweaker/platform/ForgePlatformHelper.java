@@ -275,7 +275,7 @@ public class ForgePlatformHelper implements IPlatformHelper {
     @Override
     public CompoundTag getPersistentData(ServerPlayer player) {
         
-        return player.getPersistentData().getCompoundOrEmpty(ServerPlayer.PERSISTED_NBT_TAG);
+        return player.getPersistentData().getCompound(ServerPlayer.PERSISTED_NBT_TAG);
     }
     
     @Override

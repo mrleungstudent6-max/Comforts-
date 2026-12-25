@@ -141,7 +141,7 @@ public class IntData implements IData {
     @Override
     public int asInt() {
         
-        return getInternal().intValue();
+        return getInternal().getAsInt();
     }
     
     @Override

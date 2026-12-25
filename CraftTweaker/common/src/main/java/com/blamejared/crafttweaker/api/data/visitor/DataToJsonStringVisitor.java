@@ -110,7 +110,7 @@ public enum DataToJsonStringVisitor implements DataVisitor<String> {
     @Override
     public String visitString(StringData data) {
         
-        return StringUtil.quoteAndEscape(data.getInternal().value());
+        return StringUtil.quoteAndEscape(data.getInternal().getAsString());
     }
     
     @Override

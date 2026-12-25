@@ -32,7 +32,7 @@ public class ExpandLivingFallEvent {
     @ZenCodeType.Setter("distance")
     public static void setDistance(LivingFallEvent internal, double distance) {
         
-        internal.setDistance(distance);
+        internal.setDistance((float) distance);
     }
     
     @ZenCodeType.Getter("damageMultiplier")

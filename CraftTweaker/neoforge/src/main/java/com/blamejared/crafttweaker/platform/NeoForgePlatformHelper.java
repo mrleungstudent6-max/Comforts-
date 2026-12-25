@@ -284,7 +284,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public CompoundTag getPersistentData(ServerPlayer player) {
         
-        return player.getPersistentData().getCompoundOrEmpty(Player.PERSISTED_NBT_TAG);
+        return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
     }
     
     @Override

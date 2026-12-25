@@ -32,7 +32,6 @@
     "common.access.villager.AccessItemsAndEmeraldsToItems",
     "common.access.villager.AccessItemsForEmeralds",
     "common.access.villager.AccessTippedArrowForItemsAndEmeralds",
-    "common.access.villager.AccessVillagerTrades",
     "common.transform.brewing.MixinBrewingStandBlockEntity",
     "common.transform.brewing.MixinBrewingStandPotionSlot",
     "common.transform.brewing.MixinPotionBrewing",

@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.natives.entity.type.player;
 
-import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
@@ -182,12 +181,10 @@ public class ExpandPlayer {
     @ZenCodeType.Method
     public static void disableShield(Player internal) {
 
+        
         final ItemStack blocking = internal.getItemBlockingWith();
-        if(blocking != null && internal.level() instanceof ServerLevel level) {
-            final BlocksAttacks blocksAttacks = blocking.get(DataComponents.BLOCKS_ATTACKS);
-            if(blocksAttacks != null) {
-                blocksAttacks.disable(level, internal, 5, blocking);
-            }
+        if(blocking != null) {
+            internal.disableShield(blocking);
         }
     }
     
@@ -673,5 +670,23 @@ public class ExpandPlayer {
         return Services.PLATFORM.isFakePlayer(internal);
     }
     
+    
+    /**
+     * Respawns the player.
+     */
+    @ZenCodeType.Method
+    public static void respawn(Player internal) {
+        
+        internal.respawn();
+    }
+    
+    /**
+     * Spawns a sweep attack particle.
+     */
+    @ZenCodeType.Method
+    public static void sweepAttack(Player internal) {
+        
+        internal.sweepAttack();
+    }
     
 }
