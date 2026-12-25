@@ -7,7 +7,6 @@ import com.blamejared.crafttweaker.api.event.bus.NeoForgeEventBusWire;
 import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
@@ -59,12 +58,6 @@ public class ExpandExplosionEvent {
                 ExplosionEvent.Detonate.class,
                 NeoForgeEventBusWire.of()
         );
-        
-        @ZenCodeType.Getter("affectedBlocks")
-        public static List<BlockPos> getAffectedBlocks(ExplosionEvent.Detonate internal) {
-            
-            return internal.getAffectedBlocks();
-        }
         
         @ZenCodeType.Getter("affectedEntities")
         public static List<Entity> getAffectedEntities(ExplosionEvent.Detonate internal) {

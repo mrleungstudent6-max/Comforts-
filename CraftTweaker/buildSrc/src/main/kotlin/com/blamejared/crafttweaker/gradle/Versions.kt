@@ -2,21 +2,21 @@ package com.blamejared.crafttweaker.gradle
 
 object Versions {
 
-    const val MINECRAFT = "1.21.3"
-    const val MOD = "1.21.3.0"
+    const val MINECRAFT = "1.21.2"
+    const val MOD = "1.21.2.0"
     const val ZENCODE = "0.3.8"
 
     const val MOD_JAVA = "21"
     const val ZENCODE_JAVA = "8"
 
-    const val FABRIC = "0.114.1+1.21.3"
+    const val FABRIC = "0.106.1+1.21.2"
     const val FABRIC_LOADER = "0.20.1"
 
     const val FORGE = "53.1.16"
     const val FORGE_LOADER = "53"
 
-    const val NEO_FORM = "1.21.3-20241023.131943"
-    const val NEO_FORGE = "21.3.100"
+    const val NEO_FORM = "1.21.2-20241022.151510"
+    const val NEO_FORGE = "21.2.1-beta"
     const val NEO_FORGE_LOADER = "4"
 
     const val MIXIN = "0.8.5"

@@ -92,7 +92,6 @@ collectSubProjects("ZenCode")
 
 include("common")
 include("fabric")
-include("forge")
 include("neoforge")
 
 if (file("CraftTweaker-Annotation-Processors").exists()) {

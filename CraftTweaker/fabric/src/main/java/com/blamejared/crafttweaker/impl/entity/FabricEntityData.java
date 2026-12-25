@@ -12,14 +12,16 @@ import net.minecraft.world.entity.Entity;
  */
 public final class FabricEntityData {
     
-    private static final AttachmentType<CompoundTag> CUSTOM_DATA = AttachmentRegistry.create(CraftTweakerConstants.rl("custom_data"), builder -> builder
-            .initializer(CompoundTag::new)
-            .persistent(CompoundTag.CODEC));
-    
-    private static final AttachmentType<CompoundTag> PERSISTENT_DATA = AttachmentRegistry.create(CraftTweakerConstants.rl("persistent_data"), builder -> builder
+    private static final AttachmentType<CompoundTag> CUSTOM_DATA = AttachmentRegistry.<CompoundTag> builder()
             .initializer(CompoundTag::new)
             .persistent(CompoundTag.CODEC)
-            .copyOnDeath());
+            .buildAndRegister(CraftTweakerConstants.rl("custom_data"));
+    
+    private static final AttachmentType<CompoundTag> PERSISTENT_DATA = AttachmentRegistry.<CompoundTag> builder()
+            .initializer(CompoundTag::new)
+            .persistent(CompoundTag.CODEC)
+            .copyOnDeath()
+            .buildAndRegister(CraftTweakerConstants.rl("persistent_data"));
     
     private FabricEntityData() {}
     
