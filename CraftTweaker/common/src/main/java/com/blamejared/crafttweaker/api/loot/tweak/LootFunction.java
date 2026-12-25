@@ -38,8 +38,9 @@ public final class LootFunction {
         
         return new LootFunction(() -> {
             JsonElement json = this.toJson();
-            if(!json.isJsonObject()) {
-                json = LootJson.with(LootJson.function("minecraft:sequence"), "functions", LootJson.array(json.isJsonArray() ? json.getAsJsonArray().asList().stream() : java.util.stream.Stream.of(json)));
+            // These have no conditions of their own, so they are put into a filter that accepts all items
+            if(!json.isJsonObject() || LootJson.isType(json, "function", "crafttweaker:script") || LootJson.isType(json, "function", "minecraft:sequence")) {
+                json = LootJson.with(LootJson.with(LootJson.function("minecraft:filtered"), "item_filter", new JsonObject()), "on_pass", json);
             }
             final JsonObject function = json.getAsJsonObject().deepCopy();
             LootJson.addConditions(function, Arrays.stream(conditions).map(LootCondition::toJson).toList());
