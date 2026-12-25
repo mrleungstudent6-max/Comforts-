@@ -6,11 +6,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public record ClientBoundCopyPacket(String toCopy) implements CraftTweakerPacket {
     
-    public static final Identifier ID = CraftTweakerConstants.rl("copy");
+    public static final ResourceLocation ID = CraftTweakerConstants.rl("copy");
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientBoundCopyPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.STRING_UTF8,
             ClientBoundCopyPacket::toCopy,

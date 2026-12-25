@@ -40,7 +40,7 @@ import com.mojang.serialization.Codec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -66,7 +66,7 @@ import java.util.regex.Pattern;
 @Document("vanilla/api/ingredient/IIngredient")
 public interface IIngredient extends CommandStringDisplayable {
     
-    Identifier INGREDIENT_ID = CraftTweakerConstants.rl("iingredient");
+    ResourceLocation INGREDIENT_ID = CraftTweakerConstants.rl("iingredient");
     Codec<IIngredient> CODEC = ExtraCodecs.optionalEmptyMap(Ingredient.CODEC).xmap(IIngredient::fromIngredient, IIngredient::asOptionalVanillaIngredient);
     StreamCodec<RegistryFriendlyByteBuf, IIngredient> STREAM_CODEC = Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC.map(IIngredient::fromIngredient, IIngredient::asOptionalVanillaIngredient);
     
@@ -197,7 +197,7 @@ public interface IIngredient extends CommandStringDisplayable {
      */
     @Deprecated(forRemoval = true)
     @ZenCodeType.Method
-    default void addGlobalAttributeModifier(Attribute attribute, Identifier id, double value, AttributeModifier.Operation operation, EquipmentSlot[] slotTypes) {
+    default void addGlobalAttributeModifier(Attribute attribute, ResourceLocation id, double value, AttributeModifier.Operation operation, EquipmentSlot[] slotTypes) {
         
         AttributeModifier modifier = new AttributeModifier(id, value, operation);
         addModifier(attribute, slotTypes, modifier);

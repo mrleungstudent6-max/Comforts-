@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.tag.MCTag;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.advancements.criterion.TagPredicate;
+import net.minecraft.advancements.critereon.TagPredicate;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister

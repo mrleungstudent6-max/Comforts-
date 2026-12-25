@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.advancements.AdvancementRewards;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -22,9 +22,9 @@ public class ExpandAdvancementRewards {
      * @return The recipes that are unlocked when the advancement is completed.
      */
     @ZenCodeType.Getter("recipes")
-    public static List<Identifier> getRecipes(AdvancementRewards internal) {
+    public static List<ResourceLocation> getRecipes(AdvancementRewards internal) {
         
-        return internal.recipes().stream().map(ResourceKey::identifier).toList();
+        return internal.recipes().stream().map(ResourceKey::location).toList();
     }
     
     /**

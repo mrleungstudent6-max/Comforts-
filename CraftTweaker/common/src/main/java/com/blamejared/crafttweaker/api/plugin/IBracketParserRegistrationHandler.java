@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.api.plugin;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zenscript.parser.BracketExpressionParser;
 
 import java.lang.reflect.Method;
@@ -250,12 +250,12 @@ public interface IBracketParserRegistrationHandler {
      * used to register the enumeration and <em>constant</em> the name of the constant that should be accessed.</p>
      *
      * @param loader    A string representing the loader in which the enum should be available.
-     * @param id        A {@link Identifier} that uniquely identifies the enumeration class.
+     * @param id        A {@link ResourceLocation} that uniquely identifies the enumeration class.
      * @param enumClass The actual enum class.
      * @param <T>       The type of the enumeration that is being registered.
      *
      * @since 9.1.0
      */
-    <T extends Enum<T>> void registerEnumForBracket(final String loader, final Identifier id, final Class<T> enumClass);
+    <T extends Enum<T>> void registerEnumForBracket(final String loader, final ResourceLocation id, final Class<T> enumClass);
     
 }

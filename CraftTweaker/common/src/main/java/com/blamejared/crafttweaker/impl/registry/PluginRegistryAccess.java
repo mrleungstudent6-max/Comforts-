@@ -17,7 +17,7 @@ import com.blamejared.crafttweaker.api.zencode.scriptrun.IScriptRunModuleConfigu
 import com.blamejared.crafttweaker.impl.plugin.core.IPluginRegistryAccess;
 import com.google.common.reflect.TypeToken;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import org.openzen.zenscript.parser.BracketExpressionParser;
 
@@ -83,7 +83,7 @@ final class PluginRegistryAccess implements IPluginRegistryAccess {
     }
     
     @Override
-    public <T extends Enum<T>> void registerEnum(final IScriptLoader loader, final Identifier id, final Class<T> enumClass) {
+    public <T extends Enum<T>> void registerEnum(final IScriptLoader loader, final ResourceLocation id, final Class<T> enumClass) {
         
         this.registries.enumBracketRegistry().register(loader, id, enumClass);
     }
@@ -125,7 +125,7 @@ final class PluginRegistryAccess implements IPluginRegistryAccess {
     }
     
     @Override
-    public void registerTargetingStrategy(final Identifier id, final ITargetingStrategy strategy) {
+    public void registerTargetingStrategy(final ResourceLocation id, final ITargetingStrategy strategy) {
         
         this.registries.replacerRegistry().strategy(id, strategy);
     }

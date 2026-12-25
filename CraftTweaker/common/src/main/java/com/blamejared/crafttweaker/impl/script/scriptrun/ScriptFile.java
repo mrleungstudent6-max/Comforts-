@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.api.zencode.scriptrun.IScriptFile;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import org.apache.logging.log4j.Logger;
 import org.openzen.zencode.shared.SourceFile;
 

@@ -19,14 +19,14 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.entity.npc.villager.VillagerType;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import net.minecraft.world.entity.npc.VillagerType;
 import net.minecraft.world.item.Instrument;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.Potion;
@@ -59,7 +59,7 @@ public class BracketHandlers {
     
     public static <T> T getRegistry(String tokens, ResourceKey<Registry<T>> registry, boolean includeTypeNamespace) {
         
-        String type = includeTypeNamespace ? registry.identifier().toString() : registry.identifier().getPath();
+        String type = includeTypeNamespace ? registry.location().toString() : registry.location().getPath();
         if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
             CommonLoggers.zenCode().warn("{} bracket <{}:{}> is not lowercase!", type, type, tokens);
         }
@@ -68,7 +68,7 @@ public class BracketHandlers {
         if(split.length != 2) {
             throw new IllegalArgumentException("Could not get " + type + " with name: <" + type + ":" + tokens + ">! Syntax is <" + type + ":modid:name>");
         }
-        Identifier key = Identifier.fromNamespaceAndPath(split[0], split[1]);
+        ResourceLocation key = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
         return Services.REGISTRY.registryOrThrow(registry).getOptional(key)
                 .orElseThrow(() -> new IllegalArgumentException("Could not get " + type + " with name: <" + type + ":" + tokens + ">! " + type + " does not exist!"));
     }
@@ -137,7 +137,7 @@ public class BracketHandlers {
             String blockName = split[0] + ":" + split[1];
             String properties = split.length > 2 ? split[2] : "";
             
-            Optional<Block> found = BuiltInRegistries.BLOCK.getOptional(Identifier.parse(blockName));
+            Optional<Block> found = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(blockName));
             if(found.isEmpty()) {
                 final Throwable t = new IllegalArgumentException("Could not get BlockState from: <blockstate:" + tokens + ">! The block does not exist!");
                 CommonLoggers.zenCode().error("Error creating BlockState!", t);
@@ -152,7 +152,7 @@ public class BracketHandlers {
     
     public static BlockState getBlockState(String name, String properties) {
         
-        return getBlockState(BuiltInRegistries.BLOCK.getValue(Identifier.parse(name)), properties);
+        return getBlockState(BuiltInRegistries.BLOCK.getValue(ResourceLocation.parse(name)), properties);
     }
     
     public static BlockState getBlockState(Block block, String properties) {
@@ -287,7 +287,7 @@ public class BracketHandlers {
             // This is bound to cause issues, like: <recipetype:crafttweaker:scripts>.removeAll(); Best to just fix it now
             throw new IllegalArgumentException("Nice try, but there's no reason you need to access the <recipetype:crafttweaker:scripts> recipe manager!");
         }
-        final Identifier key = Identifier.parse(tokens);
+        final ResourceLocation key = ResourceLocation.parse(tokens);
         
         final IRecipeManager<?> result = RecipeTypeBracketHandler.getOrDefault(key);
         
@@ -356,7 +356,7 @@ public class BracketHandlers {
             throw new IllegalArgumentException("Could not get targeting strategy with <targetingstrategy:" + tokens + ">: syntax is <targetingstrategy:modid:name>");
         }
         
-        final Identifier key = Identifier.fromNamespaceAndPath(split[0], split[1]);
+        final ResourceLocation key = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
         return ITargetingStrategy.find(key);
     }
     

@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -81,7 +81,7 @@ public class ExpandStyle {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("font")
-    public static Identifier getFont(Style internal) {
+    public static ResourceLocation getFont(Style internal) {
         
         return internal.getFont() instanceof FontDescription.Resource resource ? resource.id() : null;
     }
@@ -171,7 +171,7 @@ public class ExpandStyle {
     }
     
     @ZenCodeType.Method
-    public static Style withFont(Style internal, @ZenCodeType.Nullable Identifier fontId) {
+    public static Style withFont(Style internal, @ZenCodeType.Nullable ResourceLocation fontId) {
         
         return internal.withFont(new FontDescription.Resource(fontId));
     }

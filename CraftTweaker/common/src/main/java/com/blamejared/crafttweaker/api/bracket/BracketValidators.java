@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -66,7 +66,7 @@ public class BracketValidators {
         }
         
         final String resourceLocation = split[0] + ":" + split[1];
-        if(Identifier.tryParse(resourceLocation) == null) {
+        if(ResourceLocation.tryParse(resourceLocation) == null) {
             CommonLoggers.zenCode()
                     .error("Invalid Block name for Blockstate bracket. '{}' is not a valid resource location!", resourceLocation);
             return false;
@@ -106,7 +106,7 @@ public class BracketValidators {
             return false;
         }
         
-        final Identifier key = Identifier.fromNamespaceAndPath(split[0], split[1]);
+        final ResourceLocation key = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
         if(!Services.REGISTRY.registryOrThrow(Registries.ENCHANTMENT).containsKey(key)) {
             CommonLoggers.zenCode().error("Could not get enchantment '{}': the enchantment isn't registered", tokens);
             return false;
@@ -119,7 +119,7 @@ public class BracketValidators {
     @BracketValidator("blockentitytype")
     public static boolean validateBlockEntityType(String tokens) {
         
-        if(Identifier.tryParse(tokens) == null) {
+        if(ResourceLocation.tryParse(tokens) == null) {
             CommonLoggers.zenCode()
                     .error("Invalid Bracket Syntax: <blockentitytype:{}>! Syntax is <blockentitytype:modid:block_entity_type_name>", tokens);
             return false;
@@ -132,7 +132,7 @@ public class BracketValidators {
     @BracketValidator("entitytype")
     public static boolean validateEntityType(String tokens) {
         
-        if(Identifier.tryParse(tokens) == null) {
+        if(ResourceLocation.tryParse(tokens) == null) {
             CommonLoggers.zenCode()
                     .error("Invalid Bracket Syntax: <entitytype:{}>! Syntax is <entitytype:modid:entity_type_name>", tokens);
             return false;
@@ -155,7 +155,7 @@ public class BracketValidators {
                     .error("Could not get item with name: <item:{}>! Syntax is <item:modid:itemname>", tokens);
             return false;
         }
-        Identifier key = Identifier.fromNamespaceAndPath(split[0], split[1]);
+        ResourceLocation key = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
         
         if(!BuiltInRegistries.ITEM.containsKey(key)) {
             CommonLoggers.zenCode().error("Could not get item with name: <item:{}>! Item does not exist!", tokens);
@@ -182,7 +182,7 @@ public class BracketValidators {
     @BracketValidator("resource")
     public static boolean validateResourceBracket(String tokens) {
         
-        return Identifier.tryParse(tokens) != null;
+        return ResourceLocation.tryParse(tokens) != null;
     }
     
     @ZenCodeType.Method

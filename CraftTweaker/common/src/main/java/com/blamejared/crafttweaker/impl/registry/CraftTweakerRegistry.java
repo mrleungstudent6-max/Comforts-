@@ -31,7 +31,7 @@ import com.google.common.collect.ImmutableMap;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import org.openzen.zenscript.parser.BracketExpressionParser;
 
@@ -96,7 +96,7 @@ public final class CraftTweakerRegistry implements ICraftTweakerRegistry {
     }
     
     @Override
-    public IScriptLoadSource findLoadSource(final Identifier id) {
+    public IScriptLoadSource findLoadSource(final ResourceLocation id) {
         
         return this.registries.loadSourceRegistry().get(id);
     }
@@ -145,7 +145,7 @@ public final class CraftTweakerRegistry implements ICraftTweakerRegistry {
     }
     
     @Override
-    public <T> IRecipeComponent<T> findRecipeComponent(final Identifier id) {
+    public <T> IRecipeComponent<T> findRecipeComponent(final ResourceLocation id) {
         
         return this.registries.recipeComponentRegistry().find(id);
     }
@@ -158,7 +158,7 @@ public final class CraftTweakerRegistry implements ICraftTweakerRegistry {
     
     @Override
     @SuppressWarnings("unchecked") // why? how?
-    public <T extends Enum<T>> T getEnumBracketValue(final IScriptLoader loader, final Identifier type, final String value) {
+    public <T extends Enum<T>> T getEnumBracketValue(final IScriptLoader loader, final ResourceLocation type, final String value) {
         
         final Class<T> clazz = (Class<T>) this.getEnumBracketFor(loader, type)
                 .orElseThrow(() -> new IllegalArgumentException(String.format("No enum found for type '%s'", type)));
@@ -167,7 +167,7 @@ public final class CraftTweakerRegistry implements ICraftTweakerRegistry {
     }
     
     @Override
-    public <T extends Enum<T>> Optional<Class<T>> getEnumBracketFor(final IScriptLoader loader, final Identifier type) {
+    public <T extends Enum<T>> Optional<Class<T>> getEnumBracketFor(final IScriptLoader loader, final ResourceLocation type) {
         
         return this.registries.enumBracketRegistry().getEnum(loader, type);
     }

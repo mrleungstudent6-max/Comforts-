@@ -3,10 +3,9 @@ package com.blamejared.crafttweaker.natives.villager.trade;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.trading.MerchantOffer;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -18,7 +17,7 @@ public class ExpandItemListing {
     @ZenCodeType.Method
     public static MerchantOffer getOffer(VillagerTrades.ItemListing internal, Entity traderEntity, RandomSource random) {
         
-        return internal.getOffer((ServerLevel) traderEntity.level(), traderEntity, random);
+        return internal.getOffer(traderEntity, random);
     }
     
 }

@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.api.action.villager;
 
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import net.minecraft.world.entity.npc.VillagerTrades;
 
 import java.util.List;
 

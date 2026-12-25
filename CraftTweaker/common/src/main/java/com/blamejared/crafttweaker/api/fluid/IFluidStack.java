@@ -15,7 +15,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
 import org.openzen.zencode.java.ZenCodeType;
@@ -127,7 +127,7 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
      * @return A MCResourceLocation representing the registry name.
      */
     @ZenCodeType.Getter("registryName")
-    default Identifier getRegistryName() {
+    default ResourceLocation getRegistryName() {
         
         return BuiltInRegistries.FLUID.getKey(getFluid());
     }

@@ -9,7 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class TransformDamageSerializer implements IIngredientTransformerSerializer<TransformDamage> {
     
@@ -34,7 +34,7 @@ public class TransformDamageSerializer implements IIngredientTransformerSerializ
     }
     
     @Override
-    public Identifier getType() {
+    public ResourceLocation getType() {
         
         return CraftTweakerConstants.rl("transform_damage");
     }

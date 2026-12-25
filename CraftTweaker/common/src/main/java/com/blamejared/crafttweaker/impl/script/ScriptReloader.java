@@ -17,7 +17,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.ReloadableServerResources;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -42,7 +42,7 @@ public final class ScriptReloader {
     /**
      * The tags of a registry, bound to the tag registry, together with what they were before the scripts were run.
      */
-    private record TrackedTags<T>(Registry<T> registry, TagLoadResult<T> result, Map<Identifier, List<Holder<T>>> before) {
+    private record TrackedTags<T>(Registry<T> registry, TagLoadResult<T> result, Map<ResourceLocation, List<Holder<T>>> before) {
         
         static <T> TrackedTags<T> of(final Registry<T> registry, final TagLoadResult<T> result) {
             

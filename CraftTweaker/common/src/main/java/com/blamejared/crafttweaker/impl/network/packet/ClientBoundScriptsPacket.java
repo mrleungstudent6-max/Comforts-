@@ -6,11 +6,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public record ClientBoundScriptsPacket(int index, int total, byte[] data) implements CraftTweakerPacket {
     
-    public static final Identifier ID = CraftTweakerConstants.rl("scripts");
+    public static final ResourceLocation ID = CraftTweakerConstants.rl("scripts");
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientBoundScriptsPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT,
             ClientBoundScriptsPacket::index,

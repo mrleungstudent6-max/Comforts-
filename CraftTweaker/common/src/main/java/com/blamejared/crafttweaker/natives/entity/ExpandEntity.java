@@ -15,7 +15,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -1993,7 +1993,7 @@ public class ExpandEntity {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static Identifier getRegistryName(Entity internal) {
+    public static ResourceLocation getRegistryName(Entity internal) {
         
         return BuiltInRegistries.ENTITY_TYPE.getKey(internal.getType());
     }

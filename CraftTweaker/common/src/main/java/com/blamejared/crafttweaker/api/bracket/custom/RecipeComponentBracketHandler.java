@@ -8,9 +8,9 @@ import com.blamejared.crafttweaker.api.zencode.IScriptLoader;
 import com.blamejared.crafttweaker.api.zencode.IZenClassRegistry;
 import com.google.gson.reflect.TypeToken;
 import it.unimi.dsi.fastutil.objects.Object2ObjectArrayMap;
-import net.minecraft.IdentifierException;
-import net.minecraft.util.Util;
-import net.minecraft.resources.Identifier;
+import net.minecraft.ResourceLocationException;
+import net.minecraft.Util;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeType;
 import org.openzen.zencode.shared.CodePosition;
 import org.openzen.zenscript.codemodel.type.BasicTypeID;
@@ -61,7 +61,7 @@ public final class RecipeComponentBracketHandler implements BracketExpressionPar
     public RecipeComponentBracketHandler() {}
     
     @ZenCodeType.Method(BRACKET_METHOD_NAME)
-    public static <T> IRecipeComponent<T> bracket(final Identifier name) {
+    public static <T> IRecipeComponent<T> bracket(final ResourceLocation name) {
         
         return IRecipeComponent.find(name);
     }
@@ -86,10 +86,10 @@ public final class RecipeComponentBracketHandler implements BracketExpressionPar
         
         final String name = ParseUtil.readBracketContent(position, tokens);
         
-        final Identifier rl;
+        final ResourceLocation rl;
         try {
-            rl = Identifier.parse(name);
-        } catch(final IdentifierException e) {
+            rl = ResourceLocation.parse(name);
+        } catch(final ResourceLocationException e) {
             throw new ParseException(position, "Invalid name, expected <recipecomponent:modid:location>", e);
         }
         
@@ -104,7 +104,7 @@ public final class RecipeComponentBracketHandler implements BracketExpressionPar
         return this.call(position, token, rl);
     }
     
-    private <T> ParsedExpression call(final CodePosition position, final TypeToken<T> token, final Identifier rl) throws ParseException {
+    private <T> ParsedExpression call(final CodePosition position, final TypeToken<T> token, final ResourceLocation rl) throws ParseException {
         
         final ParsedExpression thisClass = this.compileClassCall(position);
         final ParsedExpression method = new ParsedExpressionMember(position, thisClass, BRACKET_METHOD_NAME, List.of());

@@ -12,7 +12,7 @@ import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.api.util.StringUtil;
 import com.blamejared.crafttweaker.platform.Services;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -32,7 +32,7 @@ public final class ShapelessRecipeHandler implements IRecipeHandler<ShapelessRec
         ShapelessRecipe recipe = holder.value();
         return String.format(
                 "craftingTable.addShapeless(%s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id().identifier()),
+                StringUtil.quoteAndEscape(holder.id().location()),
                 ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
                 RecipeUtil.getIngredients(recipe).stream()
                         .map(IIngredient::fromIngredient)

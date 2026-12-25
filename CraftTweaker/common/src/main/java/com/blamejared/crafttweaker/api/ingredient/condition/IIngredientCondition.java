@@ -10,7 +10,7 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.function.Predicate;
@@ -37,7 +37,7 @@ public interface IIngredientCondition {
     
     IIngredientConditionSerializer<? extends IIngredientCondition> getSerializer();
     
-    default Identifier getType() {
+    default ResourceLocation getType() {
         
         return getSerializer().getType();
     }

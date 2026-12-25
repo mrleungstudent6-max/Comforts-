@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.api.action.loot;
 
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
 import java.util.function.Predicate;
@@ -9,10 +9,10 @@ import java.util.function.Supplier;
 
 public class ActionRemoveLootModifier extends ActionLootModifier {
     private final String removalDescription;
-    private final Predicate<Map.Entry<Identifier, ILootModifier>> predicate;
+    private final Predicate<Map.Entry<ResourceLocation, ILootModifier>> predicate;
     
-    public ActionRemoveLootModifier(final String description, final Predicate<Map.Entry<Identifier, ILootModifier>> predicate,
-                                    final Supplier<Map<Identifier, ILootModifier>> mapGetter) {
+    public ActionRemoveLootModifier(final String description, final Predicate<Map.Entry<ResourceLocation, ILootModifier>> predicate,
+                                    final Supplier<Map<ResourceLocation, ILootModifier>> mapGetter) {
         super(mapGetter);
         this.removalDescription = description;
         this.predicate = predicate;
@@ -21,7 +21,7 @@ public class ActionRemoveLootModifier extends ActionLootModifier {
     @Override
     public void apply() {
         
-        final Map<Identifier, ILootModifier> map = this.modifiersMap();
+        final Map<ResourceLocation, ILootModifier> map = this.modifiersMap();
         map.entrySet()
                 .stream()
                 .filter(this.predicate)

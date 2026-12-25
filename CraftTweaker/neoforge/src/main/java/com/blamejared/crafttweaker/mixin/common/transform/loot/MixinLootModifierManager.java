@@ -5,7 +5,7 @@ import com.google.gson.JsonElement;
 import com.blamejared.crafttweaker.impl.loot.CraftTweakerPrivilegedLootModifierMap;
 import com.blamejared.crafttweaker.impl.loot.ScriptedLootModifierManager;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
@@ -26,13 +26,13 @@ import java.util.Map;
 public abstract class MixinLootModifierManager implements ScriptedLootModifierManager {
     
     @Shadow
-    private Map<Identifier, IGlobalLootModifier> registeredLootModifiers;
+    private Map<ResourceLocation, IGlobalLootModifier> registeredLootModifiers;
     
     @Unique
     private CraftTweakerPrivilegedLootModifierMap crafttweaker$modifiers;
     
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V", at = @At("HEAD"))
-    private void crafttweaker$apply(Map<Identifier, JsonElement> resourceList, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
+    private void crafttweaker$apply(Map<ResourceLocation, JsonElement> resourceList, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo ci) {
         
         this.crafttweaker$modifiers = null;
     }
@@ -44,7 +44,7 @@ public abstract class MixinLootModifierManager implements ScriptedLootModifierMa
     }
     
     @Override
-    public Map<Identifier, IGlobalLootModifier> crafttweaker$modifiers() {
+    public Map<ResourceLocation, IGlobalLootModifier> crafttweaker$modifiers() {
         
         if(this.crafttweaker$modifiers == null) {
             this.crafttweaker$modifiers = CraftTweakerPrivilegedLootModifierMap.of(this.registeredLootModifiers);

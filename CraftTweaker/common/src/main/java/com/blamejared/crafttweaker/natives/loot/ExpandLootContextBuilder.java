@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.mixin.common.access.loot.AccessLootContext;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -84,7 +84,7 @@ public final class ExpandLootContextBuilder {
      * @docParam contextParamSet LootContextParamSets.gift()
      */
     @ZenCodeType.Method
-    public static LootContext create(LootContext.Builder internal, @ZenCodeType.Optional @ZenCodeType.Nullable Identifier key) {
+    public static LootContext create(LootContext.Builder internal, @ZenCodeType.Optional @ZenCodeType.Nullable ResourceLocation key) {
         
         return internal.create(Optional.ofNullable(key));
     }

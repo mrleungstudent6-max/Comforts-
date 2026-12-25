@@ -17,7 +17,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -170,8 +170,8 @@ public final class ConflictCommand {
             final Map.Entry<RecipeHolder<?>, RecipeHolder<?>> conflictNames
     ) {
         
-        final Identifier firstName = conflictNames.getKey().id().identifier();
-        final Identifier secondName = conflictNames.getValue().id().identifier();
+        final ResourceLocation firstName = conflictNames.getKey().id().location();
+        final ResourceLocation secondName = conflictNames.getValue().id().location();
         return String.format("Recipes '%s' and '%s' in type '%s' have conflicting inputs", firstName, secondName, manager.getCommandString());
     }
     

@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.api;
 
 import com.blamejared.crafttweaker.api.util.PathUtil;
 import com.blamejared.crafttweaker.platform.Services;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.nio.file.Path;
 import java.util.UUID;
@@ -28,15 +28,15 @@ public final class CraftTweakerConstants {
     public static final String NETWORK_VERSION_STRING = String.valueOf(NETWORK_VERSION);
     public static final UUID CRAFTTWEAKER_UUID = UUID.nameUUIDFromBytes(MOD_ID.getBytes());
     
-    public static final Identifier RELOAD_LISTENER_SOURCE_ID = CraftTweakerConstants.rl("reload_listener");
-    public static final Identifier CLIENT_RECIPES_UPDATED_SOURCE_ID = CraftTweakerConstants.rl("client_recipes_updated");
+    public static final ResourceLocation RELOAD_LISTENER_SOURCE_ID = CraftTweakerConstants.rl("reload_listener");
+    public static final ResourceLocation CLIENT_RECIPES_UPDATED_SOURCE_ID = CraftTweakerConstants.rl("client_recipes_updated");
     
     public static final String ENV_FORWARD_LOG_TO_LATEST_LOG = "crafttweaker.logger.forward_to_latest_log";
     public static final String ENV_SCRIPTS_DIRECTORY = "crafttweaker.scripts.directory";
     
-    public static Identifier rl(String path) {
+    public static ResourceLocation rl(String path) {
         
-        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
     
     public static Path scriptsDir() {

@@ -32,7 +32,7 @@ public class ActionAddRecipe<T extends Recipe<?>> extends ActionRecipeBase<T> {
     @Override
     public void apply() {
         
-        getRecipeMutator().add(holder.id().identifier(), holder);
+        getRecipeMutator().add(holder.id().location(), holder);
     }
     
     @Override

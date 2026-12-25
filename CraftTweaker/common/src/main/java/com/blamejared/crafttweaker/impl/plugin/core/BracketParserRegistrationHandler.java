@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.impl.plugin.core;
 
 import com.blamejared.crafttweaker.api.plugin.IBracketParserRegistrationHandler;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zenscript.parser.BracketExpressionParser;
 
 import java.lang.invoke.MethodHandle;
@@ -16,7 +16,7 @@ final class BracketParserRegistrationHandler implements IBracketParserRegistrati
     
     record BracketData(String loader, String parserName, BracketExpressionParser parser, DumperData parserDumper) {}
     
-    record EnumData(String loader, Identifier id, Class<? extends Enum<?>> enumClass) {}
+    record EnumData(String loader, ResourceLocation id, Class<? extends Enum<?>> enumClass) {}
     
     private final List<BracketData> bracketRequests;
     private final List<EnumData> enumRequests;
@@ -52,7 +52,7 @@ final class BracketParserRegistrationHandler implements IBracketParserRegistrati
     }
     
     @Override
-    public <T extends Enum<T>> void registerEnumForBracket(final String loader, final Identifier id, final Class<T> enumClass) {
+    public <T extends Enum<T>> void registerEnumForBracket(final String loader, final ResourceLocation id, final Class<T> enumClass) {
         
         this.enumRequests.add(new EnumData(loader, id, enumClass));
     }

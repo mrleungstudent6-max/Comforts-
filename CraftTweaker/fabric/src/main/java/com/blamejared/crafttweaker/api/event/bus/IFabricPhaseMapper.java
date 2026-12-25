@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.api.event.bus;
 
 import com.blamejared.crafttweaker.api.event.Phase;
 import net.fabricmc.fabric.api.event.Event;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Map;
 import java.util.Set;
@@ -10,7 +10,7 @@ import java.util.Set;
 /**
  * Handles mapping Fabric event phases to {@link Phase} instances.
  *
- * <p>Fabric events represent phases as pure {@link Identifier} instances, meaning that the association between
+ * <p>Fabric events represent phases as pure {@link ResourceLocation} instances, meaning that the association between
  * them is more free-form than other platforms. It is thus necessary to manually perform mapping between the various
  * phases that a Fabric event might have to the limited set provided by {@link Phase}.</p>
  *
@@ -59,7 +59,7 @@ public interface IFabricPhaseMapper {
     }
     
     /**
-     * Obtains a mapper that maps the various Fabric phases represented as {@link Identifier} to the corresponding
+     * Obtains a mapper that maps the various Fabric phases represented as {@link ResourceLocation} to the corresponding
      * {@link Phase}s.
      *
      * <p>In other words, the event will be listened to on all the specified phases and, when it is received, it will be
@@ -76,7 +76,7 @@ public interface IFabricPhaseMapper {
      * @since 11.0.0
      */
     @SafeVarargs
-    static IFabricPhaseMapper oneToOne(final Map.Entry<Identifier, Phase>... phases) {
+    static IFabricPhaseMapper oneToOne(final Map.Entry<ResourceLocation, Phase>... phases) {
         
         return OneToOnePhaseMapper.of(phases);
     }
@@ -99,18 +99,18 @@ public interface IFabricPhaseMapper {
      *
      * @param bus The bus on which the event should be dispatched.
      * @param event The event to dispatch.
-     * @param fabricPhase The {@link Identifier} representing the Fabric phase that should be dispatched.
+     * @param fabricPhase The {@link ResourceLocation} representing the Fabric phase that should be dispatched.
      * @param <W> The type of the event that should be dispatched on the bus.
      *
      * @since 11.0.0
      */
-    <W> void dispatch(final IEventBus<W> bus, final W event, final Identifier fabricPhase);
+    <W> void dispatch(final IEventBus<W> bus, final W event, final ResourceLocation fabricPhase);
     
     /**
      * Gets the phases that should be mapped by this mapper.
      *
      * <p>These phases will be the only ones for which the mapper will be asked to dispatch an event through
-     * {@link #dispatch(IEventBus, Object, Identifier)}.</p>
+     * {@link #dispatch(IEventBus, Object, ResourceLocation)}.</p>
      *
      * <p>The returned set <strong>must</strong> always contain at least {@link Event#DEFAULT_PHASE}.</p>
      *
@@ -118,6 +118,6 @@ public interface IFabricPhaseMapper {
      *
      * @since 11.0.0
      */
-    Set<Identifier> targetPhases();
+    Set<ResourceLocation> targetPhases();
     
 }

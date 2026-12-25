@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.natives.game;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.dedicated.DedicatedServer;
-import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.level.GameRules;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedData;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedDataHolder;
@@ -13,7 +13,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerAdvancementManager;
 import net.minecraft.server.level.ServerLevel;
@@ -100,7 +100,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("operatorUserPermissionLevel")
     public static int getOperatorUserPermissionLevel(MinecraftServer internal) {
         
-        return internal.operatorUserPermissions().level().id();
+        return internal.operatorUserPermissionLevel();
     }
     
     /**
@@ -148,7 +148,7 @@ public class ExpandServer {
      */
     @ZenCodeType.Method
     @ZenCodeType.Nullable
-    public static ServerLevel getLevel(MinecraftServer internal, Identifier location) {
+    public static ServerLevel getLevel(MinecraftServer internal, ResourceLocation location) {
         
         return internal.getLevel(ResourceKey.create(Registries.DIMENSION, location));
     }
@@ -160,9 +160,9 @@ public class ExpandServer {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("levelKeys")
-    public static List<Identifier> levelKeys(MinecraftServer internal) {
+    public static List<ResourceLocation> levelKeys(MinecraftServer internal) {
         
-        return internal.levelKeys().stream().map(ResourceKey::identifier).toList();
+        return internal.levelKeys().stream().map(ResourceKey::location).toList();
     }
     
     /**
@@ -294,7 +294,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isSpawningMonsters")
     public static boolean isSpawningMonsters(MinecraftServer internal) {
         
-        return internal.getWorldData().getGameRules().get(GameRules.SPAWN_MONSTERS);
+        return internal.isSpawningMonsters();
     }
     
     /**
@@ -318,7 +318,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isSpawningAnimals")
     public static boolean isSpawningAnimals(MinecraftServer internal) {
         
-        return internal.getWorldData().getGameRules().get(GameRules.SPAWN_MOBS);
+        return internal.getWorldData().getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
     }
     
     /**
@@ -330,7 +330,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isPvpAllowed")
     public static boolean isPvpAllowed(MinecraftServer internal) {
         
-        return internal.getWorldData().getGameRules().get(GameRules.PVP);
+        return internal.isPvpAllowed();
     }
     
     /**
@@ -341,7 +341,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static void setPvpAllowed(MinecraftServer internal, boolean pvpAllowed) {
         
-        internal.getWorldData().getGameRules().set(GameRules.PVP, pvpAllowed, internal);
+        internal.getWorldData().getGameRules().getRule(GameRules.RULE_PVP).set(pvpAllowed, internal);
     }
     
     /**
@@ -378,7 +378,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isCommandBlockEnabled")
     public static boolean isCommandBlockEnabled(MinecraftServer internal) {
         
-        return internal.getWorldData().getGameRules().get(GameRules.COMMAND_BLOCKS_WORK);
+        return internal.isCommandBlockEnabled();
     }
     
     /**
@@ -500,7 +500,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static int getSpawnRadius(MinecraftServer internal, @ZenCodeType.Nullable ServerLevel level) {
         
-        return (level == null ? internal.getWorldData().getGameRules() : level.getGameRules()).get(GameRules.RESPAWN_RADIUS);
+        return (level == null ? internal.getWorldData().getGameRules() : level.getGameRules()).getInt(GameRules.RULE_SPAWN_RADIUS);
     }
     
     /**

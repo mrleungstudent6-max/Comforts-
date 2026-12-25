@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.loot.param;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.util.context.ContextKey;
@@ -53,7 +53,7 @@ public final class ExpandLootParamsBuilder {
     }
     
     @ZenCodeType.Method
-    public static LootParams.Builder withDynamicDrop(LootParams.Builder internal, Identifier key, LootParams.DynamicDrop drop) {
+    public static LootParams.Builder withDynamicDrop(LootParams.Builder internal, ResourceLocation key, LootParams.DynamicDrop drop) {
         
         return internal.withDynamicDrop(key, drop);
     }

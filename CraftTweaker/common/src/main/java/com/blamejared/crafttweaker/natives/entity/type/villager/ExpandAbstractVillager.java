@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.entity.type.villager;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
+import net.minecraft.world.entity.npc.AbstractVillager;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister

@@ -1,13 +1,12 @@
 package com.blamejared.crafttweaker.natives.world.biome;
 
-import net.minecraft.world.attribute.EnvironmentAttributes;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import org.openzen.zencode.java.ZenCodeType;
@@ -27,7 +26,7 @@ public class ExpandBiome {
     @ZenCodeType.Getter("waterFogColor")
     public static int getWaterFogColor(Biome internal) {
         
-        return internal.getAttributes().applyModifier(EnvironmentAttributes.WATER_FOG_COLOR, EnvironmentAttributes.WATER_FOG_COLOR.defaultValue());
+        return internal.getWaterFogColor();
     }
     
     @ZenCodeType.Method
@@ -49,7 +48,7 @@ public class ExpandBiome {
     }
     
     @ZenCodeType.Getter("registryName")
-    public static Identifier getRegistryName(Biome internal) {
+    public static ResourceLocation getRegistryName(Biome internal) {
         
         return Services.REGISTRY.biomes().getKey(internal);
     }

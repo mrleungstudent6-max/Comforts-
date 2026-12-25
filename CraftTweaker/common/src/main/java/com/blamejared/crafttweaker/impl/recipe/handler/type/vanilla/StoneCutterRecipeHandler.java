@@ -10,7 +10,7 @@ import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.api.util.StringUtil;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.StonecutterRecipe;
@@ -26,7 +26,7 @@ public final class StoneCutterRecipeHandler implements IRecipeHandler<Stonecutte
         StonecutterRecipe recipe = holder.value();
         return String.format(
                 "stoneCutter.addRecipe(%s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id().identifier()),
+                StringUtil.quoteAndEscape(holder.id().location()),
                 ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
                 IIngredient.fromIngredient(recipe.input()).getCommandString()
         );

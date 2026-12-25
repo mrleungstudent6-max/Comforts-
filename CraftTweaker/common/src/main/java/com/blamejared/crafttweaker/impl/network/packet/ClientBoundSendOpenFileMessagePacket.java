@@ -12,12 +12,12 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public record ClientBoundSendOpenFileMessagePacket(Component chatComponent, Component hoverComponent,
                                                    String path) implements CraftTweakerPacket {
     
-    public static final Identifier ID = CraftTweakerConstants.rl("open_file");
+    public static final ResourceLocation ID = CraftTweakerConstants.rl("open_file");
     public static final StreamCodec<RegistryFriendlyByteBuf, ClientBoundSendOpenFileMessagePacket> STREAM_CODEC = StreamCodec.composite(
             ComponentSerialization.STREAM_CODEC,
             ClientBoundSendOpenFileMessagePacket::chatComponent,

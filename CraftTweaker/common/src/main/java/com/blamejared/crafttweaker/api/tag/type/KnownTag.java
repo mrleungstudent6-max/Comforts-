@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.Many;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeType;
 
 import javax.annotation.Nonnull;
@@ -29,11 +29,11 @@ import java.util.List;
 public class KnownTag<T> implements MCTag, Iterable<T> {
     
     @Nonnull
-    private final Identifier id;
+    private final ResourceLocation id;
     @Nonnull
     private final KnownTagManager<T> manager;
     
-    public KnownTag(@Nonnull Identifier id, @Nonnull KnownTagManager<T> manager) {
+    public KnownTag(@Nonnull ResourceLocation id, @Nonnull KnownTagManager<T> manager) {
         
         this.id = id;
         this.manager = manager;
@@ -75,7 +75,7 @@ public class KnownTag<T> implements MCTag, Iterable<T> {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("id")
-    public Identifier id() {
+    public ResourceLocation id() {
         
         return id;
     }

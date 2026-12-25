@@ -11,7 +11,7 @@ import com.blamejared.crafttweaker.api.logging.CommonLoggers;
 import com.blamejared.crafttweaker.api.recipe.fun.RecipeFunction1D;
 import com.blamejared.crafttweaker.api.recipe.serializer.CTShapelessRecipeSerializer;
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -73,7 +73,7 @@ public class CTShapelessRecipe extends ShapelessRecipe {
                 .toList();
     }
     
-    public static boolean checkEmptyIngredient(Identifier name, IIngredient[] ingredients) {
+    public static boolean checkEmptyIngredient(ResourceLocation name, IIngredient[] ingredients) {
         
         for(IIngredient ingredient : ingredients) {
             if(ingredient == null || ingredient.isEmpty()) {

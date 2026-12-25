@@ -26,10 +26,10 @@ import com.blamejared.crafttweaker.api.zencode.util.PositionUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import net.minecraft.IdentifierException;
-import net.minecraft.util.Util;
+import net.minecraft.ResourceLocationException;
+import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -49,7 +49,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 /**
- * Default interface for Registry based handlers as they can all remove recipes by Identifier.
+ * Default interface for Registry based handlers as they can all remove recipes by ResourceLocation.
  *
  * @docParam this craftingTable
  */
@@ -76,13 +76,13 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
     default void addJsonRecipe(final String name, final MapData mapData) {
         
         final String fixedName = this.fixRecipeName(name);
-        final Identifier recipeTypeKey = this.getBracketResourceLocation();
+        final ResourceLocation recipeTypeKey = this.getBracketResourceLocation();
         
         final IData requestedSerializer = mapData.getAt("type");
-        final Identifier serializerKey = requestedSerializer == null ? recipeTypeKey : Util.make(() -> {
+        final ResourceLocation serializerKey = requestedSerializer == null ? recipeTypeKey : Util.make(() -> {
             try {
-                return Identifier.parse(requestedSerializer.getAsString());
-            } catch(final ClassCastException | IllegalStateException | IdentifierException ex) {
+                return ResourceLocation.parse(requestedSerializer.getAsString());
+            } catch(final ClassCastException | IllegalStateException | ResourceLocationException ex) {
                 throw new IllegalArgumentException("Expected 'type' field to be a valid resource location", ex);
             }
         });
@@ -100,7 +100,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
                     return new IllegalArgumentException("Recipe Serializer '%s' does not exist.".formatted(requestedSerializer));
                 });
         
-        final Identifier recipeName = CraftTweakerConstants.rl(fixedName);
+        final ResourceLocation recipeName = CraftTweakerConstants.rl(fixedName);
         final T recipe = serializer.codec()
                 .codec()
                 .parse(IDataOps.INSTANCE.withRegistryAccess(), mapData)
@@ -167,7 +167,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("recipeMap")
-    default Map<Identifier, RecipeHolder<T>> getRecipeMap() {
+    default Map<ResourceLocation, RecipeHolder<T>> getRecipeMap() {
         
         return getRecipeList().getByName();
     }
@@ -211,8 +211,8 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
     default void removeByName(String... names) {
         
         CraftTweakerAPI.apply(new ActionRemoveRecipeByName<>(this, Arrays.stream(names)
-                .map(Identifier::parse)
-                .toArray(Identifier[]::new)));
+                .map(ResourceLocation::parse)
+                .toArray(ResourceLocation[]::new)));
     }
     
     
@@ -304,7 +304,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
      * Gets the resource location to get this Recipe handler
      * Default just looks up the Recipe Type key from the registry
      */
-    default Identifier getBracketResourceLocation() {
+    default ResourceLocation getBracketResourceLocation() {
         
         return BuiltInRegistries.RECIPE_TYPE.getKey(getRecipeType());
     }
@@ -339,7 +339,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
     }
     
     /**
-     * Create a new {@link Identifier} from the given name, the name is checked for common errors that are often ran into with recipe names, and logs them.
+     * Create a new {@link ResourceLocation} from the given name, the name is checked for common errors that are often ran into with recipe names, and logs them.
      * <p>
      * NOTE: The returned location is under the {@value CraftTweakerConstants#MOD_ID} namespace
      *
@@ -349,22 +349,22 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
      *
      * @since 15.0.0
      */
-    default Identifier fixRecipeId(String name) {
+    default ResourceLocation fixRecipeId(String name) {
         
         return fixRecipeId(name, CraftTweakerConstants::rl);
     }
     
     /**
-     * Create a new {@link Identifier} from the given name, the name is checked for common errors that are often ran into with recipe names, and logs them.
+     * Create a new {@link ResourceLocation} from the given name, the name is checked for common errors that are often ran into with recipe names, and logs them.
      *
      * @param name    name to check
-     * @param idMaker a function to create a {@link Identifier} from the name
+     * @param idMaker a function to create a {@link ResourceLocation} from the name
      *
      * @return fixed name
      *
      * @since 15.0.0
      */
-    default Identifier fixRecipeId(String name, Function<String, Identifier> idMaker) {
+    default ResourceLocation fixRecipeId(String name, Function<String, ResourceLocation> idMaker) {
         
         return idMaker.apply(fixRecipeName(name));
     }
@@ -377,7 +377,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
      *
      * @return a new {@link RecipeHolder}
      */
-    default RecipeHolder<T> createHolder(Identifier id, T recipe) {
+    default RecipeHolder<T> createHolder(ResourceLocation id, T recipe) {
         
         return new RecipeHolder<>(RecipeUtil.key(id), recipe);
     }

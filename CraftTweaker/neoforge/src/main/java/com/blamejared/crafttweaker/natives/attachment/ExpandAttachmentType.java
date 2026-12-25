@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.attachment;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.openzen.zencode.java.ZenCodeType;
@@ -16,11 +16,11 @@ public class ExpandAttachmentType {
     /**
      * Gets the registry name of this AttachmentType.
      *
-     * @return A Identifier of the registry name of this AttachmentType.
+     * @return A ResourceLocation of the registry name of this AttachmentType.
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static Identifier getRegistryName(AttachmentType internal) {
+    public static ResourceLocation getRegistryName(AttachmentType internal) {
         
         return NeoForgeRegistries.ATTACHMENT_TYPES.getKey(internal);
     }

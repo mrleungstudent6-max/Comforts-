@@ -14,7 +14,7 @@ import com.blamejared.crafttweaker.api.util.StringUtil;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.CampfireCookingRecipe;
@@ -57,7 +57,7 @@ public final class CookingRecipeHandler implements IRecipeHandler<AbstractCookin
         return String.format(
                 "%s.addRecipe(%s, %s, %s, %s, %s);",
                 LOOKUP.get(recipe.getType()).getFirst(),
-                StringUtil.quoteAndEscape(holder.id().identifier()),
+                StringUtil.quoteAndEscape(holder.id().location()),
                 ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
                 IIngredient.fromIngredient(recipe.input()).getCommandString(),
                 recipe.experience(),

@@ -11,7 +11,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
@@ -153,14 +153,14 @@ public class RecipeUtil {
         }
     }
     
-    public static ResourceKey<Recipe<?>> key(final Identifier id) {
+    public static ResourceKey<Recipe<?>> key(final ResourceLocation id) {
         
         return ResourceKey.create(Registries.RECIPE, id);
     }
     
-    public static Identifier id(final ResourceKey<Recipe<?>> key) {
+    public static ResourceLocation id(final ResourceKey<Recipe<?>> key) {
         
-        return key.identifier();
+        return key.location();
     }
     
     /**

@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.impl.plugin.core;
 
 import com.blamejared.crafttweaker.api.plugin.IRecipeComponentRegistrationHandler;
 import com.blamejared.crafttweaker.api.recipe.component.IRecipeComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -12,7 +12,7 @@ import java.util.function.Consumer;
 
 final class RecipeComponentRegistrationHandler implements IRecipeComponentRegistrationHandler {
     
-    private final Map<Identifier, IRecipeComponent<?>> components;
+    private final Map<ResourceLocation, IRecipeComponent<?>> components;
     
     private RecipeComponentRegistrationHandler() {
         
@@ -29,7 +29,7 @@ final class RecipeComponentRegistrationHandler implements IRecipeComponentRegist
     @Override
     public <T> void registerRecipeComponent(final IRecipeComponent<T> component) {
         
-        final Identifier id = component.id();
+        final ResourceLocation id = component.id();
         if(this.components.containsKey(id)) {
             
             throw new IllegalArgumentException(

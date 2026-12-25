@@ -8,10 +8,10 @@ import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.InstantiationUtil;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
-import net.minecraft.IdentifierException;
+import net.minecraft.ResourceLocationException;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 final class TaggableElementsRegistrationManager {
     
@@ -54,10 +54,10 @@ final class TaggableElementsRegistrationManager {
     private void tryElementRegistration(final Class<?> clazz, final TaggableElement data, final ITaggableElementRegistrationHandler handler) {
         
         try {
-            final Identifier id = Identifier.parse(data.value());
+            final ResourceLocation id = ResourceLocation.parse(data.value());
             final ResourceKey<Registry<Object>> registryKey = ResourceKey.createRegistryKey(id);
             handler.registerTaggableElement(registryKey, GenericUtil.uncheck(clazz));
-        } catch(final IdentifierException e) {
+        } catch(final ResourceLocationException e) {
             throw new IllegalArgumentException("Provided resource location '" + data.value() + "' for taggable element " + clazz.getName() + " is invalid", e);
         }
     }
@@ -65,11 +65,11 @@ final class TaggableElementsRegistrationManager {
     private void tryManagerRegistration(final Class<?> clazz, final TaggableElementManagerFactory data, final ITaggableElementRegistrationHandler handler) {
         
         try {
-            final Identifier id = Identifier.parse(data.value());
+            final ResourceLocation id = ResourceLocation.parse(data.value());
             final ResourceKey<Registry<Object>> registryKey = ResourceKey.createRegistryKey(id);
             
             handler.registerManager(GenericUtil.uncheck(registryKey), InstantiationUtil.getOrCreateInstance((Class<? extends TagManagerFactory<Registry<Object>, ITagManager<?>>>) clazz));
-        } catch(final IdentifierException e) {
+        } catch(final ResourceLocationException e) {
             throw new IllegalArgumentException("Provided resource location '" + data.value() + "' for taggable element " + clazz.getName() + " is invalid", e);
         }
     }

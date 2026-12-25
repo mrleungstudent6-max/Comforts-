@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
 import com.blamejared.crafttweaker.api.recipe.RecipeList;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 
@@ -38,7 +38,7 @@ public abstract class ActionRecipeBase<T extends Recipe<?>> extends CraftTweaker
         return this.getManager().getRecipeType();
     }
     
-    public Identifier getRecipeTypeName() {
+    public ResourceLocation getRecipeTypeName() {
         
         return BuiltInRegistries.RECIPE_TYPE.getKey(getRecipeType());
     }

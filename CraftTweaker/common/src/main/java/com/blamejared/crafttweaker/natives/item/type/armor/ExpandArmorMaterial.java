@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import org.openzen.zencode.java.ZenCodeType;
@@ -45,9 +45,9 @@ public class ExpandArmorMaterial {
     }
     
     @ZenCodeType.Getter("registryName")
-    public static Identifier getName(ArmorMaterial internal) {
+    public static ResourceLocation getName(ArmorMaterial internal) {
         
-        return internal.assetId().identifier();
+        return internal.assetId().location();
     }
     
     @ZenCodeType.Method

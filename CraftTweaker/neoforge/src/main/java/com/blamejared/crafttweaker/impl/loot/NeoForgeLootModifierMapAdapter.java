@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.impl.loot;
 
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 
 import javax.annotation.Nonnull;
@@ -10,16 +10,16 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 
-public final class NeoForgeLootModifierMapAdapter extends AbstractMap<Identifier, ILootModifier> {
+public final class NeoForgeLootModifierMapAdapter extends AbstractMap<ResourceLocation, ILootModifier> {
     
-    private final Map<Identifier, IGlobalLootModifier> wrapped;
+    private final Map<ResourceLocation, IGlobalLootModifier> wrapped;
     
-    private NeoForgeLootModifierMapAdapter(final Map<Identifier, IGlobalLootModifier> wrapped) {
+    private NeoForgeLootModifierMapAdapter(final Map<ResourceLocation, IGlobalLootModifier> wrapped) {
         
         this.wrapped = wrapped;
     }
     
-    public static Map<Identifier, ILootModifier> adapt(final Map<Identifier, IGlobalLootModifier> map) {
+    public static Map<ResourceLocation, ILootModifier> adapt(final Map<ResourceLocation, IGlobalLootModifier> map) {
         
         return new NeoForgeLootModifierMapAdapter(map);
     }
@@ -65,7 +65,7 @@ public final class NeoForgeLootModifierMapAdapter extends AbstractMap<Identifier
     }
     
     @Override
-    public ILootModifier put(final Identifier key, final ILootModifier value) {
+    public ILootModifier put(final ResourceLocation key, final ILootModifier value) {
         
         return NeoForgeLootModifierAdapter.adapt(this.wrapped.put(key, CraftTweakerLootModifierAdapter.adapt(value)));
     }
@@ -84,7 +84,7 @@ public final class NeoForgeLootModifierMapAdapter extends AbstractMap<Identifier
     
     @Nonnull
     @Override
-    public Set<Identifier> keySet() {
+    public Set<ResourceLocation> keySet() {
         
         return this.wrapped.keySet();
     }
@@ -98,7 +98,7 @@ public final class NeoForgeLootModifierMapAdapter extends AbstractMap<Identifier
     
     @Nonnull
     @Override
-    public Set<Entry<Identifier, ILootModifier>> entrySet() {
+    public Set<Entry<ResourceLocation, ILootModifier>> entrySet() {
         
         return NeoForgeLootModifierMapEntrySetAdapter.adapt(this.wrapped.entrySet());
     }

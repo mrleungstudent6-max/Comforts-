@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.alchemy.Potion;
 import org.openzen.zencode.java.ZenCodeType;
@@ -28,7 +28,7 @@ public class ExpandPotion {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static Identifier getRegistryName(Potion internal){
+    public static ResourceLocation getRegistryName(Potion internal){
         return BuiltInRegistries.POTION.getKey(internal);
     }
     

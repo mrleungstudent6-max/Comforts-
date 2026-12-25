@@ -20,7 +20,7 @@ import net.minecraft.Optionull;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -109,7 +109,7 @@ public interface IPlatformHelper {
         return fieldName;
     }
     
-    Map<Identifier, ILootModifier> getLootModifiersMap();
+    Map<ResourceLocation, ILootModifier> getLootModifiersMap();
     
     IInventoryWrapper getPlayerInventory(Player player);
     

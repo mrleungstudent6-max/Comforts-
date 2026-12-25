@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.api.plugin;
 
 import com.blamejared.crafttweaker.api.recipe.replacement.ITargetingFilter;
 import com.blamejared.crafttweaker.api.recipe.replacement.ITargetingStrategy;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Handles the registration of various components used specifically for recipe replacement.
@@ -43,6 +43,6 @@ public interface IReplacerComponentRegistrationHandler {
      * @throws IllegalArgumentException If a strategy was already registered with the given id.
      * @since 10.0.0
      */
-    void registerTargetingStrategy(final Identifier id, final ITargetingStrategy strategy);
+    void registerTargetingStrategy(final ResourceLocation id, final ITargetingStrategy strategy);
     
 }

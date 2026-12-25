@@ -15,7 +15,7 @@ import com.google.common.base.Suppliers;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeGlobals;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -40,10 +40,10 @@ import java.util.stream.Collectors;
 @ZenCodeType.Name("crafttweaker.api.tag.TagManager")
 public final class CraftTweakerTagRegistry {
     
-    private static final Supplier<Set<Identifier>> SERVER_ONLY_FOLDERS = Suppliers.memoize(() -> Services.REGISTRY.serverOnlyRegistries()
+    private static final Supplier<Set<ResourceLocation>> SERVER_ONLY_FOLDERS = Suppliers.memoize(() -> Services.REGISTRY.serverOnlyRegistries()
             .stream()
             .map(CraftTweakerTagRegistry.INSTANCE::makeTagFolder)
-            .map(Identifier::tryParse)
+            .map(ResourceLocation::tryParse)
             .filter(Objects::nonNull)
             .collect(Collectors.toSet()));
     
@@ -142,16 +142,16 @@ public final class CraftTweakerTagRegistry {
      *
      * @return An optional {@link ITagManager} if found, an empty optional otherwise.
      */
-    public <T> Optional<? extends ITagManager<?>> tagManagerFromFolder(Identifier tagFolder) {
+    public <T> Optional<? extends ITagManager<?>> tagManagerFromFolder(ResourceLocation tagFolder) {
         
         return this.registeredManagers.values()
                 .stream()
                 .filter(iTagManager -> tagFolder
-                        .equals(Identifier.tryParse(iTagManager.tagFolder())))
+                        .equals(ResourceLocation.tryParse(iTagManager.tagFolder())))
                 .findFirst();
     }
     
-    public boolean isServerOnly(Identifier tagFolder) {
+    public boolean isServerOnly(ResourceLocation tagFolder) {
         
         return SERVER_ONLY_FOLDERS.get().contains(tagFolder);
     }
@@ -175,7 +175,7 @@ public final class CraftTweakerTagRegistry {
      *
      * @return True if there is a {@link KnownTagManager} for the given folder.
      */
-    public boolean isKnownManager(Identifier tagFolder) {
+    public boolean isKnownManager(ResourceLocation tagFolder) {
         
         return tagManagerFromFolder(tagFolder).map(manager -> isKnownManager(manager.resourceKey())).orElse(false);
     }
@@ -205,14 +205,14 @@ public final class CraftTweakerTagRegistry {
     }
     
     /**
-     * Gets the {@link ITagManager} corresponding to the given {@link Identifier}
+     * Gets the {@link ITagManager} corresponding to the given {@link ResourceLocation}
      *
      * @param registryLocation The location to look for.
      *
      * @return The {@link ITagManager} for the given location.
      */
     @ZenCodeType.Method
-    public <T extends ITagManager<?>> T tagManager(Identifier registryLocation) {
+    public <T extends ITagManager<?>> T tagManager(ResourceLocation registryLocation) {
         
         return (T) findManager(ResourceKey.createRegistryKey(registryLocation)).orElseThrow(() -> new NoSuchElementException("No tag manager found for given location: " + registryLocation));
     }

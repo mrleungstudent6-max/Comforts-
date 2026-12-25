@@ -13,7 +13,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import org.openzen.zencode.java.ZenCodeType;
 
 /**
- * Default interface for Registry based handlers as they can all remove recipes by Identifier.
+ * Default interface for Registry based handlers as they can all remove recipes by ResourceLocation.
  *
  * @docParam this furnace
  */

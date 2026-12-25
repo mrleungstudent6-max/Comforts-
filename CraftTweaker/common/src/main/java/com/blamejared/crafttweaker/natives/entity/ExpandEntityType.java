@@ -14,7 +14,7 @@ import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
@@ -184,9 +184,9 @@ public class ExpandEntityType {
      * @return The default loot table of the entity.
      */
     @ZenCodeType.Getter("defaultLootTable")
-    public static Identifier getDefaultLootTable(EntityType<Entity> internal) {
+    public static ResourceLocation getDefaultLootTable(EntityType<Entity> internal) {
         
-        return internal.getDefaultLootTable().map(ResourceKey::identifier).orElse(null);
+        return internal.getDefaultLootTable().map(ResourceKey::location).orElse(null);
     }
     
     /**
@@ -272,7 +272,7 @@ public class ExpandEntityType {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static Identifier getRegistryName(EntityType<Entity> internal) {
+    public static ResourceLocation getRegistryName(EntityType<Entity> internal) {
         
         return BuiltInRegistries.ENTITY_TYPE.getKey(internal);
     }

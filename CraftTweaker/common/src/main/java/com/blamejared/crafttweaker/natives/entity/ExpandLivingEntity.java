@@ -13,7 +13,7 @@ import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistratio
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -567,9 +567,9 @@ public class ExpandLivingEntity {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("lootTable")
-    public static Identifier getLootTable(LivingEntity internal) {
+    public static ResourceLocation getLootTable(LivingEntity internal) {
         
-        return internal.getLootTable().map(ResourceKey::identifier).orElse(null);
+        return internal.getLootTable().map(ResourceKey::location).orElse(null);
     }
     
     /**

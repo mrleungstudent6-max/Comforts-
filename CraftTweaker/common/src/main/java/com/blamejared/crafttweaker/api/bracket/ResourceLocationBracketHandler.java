@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.annotation.BracketResolver;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeType;
 
 /**
@@ -27,9 +27,9 @@ public class ResourceLocationBracketHandler {
      */
     @ZenCodeType.Method
     @BracketResolver("resource")
-    public static Identifier getResourceLocation(String tokens) {
+    public static ResourceLocation getResourceLocation(String tokens) {
         
-        return Identifier.parse(tokens);
+        return ResourceLocation.parse(tokens);
     }
     
 }

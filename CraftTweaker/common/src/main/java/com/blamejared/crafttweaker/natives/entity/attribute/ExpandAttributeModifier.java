@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.entity.attribute;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -26,7 +26,7 @@ public class ExpandAttributeModifier {
      * @docParam operation AttributeOperation.ADDITION
      */
     @ZenCodeType.StaticExpansionMethod
-    public static AttributeModifier create(Identifier id, double amount, AttributeModifier.Operation operation) {
+    public static AttributeModifier create(ResourceLocation id, double amount, AttributeModifier.Operation operation) {
         
         return new AttributeModifier(id, amount, operation);
     }
@@ -37,7 +37,7 @@ public class ExpandAttributeModifier {
      * @return The ID of this AttributeModifier
      */
     @ZenCodeType.Getter("id")
-    public static Identifier id(AttributeModifier internal) {
+    public static ResourceLocation id(AttributeModifier internal) {
         
         return internal.id();
     }

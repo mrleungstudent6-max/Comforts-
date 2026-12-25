@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.action.base.IRuntimeAction;
 import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
 import com.google.common.collect.ImmutableMap;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.apache.logging.log4j.Logger;
 
 import java.util.Map;
@@ -12,14 +12,14 @@ import java.util.function.Supplier;
 
 public abstract class ActionLootModifier extends CraftTweakerAction implements IRuntimeAction {
     
-    private final Supplier<Map<Identifier, ILootModifier>> modifiersGetter;
+    private final Supplier<Map<ResourceLocation, ILootModifier>> modifiersGetter;
     
-    protected ActionLootModifier(final Supplier<Map<Identifier, ILootModifier>> modifiersGetter) {
+    protected ActionLootModifier(final Supplier<Map<ResourceLocation, ILootModifier>> modifiersGetter) {
         
         this.modifiersGetter = modifiersGetter;
     }
     
-    protected Map<Identifier, ILootModifier> modifiersMap() {
+    protected Map<ResourceLocation, ILootModifier> modifiersMap() {
         
         return this.modifiersGetter.get();
     }

@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.api.action.tag.unknown;
 import com.blamejared.crafttweaker.api.tag.type.UnknownTag;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.apache.logging.log4j.Logger;
 
 import java.util.List;
@@ -12,15 +12,15 @@ import java.util.stream.Collectors;
 
 public abstract class ActionUnknownTagModify extends ActionUnknownTag {
     
-    private final List<Identifier> values;
+    private final List<ResourceLocation> values;
     
-    public ActionUnknownTagModify(UnknownTag mcTag, List<Identifier> values) {
+    public ActionUnknownTagModify(UnknownTag mcTag, List<ResourceLocation> values) {
         
         super(mcTag);
         this.values = values;
     }
     
-    public List<Identifier> values() {
+    public List<ResourceLocation> values() {
         
         return values;
     }

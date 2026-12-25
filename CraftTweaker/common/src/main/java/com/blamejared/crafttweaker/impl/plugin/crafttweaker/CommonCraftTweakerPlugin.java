@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.impl.plugin.crafttweaker;
 
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import net.minecraft.world.entity.npc.VillagerTrades;
 import com.blamejared.crafttweaker.mixin.common.access.villager.AccessTippedArrowForItemsAndEmeralds;
 import com.blamejared.crafttweaker.mixin.common.access.villager.AccessItemsForEmeralds;
 import com.blamejared.crafttweaker.mixin.common.access.villager.AccessItemsAndEmeraldsToItems;

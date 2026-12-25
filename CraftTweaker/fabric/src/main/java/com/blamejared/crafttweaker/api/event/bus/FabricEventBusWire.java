@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.event.Phase;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.google.common.reflect.TypeToken;
 import net.fabricmc.fabric.api.event.Event;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.lang.invoke.LambdaMetafactory;
 import java.lang.invoke.MethodHandle;
@@ -374,7 +374,7 @@ public final class FabricEventBusWire<E, S> implements IEventBusWire {
         });
     }
     
-    private <T> E spinProxy(final Identifier phase, final IEventBus<T> bus) {
+    private <T> E spinProxy(final ResourceLocation phase, final IEventBus<T> bus) {
         try {
             final MethodHandle rawListener = this.spinMethodHandle(phase, bus);
             
@@ -394,13 +394,13 @@ public final class FabricEventBusWire<E, S> implements IEventBusWire {
         }
     }
     
-    private <T> MethodHandle spinMethodHandle(final Identifier phase, final IEventBus<T> bus) throws ReflectiveOperationException {
+    private <T> MethodHandle spinMethodHandle(final ResourceLocation phase, final IEventBus<T> bus) throws ReflectiveOperationException {
         final Class<T> eventType = GenericUtil.uncheck(bus.eventType().getRawType());
         
-        final MethodType dispatchType = MethodType.methodType(void.class, IEventBus.class, Object.class, Identifier.class);
+        final MethodType dispatchType = MethodType.methodType(void.class, IEventBus.class, Object.class, ResourceLocation.class);
         final MethodHandle dispatcherMethod = PUBLIC_LOOKUP.findVirtual(IFabricPhaseMapper.class, "dispatch", dispatchType);
         
-        final MethodType reorderedType = MethodType.methodType(void.class, IFabricPhaseMapper.class, Object.class, IEventBus.class, Identifier.class);
+        final MethodType reorderedType = MethodType.methodType(void.class, IFabricPhaseMapper.class, Object.class, IEventBus.class, ResourceLocation.class);
         final MethodHandle reorderedDispatcher = MethodHandles.permuteArguments(dispatcherMethod, reorderedType, 0, 2, 1, 3);
         
         final MethodHandle mapperBoundDispatcher = reorderedDispatcher.bindTo(this.mapper);

@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.impl.loot;
 
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 
 import java.util.AbstractSet;
@@ -9,22 +9,22 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 
-final class ForgeLootModifierMapEntrySetAdapter extends AbstractSet<Map.Entry<Identifier, ILootModifier>> {
+final class ForgeLootModifierMapEntrySetAdapter extends AbstractSet<Map.Entry<ResourceLocation, ILootModifier>> {
     
-    private final Set<Map.Entry<Identifier, IGlobalLootModifier>> wrapped;
+    private final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> wrapped;
     
-    private ForgeLootModifierMapEntrySetAdapter(final Set<Map.Entry<Identifier, IGlobalLootModifier>> wrapped) {
+    private ForgeLootModifierMapEntrySetAdapter(final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> wrapped) {
         
         this.wrapped = wrapped;
     }
     
-    static Set<Map.Entry<Identifier, ILootModifier>> adapt(final Set<Map.Entry<Identifier, IGlobalLootModifier>> set) {
+    static Set<Map.Entry<ResourceLocation, ILootModifier>> adapt(final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> set) {
         
         return new ForgeLootModifierMapEntrySetAdapter(set);
     }
     
     @Override
-    public boolean add(final Map.Entry<Identifier, ILootModifier> entry) {
+    public boolean add(final Map.Entry<ResourceLocation, ILootModifier> entry) {
         
         return this.wrapped.add(Map.entry(entry.getKey(), CraftTweakerLootModifierAdapter.adapt(entry.getValue())));
     }
@@ -74,7 +74,7 @@ final class ForgeLootModifierMapEntrySetAdapter extends AbstractSet<Map.Entry<Id
     }
     
     @Override
-    public Iterator<Map.Entry<Identifier, ILootModifier>> iterator() {
+    public Iterator<Map.Entry<ResourceLocation, ILootModifier>> iterator() {
         
         return ForgeLootModifierIteratorAdapter.adapt(this.wrapped.iterator(), entry -> Map.entry(entry.getKey(), ForgeLootModifierAdapter.adapt(entry.getValue())));
     }

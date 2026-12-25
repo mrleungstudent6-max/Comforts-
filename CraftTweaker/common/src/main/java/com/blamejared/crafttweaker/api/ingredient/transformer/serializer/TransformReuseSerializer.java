@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.api.ingredient.transformer.type.TransformReus
 import com.mojang.serialization.MapCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class TransformReuseSerializer implements IIngredientTransformerSerializer<TransformReuse> {
     
@@ -30,7 +30,7 @@ public class TransformReuseSerializer implements IIngredientTransformerSerialize
     }
     
     @Override
-    public Identifier getType() {
+    public ResourceLocation getType() {
         
         return CraftTweakerConstants.rl("transform_reuse");
     }

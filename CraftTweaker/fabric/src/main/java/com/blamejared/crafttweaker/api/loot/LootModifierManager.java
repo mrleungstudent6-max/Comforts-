@@ -2,8 +2,8 @@ package com.blamejared.crafttweaker.api.loot;
 
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.minecraft.util.Util;
-import net.minecraft.resources.Identifier;
+import net.minecraft.Util;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 
@@ -14,14 +14,14 @@ public class LootModifierManager {
     
     public static final LootModifierManager INSTANCE = new LootModifierManager();
     
-    private final Map<Identifier, ILootModifier> modifiers;
+    private final Map<ResourceLocation, ILootModifier> modifiers;
     
     private LootModifierManager() {
         
         this.modifiers = new LinkedHashMap<>();
     }
     
-    public Map<Identifier, ILootModifier> modifiers() {
+    public Map<ResourceLocation, ILootModifier> modifiers() {
         
         return this.modifiers;
     }

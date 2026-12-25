@@ -14,9 +14,9 @@ import com.blamejared.crafttweaker.api.plugin.IReplacerComponentRegistrationHand
 import com.blamejared.crafttweaker.api.plugin.IScriptLoadSourceRegistrationHandler;
 import com.blamejared.crafttweaker.api.plugin.IScriptRunModuleConfiguratorRegistrationHandler;
 import com.blamejared.crafttweaker.api.plugin.ITaggableElementRegistrationHandler;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
-record DecoratedCraftTweakerPlugin(Identifier id, ICraftTweakerPlugin plugin) implements ICraftTweakerPlugin {
+record DecoratedCraftTweakerPlugin(ResourceLocation id, ICraftTweakerPlugin plugin) implements ICraftTweakerPlugin {
     
     @Override
     public void initialize() {

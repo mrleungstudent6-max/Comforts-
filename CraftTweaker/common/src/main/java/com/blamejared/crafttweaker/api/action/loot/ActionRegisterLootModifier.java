@@ -2,18 +2,18 @@ package com.blamejared.crafttweaker.api.action.loot;
 
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
 import com.google.common.base.Suppliers;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.apache.logging.log4j.Logger;
 
 import java.util.Map;
 import java.util.function.Supplier;
 
 public class ActionRegisterLootModifier extends ActionLootModifier {
-    private final Identifier name;
+    private final ResourceLocation name;
     private final Supplier<ILootModifier> modifier;
     
-    public ActionRegisterLootModifier(final Identifier name, final Supplier<ILootModifier> modifierCreator,
-                                      final Supplier<Map<Identifier, ILootModifier>> mapGetter) {
+    public ActionRegisterLootModifier(final ResourceLocation name, final Supplier<ILootModifier> modifierCreator,
+                                      final Supplier<Map<ResourceLocation, ILootModifier>> mapGetter) {
         super(mapGetter);
         this.name = name;
         this.modifier = Suppliers.memoize(modifierCreator::get);

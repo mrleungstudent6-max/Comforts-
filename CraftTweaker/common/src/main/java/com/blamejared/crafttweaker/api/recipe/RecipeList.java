@@ -8,7 +8,7 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -79,7 +79,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @return Teh found recipe or null if not found.
      */
-    public RecipeHolder<T> get(Identifier id) {
+    public RecipeHolder<T> get(ResourceLocation id) {
         
         return byKey.get(RecipeUtil.key(id));
     }
@@ -93,7 +93,7 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public RecipeHolder<T> get(String id) {
         
-        return get(Identifier.tryParse(id));
+        return get(ResourceLocation.tryParse(id));
     }
     
     /**
@@ -103,7 +103,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @return True if the list has the recipe, false otherwise.
      */
-    public boolean has(Identifier id) {
+    public boolean has(ResourceLocation id) {
         
         return byKey.containsKey(RecipeUtil.key(id));
     }
@@ -117,7 +117,7 @@ public class RecipeList<T extends Recipe<?>> {
      */
     public boolean has(String id) {
         
-        return has(Identifier.tryParse(id));
+        return has(ResourceLocation.tryParse(id));
     }
     
     /**
@@ -126,12 +126,12 @@ public class RecipeList<T extends Recipe<?>> {
      * @param id     The id of the recipe.
      * @param recipe The recipe to add.
      */
-    public void add(Identifier id, RecipeHolder<T> recipe) {
+    public void add(ResourceLocation id, RecipeHolder<T> recipe) {
         
         if(byKey.containsKey(recipe.id())) {
             CommonLoggers.api().warn(
                     "A recipe with the name '{}' already exists and will be overwritten: this is most likely an error in your scripts",
-                    recipe.id().identifier().getPath()
+                    recipe.id().location().getPath()
             );
         }
         
@@ -146,7 +146,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @param id The id of the recipe to remove.
      */
-    public void remove(Identifier id) {
+    public void remove(ResourceLocation id) {
         
         ResourceKey<Recipe<?>> key = RecipeUtil.key(id);
         recipes.removeIf(tRecipeHolder -> tRecipeHolder.id().equals(key));
@@ -176,7 +176,7 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @param idPredicate The predicate to check the recipe id against.
      */
-    public void removeByIdTest(Predicate<Identifier> idPredicate) {
+    public void removeByIdTest(Predicate<ResourceLocation> idPredicate) {
         
         removeByIdTest(idPredicate, s -> false);
     }
@@ -187,13 +187,13 @@ public class RecipeList<T extends Recipe<?>> {
      * @param idPredicate The predicate to check the recipe id against.
      * @param exclusions  A predicate to exclude certain recipes from removal.
      */
-    public void removeByIdTest(Predicate<Identifier> idPredicate, Predicate<String> exclusions) {
+    public void removeByIdTest(Predicate<ResourceLocation> idPredicate, Predicate<String> exclusions) {
         
         Iterator<RecipeHolder<T>> iterator = recipes.iterator();
         
         while(iterator.hasNext()) {
             ResourceKey<Recipe<?>> key = iterator.next().id();
-            Identifier next = key.identifier();
+            ResourceLocation next = key.location();
             if(idPredicate.test(next) && !exclusions.test(next.getPath())) {
                 byKey.remove(key);
                 iterator.remove();
@@ -235,10 +235,10 @@ public class RecipeList<T extends Recipe<?>> {
      *
      * @return An unmodifiable view of the byName map in this list.
      */
-    public Map<Identifier, RecipeHolder<T>> getByName() {
+    public Map<ResourceLocation, RecipeHolder<T>> getByName() {
         
-        final Map<Identifier, RecipeHolder<T>> byName = new LinkedHashMap<>();
-        byKey.forEach((key, recipe) -> byName.put(key.identifier(), recipe));
+        final Map<ResourceLocation, RecipeHolder<T>> byName = new LinkedHashMap<>();
+        byKey.forEach((key, recipe) -> byName.put(key.location(), recipe));
         return Collections.unmodifiableMap(byName);
     }
     

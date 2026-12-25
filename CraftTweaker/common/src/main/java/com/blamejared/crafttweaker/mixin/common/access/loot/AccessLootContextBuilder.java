@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.mixin.common.access.loot;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.util.context.ContextKey;

@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.api.action.recipe.generic;
 
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.Set;
@@ -9,14 +9,14 @@ import java.util.stream.Collectors;
 
 public class ActionRemoveGenericRecipeByName extends ActionRemoveGenericRecipeBase {
     
-    private final Set<Identifier> names;
+    private final Set<ResourceLocation> names;
     
     public ActionRemoveGenericRecipeByName(String name) {
         
-        this.names = Set.of(Identifier.parse(name));
+        this.names = Set.of(ResourceLocation.parse(name));
     }
     
-    public ActionRemoveGenericRecipeByName(Identifier[] names) {
+    public ActionRemoveGenericRecipeByName(ResourceLocation[] names) {
         
         this.names = Set.of(names);
     }
@@ -25,7 +25,7 @@ public class ActionRemoveGenericRecipeByName extends ActionRemoveGenericRecipeBa
     public String describe() {
         
         return "Removing all recipe(s) with name(s): '" + names.stream()
-                .map(Identifier::toString)
+                .map(ResourceLocation::toString)
                 .collect(Collectors.joining(", ", "[", "]")) + "'";
     }
     

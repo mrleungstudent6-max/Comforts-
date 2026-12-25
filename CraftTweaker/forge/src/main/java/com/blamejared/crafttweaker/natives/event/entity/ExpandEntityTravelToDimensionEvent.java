@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker.api.event.bus.ForgeEventBusWire;
 import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -25,9 +25,9 @@ public class ExpandEntityTravelToDimensionEvent {
     );
     
     @ZenCodeType.Getter("dimension")
-    public static Identifier getDimension(EntityTravelToDimensionEvent internal) {
+    public static ResourceLocation getDimension(EntityTravelToDimensionEvent internal) {
         
-        return internal.getDimension().identifier();
+        return internal.getDimension().location();
     }
     
 }

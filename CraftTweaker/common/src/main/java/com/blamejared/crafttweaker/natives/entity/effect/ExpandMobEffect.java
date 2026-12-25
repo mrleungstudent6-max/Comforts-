@@ -9,7 +9,7 @@ import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -144,7 +144,7 @@ public class ExpandMobEffect {
      * @return The effect with the added modifier.
      */
     @ZenCodeType.Method
-    public static MobEffect addAttributeModifier(MobEffect internal, Attribute attribute, Identifier id, double value, AttributeModifier.Operation operation) {
+    public static MobEffect addAttributeModifier(MobEffect internal, Attribute attribute, ResourceLocation id, double value, AttributeModifier.Operation operation) {
         
         return internal.addAttributeModifier(Services.REGISTRY.holderOrThrow(Registries.ATTRIBUTE, attribute), id, value, operation);
     }
@@ -197,7 +197,7 @@ public class ExpandMobEffect {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static Identifier getRegistryName(MobEffect internal) {
+    public static ResourceLocation getRegistryName(MobEffect internal) {
         
         return BuiltInRegistries.MOB_EFFECT.getKey(internal);
     }

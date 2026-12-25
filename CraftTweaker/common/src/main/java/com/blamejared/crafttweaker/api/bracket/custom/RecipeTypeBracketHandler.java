@@ -13,7 +13,7 @@ import com.blamejared.crafttweaker.api.util.ParseUtil;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.ImmutableSet;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -86,7 +86,7 @@ public class RecipeTypeBracketHandler implements BracketExpressionParser {
         return managerInstances.values();
     }
     
-    public static IRecipeManager<Recipe<?>> getOrDefault(final Identifier location) {
+    public static IRecipeManager<Recipe<?>> getOrDefault(final ResourceLocation location) {
         
         return getOrDefault(lookup(location));
     }
@@ -103,7 +103,7 @@ public class RecipeTypeBracketHandler implements BracketExpressionParser {
     @ZenCodeType.Method
     public static <T extends IRecipeManager<?>> T getRecipeManager(String location) {
         
-        RecipeType<?> recipeType = lookup(Identifier.parse(location));
+        RecipeType<?> recipeType = lookup(ResourceLocation.parse(location));
         if(recipeType == null) {
             throw new IllegalArgumentException("Unknown recipe type: " + location);
         }
@@ -161,7 +161,7 @@ public class RecipeTypeBracketHandler implements BracketExpressionParser {
     
     private void registerInstance(IRecipeManager<Recipe<?>> manager) {
         
-        final Identifier bracketResourceLocation = manager.getBracketResourceLocation();
+        final ResourceLocation bracketResourceLocation = manager.getBracketResourceLocation();
         final Class<? extends IRecipeManager> managerClass = manager.getClass();
         
         if(managerClass.getAnnotation(ZenCodeType.Name.class) == null) {
@@ -179,7 +179,7 @@ public class RecipeTypeBracketHandler implements BracketExpressionParser {
     public ParsedExpression parse(CodePosition position, ZSTokenParser tokens) throws ParseException {
         
         final String name = ParseUtil.readBracketContent(position, tokens);
-        final Identifier resourceLocation = Identifier.tryParse(name);
+        final ResourceLocation resourceLocation = ResourceLocation.tryParse(name);
         if(resourceLocation == null) {
             throw new ParseException(position, "Invalid ResourceLocation, expected: <recipetype:modid:location>");
         }
@@ -226,7 +226,7 @@ public class RecipeTypeBracketHandler implements BracketExpressionParser {
         return new ParsedExpressionCast(position, parsedExpressionCall, parsedType, false);
     }
     
-    private static RecipeType<Recipe<?>> lookup(final Identifier location) {
+    private static RecipeType<Recipe<?>> lookup(final ResourceLocation location) {
         
         return GenericUtil.uncheck(BuiltInRegistries.RECIPE_TYPE.getValue(location));
     }

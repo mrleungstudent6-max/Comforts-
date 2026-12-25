@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.impl.plugin.core;
 import com.blamejared.crafttweaker.api.plugin.IReplacerComponentRegistrationHandler;
 import com.blamejared.crafttweaker.api.recipe.replacement.ITargetingFilter;
 import com.blamejared.crafttweaker.api.recipe.replacement.ITargetingStrategy;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 final class ReplacerComponentsRegistrationHandler implements IReplacerComponentRegistrationHandler {
     
     private final Collection<ITargetingFilter> filters;
-    private final Map<Identifier, ITargetingStrategy> strategies;
+    private final Map<ResourceLocation, ITargetingStrategy> strategies;
     
     ReplacerComponentsRegistrationHandler() {
         
@@ -38,7 +38,7 @@ final class ReplacerComponentsRegistrationHandler implements IReplacerComponentR
     }
     
     @Override
-    public void registerTargetingStrategy(final Identifier id, final ITargetingStrategy strategy) {
+    public void registerTargetingStrategy(final ResourceLocation id, final ITargetingStrategy strategy) {
         
         if (this.strategies.containsKey(id)) {
             
@@ -53,7 +53,7 @@ final class ReplacerComponentsRegistrationHandler implements IReplacerComponentR
         return Collections.unmodifiableCollection(this.filters);
     }
     
-    Map<Identifier, ITargetingStrategy> strategies() {
+    Map<ResourceLocation, ITargetingStrategy> strategies() {
         
         return Collections.unmodifiableMap(this.strategies);
     }

@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -43,7 +43,7 @@ public class LootTableManager {
      * @docParam name <resource:minecraft:gameplay/cat_morning_gift>
      */
     @ZenCodeType.Method
-    public LootTable getTable(Identifier name) {
+    public LootTable getTable(ResourceLocation name) {
         
         return getLootData().getValue(name);
     }
@@ -54,7 +54,7 @@ public class LootTableManager {
      * @return The ids of all registered loot tables.
      */
     @ZenCodeType.Getter("ids")
-    public Set<Identifier> getIds() {
+    public Set<ResourceLocation> getIds() {
         
         return getLootData().keySet();
     }

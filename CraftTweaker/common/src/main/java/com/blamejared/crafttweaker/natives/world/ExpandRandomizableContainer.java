@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.openzen.zencode.java.ZenCodeType;
@@ -58,7 +58,7 @@ public class ExpandRandomizableContainer {
      * @param lootTable The new loot table for the container to use.
      */
     @ZenCodeType.Method
-    public static void setLootTable(RandomizableContainer internal, Identifier lootTable) {
+    public static void setLootTable(RandomizableContainer internal, ResourceLocation lootTable) {
         
         internal.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, lootTable));
     }
@@ -70,7 +70,7 @@ public class ExpandRandomizableContainer {
      * @param seed      The seed for the loot table to use.
      */
     @ZenCodeType.Method
-    public static void setLootTable(RandomizableContainer internal, Identifier lootTable, long seed) {
+    public static void setLootTable(RandomizableContainer internal, ResourceLocation lootTable, long seed) {
         
         internal.setLootTable(ResourceKey.create(Registries.LOOT_TABLE, lootTable), seed);
     }

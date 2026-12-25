@@ -74,7 +74,7 @@ public final class ModsFilteringRule implements IFilteringRule {
     @Override
     public Stream<RecipeHolder<?>> castFilter(final Stream<RecipeHolder<?>> allRecipes) {
         
-        return allRecipes.filter(it -> this.modIds.contains(it.id().identifier().getNamespace()));
+        return allRecipes.filter(it -> this.modIds.contains(it.id().location().getNamespace()));
     }
     
     @Override

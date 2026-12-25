@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.bracket.CommandStringDisplayable;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.google.gson.reflect.TypeToken;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.Collection;
@@ -30,9 +30,9 @@ import java.util.function.Function;
  * @param <T> The type of objects pointed to by the component.
  *
  * @see IDecomposedRecipe
- * @see #find(Identifier)
- * @see #simple(Identifier, TypeToken, BiPredicate)
- * @see #composite(Identifier, TypeToken, BiPredicate, Function, Function)
+ * @see #find(ResourceLocation)
+ * @see #simple(ResourceLocation, TypeToken, BiPredicate)
+ * @see #composite(ResourceLocation, TypeToken, BiPredicate, Function, Function)
  * @see com.blamejared.crafttweaker.api.plugin.ICraftTweakerPlugin#registerRecipeComponents(com.blamejared.crafttweaker.api.plugin.IRecipeComponentRegistrationHandler)
  * @since 10.0.0
  */
@@ -57,7 +57,7 @@ public sealed interface IRecipeComponent<T> extends CommandStringDisplayable per
      * @throws IllegalArgumentException If no recipe component with the given ID has been registered.
      * @since 10.0.0
      */
-    static <T> IRecipeComponent<T> find(final Identifier id) {
+    static <T> IRecipeComponent<T> find(final ResourceLocation id) {
         
         return CraftTweakerAPI.getRegistry().findRecipeComponent(id);
     }
@@ -85,7 +85,7 @@ public sealed interface IRecipeComponent<T> extends CommandStringDisplayable per
      *
      * @since 10.0.0
      */
-    static <T> IRecipeComponent<T> simple(final Identifier id, final TypeToken<T> objectType, final BiPredicate<T, T> matcher) {
+    static <T> IRecipeComponent<T> simple(final ResourceLocation id, final TypeToken<T> objectType, final BiPredicate<T, T> matcher) {
         
         return new SimpleRecipeComponent<>(Objects.requireNonNull(id), Objects.requireNonNull(objectType), Objects.requireNonNull(matcher));
     }
@@ -124,7 +124,7 @@ public sealed interface IRecipeComponent<T> extends CommandStringDisplayable per
      * @since 10.0.0
      */
     static <T> IRecipeComponent<T> composite(
-            final Identifier id,
+            final ResourceLocation id,
             final TypeToken<T> objectType,
             final BiPredicate<T, T> matcher,
             final Function<T, Collection<T>> unwrappingFunction,
@@ -147,7 +147,7 @@ public sealed interface IRecipeComponent<T> extends CommandStringDisplayable per
      *
      * @since 10.0.0
      */
-    Identifier id();
+    ResourceLocation id();
     
     /**
      * Gets a {@link TypeToken} representing the type of objects pointed to by this component.

@@ -8,7 +8,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.google.common.collect.Lists;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -125,7 +125,7 @@ public final class ExpandLootTable {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("id")
-    public static Identifier getId(LootTable internal) {
+    public static ResourceLocation getId(LootTable internal) {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()

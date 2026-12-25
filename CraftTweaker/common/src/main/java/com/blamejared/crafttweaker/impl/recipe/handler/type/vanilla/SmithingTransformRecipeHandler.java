@@ -13,7 +13,7 @@ import com.blamejared.crafttweaker.api.util.StringUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
 import com.blamejared.crafttweaker.impl.recipe.handler.helper.SmithingRecipeConflictChecker;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -32,7 +32,7 @@ public final class SmithingTransformRecipeHandler implements IRecipeHandler<Smit
         SmithingTransformRecipe recipe = holder.value();
         return String.format(
                 "smithing.addTransformRecipe(%s, %s, %s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id().identifier()),
+                StringUtil.quoteAndEscape(holder.id().location()),
                 ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
                 IIngredient.fromIngredient(recipe.templateIngredient())
                         .getCommandString(),

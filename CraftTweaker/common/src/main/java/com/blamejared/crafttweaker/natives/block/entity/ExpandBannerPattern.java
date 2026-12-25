@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BannerPattern;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -21,7 +21,7 @@ public class ExpandBannerPattern {
      * @return The asset id of the banner pattern.
      */
     @ZenCodeType.Getter("assetId")
-    public static Identifier assetId(BannerPattern internal) {
+    public static ResourceLocation assetId(BannerPattern internal) {
         
         return internal.assetId();
     }
@@ -43,7 +43,7 @@ public class ExpandBannerPattern {
      * @return The registry name of the banner pattern.
      */
     @ZenCodeType.Getter("registryName")
-    public static Identifier getRegistryName(BannerPattern internal) {
+    public static ResourceLocation getRegistryName(BannerPattern internal) {
         
         return CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess(registryAccess -> registryAccess.lookupOrThrow(Registries.BANNER_PATTERN)

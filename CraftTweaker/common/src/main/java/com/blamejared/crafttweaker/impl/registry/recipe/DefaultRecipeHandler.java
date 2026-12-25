@@ -15,7 +15,7 @@ import com.mojang.serialization.DataResult;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
@@ -31,7 +31,7 @@ final class DefaultRecipeHandler implements IRecipeHandler<Recipe<?>> {
     public String dumpToCommandString(final IRecipeManager<? super Recipe<?>> manager, final RegistryAccess registryAccess, final RecipeHolder<Recipe<?>> holder) {
         
         final Recipe<?> recipe = holder.value();
-        final Optional<Identifier> serializerKey = registryAccess.lookup(Registries.RECIPE_SERIALIZER)
+        final Optional<ResourceLocation> serializerKey = registryAccess.lookup(Registries.RECIPE_SERIALIZER)
                 .map(recipeSerializers -> recipeSerializers.getKey(recipe.getSerializer()));
         
         final Supplier<String> fallback = () -> {
@@ -42,7 +42,7 @@ final class DefaultRecipeHandler implements IRecipeHandler<Recipe<?>> {
                     .collect(Collectors.joining(", "));
             return String.format(
                     "~~ Recipe name: %s, Outputs: %s, Inputs: [%s], Recipe Class: %s, Recipe Serializer: %s ~~",
-                    holder.id().identifier(),
+                    holder.id().location(),
                     ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
                     ingredients,
                     recipe.getClass().getName(),
@@ -62,7 +62,7 @@ final class DefaultRecipeHandler implements IRecipeHandler<Recipe<?>> {
                     .map(it ->
                             "<recipetype:%s>.addJsonRecipe(\"%s\", %s);".formatted(
                                     BuiltInRegistries.RECIPE_TYPE.getKey(manager.getRecipeType()),
-                                    holder.id().identifier(),
+                                    holder.id().location(),
                                     it.toString()
                             )
                     )

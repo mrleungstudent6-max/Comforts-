@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.impl.loot;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 
 import java.util.AbstractSet;
@@ -9,30 +9,30 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
-final class CraftTweakerPrivilegedLootModifierEntrySet extends AbstractSet<Map.Entry<Identifier, IGlobalLootModifier>> {
+final class CraftTweakerPrivilegedLootModifierEntrySet extends AbstractSet<Map.Entry<ResourceLocation, IGlobalLootModifier>> {
     
-    private final Set<Map.Entry<Identifier, IGlobalLootModifier>> defaultSet;
-    private final Set<Map.Entry<Identifier, IGlobalLootModifier>> ctSet;
-    private final Predicate<Identifier> ctVerifier;
+    private final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> defaultSet;
+    private final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> ctSet;
+    private final Predicate<ResourceLocation> ctVerifier;
     
-    private CraftTweakerPrivilegedLootModifierEntrySet(final Set<Map.Entry<Identifier, IGlobalLootModifier>> defaultSet,
-                                                       final Set<Map.Entry<Identifier, IGlobalLootModifier>> ctSet,
-                                                       final Predicate<Identifier> ctVerifier) {
+    private CraftTweakerPrivilegedLootModifierEntrySet(final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> defaultSet,
+                                                       final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> ctSet,
+                                                       final Predicate<ResourceLocation> ctVerifier) {
         
         this.defaultSet = defaultSet;
         this.ctSet = ctSet;
         this.ctVerifier = ctVerifier;
     }
     
-    static Set<Map.Entry<Identifier, IGlobalLootModifier>> wrap(final Set<Map.Entry<Identifier, IGlobalLootModifier>> defaultSet,
-                                                                      final Set<Map.Entry<Identifier, IGlobalLootModifier>> ctSet,
-                                                                      final Predicate<Identifier> ctVerifier) {
+    static Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> wrap(final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> defaultSet,
+                                                                      final Set<Map.Entry<ResourceLocation, IGlobalLootModifier>> ctSet,
+                                                                      final Predicate<ResourceLocation> ctVerifier) {
         
         return new CraftTweakerPrivilegedLootModifierEntrySet(defaultSet, ctSet, ctVerifier);
     }
     
     @Override
-    public boolean add(final Map.Entry<Identifier, IGlobalLootModifier> entry) {
+    public boolean add(final Map.Entry<ResourceLocation, IGlobalLootModifier> entry) {
         
         if(this.ctVerifier.test(entry.getKey())) {
             return this.ctSet.add(entry);
@@ -66,7 +66,7 @@ final class CraftTweakerPrivilegedLootModifierEntrySet extends AbstractSet<Map.E
     }
     
     @Override
-    public Iterator<Map.Entry<Identifier, IGlobalLootModifier>> iterator() {
+    public Iterator<Map.Entry<ResourceLocation, IGlobalLootModifier>> iterator() {
         
         return CraftTweakerPrivilegedLootModifierEntrySetIterator.of(this.defaultSet.iterator(), this.ctSet.iterator());
     }

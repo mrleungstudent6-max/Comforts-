@@ -30,7 +30,7 @@ public final class CTShapedRecipeHandler implements IRecipeHandler<CTShapedRecip
         
         return String.format(
                 "craftingTable.addShaped(%s, %s, %s%s);",
-                StringUtil.quoteAndEscape(holder.id().identifier()),
+                StringUtil.quoteAndEscape(holder.id().location()),
                 holder.value().getCtOutput().getCommandString(),
                 Arrays.stream(holder.value().getCtIngredients())
                         .map(row -> Arrays.stream(row)

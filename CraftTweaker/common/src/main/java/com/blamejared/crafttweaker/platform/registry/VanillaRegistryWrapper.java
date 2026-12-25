@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.platform.registry;
 
 import net.minecraft.core.Registry;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Optional;
 import java.util.Set;
@@ -17,19 +17,19 @@ public class VanillaRegistryWrapper<T> implements RegistryWrapper<T> {
     }
     
     @Override
-    public Optional<T> getOptional(Identifier location) {
+    public Optional<T> getOptional(ResourceLocation location) {
         
         return registry.getOptional(location);
     }
     
     @Override
-    public Identifier getKey(T object) {
+    public ResourceLocation getKey(T object) {
         
         return registry.getKey(object);
     }
     
     @Override
-    public T get(Identifier location) {
+    public T get(ResourceLocation location) {
         
         return registry.getValue(location);
     }
@@ -41,13 +41,13 @@ public class VanillaRegistryWrapper<T> implements RegistryWrapper<T> {
     }
     
     @Override
-    public boolean containsKey(Identifier location) {
+    public boolean containsKey(ResourceLocation location) {
         
         return registry.containsKey(location);
     }
     
     @Override
-    public Set<Identifier> keySet() {
+    public Set<ResourceLocation> keySet() {
         
         return registry.keySet();
     }

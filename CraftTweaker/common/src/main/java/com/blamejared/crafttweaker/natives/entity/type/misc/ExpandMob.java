@@ -42,7 +42,7 @@ public class ExpandMob {
     @ZenCodeType.Method
     public static boolean canFireProjectileWeapon(Mob internal, ProjectileWeaponItem weapon) {
         
-        return internal.canUseNonMeleeWeapon(weapon.getDefaultInstance());
+        return internal.canFireProjectileWeapon(weapon);
     }
     
     /**

@@ -16,7 +16,7 @@ import com.blamejared.crafttweaker.api.zencode.ZenTypeInfo;
 import com.blamejared.crafttweaker.api.zencode.scriptrun.IScriptRunModuleConfigurator;
 import com.google.common.reflect.TypeToken;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import org.openzen.zenscript.parser.BracketExpressionParser;
 
@@ -43,7 +43,7 @@ public interface IPluginRegistryAccess {
             final IBracketParserRegistrationHandler.DumperData dumperData
     );
     
-    <T extends Enum<T>> void registerEnum(final IScriptLoader loader, final Identifier id, final Class<T> enumClass);
+    <T extends Enum<T>> void registerEnum(final IScriptLoader loader, final ResourceLocation id, final Class<T> enumClass);
     
     <T> void registerTaggableElement(final ResourceKey<T> key, final Class<T> elementClass);
     
@@ -57,7 +57,7 @@ public interface IPluginRegistryAccess {
     
     void registerTargetingFilters(final Collection<ITargetingFilter> filters);
     
-    void registerTargetingStrategy(final Identifier id, final ITargetingStrategy strategy);
+    void registerTargetingStrategy(final ResourceLocation id, final ITargetingStrategy strategy);
     
     void applyInheritanceRules();
     

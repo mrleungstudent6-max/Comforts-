@@ -4,7 +4,7 @@ package com.blamejared.crafttweaker.api.bracket.custom;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.util.ParseUtil;
 import com.blamejared.crafttweaker.api.zencode.IScriptLoader;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.shared.CodePosition;
 import org.openzen.zenscript.lexer.ParseException;
 import org.openzen.zenscript.lexer.ZSTokenParser;
@@ -23,7 +23,7 @@ import java.util.stream.Stream;
 
 public class EnumConstantBracketHandler implements BracketExpressionParser {
     
-    private static final Identifier INTERACTION_RESULT = Identifier.withDefaultNamespace("world/interactionresult");
+    private static final ResourceLocation INTERACTION_RESULT = ResourceLocation.withDefaultNamespace("world/interactionresult");
 
     
     public EnumConstantBracketHandler() {
@@ -36,7 +36,7 @@ public class EnumConstantBracketHandler implements BracketExpressionParser {
         final String contents = ParseUtil.readBracketContent(position, tokens);
         String typeStr = contents.substring(0, contents.lastIndexOf(":"));
         String name = contents.substring(typeStr.length() + 1);
-        Identifier type = Identifier.tryParse(typeStr);
+        ResourceLocation type = ResourceLocation.tryParse(typeStr);
         
         if(type == null) {
             throw new ParseException(position, "Invalid ResourceLocation, expected: <constant:modid:location>");
@@ -84,7 +84,7 @@ public class EnumConstantBracketHandler implements BracketExpressionParser {
         return new ParsedExpressionCall(position, new ParsedExpressionMember(position, ParseUtil.staticMemberExpression(position, "crafttweaker.api.world.InteractionResult"), method, null), new ParsedCallArguments(null, List.of()));
     }
     
-    private <T extends Enum<T>> ParsedExpression getCall(String location, Class<T> bracketEnum, Identifier type, String value, CodePosition position) throws ParseException {
+    private <T extends Enum<T>> ParsedExpression getCall(String location, Class<T> bracketEnum, ResourceLocation type, String value, CodePosition position) throws ParseException {
         
         final IScriptLoader loader = CraftTweakerAPI.getScriptRunManager().currentRunInfo().loader();
         String name = CraftTweakerAPI.getRegistry()

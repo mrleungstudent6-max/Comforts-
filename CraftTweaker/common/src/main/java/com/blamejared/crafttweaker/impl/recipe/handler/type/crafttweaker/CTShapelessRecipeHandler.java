@@ -31,7 +31,7 @@ public final class CTShapelessRecipeHandler implements IRecipeHandler<CTShapeles
         CTShapelessRecipe recipe = holder.value();
         return String.format(
                 "craftingTable.addShapeless(%s, %s, %s%s);",
-                StringUtil.quoteAndEscape(holder.id().identifier()),
+                StringUtil.quoteAndEscape(holder.id().location()),
                 recipe.getCtOutput().getCommandString(),
                 Arrays.stream(recipe.getCtIngredients())
                         .map(IIngredient::getCommandString)

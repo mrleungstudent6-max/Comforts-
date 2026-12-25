@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.api.ingredient.condition.type.ConditionDamage
 import com.mojang.serialization.MapCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 public class ConditionDamagedSerializer implements IIngredientConditionSerializer<ConditionDamaged> {
     
@@ -31,7 +31,7 @@ public class ConditionDamagedSerializer implements IIngredientConditionSerialize
     }
     
     @Override
-    public Identifier getType() {
+    public ResourceLocation getType() {
         
         return CraftTweakerConstants.rl("only_damaged");
     }

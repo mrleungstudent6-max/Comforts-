@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.impl.recipe.replacement;
 import com.blamejared.crafttweaker.api.recipe.replacement.IReplacerRegistry;
 import com.blamejared.crafttweaker.api.recipe.replacement.ITargetingFilter;
 import com.blamejared.crafttweaker.api.recipe.replacement.ITargetingStrategy;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -15,10 +15,10 @@ import java.util.Objects;
 public final class ReplacerRegistry implements IReplacerRegistry {
     
     private final Collection<ITargetingFilter> castedFilters;
-    private final Map<Identifier, ITargetingStrategy> strategies;
+    private final Map<ResourceLocation, ITargetingStrategy> strategies;
     
     private final Collection<ITargetingFilter> filtersView;
-    private final Collection<Identifier> strategyNames;
+    private final Collection<ResourceLocation> strategyNames;
     
     public ReplacerRegistry() {
         this.castedFilters = new ArrayList<>();
@@ -37,7 +37,7 @@ public final class ReplacerRegistry implements IReplacerRegistry {
         this.castedFilters.addAll(filters);
     }
     
-    public void strategy(final Identifier id, final ITargetingStrategy strategy) {
+    public void strategy(final ResourceLocation id, final ITargetingStrategy strategy) {
         
         if (this.strategies.containsKey(id)) {
             
@@ -54,13 +54,13 @@ public final class ReplacerRegistry implements IReplacerRegistry {
     }
     
     @Override
-    public ITargetingStrategy findStrategy(final Identifier id) {
+    public ITargetingStrategy findStrategy(final ResourceLocation id) {
         
         return Objects.requireNonNull(this.strategies.get(id), () -> "Unknown strategy " + id);
     }
     
     @Override
-    public Collection<Identifier> allStrategyNames() {
+    public Collection<ResourceLocation> allStrategyNames() {
         
         return this.strategyNames;
     }

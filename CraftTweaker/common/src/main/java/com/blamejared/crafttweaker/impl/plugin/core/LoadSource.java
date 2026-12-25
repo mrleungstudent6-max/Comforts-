@@ -1,9 +1,9 @@
 package com.blamejared.crafttweaker.impl.plugin.core;
 
 import com.blamejared.crafttweaker.api.zencode.IScriptLoadSource;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
-record LoadSource(Identifier id) implements IScriptLoadSource {
+record LoadSource(ResourceLocation id) implements IScriptLoadSource {
     
     @Override
     public String toString() {

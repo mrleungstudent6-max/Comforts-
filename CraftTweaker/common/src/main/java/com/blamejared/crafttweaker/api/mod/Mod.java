@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.npc.villager.VillagerProfession;
+import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -51,7 +51,7 @@ public final class Mod {
         return Services.REGISTRY.registryOrThrow(registry)
                 .entrySet()
                 .stream()
-                .filter(resourceKeyTEntry -> resourceKeyTEntry.getKey().identifier().getNamespace().equals(id()))
+                .filter(resourceKeyTEntry -> resourceKeyTEntry.getKey().location().getNamespace().equals(id()))
                 .map(Map.Entry::getValue)
                 .toList();
     }

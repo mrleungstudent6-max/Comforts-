@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.loot.param;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -51,7 +51,7 @@ public final class ExpandLootParams {
     }
     
     @ZenCodeType.Method
-    public static void addDynamicDrops(LootParams internal, Identifier key, Consumer<ItemStack> drop) {
+    public static void addDynamicDrops(LootParams internal, ResourceLocation key, Consumer<ItemStack> drop) {
         
         internal.addDynamicDrops(key, drop);
     }

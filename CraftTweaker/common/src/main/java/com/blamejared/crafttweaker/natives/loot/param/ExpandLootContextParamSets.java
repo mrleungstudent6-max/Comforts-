@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.mojang.serialization.DynamicOps;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.context.ContextKeySet;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import org.openzen.zencode.java.ZenCodeType;
@@ -283,7 +283,7 @@ public final class ExpandLootContextParamSets {
      * @return The found param set or an exception if not registered.
      */
     @ZenCodeType.StaticExpansionMethod
-    public static ContextKeySet get(Identifier name) {
+    public static ContextKeySet get(ResourceLocation name) {
         
         return Optional.ofNullable(AccessLootContextParamSets.crafttweaker$getREGISTRY().get(name))
                 .orElseThrow(() -> new IllegalArgumentException("No loot context param set registered under the name: " + name));

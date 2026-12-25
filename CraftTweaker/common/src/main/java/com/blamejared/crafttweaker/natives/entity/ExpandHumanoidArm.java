@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.natives.entity;
 
-import net.minecraft.network.chat.contents.TranslatableContents;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.BracketEnum;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -34,7 +33,7 @@ public class ExpandHumanoidArm {
     @ZenCodeType.Method("key")
     public static String getKey(HumanoidArm internal) {
         
-        return ((TranslatableContents) internal.caption().getContents()).getKey();
+        return internal.getKey();
     }
     
 }

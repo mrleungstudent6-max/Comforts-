@@ -18,7 +18,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
@@ -161,7 +161,7 @@ public final class RecipeCommands {
         
         final String dumpResult = recipes.stream()
                 .filter(filter)
-                .sorted(Comparator.comparing(RecipeCommands::serializer).thenComparing(it -> it.id().identifier()))
+                .sorted(Comparator.comparing(RecipeCommands::serializer).thenComparing(it -> it.id().location()))
                 .map(it -> dump(GenericUtil.uncheck(manager), it))
                 .collect(Collectors.joining("\n  "));
         
@@ -172,7 +172,7 @@ public final class RecipeCommands {
         CommandUtilities.COMMAND_LOGGER.info("Recipe type: '{}'\n  {}\n", manager.getCommandString(), dumpResult.isEmpty() ? "No recipe found" : dumpResult);
     }
     
-    private static Identifier serializer(final RecipeHolder<?> recipe) {
+    private static ResourceLocation serializer(final RecipeHolder<?> recipe) {
         
         return Objects.requireNonNull(BuiltInRegistries.RECIPE_SERIALIZER.getKey(recipe.value().getSerializer()));
     }

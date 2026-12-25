@@ -4,8 +4,8 @@ import com.blamejared.crafttweaker.api.plugin.IBracketParserRegistrationHandler;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker_annotations.annotations.BracketEnum;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.IdentifierException;
-import net.minecraft.resources.Identifier;
+import net.minecraft.ResourceLocationException;
+import net.minecraft.resources.ResourceLocation;
 
 final class EnumBracketParserRegistrationManager {
     
@@ -45,10 +45,10 @@ final class EnumBracketParserRegistrationManager {
     
     private void tryRegistration(final Class<?> clazz, final String loader, final String value, final IBracketParserRegistrationHandler handler) {
         
-        final Identifier id;
+        final ResourceLocation id;
         try {
-            id = Identifier.parse(value);
-        } catch(final IdentifierException e) {
+            id = ResourceLocation.parse(value);
+        } catch(final ResourceLocationException e) {
             throw new IllegalArgumentException("Provided resource location '" + value + "' for enum " + clazz.getName() + " is invalid", e);
         }
         

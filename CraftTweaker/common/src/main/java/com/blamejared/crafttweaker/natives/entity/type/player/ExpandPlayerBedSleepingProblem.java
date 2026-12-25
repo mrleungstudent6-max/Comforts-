@@ -23,7 +23,7 @@ public class ExpandPlayerBedSleepingProblem {
     @ZenCodeType.Getter("message")
     public static Component getMessage(Player.BedSleepingProblem internal) {
         
-        return internal.message();
+        return internal.getMessage();
     }
     
 }

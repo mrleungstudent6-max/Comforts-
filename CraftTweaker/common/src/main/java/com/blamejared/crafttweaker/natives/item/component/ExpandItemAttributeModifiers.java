@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.item.component;
 
+import net.minecraft.core.Holder;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -53,7 +54,9 @@ public class ExpandItemAttributeModifiers {
     @ZenCodeType.Method
     public static double compute(ItemAttributeModifiers internal, Attribute attribute, double baseValue, EquipmentSlot slot) {
         
-        return internal.compute(Services.REGISTRY.holderOrThrow(Registries.ATTRIBUTE, attribute), baseValue, slot);
+        // The game adds up the modifiers of all attributes, so keep the ones of this attribute
+        final Holder<Attribute> holder = Services.REGISTRY.holderOrThrow(Registries.ATTRIBUTE, attribute);
+        return new ItemAttributeModifiers(internal.modifiers().stream().filter(it -> it.attribute().equals(holder)).toList()).compute(baseValue, slot);
     }
     
     @ZenRegister

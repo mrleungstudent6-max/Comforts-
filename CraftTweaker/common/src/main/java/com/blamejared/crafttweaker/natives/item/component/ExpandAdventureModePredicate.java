@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.api.tag.type.KnownTag;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.google.common.collect.Lists;
-import net.minecraft.advancements.criterion.BlockPredicate;
+import net.minecraft.advancements.critereon.BlockPredicate;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.AdventureModePredicate;
 import net.minecraft.world.level.block.Block;

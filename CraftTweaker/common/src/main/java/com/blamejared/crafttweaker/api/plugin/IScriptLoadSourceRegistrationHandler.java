@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.api.plugin;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Manages the registration of {@link com.blamejared.crafttweaker.api.zencode.IScriptLoadSource}s for CraftTweaker.
@@ -21,6 +21,6 @@ public interface IScriptLoadSourceRegistrationHandler {
      *
      * @since 9.1.0
      */
-    void registerLoadSource(final Identifier id);
+    void registerLoadSource(final ResourceLocation id);
     
 }

@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.impl.plugin.core;
 import com.blamejared.crafttweaker.api.plugin.IScriptLoadSourceRegistrationHandler;
 import com.blamejared.crafttweaker.api.zencode.IScriptLoadSource;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.Collection;
 import java.util.HashMap;
@@ -12,7 +12,7 @@ import java.util.function.Consumer;
 
 final class LoadSourceRegistrationHandler implements IScriptLoadSourceRegistrationHandler {
     
-    private final Map<Identifier, IScriptLoadSource> sources;
+    private final Map<ResourceLocation, IScriptLoadSource> sources;
     
     private LoadSourceRegistrationHandler() {
         
@@ -27,7 +27,7 @@ final class LoadSourceRegistrationHandler implements IScriptLoadSourceRegistrati
     }
     
     @Override
-    public void registerLoadSource(final Identifier id) {
+    public void registerLoadSource(final ResourceLocation id) {
         
         if(this.sources.containsKey(id)) {
             

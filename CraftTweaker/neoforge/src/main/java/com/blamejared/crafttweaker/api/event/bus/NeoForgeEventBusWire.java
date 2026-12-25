@@ -4,7 +4,7 @@ import com.blamejared.crafttweaker.api.event.Phase;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.google.common.base.Suppliers;
 import com.google.common.reflect.TypeToken;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.event.IModBusEvent;

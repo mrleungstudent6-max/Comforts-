@@ -4,16 +4,16 @@ import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.advancements.criterion.BlockPredicate;
-import net.minecraft.advancements.criterion.FluidPredicate;
-import net.minecraft.advancements.criterion.LightPredicate;
-import net.minecraft.advancements.criterion.LocationPredicate;
-import net.minecraft.advancements.criterion.MinMaxBounds;
+import net.minecraft.advancements.critereon.BlockPredicate;
+import net.minecraft.advancements.critereon.FluidPredicate;
+import net.minecraft.advancements.critereon.LightPredicate;
+import net.minecraft.advancements.critereon.LocationPredicate;
+import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import org.openzen.zencode.java.ZenCodeType;
@@ -42,7 +42,7 @@ public final class ExpandLocationPredicateBuilder {
     }
     
     @ZenCodeType.Method
-    public static LocationPredicate.Builder biome(final LocationPredicate.Builder internal, final Identifier biome) {
+    public static LocationPredicate.Builder biome(final LocationPredicate.Builder internal, final ResourceLocation biome) {
         
         Holder.Reference<Biome> holder = CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
@@ -54,11 +54,11 @@ public final class ExpandLocationPredicateBuilder {
     @ZenCodeType.Method
     public static LocationPredicate.Builder biome(final LocationPredicate.Builder internal, final String biome) {
         
-        return biome(internal, Identifier.parse(biome));
+        return biome(internal, ResourceLocation.parse(biome));
     }
     
     @ZenCodeType.Method
-    public static LocationPredicate.Builder structure(final LocationPredicate.Builder internal, final Identifier structure) {
+    public static LocationPredicate.Builder structure(final LocationPredicate.Builder internal, final ResourceLocation structure) {
         
         Holder.Reference<Structure> holder = CraftTweakerAPI.getAccessibleElementsProvider()
                 .registryAccess()
@@ -70,11 +70,11 @@ public final class ExpandLocationPredicateBuilder {
     @ZenCodeType.Method
     public static LocationPredicate.Builder structure(final LocationPredicate.Builder internal, final String structure) {
         
-        return structure(internal, Identifier.parse(structure));
+        return structure(internal, ResourceLocation.parse(structure));
     }
     
     @ZenCodeType.Method
-    public static LocationPredicate.Builder dimension(final LocationPredicate.Builder internal, final Identifier dimension) {
+    public static LocationPredicate.Builder dimension(final LocationPredicate.Builder internal, final ResourceLocation dimension) {
         
         return internal.setDimension(ResourceKey.create(Registries.DIMENSION, dimension));
     }
@@ -82,7 +82,7 @@ public final class ExpandLocationPredicateBuilder {
     @ZenCodeType.Method
     public static LocationPredicate.Builder dimension(final LocationPredicate.Builder internal, final String dimension) {
         
-        return dimension(internal, Identifier.parse(dimension));
+        return dimension(internal, ResourceLocation.parse(dimension));
     }
     
     @ZenCodeType.Method

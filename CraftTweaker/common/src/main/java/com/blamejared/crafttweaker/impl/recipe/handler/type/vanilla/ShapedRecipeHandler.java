@@ -34,7 +34,7 @@ public final class ShapedRecipeHandler implements IRecipeHandler<ShapedRecipe> {
         final List<Optional<Ingredient>> ingredients = recipe.getIngredients();
         return String.format(
                 "craftingTable.addShaped(%s, %s, %s);",
-                StringUtil.quoteAndEscape(holder.id().identifier()),
+                StringUtil.quoteAndEscape(holder.id().location()),
                 ItemStackUtil.getCommandString(RecipeUtil.getResultItem(recipe)),
                 IntStream.range(0, recipe.getHeight())
                         .mapToObj(y -> IntStream.range(0, recipe.getWidth())

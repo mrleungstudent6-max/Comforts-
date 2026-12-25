@@ -4,15 +4,15 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.advancements.criterion.EntityPredicate;
-import net.minecraft.advancements.criterion.GameTypePredicate;
-import net.minecraft.advancements.criterion.MinMaxBounds;
-import net.minecraft.advancements.criterion.PlayerPredicate;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.critereon.GameTypePredicate;
+import net.minecraft.advancements.critereon.MinMaxBounds;
+import net.minecraft.advancements.critereon.PlayerPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.stats.StatType;
 import net.minecraft.world.level.GameType;
 import org.openzen.zencode.java.ZenCodeType;
@@ -31,7 +31,7 @@ public final class ExpandPlayerPredicateBuilder {
     }
     
     @ZenCodeType.Method
-    public static PlayerPredicate.Builder statistic(final PlayerPredicate.Builder internal, final Identifier type, final Identifier name, final MinMaxBounds.Ints value) {
+    public static PlayerPredicate.Builder statistic(final PlayerPredicate.Builder internal, final ResourceLocation type, final ResourceLocation name, final MinMaxBounds.Ints value) {
         
         final StatType<?> statType = BuiltInRegistries.STAT_TYPE.getValueOrThrow(ResourceKey.create(Registries.STAT_TYPE, type));
         final Holder.Reference<?> holder = statType.getRegistry().getOrThrow((ResourceKey) GenericUtil.uncheck(ResourceKey.create(statType.getRegistry().key(), name)));
@@ -39,25 +39,25 @@ public final class ExpandPlayerPredicateBuilder {
     }
     
     @ZenCodeType.Method
-    public static PlayerPredicate.Builder statistic(final PlayerPredicate.Builder internal, final Identifier type, final String name, final MinMaxBounds.Ints value) {
+    public static PlayerPredicate.Builder statistic(final PlayerPredicate.Builder internal, final ResourceLocation type, final String name, final MinMaxBounds.Ints value) {
         
-        return statistic(internal, type, Identifier.parse(name), value);
+        return statistic(internal, type, ResourceLocation.parse(name), value);
     }
     
     @ZenCodeType.Method
-    public static PlayerPredicate.Builder statistic(final PlayerPredicate.Builder internal, final String type, final Identifier name, final MinMaxBounds.Ints value) {
+    public static PlayerPredicate.Builder statistic(final PlayerPredicate.Builder internal, final String type, final ResourceLocation name, final MinMaxBounds.Ints value) {
         
-        return statistic(internal, Identifier.parse(type), name, value);
+        return statistic(internal, ResourceLocation.parse(type), name, value);
     }
     
     @ZenCodeType.Method
     public static PlayerPredicate.Builder statistic(final PlayerPredicate.Builder internal, final String type, final String name, final MinMaxBounds.Ints value) {
         
-        return statistic(internal, type, Identifier.parse(name), value);
+        return statistic(internal, type, ResourceLocation.parse(name), value);
     }
     
     @ZenCodeType.Method
-    public static PlayerPredicate.Builder recipe(final PlayerPredicate.Builder internal, final Identifier name, @ZenCodeType.OptionalBoolean(true) final boolean unlocked) {
+    public static PlayerPredicate.Builder recipe(final PlayerPredicate.Builder internal, final ResourceLocation name, @ZenCodeType.OptionalBoolean(true) final boolean unlocked) {
         
         return internal.addRecipe(ResourceKey.create(Registries.RECIPE, name), unlocked);
     }
@@ -65,7 +65,7 @@ public final class ExpandPlayerPredicateBuilder {
     @ZenCodeType.Method
     public static PlayerPredicate.Builder recipe(final PlayerPredicate.Builder internal, final String name, @ZenCodeType.OptionalBoolean(true) final boolean unlocked) {
         
-        return recipe(internal, Identifier.parse(name), unlocked);
+        return recipe(internal, ResourceLocation.parse(name), unlocked);
     }
     
     @ZenCodeType.Method
@@ -80,7 +80,7 @@ public final class ExpandPlayerPredicateBuilder {
     }
     
     @ZenCodeType.Method
-    public static PlayerPredicate.Builder advancement(final PlayerPredicate.Builder internal, final Identifier name, @ZenCodeType.OptionalBoolean(true) final boolean completed) {
+    public static PlayerPredicate.Builder advancement(final PlayerPredicate.Builder internal, final ResourceLocation name, @ZenCodeType.OptionalBoolean(true) final boolean completed) {
         
         return internal.checkAdvancementDone(name, completed);
     }
@@ -88,11 +88,11 @@ public final class ExpandPlayerPredicateBuilder {
     @ZenCodeType.Method
     public static PlayerPredicate.Builder advancement(final PlayerPredicate.Builder internal, final String name, @ZenCodeType.OptionalBoolean(true) final boolean completed) {
         
-        return advancement(internal, Identifier.parse(name), completed);
+        return advancement(internal, ResourceLocation.parse(name), completed);
     }
     
     @ZenCodeType.Method
-    public static PlayerPredicate.Builder advancementCriteria(final PlayerPredicate.Builder internal, final Identifier name, final Map<String, Boolean> criteria) {
+    public static PlayerPredicate.Builder advancementCriteria(final PlayerPredicate.Builder internal, final ResourceLocation name, final Map<String, Boolean> criteria) {
         // TODO("Boxing and unboxing might be broken due to boolean -> Boolean; check with ZenDev")
         return internal.checkAdvancementCriterions(name, criteria); // sic
     }
@@ -100,11 +100,11 @@ public final class ExpandPlayerPredicateBuilder {
     @ZenCodeType.Method
     public static PlayerPredicate.Builder advancementCriteria(final PlayerPredicate.Builder internal, final String name, final Map<String, Boolean> criteria) {
         
-        return advancementCriteria(internal, Identifier.parse(name), criteria);
+        return advancementCriteria(internal, ResourceLocation.parse(name), criteria);
     }
     
     @ZenCodeType.Method
-    public static PlayerPredicate.Builder advancementCriterion(final PlayerPredicate.Builder internal, final Identifier name,
+    public static PlayerPredicate.Builder advancementCriterion(final PlayerPredicate.Builder internal, final ResourceLocation name,
                                                                final String criterion, @ZenCodeType.OptionalBoolean(true) final boolean completed) {
         
         return advancementCriteria(internal, name, Map.of(criterion, completed));
@@ -114,7 +114,7 @@ public final class ExpandPlayerPredicateBuilder {
     public static PlayerPredicate.Builder advancementCriterion(final PlayerPredicate.Builder internal, final String name, final String criterion,
                                                                @ZenCodeType.OptionalBoolean(true) final boolean completed) {
         
-        return advancementCriterion(internal, Identifier.parse(name), criterion, completed);
+        return advancementCriterion(internal, ResourceLocation.parse(name), criterion, completed);
     }
     
     @ZenCodeType.Method

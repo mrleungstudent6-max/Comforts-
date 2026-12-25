@@ -5,8 +5,8 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.util.Util;
-import net.minecraft.resources.Identifier;
+import net.minecraft.Util;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -31,17 +31,17 @@ import java.util.Map;
 @NativeTypeRegistration(value = LootContextParams.class, zenCodeName = "crafttweaker.api.loot.param.LootContextParams")
 public final class ExpandLootContextParams {
     
-    private static final Map<Identifier, ContextKey<?>> PRE_REGISTERED_PARAMS = Util.make(new HashMap<>(), (map) -> {
-        map.put(Identifier.parse("this_entity"), LootContextParams.THIS_ENTITY);
-        map.put(Identifier.parse("last_damage_player"), LootContextParams.LAST_DAMAGE_PLAYER);
-        map.put(Identifier.parse("damage_source"), LootContextParams.DAMAGE_SOURCE);
-        map.put(Identifier.parse("attacking_entity"), LootContextParams.ATTACKING_ENTITY);
-        map.put(Identifier.parse("direct_attacking_entity"), LootContextParams.DIRECT_ATTACKING_ENTITY);
-        map.put(Identifier.parse("origin"), LootContextParams.ORIGIN);
-        map.put(Identifier.parse("block_state"), LootContextParams.BLOCK_STATE);
-        map.put(Identifier.parse("block_entity"), LootContextParams.BLOCK_ENTITY);
-        map.put(Identifier.parse("tool"), LootContextParams.TOOL);
-        map.put(Identifier.parse("explosion_radius"), LootContextParams.EXPLOSION_RADIUS);
+    private static final Map<ResourceLocation, ContextKey<?>> PRE_REGISTERED_PARAMS = Util.make(new HashMap<>(), (map) -> {
+        map.put(ResourceLocation.parse("this_entity"), LootContextParams.THIS_ENTITY);
+        map.put(ResourceLocation.parse("last_damage_player"), LootContextParams.LAST_DAMAGE_PLAYER);
+        map.put(ResourceLocation.parse("damage_source"), LootContextParams.DAMAGE_SOURCE);
+        map.put(ResourceLocation.parse("attacking_entity"), LootContextParams.ATTACKING_ENTITY);
+        map.put(ResourceLocation.parse("direct_attacking_entity"), LootContextParams.DIRECT_ATTACKING_ENTITY);
+        map.put(ResourceLocation.parse("origin"), LootContextParams.ORIGIN);
+        map.put(ResourceLocation.parse("block_state"), LootContextParams.BLOCK_STATE);
+        map.put(ResourceLocation.parse("block_entity"), LootContextParams.BLOCK_ENTITY);
+        map.put(ResourceLocation.parse("tool"), LootContextParams.TOOL);
+        map.put(ResourceLocation.parse("explosion_radius"), LootContextParams.EXPLOSION_RADIUS);
     });
     
     /**
@@ -165,7 +165,7 @@ public final class ExpandLootContextParams {
      * @docParam name "height"
      */
     @ZenCodeType.StaticExpansionMethod
-    public static <T> ContextKey<T> getOrCreate(Identifier name, Class<T> tClass) {
+    public static <T> ContextKey<T> getOrCreate(ResourceLocation name, Class<T> tClass) {
         
         return GenericUtil.uncheck(PRE_REGISTERED_PARAMS.computeIfAbsent(name, ContextKey::new));
     }

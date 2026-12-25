@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.impl.loot;
 import java.util.ArrayList;
 import java.util.List;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 
 import java.util.AbstractMap;
@@ -11,12 +11,12 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-public final class CraftTweakerPrivilegedLootModifierMap extends AbstractMap<Identifier, IGlobalLootModifier> {
+public final class CraftTweakerPrivilegedLootModifierMap extends AbstractMap<ResourceLocation, IGlobalLootModifier> {
     
-    private final Map<Identifier, IGlobalLootModifier> defaultMap;
-    private final Map<Identifier, IGlobalLootModifier> ctMap;
+    private final Map<ResourceLocation, IGlobalLootModifier> defaultMap;
+    private final Map<ResourceLocation, IGlobalLootModifier> ctMap;
     
-    private CraftTweakerPrivilegedLootModifierMap(final Map<Identifier, IGlobalLootModifier> clone) {
+    private CraftTweakerPrivilegedLootModifierMap(final Map<ResourceLocation, IGlobalLootModifier> clone) {
         
         if(clone instanceof final CraftTweakerPrivilegedLootModifierMap other) {
             this.defaultMap = new LinkedHashMap<>(other.defaultMap);
@@ -28,12 +28,12 @@ public final class CraftTweakerPrivilegedLootModifierMap extends AbstractMap<Ide
         }
     }
     
-    public static CraftTweakerPrivilegedLootModifierMap of(final Map<Identifier, IGlobalLootModifier> clone) {
+    public static CraftTweakerPrivilegedLootModifierMap of(final Map<ResourceLocation, IGlobalLootModifier> clone) {
         
         return new CraftTweakerPrivilegedLootModifierMap(clone);
     }
     
-    private static boolean isCtModifier(final Identifier key) {
+    private static boolean isCtModifier(final ResourceLocation key) {
         
         return CraftTweakerConstants.MOD_ID.equals(key.getNamespace());
     }
@@ -64,7 +64,7 @@ public final class CraftTweakerPrivilegedLootModifierMap extends AbstractMap<Ide
     }
     
     @Override
-    public IGlobalLootModifier put(final Identifier key, final IGlobalLootModifier value) {
+    public IGlobalLootModifier put(final ResourceLocation key, final IGlobalLootModifier value) {
         
         if(isCtModifier(key)) {
             return this.ctMap.put(key, value);
@@ -99,7 +99,7 @@ public final class CraftTweakerPrivilegedLootModifierMap extends AbstractMap<Ide
     }
     
     @Override
-    public Set<Entry<Identifier, IGlobalLootModifier>> entrySet() {
+    public Set<Entry<ResourceLocation, IGlobalLootModifier>> entrySet() {
         
         return CraftTweakerPrivilegedLootModifierEntrySet.wrap(this.defaultMap.entrySet(), this.ctMap.entrySet(), CraftTweakerPrivilegedLootModifierMap::isCtModifier);
     }

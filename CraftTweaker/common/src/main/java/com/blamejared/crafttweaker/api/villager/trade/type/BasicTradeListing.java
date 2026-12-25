@@ -5,10 +5,9 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.component.DataComponentExactPredicate;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
@@ -61,7 +60,7 @@ public class BasicTradeListing implements VillagerTrades.ItemListing, IBasicItem
     
     @Nullable
     @Override
-    public MerchantOffer getOffer(ServerLevel level, Entity trader, RandomSource rand) {
+    public MerchantOffer getOffer(Entity trader, RandomSource rand) {
         
         final Optional<ItemCost> price2Cost = price2.isEmpty() ? Optional.empty() : Optional.of(cost(price2));
         return new MerchantOffer(cost(price), price2Cost, forSale.copy(), maxTrades, xp, priceMult);

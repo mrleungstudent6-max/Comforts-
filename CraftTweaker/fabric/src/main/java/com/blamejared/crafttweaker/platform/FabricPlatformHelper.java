@@ -44,13 +44,13 @@ import net.fabricmc.loader.api.MappingResolver;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModMetadata;
 import net.fabricmc.loader.api.metadata.ModOrigin;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -271,7 +271,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public Map<Identifier, ILootModifier> getLootModifiersMap() {
+    public Map<ResourceLocation, ILootModifier> getLootModifiersMap() {
         
         return LootModifierManager.INSTANCE.modifiers();
     }

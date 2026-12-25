@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.entity.type.projectile.arrow;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
+import net.minecraft.world.entity.projectile.AbstractHurtingProjectile;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister

@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.natives.predicate;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.advancements.criterion.EntityFlagsPredicate;
+import net.minecraft.advancements.critereon.EntityFlagsPredicate;
 import net.minecraft.world.entity.Entity;
 import org.openzen.zencode.java.ZenCodeType;
 

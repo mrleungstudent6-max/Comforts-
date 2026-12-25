@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.impl.loot;
 
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 
 import java.util.Map;
@@ -10,6 +10,6 @@ import java.util.Map;
  */
 public interface ScriptedLootModifierManager {
     
-    Map<Identifier, IGlobalLootModifier> crafttweaker$modifiers();
+    Map<ResourceLocation, IGlobalLootModifier> crafttweaker$modifiers();
     
 }

@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -17,14 +17,14 @@ public class ExpandSoundEvent {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
-    public static Identifier getRegistryName(SoundEvent internal) {
+    public static ResourceLocation getRegistryName(SoundEvent internal) {
         
         return BuiltInRegistries.SOUND_EVENT.getKey(internal);
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("location")
-    public static Identifier getLocation(SoundEvent internal) {
+    public static ResourceLocation getLocation(SoundEvent internal) {
         
         return internal.location();
     }

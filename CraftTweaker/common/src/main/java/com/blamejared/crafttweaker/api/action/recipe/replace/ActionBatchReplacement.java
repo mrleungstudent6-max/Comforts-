@@ -14,7 +14,7 @@ import com.blamejared.crafttweaker.api.recipe.replacement.IReplacerRegistry;
 import com.blamejared.crafttweaker.api.recipe.replacement.ReplacementRequest;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -74,13 +74,13 @@ public final class ActionBatchReplacement extends CraftTweakerAction implements 
         final IRecipeHandler<T> handler = CraftTweakerAPI.getRegistry().getRecipeHandlerFor(typedRecipe);
         final IRecipeManager<? super T> manager = RecipeTypeBracketHandler.getOrDefault(recipe.value().getType());
         handler.decompose(manager, AccessibleElementsProvider.get().registryAccess(), typedRecipe.value())
-                .ifPresent(it -> this.replace(manager, handler, typedRecipe.id().identifier(), it));
+                .ifPresent(it -> this.replace(manager, handler, typedRecipe.id().location(), it));
     }
     
     private <C extends RecipeInput, T extends Recipe<C>> void replace(
             final IRecipeManager<? super T> manager,
             final IRecipeHandler<T> handler,
-            final Identifier name,
+            final ResourceLocation name,
             final IDecomposedRecipe recipe
     ) {
         
@@ -102,7 +102,7 @@ public final class ActionBatchReplacement extends CraftTweakerAction implements 
             final IDecomposedRecipe recipe,
             final IRecipeManager<? super T> manager,
             final IRecipeHandler<T> handler,
-            final Identifier newName
+            final ResourceLocation newName
     ) {
         
         return handler.recompose(manager, AccessibleElementsProvider.get().registryAccess(), recipe)
