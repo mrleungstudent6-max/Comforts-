@@ -27,6 +27,7 @@ import com.blamejared.crafttweaker.api.zencode.scriptrun.IScriptRunModuleConfigu
 import com.blamejared.crafttweaker.impl.command.type.DumpCommands;
 import com.blamejared.crafttweaker.impl.command.type.HandCommands;
 import com.blamejared.crafttweaker.impl.command.type.InventoryCommands;
+import com.blamejared.crafttweaker.impl.command.type.LootTableCommands;
 import com.blamejared.crafttweaker.impl.command.type.MiscCommands;
 import com.blamejared.crafttweaker.impl.command.type.ModCommands;
 import com.blamejared.crafttweaker.impl.command.type.RecipeCommands;
@@ -205,6 +206,7 @@ public final class BuiltinCraftTweakerPlugin implements ICraftTweakerPlugin {
         InventoryCommands.registerCommands(handler);
         HandCommands.registerCommands(handler);
         ScriptCommands.registerCommands(handler);
+        LootTableCommands.registerCommands(handler);
         MiscCommands.registerCommands(handler);
         ModCommands.registerCommands(handler);
         RecipeCommands.registerCommands(handler);

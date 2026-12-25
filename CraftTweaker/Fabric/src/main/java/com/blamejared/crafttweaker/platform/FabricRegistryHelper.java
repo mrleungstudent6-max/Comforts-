@@ -34,6 +34,8 @@ import com.blamejared.crafttweaker.platform.services.IRegistryHelper;
 import com.faux.ingredientextension.api.ingredient.IngredientHelper;
 import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.minecraft.commands.synchronization.SingletonArgumentInfo;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -72,6 +74,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
         Registry.register(IngredientHelper.INGREDIENT_SERIALIZER_REGISTRY, CraftTweakerConstants.rl("transformed"), IngredientTransformedSerializer.INSTANCE);
         Registry.register(IngredientHelper.INGREDIENT_SERIALIZER_REGISTRY, CraftTweakerConstants.rl("partial_tag"), IngredientPartialTagSerializer.INSTANCE);
         
+        Registry.register(Registry.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootCondition.TYPE);
+        Registry.register(Registry.LOOT_FUNCTION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootFunction.TYPE);
         ArgumentTypeRegistry.registerArgumentType(RecipeTypeArgument.ID, RecipeTypeArgument.class, SingletonArgumentInfo.contextFree(RecipeTypeArgument::get));
         ArgumentTypeRegistry.registerArgumentType(IItemStackArgument.ID, IItemStackArgument.class, SingletonArgumentInfo.contextFree(IItemStackArgument::get));
     }
