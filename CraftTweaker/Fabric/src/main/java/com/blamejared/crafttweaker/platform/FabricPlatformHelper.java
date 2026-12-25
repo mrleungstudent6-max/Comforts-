@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.platform;
 
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.LootPool;
+import com.blamejared.crafttweaker.mixin.common.access.loot.AccessLootTablePools;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.item.MCItemStack;
@@ -26,7 +29,7 @@ import net.fabricmc.fabric.api.transfer.v1.item.PlayerInventoryStorage;
 import net.fabricmc.fabric.impl.tag.extension.TagFactoryImpl;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.fabricmc.loader.impl.ModContainerImpl;
+import net.fabricmc.loader.api.metadata.ModOrigin;
 import net.minecraft.Util;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
@@ -152,9 +155,9 @@ public class FabricPlatformHelper implements IPlatformHelper {
         File classFile = new File(clazz.getProtectionDomain().getCodeSource().getLocation().getPath());
         List<Mod> mods = new ArrayList<>();
         FabricLoader.getInstance().getAllMods().forEach(modContainer -> {
-            if(modContainer instanceof ModContainerImpl impl) {
+            if(modContainer.getOrigin().getKind() == ModOrigin.Kind.PATH) {
                 
-                if(impl.getOriginPath().toFile().equals(classFile)) {
+                if(modContainer.getOrigin().getPaths().stream().anyMatch(path -> path.toFile().equals(classFile))) {
                     mods.add(new Mod(modContainer.getMetadata().getId(), modContainer.getMetadata()
                             .getName(), modContainer.getMetadata().getVersion().getFriendlyString()));
                 }
@@ -247,6 +250,18 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public Map<ResourceLocation, ILootModifier> getLootModifiersMap() {
         
         return LootModifierManager.INSTANCE.modifiers();
+    }
+    
+    @Override
+    public List<LootPool> getLootPools(final LootTable table) {
+        
+        return List.of(((AccessLootTablePools) table).crafttweaker$getPools());
+    }
+    
+    @Override
+    public void setLootPools(final LootTable table, final List<LootPool> pools) {
+        
+        ((AccessLootTablePools) table).crafttweaker$setPools(pools.toArray(LootPool[]::new));
     }
     
 }

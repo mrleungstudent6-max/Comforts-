@@ -1,5 +1,12 @@
 package com.blamejared.crafttweaker.platform;
 
+import java.util.ArrayList;
+import net.minecraftforge.common.ForgeHooks;
+import com.google.gson.JsonObject;
+import com.google.gson.Gson;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.LootPool;
+import com.blamejared.crafttweaker.mixin.common.access.loot.AccessLootTablePools;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.CraftTweakerRegistry;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -326,5 +333,31 @@ public class ForgePlatformHelper implements IPlatformHelper {
         return CraftingTableRecipeConflictChecker.checkConflicts(manager, first, second);
     }
     
+    @Override
+    public List<LootPool> getLootPools(final LootTable table) {
+        
+        return List.copyOf(((AccessLootTablePools) table).crafttweaker$getPools());
+    }
+    
+    @Override
+    public void setLootPools(final LootTable table, final List<LootPool> pools) {
+        
+        ((AccessLootTablePools) table).crafttweaker$setPools(new ArrayList<>(pools));
+    }
+    
+    @Override
+    public LootTable readLootTable(final Gson gson, final ResourceLocation id, final JsonObject json) {
+        
+        // Forge only reads pools while it knows which table they belong to
+        return ForgeHooks.loadLootTable(gson, id, json, true, null); // the loader is only used for the event of data packs
+    }
+    
+    @Override
+    public void setLootTableId(final LootTable table, final ResourceLocation id) {
+        
+        if(table.getLootTableId() == null) {
+            table.setLootTableId(id);
+        }
+    }
     
 }

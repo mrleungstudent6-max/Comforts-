@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.platform;
 
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.serializer.IngredientAnySerializer;
@@ -35,6 +37,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
         Registry.register(Registry.RECIPE_SERIALIZER, CraftTweakerConstants.rl("shapeless"), CTShapelessRecipeSerializer.INSTANCE);
         Registry.register(Registry.RECIPE_SERIALIZER, CraftTweakerConstants.rl("shaped"), CTShapedRecipeSerializer.INSTANCE);
         Registry.register(Registry.RECIPE_SERIALIZER, CraftTweakerConstants.rl("script"), ScriptSerializer.INSTANCE);
+        Registry.register(Registry.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootCondition.TYPE);
+        Registry.register(Registry.LOOT_FUNCTION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootFunction.TYPE);
         
         Registry.register(IngredientHelper.INGREDIENT_SERIALIZER_REGISTRY, CraftTweakerConstants.rl("any"), IngredientAnySerializer.INSTANCE);
         Registry.register(IngredientHelper.INGREDIENT_SERIALIZER_REGISTRY, CraftTweakerConstants.rl("list"), IngredientListSerializer.INSTANCE);

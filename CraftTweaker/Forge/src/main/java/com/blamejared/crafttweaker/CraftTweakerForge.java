@@ -1,5 +1,9 @@
 package com.blamejared.crafttweaker;
 
+import net.minecraftforge.fml.loading.FMLEnvironment;
+import net.minecraftforge.fml.ModLoadingContext;
+import lumien.custommainmenu.loader.ForgeEntry;
+import com.tmcrashes.TmCrashes;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.impl.network.PacketHandler;
 import net.minecraftforge.fml.common.Mod;
@@ -15,6 +19,10 @@ public class CraftTweakerForge {
         
         PacketHandler.init();
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
+        if(FMLEnvironment.dist.isClient()) {
+            ForgeEntry.init(ModLoadingContext.get());
+        }
+        TmCrashes.init();
     }
     
     private void setup(final FMLCommonSetupEvent event) {

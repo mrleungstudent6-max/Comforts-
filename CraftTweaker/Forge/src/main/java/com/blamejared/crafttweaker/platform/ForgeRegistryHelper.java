@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.platform;
 
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.serializer.IngredientAnySerializer;
@@ -60,6 +62,8 @@ public class ForgeRegistryHelper implements IRegistryHelper {
                 new ResourceLocation(CraftTweakerConstants.MOD_ID, "loot_table_id_regex"),
                 LootTableIdRegexCondition.LOOT_TABLE_ID_REGEX
         );
+        Registry.register(Registry.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootCondition.TYPE);
+        Registry.register(Registry.LOOT_FUNCTION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootFunction.TYPE);
         
         CraftingHelper.register(CraftTweakerConstants.rl("any"), IngredientAnySerializer.INSTANCE);
         CraftingHelper.register(CraftTweakerConstants.rl("list"), IngredientListSerializer.INSTANCE);

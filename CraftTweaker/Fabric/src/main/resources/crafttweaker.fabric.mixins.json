@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_16",
   "mixins": [
     "common.access.item.AccessBucketItem",
+    "common.access.loot.AccessLootTablePools",
     "common.access.tag.AccessStaticTags",
     "common.transform.item.MixinItemStackAttributes",
     "common.transform.loot.MixinLootTable",

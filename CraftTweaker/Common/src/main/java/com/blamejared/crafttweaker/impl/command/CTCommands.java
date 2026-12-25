@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.command;
 
+import com.blamejared.crafttweaker.impl.command.type.LootTableCommands;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.CraftTweakerRegistry;
 import com.blamejared.crafttweaker.api.command.boilerplate.CommandImpl;
@@ -43,6 +44,7 @@ public final class CTCommands {
         HandCommands.registerCommands();
         ScriptCommands.registerCommands();
         MiscCommands.registerCommands();
+        LootTableCommands.registerCommands();
         ModCommands.registerCommands();
         RecipeCommands.registerCommands();
         CTCommands.registerCommand(new ExamplesCommand());

@@ -1,21 +1,22 @@
-import com.blamejared.modtemplate.Utils
+buildscript {
+    dependencies.add("classpath", "org.spongepowered:vanillagradle:0.2.1-20240507.024226-82")
+}
+
 plugins {
     `java-library`
-    `maven-publish`
-    id("com.blamejared.modtemplate") version ("2.0.0.35")
-    id("org.spongepowered.gradle.vanilla") version "0.2.1-SNAPSHOT"
+    id("org.spongepowered.gradle.vanilla") version "0.2.1-20240507.024226-82"
 }
 val modVersion: String by project
 val minecraftVersion: String by project
 val commonRunsEnabled: String by project
 val commonClientRunName: String? by project
 val commonServerRunName: String? by project
-val modName: String by project
 val modId: String by project
+val fileName: String by project
 
-val baseArchiveName = "${modName}-common-${minecraftVersion}"
+val baseArchiveName = "${fileName}-common-${minecraftVersion}"
 
-version = Utils.updatingSemVersion(modVersion)
+version = modVersion
 tasks.withType<JavaCompile> {
     source(project(":Crafttweaker_Annotations").sourceSets.main.get().allSource)
 }
@@ -50,15 +51,5 @@ dependencies {
     }
 }
 
-publishing {
-    publications {
-        register("mavenJava", MavenPublication::class) {
-            artifactId = baseArchiveName
-            from(components["java"])
-        }
-    }
 
-    repositories {
-        maven("file://${System.getenv("local_maven")}")
-    }
-}
+

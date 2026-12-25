@@ -12,6 +12,8 @@
         "common.access.item.AccessIngredient",
         "common.access.item.AccessIngredientTagValue",
         "common.access.item.AccessItem",
+        "common.access.loot.AccessLootTables",
+        "common.access.loot.MixinServerResourcesLoot",
         "common.access.predicate.AccessLightningBoltPredicate",
         "common.access.predicate.AccessStatePropertiesPredicateBuilder",
         "common.access.recipe.AccessRecipeManager",

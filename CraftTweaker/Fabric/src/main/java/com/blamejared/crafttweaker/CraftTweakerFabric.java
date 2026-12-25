@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker;
 
+import com.tmcrashes.TmCrashes;
 import com.blamejared.crafttweaker.api.event.CraftTweakerEvents;
 import com.blamejared.crafttweaker.api.recipe.replacement.rule.DefaultExclusionReplacements;
 import com.blamejared.crafttweaker.platform.Services;
@@ -39,6 +40,7 @@ public class CraftTweakerFabric implements ModInitializer {
         Services.PLATFORM.registerCustomTags();
         
         CraftTweakerCommon.loadInitScripts();
+        TmCrashes.init();
     }
     
 }

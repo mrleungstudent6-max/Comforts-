@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.impl.command.type;
 
+import java.util.List;
+import net.minecraft.network.chat.TextComponent;
 import com.blamejared.crafttweaker.api.command.CommandUtilities;
 import com.blamejared.crafttweaker.api.command.argument.CTItemArgument;
 import com.blamejared.crafttweaker.api.command.boilerplate.CommandImpl;
@@ -14,6 +16,18 @@ import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class MiscCommands {
+    
+    // The short version of NOTICE.md
+    private static final List<String> CREDITS = List.of(
+            "Modpack Change & Resolve 4-in-1, an unofficial fork that is not supported by the CraftTweaker team",
+            "CraftTweaker - Copyright (c) 2024 CraftTweaker - MIT",
+            "ZenCode - Copyright (c) 2022 ZenCode language team - MIT",
+            "ZenCode StdLibs - Copyright (c) 2018 Stan Hebben - MIT",
+            "LootTweaker (design) - Copyright (c) 2019 Daomephsta - MIT",
+            "Custom Main Menu - Copyright 2019 lumien - MIT",
+            "TmCrashes (Too Many Crashes) - Copyright (c) 2026 mrleungstudent6-max - All Rights Reserved, allowed in modpacks",
+            "The full texts are in NOTICE.md and the licenses folder of the mod file"
+    );
     
     private MiscCommands() {}
     
@@ -58,11 +72,9 @@ public final class MiscCommands {
             });
         }));
         
-        CTCommands.registerCommand(new CommandImpl("discord", new TranslatableComponent("crafttweaker.command.description.discord"), builder -> {
+        CTCommands.registerCommand(new CommandImpl("license", new TranslatableComponent("crafttweaker.command.description.license"), builder -> {
             builder.executes(context -> {
-                ServerPlayer player = context.getSource().getPlayerOrException();
-                String link = "https://discord.blamejared.com";
-                CommandUtilities.send(CommandUtilities.openingUrl(new TranslatableComponent("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(link)).withStyle(ChatFormatting.GREEN), link), player);
+                CREDITS.forEach(line -> context.getSource().sendSuccess(new TextComponent(line), false));
                 return Command.SINGLE_SUCCESS;
             });
         }));
@@ -70,7 +82,7 @@ public final class MiscCommands {
         CTCommands.registerCommand(new CommandImpl("issues", new TranslatableComponent("crafttweaker.command.description.issues"), builder -> {
             builder.executes(context -> {
                 ServerPlayer player = context.getSource().getPlayerOrException();
-                String link = "https://github.com/CraftTweaker/CraftTweaker/issues";
+                String link = "https://github.com/mrleungstudent6-max/Comforts-/issues";
                 CommandUtilities.send(CommandUtilities.openingUrl(new TranslatableComponent("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(link)).withStyle(ChatFormatting.GREEN), link), player);
                 return Command.SINGLE_SUCCESS;
             });

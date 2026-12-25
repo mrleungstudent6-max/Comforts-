@@ -1,41 +1,34 @@
-import com.blamejared.modtemplate.Utils
-import com.matthewprenger.cursegradle.CurseProject
-import com.matthewprenger.cursegradle.CurseRelation
-import com.matthewprenger.cursegradle.Options
 
 plugins {
-    `maven-publish`
     id("fabric-loom") version "0.10-SNAPSHOT"
-    id("com.blamejared.modtemplate") version ("2.0.0.35")
-    id("com.matthewprenger.cursegradle") version ("1.4.0")
 }
 
 val modVersion: String by project
 val minecraftVersion: String by project
 val fabricVersion: String by project
 val fabricLoaderVersion: String by project
-val modName: String by project
-val modAuthor: String by project
 val modId: String by project
-val modAvatar: String by project
-val curseProjectId: String by project
-val curseHomepageLink: String by project
-val gitFirstCommit: String by project
-val gitRepo: String by project
+val fileName: String by project
 
-val baseArchiveName = "${modName}-fabric-${minecraftVersion}"
+val baseArchiveName = "${fileName}-fabric-${minecraftVersion}"
 
-version = Utils.updatingSemVersion(modVersion)
+version = modVersion
 base {
     archivesName.set(baseArchiveName)
 }
 
+repositories {
+    maven("https://maven.terraformersmc.com/releases/") {
+        name = "TerraformersMC"
+        content {
+            includeGroup("com.terraformersmc")
+        }
+    }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:${minecraftVersion}")
-    mappings(loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-1.17.1:2021.10.10@zip")
-    })
+    mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:${fabricLoaderVersion}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${fabricVersion}")
     implementation(project(":Common"))
@@ -44,17 +37,14 @@ dependencies {
         implementation(project(it.toString()))
     }
 
-    modImplementation("me.shedaniel:RoughlyEnoughItems-fabric:6.3.358")
+    modCompileOnly("me.shedaniel:RoughlyEnoughItems-fabric:6.3.358")
     implementation("org.reflections:reflections:0.10.2")?.let { include(it) }
     implementation("org.javassist:javassist:3.28.0-GA")?.let { include(it) } // required for reflections
 
 
     modImplementation("com.faux.ingredientextension:IngredientExtensionAPI-fabric-1.17.1:1.0.0")
+    modCompileOnly("com.terraformersmc:modmenu:2.0.17") { isTransitive = false }
 
-    gametestCompileOnly(files(project(":Common").dependencyProject.sourceSets.gametest.get().java.srcDirs))
-    (project.ext["zenCodeTestDeps"] as Set<*>).forEach {
-        gametestImplementation(project(it.toString()).dependencyProject.sourceSets.test.get().output)
-    }
 }
 
 loom {
@@ -85,35 +75,7 @@ loom {
 }
 
 
-modTemplate {
-    mcVersion(minecraftVersion)
-    curseHomepage(curseHomepageLink)
-    displayName(modName)
-    modLoader("Fabric")
-    changelog.apply {
-        enabled(true)
-        firstCommit(gitFirstCommit)
-        repo(gitRepo)
-    }
-    versionTracker.apply {
-        enabled(true)
-        endpoint(System.getenv("versionTrackerAPI"))
-        author(modAuthor)
-        projectName("${modName}-Fabric")
-        homepage(curseHomepageLink)
-        uid(System.getenv("versionTrackerKey"))
-    }
-    webhook.apply {
-        enabled(true)
-        url(System.getenv("discordCFWebhook"))
-        curseId(curseProjectId)
-        avatarUrl(modAvatar)
-    }
-}
 
-tasks.compileGametestJava {
-    source(project(":Common").sourceSets.gametest.get().java)
-}
 
 tasks.processResources {
     outputs.upToDateWhen { false }
@@ -140,40 +102,6 @@ tasks.withType<JavaCompile> {
     }
 }
 
-publishing {
-    publications {
-        register("mavenJava", MavenPublication::class) {
-            artifactId = baseArchiveName
-            from(components["java"])
-        }
-    }
 
-    repositories {
-        maven("file://${System.getenv("local_maven")}")
-    }
-}
 
-curseforge {
 
-    apiKey = System.getenv("curseforgeApiToken") ?: 0
-    project(closureOf<CurseProject> {
-        id = curseProjectId
-        releaseType = "release"
-        changelog = file("changelog.md")
-        changelogType = "markdown"
-        addGameVersion("Fabric")
-        addGameVersion(minecraftVersion)
-        mainArtifact(file("${project.buildDir}/libs/${baseArchiveName}-${version}.jar"))
-        relations(closureOf<CurseRelation> {
-            requiredDependency("ingredient-extension-api")
-            requiredDependency("fabric-api")
-        })
-
-        afterEvaluate {
-            uploadTask.dependsOn(tasks.remapJar)
-        }
-    })
-    options(closureOf<Options> {
-        forgeGradleIntegration = false
-    })
-}

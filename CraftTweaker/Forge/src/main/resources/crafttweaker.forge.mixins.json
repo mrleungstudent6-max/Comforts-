@@ -7,6 +7,7 @@
     "mixins": [
         "common.access.brewing.AccessBrewingRecipeRegistry",
         "common.access.brewing.AccessPotionBrewing",
+        "common.access.loot.AccessLootTablePools",
         "common.access.registry.AccessRegistryManager",
         "common.access.tag.AccessStaticTags",
         "common.access.villager.AccessBasicTrade",

@@ -30,12 +30,6 @@ allprojects {
         maven("https://maven.blamejared.com") {
             name = "BlameJared Maven"
         }
-        maven("https://dvs1.progwml6.com/files/maven") {
-            name = "JEI"
-            content {
-                includeGroup("mezz.jei")
-            }
-        }
         maven("https://maven.shedaniel.me") {
             name = "REI"
             content {
@@ -58,6 +52,13 @@ allprojects {
 }
 
 subprojects {
+
+    if (project.projectDir.parentFile.name == "Annotations") {
+        // Minecraft 1.17.1 runs on Java 16
+        tasks.withType<JavaCompile>().configureEach {
+            options.release.set(modJavaVersion.toInt())
+        }
+    }
 
     this.ext.set("zenCodeDeps", setOf(":CodeFormatter", ":CodeFormatterShared", ":JavaIntegration", ":JavaAnnotations", ":JavaBytecodeCompiler", ":JavaShared", ":Validator", ":Parser", ":CodeModel", ":Shared"))
     this.ext.set("zenCodeTestDeps", setOf(":ScriptingExample"))
@@ -120,9 +121,7 @@ subprojects {
         }
 
         extensions.configure<JavaPluginExtension> {
-            toolchain.languageVersion.set(JavaLanguageVersion.of(modJavaVersion))
-            withJavadocJar()
-            withSourcesJar()
+            toolchain.languageVersion.set(JavaLanguageVersion.of(17))
         }
 
         tasks.withType<JavaCompile> {
@@ -140,6 +139,10 @@ subprojects {
             }
 
             jar {
+                from(rootProject.file("LICENSE"), rootProject.file("NOTICE.md"))
+                from(rootProject.file("licenses")) {
+                    into("licenses")
+                }
                 manifest {
                     attributes(
                             "Specification-Title" to modName,
