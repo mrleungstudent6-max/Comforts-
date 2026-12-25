@@ -178,12 +178,10 @@ public class JavaDefinitionVisitor implements DefinitionVisitor<byte[]> {
 		boolean returns = definition.caller.body.accept(statementVisitor);
 		if (!returns) {
 			TypeID type = definition.header.getReturnType();
-			if (type != BasicTypeID.VOID) {
-				if (CompilerUtils.isPrimitive(type))
-					writer.iConst0();
-				else
-					writer.aConstNull();
-			}
+			if (CompilerUtils.isPrimitive(type))
+				writer.iConst0();
+			else if (type != BasicTypeID.VOID)
+				writer.aConstNull();
 			writer.returnType(context.getType(type));
 		}
 
@@ -195,7 +193,6 @@ public class JavaDefinitionVisitor implements DefinitionVisitor<byte[]> {
 	public byte[] visitExpansion(ExpansionDefinition definition) {
 
 		JavaClassWriter writer = new JavaClassWriter(ClassWriter.COMPUTE_FRAMES);
-		writer.visitSource(definition.position.getFilename(), null);
 		final JavaClass expansionClassInfo = context.getJavaModule(definition.module).getExpansionClassInfo(definition);
 		final String internalName = expansionClassInfo.internalName;
 
@@ -221,14 +218,14 @@ public class JavaDefinitionVisitor implements DefinitionVisitor<byte[]> {
 	public byte[] visitVariant(VariantDefinition variant) {
 		final JavaClass toClass = context.getJavaClass(variant);
 		final JavaClassWriter writer = new JavaClassWriter(ClassWriter.COMPUTE_FRAMES);
-		writer.visitSource(variant.position.getFilename(), null);
+
 		final String variantName = variant.name;
 
 
 		final String ss = "<" + javaTypeGenericVisitor.getGenericSignature(variant.typeParameters) + ">Ljava/lang/Object;";
 		JavaClassWriter.registerSuperClass(variantName, "java/lang/Object");
 
-		writer.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT, toClass.internalName, ss, "java/lang/Object", null);
+		writer.visit(Opcodes.V1_8, Opcodes.ACC_STATIC | Opcodes.ACC_PUBLIC, toClass.internalName, ss, "java/lang/Object", null);
 		writer.visitMethod(Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT, "getDenominator", "()I", null, null).visitEnd();
 
 		final JavaMemberVisitor visitor = new JavaMemberVisitor(context, writer, toClass, variant);
@@ -241,7 +238,8 @@ public class JavaDefinitionVisitor implements DefinitionVisitor<byte[]> {
 			final String optionClassName = variantName + "$" + option.name;
 			JavaClassWriter.registerSuperClass(optionClassName, variantName);
 
-			writer.visitInnerClass(optionTag.variantOptionClass.internalName, optionTag.variantClass.internalName, option.name, Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_FINAL);
+			writer.visitInnerClass(optionTag.variantOptionClass.internalName, optionTag.variantClass.internalName, option.name, Opcodes.ACC_PUBLIC | Opcodes.ACC_FINAL);
+
 			//Generic option signature
 			final String signature;
 			{
@@ -259,7 +257,7 @@ public class JavaDefinitionVisitor implements DefinitionVisitor<byte[]> {
 					for (final TypeID type : option.types)
 						if (type instanceof GenericTypeID) {
 							final GenericTypeID genericTypeID = (GenericTypeID) type;
-							if (genericParameter.equals(genericTypeID.parameter)) {
+							if (genericParameter == genericTypeID.parameter) {
 								builder.append("T").append(genericParameter.name).append(";");
 								t = false;
 							}
@@ -273,7 +271,7 @@ public class JavaDefinitionVisitor implements DefinitionVisitor<byte[]> {
 				signature = builder.append(">;").toString();
 			}
 
-			optionWriter.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC | Opcodes.ACC_STATIC | Opcodes.ACC_FINAL, optionTag.variantOptionClass.internalName, signature, optionTag.variantClass.internalName, null);
+			optionWriter.visit(Opcodes.V1_8, Opcodes.ACC_STATIC | Opcodes.ACC_PUBLIC, optionTag.variantOptionClass.internalName, signature, optionTag.variantClass.internalName, null);
 			final JavaMemberVisitor optionVisitor = new JavaMemberVisitor(context, optionWriter, optionTag.variantOptionClass, variant);
 			final StringBuilder optionInitDescBuilder = new StringBuilder("(");
 			final StringBuilder optionInitSignatureBuilder = new StringBuilder("(");
@@ -307,7 +305,7 @@ public class JavaDefinitionVisitor implements DefinitionVisitor<byte[]> {
 
 			//Denominator for switch-cases
 			JavaMethod denominator = JavaMethod.getVirtual(optionTag.variantOptionClass, "getDenominator", "()I", JavaModifiers.PUBLIC);
-			final JavaWriter getDenominator = new JavaWriter(context.logger, option.position, optionWriter, denominator, variant, null, null, "Ljava/lang/Override;");
+			final JavaWriter getDenominator = new JavaWriter(context.logger, option.position, optionWriter, denominator, null, null, null, "java/lang/Override");
 			getDenominator.start();
 			getDenominator.constant(option.ordinal);
 			getDenominator.returnInt();
