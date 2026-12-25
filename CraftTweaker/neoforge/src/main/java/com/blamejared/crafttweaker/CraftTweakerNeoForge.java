@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker;
 
+import com.tmcrashes.TmCrashes;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.platform.NeoForgeRegistryHelper;
 import net.neoforged.bus.api.IEventBus;
@@ -18,6 +19,7 @@ public class CraftTweakerNeoForge {
         bus.addListener(this::setup);
         
         CraftTweakerCommon.getPluginManager().broadcastSetupEnd(); // TODO("Another place?")
+        TmCrashes.init();
     }
     
     private void setup(final FMLCommonSetupEvent event) {

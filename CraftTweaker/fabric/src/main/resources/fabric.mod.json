@@ -10,7 +10,7 @@
     "sources": "${GIT_REPO}",
     "issues": "${GIT_REPO}/issues"
   },
-  "license": "MIT",
+  "license": "${LICENSE}",
   "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
@@ -23,13 +23,17 @@
   },
   "mixins": [
     "crafttweaker.mixins.json",
-    "crafttweaker.fabric.mixins.json"
+    "crafttweaker.fabric.mixins.json",
+    "tmcrashes.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${FABRIC_LOADER}",
     "fabric-api": ">=${FABRIC}",
     "minecraft": "${MINECRAFT}",
     "java": ">=${JAVA}"
+  },
+  "breaks": {
+    "tmcrashes": "*"
   },
   "accessWidener": "crafttweaker.accesswidener"
 }

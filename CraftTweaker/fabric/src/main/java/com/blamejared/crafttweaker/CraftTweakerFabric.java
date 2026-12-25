@@ -1,6 +1,7 @@
 package com.blamejared.crafttweaker;
 
 import java.util.Collection;
+import com.tmcrashes.TmCrashes;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import net.minecraft.server.packs.PackType;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -62,6 +63,7 @@ public class CraftTweakerFabric implements ModInitializer {
         for(ClientBoundPackets packet : ClientBoundPackets.values()) {
             PayloadTypeRegistry.clientboundPlay().register(packet.type(), packet.streamCodec());
         }
+        TmCrashes.init();
         
     }
     

@@ -22,6 +22,8 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.recipe.serializer.CTShapedRecipeSerializer;
 import com.blamejared.crafttweaker.api.recipe.serializer.CTShapelessRecipeSerializer;
 import com.blamejared.crafttweaker.impl.loot.condition.LootTableIdRegexCondition;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
 import com.blamejared.crafttweaker.platform.services.IRegistryHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,7 +48,10 @@ public class ForgeRegistryHelper implements IRegistryHelper {
                 event.register(Registries.LOOT_CONDITION_TYPE, helper -> {
                     helper.register(CraftTweakerConstants.rl("table_id"), LootTableIdCondition.CODEC);
                     helper.register(CraftTweakerConstants.rl("loot_table_id_regex"), LootTableIdRegexCondition.CODEC);
+                    helper.register(CraftTweakerConstants.rl("script"), ScriptLootCondition.CODEC);
                 });
+            } else if(Registries.LOOT_FUNCTION_TYPE.equals(event.getRegistryKey())) {
+                event.register(Registries.LOOT_FUNCTION_TYPE, helper -> helper.register(CraftTweakerConstants.rl("script"), ScriptLootFunction.CODEC));
             } else if(Registries.RECIPE_SERIALIZER.equals(event.getRegistryKey())) {
                 event.register(Registries.RECIPE_SERIALIZER, helper -> {
                     helper.register(CraftTweakerConstants.rl("shapeless"), CTShapelessRecipeSerializer.INSTANCE);

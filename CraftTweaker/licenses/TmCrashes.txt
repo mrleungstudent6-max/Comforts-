@@ -1,0 +1,6 @@
+TmCrashes (Too Many Crashes)
+
+Copyright (c) 2026 mrleungstudent6-max. All Rights Reserved.
+
+This applies to the files in the package com.tmcrashes and to
+tmcrashes.mixins.json. The rest of the mod has its own licenses, see NOTICE.md.
