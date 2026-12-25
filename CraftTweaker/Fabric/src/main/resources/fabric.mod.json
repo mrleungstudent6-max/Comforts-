@@ -2,27 +2,27 @@
   "schemaVersion": 1,
   "id": "crafttweaker",
   "version": "${version}",
-  "name": "CraftTweaker",
-  "description": "Customize your minecraft experience!",
-  "authors": [
-    "Jaredlll08",
-    "Kindlich",
-    "StanHebben",
-    "TheSilkMiner"
-  ],
+  "name": "Modpack Change & Resolve 4-in-1",
+  "description": "CraftTweaker scripts, LootTweaker loot tables, the TmCrashes conflict report and Custom Main Menu in one mod. Unofficial fork, not supported by the CraftTweaker team.",
+  "authors": ["mrleungstudent6-max (fork, TmCrashes), Jaredlll08, Kindlich, StanHebben and TheSilkMiner (CraftTweaker), Daomephsta (LootTweaker design), lumien231 (Custom Main Menu)"],
   "contact": {
-    "homepage": "https://minecraft.curseforge.com/projects/crafttweaker",
-    "sources": "https://github.com/CraftTweaker/CraftTweaker"
+    "homepage": "https://github.com/mrleungstudent6-max/Comforts-",
+    "sources": "https://github.com/mrleungstudent6-max/Comforts-",
+    "issues": "https://github.com/mrleungstudent6-max/Comforts-/issues"
   },
-  "license": "MIT",
-  "icon": "assets/crafttweaker/logo.png",
+  "license": "MIT; TmCrashes part: All Rights Reserved, allowed in modpacks",
+  "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
     "main": [
       "com.blamejared.crafttweaker.CraftTweakerFabric"
     ],
     "client": [
-      "com.blamejared.crafttweaker.CraftTweakerFabricClient"
+      "com.blamejared.crafttweaker.CraftTweakerFabricClient",
+      "lumien.custommainmenu.loader.FabricEntry"
+    ],
+    "modmenu": [
+      "lumien.custommainmenu.loader.ModMenuEntry"
     ],
     "fabric-gametest": [
       "com.blamejared.crafttweaker.gametest.CraftTweakerGameTests"
@@ -30,13 +30,19 @@
   },
   "mixins": [
     "crafttweaker.mixins.json",
-    "crafttweaker.fabric.mixins.json"
+    "crafttweaker.fabric.mixins.json",
+    "tmcrashes.mixins.json",
+    "custommainmenu.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.14.8",
     "fabric": "*",
-    "minecraft": "1.20.x",
+    "minecraft": "1.20.1",
     "java": ">=17"
+  },
+  "breaks": {
+    "tmcrashes": "*",
+    "custommainmenu": "*"
   },
   "accessWidener": "crafttweaker.accesswidener"
 }

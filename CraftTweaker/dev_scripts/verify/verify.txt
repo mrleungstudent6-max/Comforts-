@@ -1,0 +1,45 @@
+gamerule minecraft:max_command_chain_length 100000
+fill 0 100 0 20 104 4 air
+setblock 0 100 0 chest
+setblock 2 100 0 chest
+setblock 4 100 0 chest
+setblock 6 100 0 chest
+setblock 8 100 0 chest
+setblock 0 101 0 crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:dirt",count:2},{Slot:1b,id:"minecraft:iron_pickaxe",count:1}]}
+setblock 2 101 0 crafter[orientation=down_east]{Items:[{Slot:4b,id:"minecraft:red_wool",count:1},{Slot:8b,id:"minecraft:emerald",count:1}]}
+setblock 4 101 0 crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:ghast_tear",count:1}]}
+setblock 6 101 0 crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:oak_planks",count:1},{Slot:3b,id:"minecraft:oak_planks",count:1}]}
+setblock 8 101 0 crafter[orientation=down_east]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:1},{Slot:1b,id:"minecraft:iron_shovel",count:1,components:{"minecraft:damage":5}}]}
+setblock 0 102 0 redstone_block
+setblock 2 102 0 redstone_block
+setblock 4 102 0 redstone_block
+setblock 6 102 0 redstone_block
+setblock 8 102 0 redstone_block
+setblock 10 100 0 furnace
+item replace block 10 100 0 container.0 with ghast_tear
+item replace block 10 100 0 container.1 with wheat_seeds 2
+setblock 12 100 0 sponge
+setblock 13 100 0 chest
+setblock 14 100 0 chest{Items:[{Slot:0b,id:"minecraft:egg",count:1}]}
+setblock 16 100 0 composter
+setblock 16 101 0 hopper[facing=down]{Items:[{Slot:0b,id:"minecraft:diamond",count:3}]}
+setblock 18 100 0 brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:glass_bottle",count:1},{Slot:1b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:3b,id:"minecraft:stick",count:2}]}
+setblock 20 100 0 brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:3b,id:"minecraft:nether_wart",count:2}]}
+setblock 22 100 0 brewing_stand{Fuel:20b,Items:[{Slot:0b,id:"minecraft:potion",count:1,components:{"minecraft:potion_contents":{potion:"minecraft:water"}}},{Slot:3b,id:"minecraft:redstone",count:2}]}
+wait 24
+data get block 0 100 0 Items
+data get block 0 101 0 Items
+data get block 2 100 0 Items
+data get block 4 100 0 Items
+data get block 6 100 0 Items
+data get block 8 100 0 Items
+data get block 8 101 0 Items
+data get block 10 100 0 Items
+loot insert 13 100 0 mine 12 100 0 diamond_pickaxe
+data get block 13 100 0 Items
+execute if block 12 100 0 #c:verify run say verify tag ok
+execute if items block 14 100 0 container.0 *[max_stack_size=33] run say verify component ok
+execute if block 16 100 0 composter[level=3] run say verify composter ok
+execute if items block 18 100 0 container.0 golden_apple run say verify brewing added ok
+execute if items block 20 100 0 container.3 *[count=2] run say verify brewing removed ok
+execute unless items block 22 100 0 container.3 *[count=2] run say verify brewing vanilla ok

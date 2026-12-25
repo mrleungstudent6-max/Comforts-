@@ -5,6 +5,7 @@
   "refmap": "crafttweaker.refmap.json",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "common.access.loot.AccessLootTablePools",
     "common.access.brewing.AccessBrewingRecipeRegistry",
     "common.access.brewing.AccessPotionBrewing",
     "common.access.entity.AccessFakePlayerFactory",
