@@ -1,4 +1,4 @@
-// Checks of the LootTweaker features, see loot.txt for the commands
+// Checks of the LootTweaker features, see loot.txt for the commands. Only for servers, clients do not have loot tables
 import mods.loottweaker.LootTweaker;
 import mods.loottweaker.Functions;
 import mods.loottweaker.Conditions;
