@@ -1,4 +1,4 @@
-> **TripleTweaker** – an unofficial fork of CraftTweaker that also has the features of LootTweaker and TmCrashes.
+> **Modpack Change & Resolve 4-in-1** – an unofficial fork of CraftTweaker that also has the features of LootTweaker, TmCrashes, and Custom Main Menu.
 > See [FORK.md](FORK.md) for what is different and [NOTICE.md](NOTICE.md) for the copyright notices.
 > The text below is the original readme.
 
