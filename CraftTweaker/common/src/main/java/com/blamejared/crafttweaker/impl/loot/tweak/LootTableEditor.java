@@ -9,7 +9,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.DynamicOps;
-import com.mojang.serialization.JsonOps;
 import net.minecraft.core.Holder;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.RegistrationInfo;
@@ -119,7 +118,7 @@ public final class LootTableEditor {
     
     public static DynamicOps<JsonElement> ops() {
         
-        return registryAccess().createSerializationContext(JsonOps.INSTANCE);
+        return registryAccess().createSerializationContext(LootJson.OPS);
     }
     
     private static List<LootPool> pools(final LootTable table) {
