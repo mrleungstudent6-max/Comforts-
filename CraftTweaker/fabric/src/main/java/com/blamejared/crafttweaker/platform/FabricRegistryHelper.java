@@ -18,6 +18,8 @@ import com.blamejared.crafttweaker.api.recipe.serializer.CTShapedRecipeSerialize
 import com.blamejared.crafttweaker.api.recipe.serializer.CTShapelessRecipeSerializer;
 import com.blamejared.crafttweaker.impl.loot.condition.LootTableIdCondition;
 import com.blamejared.crafttweaker.impl.loot.condition.LootTableIdRegexCondition;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
 import com.blamejared.crafttweaker.platform.services.IRegistryHelper;
 import net.fabricmc.fabric.api.command.v2.ArgumentTypeRegistry;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
@@ -37,6 +39,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
         
         Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("table_id"), LootTableIdCondition.CODEC);
         Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("regex_table_id"), LootTableIdRegexCondition.CODEC);
+        Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootCondition.CODEC);
+        Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootFunction.CODEC);
         
         CustomIngredientSerializer.register(CraftTweakerIngredients.Serializers.ANY);
         CustomIngredientSerializer.register(CraftTweakerIngredients.Serializers.LIST);
