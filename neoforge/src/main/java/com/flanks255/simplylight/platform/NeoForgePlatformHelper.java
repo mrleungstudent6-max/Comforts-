@@ -7,7 +7,7 @@ import com.flanks255.simplylight.platform.services.IPlatformHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import com.flanks255.simplylight.network.ClientPacketStuff;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public class NeoForgePlatformHelper implements IPlatformHelper {
@@ -34,6 +34,6 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public void sendEdgeUpdatePacket(BlockPos targetPos, byte newState) {
-        ClientPacketDistributor.sendToServer(new UpdateEdgeLightPacket(targetPos, newState));
+        ClientPacketStuff.sendToServer(new UpdateEdgeLightPacket(targetPos, newState));
     }
 }

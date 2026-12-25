@@ -100,10 +100,11 @@ public class CapabilitySleepData {
   public static class CapabilityEvents {
 
     @SubscribeEvent
-    public void onAttachCapabilities(final AttachCapabilitiesEvent<Entity> evt) {
-      Entity entity = evt.getObject();
+    public void onAttachCapabilities(final AttachCapabilitiesEvent<?> evt) {
+      // Later builds of Forge send the events of levels and items here as well
+      Object object = evt.getObject();
 
-      if (entity instanceof Player player) {
+      if (object instanceof Player player) {
         evt.addCapability(ISleepData.ID, new Provider(player));
       }
     }

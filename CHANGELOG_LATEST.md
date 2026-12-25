@@ -14,3 +14,4 @@ Unofficial port, not released or supported by the original authors.
 ### Fixed
 - Forge: Fixed sleeping bags not being slept in when used from the hand, and other players floating above sleeping
   bags and hammocks while sleeping
+- Forge: Fixed the server crashing at start with recent builds of Forge

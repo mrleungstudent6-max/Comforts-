@@ -3,25 +3,19 @@ package lilypuree.decorative_blocks.events;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import lilypuree.decorative_blocks.Constants;
 import lilypuree.decorative_blocks.client.ClientSetup;
 import lilypuree.decorative_blocks.core.Registration;
 import lilypuree.decorative_blocks.entity.EmptyRenderer;
-import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 
-@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = Constants.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class ClientEventHandler {
 
-    @SubscribeEvent
-    public static void onEntityRendererRegistry(EntityRenderersEvent.RegisterRenderers event) {
+    private static void onEntityRendererRegistry(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(Registration.DUMMY_ENTITY_TYPE.get(), EmptyRenderer::new);
     }
 
-    // Fired on the mod bus, which the annotation of this class does not cover
     public static void init(BusGroup busGroup) {
+        EntityRenderersEvent.RegisterRenderers.getBus(busGroup).addListener(ClientEventHandler::onEntityRendererRegistry);
         FMLClientSetupEvent.getBus(busGroup).addListener(ClientEventHandler::clientSetup);
     }
 
