@@ -12,7 +12,7 @@ minecraft {
     runs {
         configureEach {
             systemProperty("eventbus.api.strictRuntimeChecks", "true")
-            systemProperty("mixin.config", "${Properties.MOD_ID}.mixins.json,${Properties.MOD_ID}.forge.mixins.json,tmcrashes.mixins.json")
+            systemProperty("mixin.config", "${Properties.MOD_ID}.mixins.json,${Properties.MOD_ID}.forge.mixins.json,tmcrashes.mixins.json,custommainmenu.mixins.json")
             environment("crafttweaker.logger.forward_to_latest_log", "true")
             environment("crafttweaker.scripts.directory", rootProject.file("dev_scripts").absolutePath)
         }
@@ -39,7 +39,7 @@ dependencies {
 tasks {
     named<Jar>("jar").configure {
         manifest {
-            attributes["MixinConfigs"] = "${Properties.MOD_ID}.mixins.json,${Properties.MOD_ID}.forge.mixins.json,tmcrashes.mixins.json"
+            attributes["MixinConfigs"] = "${Properties.MOD_ID}.mixins.json,${Properties.MOD_ID}.forge.mixins.json,tmcrashes.mixins.json,custommainmenu.mixins.json"
         }
     }
 }
