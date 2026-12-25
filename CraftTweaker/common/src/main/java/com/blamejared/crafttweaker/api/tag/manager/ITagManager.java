@@ -25,7 +25,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 /**
- * @docParam this <tagmanager:item>
+ * @docParam this <tagmanager:items>
  */
 @ZenRegister(loaders = {CraftTweakerConstants.DEFAULT_LOADER_NAME, CraftTweakerConstants.TAGS_LOADER_NAME})
 @Document("vanilla/api/tag/manager/ITagManager")
@@ -115,7 +115,7 @@ public interface ITagManager<T extends MCTag> extends CommandStringDisplayable, 
     @ZenCodeType.Operator(ZenCodeType.OperatorType.CONTAINS)
     default boolean exists(ResourceLocation id) {
         
-        return tagMap().containsKey(id);
+        return tagKeys().contains(id);
     }
     
     /**

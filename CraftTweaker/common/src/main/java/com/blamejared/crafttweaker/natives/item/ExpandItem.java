@@ -195,9 +195,6 @@ public class ExpandItem {
         ItemAttributeModifiers modifiers = internal.components()
                 .getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         
-        if(modifiers.modifiers().isEmpty()) {
-            modifiers = internal.getDefaultAttributeModifiers();
-        }
         setComponent(internal, DataComponents.ATTRIBUTE_MODIFIERS, modifiers.withModifierAdded(Services.REGISTRY.holderOrThrow(Registries.ATTRIBUTE, attribute), modifier, slot));
     }
     
