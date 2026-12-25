@@ -38,14 +38,19 @@ public final class LootFunction {
         
         return new LootFunction(() -> {
             JsonElement json = this.toJson();
-            if(json.isJsonArray() || json.isJsonObject() && isSequence(json.getAsJsonObject())) {
-                // Sequences do not have conditions, but a filter that lets everything through does
+            if(json.isJsonArray() || json.isJsonObject() && (isSequence(json.getAsJsonObject()) || isScript(json.getAsJsonObject()))) {
+                // Sequences and functions of scripts do not have conditions, but a filter that lets everything through does
                 json = LootJson.with(LootJson.with(LootJson.function("minecraft:filtered"), "item_filter", new JsonObject()), "modifier", json);
             }
             final JsonObject function = json.getAsJsonObject().deepCopy();
             LootJson.addConditions(function, Arrays.stream(conditions).map(LootCondition::toJson).toList());
             return function;
         });
+    }
+    
+    private static boolean isScript(final JsonObject function) {
+        
+        return function.has("function") && function.get("function").getAsString().equals("crafttweaker:script");
     }
     
     private static boolean isSequence(final JsonObject json) {

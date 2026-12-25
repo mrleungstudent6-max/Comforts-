@@ -43,6 +43,9 @@ reward.addPool("table", 1, 1).addLootTableEntry("minecraft:entities/sheep/white"
 reward.addPool("empty", 1, 1).addEmptyEntry(1);
 reward.addPool("raw", 2, 2).addEntry({type: "minecraft:item", name: "minecraft:clay_ball"}).addFunctions(Functions.of({type: "minecraft:set_count", count: 4}));
 reward.addPool("when", 1, 1).addItemEntry(<item:minecraft:arrow>, 1, 0, [Functions.setCount(9, 9).when(Conditions.randomChance(0.0)), Functions.of([{"function": "minecraft:set_count", count: 2}]).when(Conditions.randomChance(1.0)), Functions.of([{"function": "minecraft:set_count", count: 5}]).when(Conditions.randomChance(0.0))]);
+reward.getPool("when").addFunctions(Functions.zenscript((stack, context) => stack * 9).when(Conditions.randomChance(0.0)));
+reward.getPool("when").addFunctions(Functions.of([{"function": "minecraft:set_count", count: 9}]).when(Conditions.randomChance(0.0)));
+reward.addPool("whenyes", 1, 1).addItemEntry(<item:minecraft:bow>, 1, 0, [Functions.zenscript((stack, context) => stack * 2).when(Conditions.randomChance(1.0))]);
 reward.addPool("bool", 1, 1).addItemEntry(<item:minecraft:flint>, 1, 0, [Functions.setCount(3, 3), Functions.of({"function": "minecraft:set_count", count: 2, add: true})]);
 println("CTTEST new " + LootTweaker.hasTable("cttest:reward") + " " + reward.pools.length);
 
