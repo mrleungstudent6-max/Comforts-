@@ -4,12 +4,13 @@ plugins {
     id 'multiloader-loader'
     id 'net.minecraftforge.gradle' version '[6.0.36,6.2)'
     id 'org.spongepowered.mixin' version '0.7-SNAPSHOT'
-    id 'com.modrinth.minotaur' version '2.+'
-    id 'net.darkhax.curseforgegradle' version '1.+'
+    id 'com.modrinth.minotaur' version '2.8.7'
+    id 'net.darkhax.curseforgegradle' version '1.1.26'
 }
 
 mixin {
     config("${mod_id}.mixins.json")
+    config("decorative_blocks.mixins.json")
 }
 
 minecraft {
@@ -92,7 +93,7 @@ sourceSets.each {
 jar {
     manifest {
         attributes([
-                "MixinConfigs": "${mod_id}.mixins.json"
+                "MixinConfigs": "${mod_id}.mixins.json,decorative_blocks.mixins.json"
         ])
     }
 }
@@ -100,6 +101,9 @@ jar {
 tasks.jarJar.configure {
     archiveClassifier.set("")
     from(rootProject.file("LICENSE"))
+    from(rootProject.file("LICENSE-Decorative-Blocks.txt"))
+    from(rootProject.file("LICENSE-Simply-Light.txt"))
+    from(rootProject.file("THIRD-PARTY-NOTICES.md"))
     from(rootProject.file("COPYING"))
     from(rootProject.file("COPYING.LESSER"))
     from(rootProject.file("README.md"))

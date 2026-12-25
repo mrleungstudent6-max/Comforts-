@@ -36,6 +36,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.common.crafting.conditions.ICondition;
@@ -63,6 +65,10 @@ public class ComfortsForgeMod {
     ComfortsCommonMod.initConfig();
     BusGroup busGroup = context.getModBusGroup();
     CONDITIONS.register(busGroup);
+
+    if (FMLEnvironment.dist == Dist.CLIENT) {
+      ComfortsForgeClientMod.init(busGroup);
+    }
     FMLCommonSetupEvent.getBus(busGroup).addListener(this::setup);
     RegisterCapabilitiesEvent.getBus(busGroup).addListener(this::registerCapabilities);
     BuildCreativeModeTabContentsEvent.getBus(busGroup).addListener(this::creativeTab);
