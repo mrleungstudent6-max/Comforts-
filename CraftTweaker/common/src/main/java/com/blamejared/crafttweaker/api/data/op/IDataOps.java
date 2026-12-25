@@ -52,14 +52,6 @@ public final class IDataOps implements DynamicOps<IData> {
         
         return withRegistryAccess(CraftTweakerAPI.getAccessibleElementsProvider().registryAccess());
     }
-    
-    public RegistryOps<IData> withTagAddingRegistryAccess() {
-        
-        return CraftTweakerAPI.getAccessibleElementsProvider()
-                .tagAddingRegistryLookup()
-                .createSerializationContext(this);
-    }
-    
     public RegistryOps<IData> withRegistryAccess(RegistryAccess access) {
         
         return access.createSerializationContext(this);
@@ -214,7 +206,7 @@ public final class IDataOps implements DynamicOps<IData> {
     @Override
     public IData emptyList() {
         
-        return new ListData();
+        return this.empty();
     }
     
     @Override
@@ -279,7 +271,7 @@ public final class IDataOps implements DynamicOps<IData> {
     public DataResult<IData> mergeToList(final IData list, final List<IData> values) {
         
         return values.stream().reduce(
-                DataResult.success(list == empty() ? new ListData() : list),
+                DataResult.success(list),
                 (result, value) -> result.flatMap(l -> this.mergeToList(l, value)),
                 OpUtils.noCombiner()
         );
@@ -289,7 +281,7 @@ public final class IDataOps implements DynamicOps<IData> {
     public DataResult<IData> mergeToMap(final IData map, final Map<IData, IData> values) {
         
         return values.entrySet().stream().reduce(
-                DataResult.success(map == empty() ? new MapData() : map),
+                DataResult.success(map),
                 (result, entry) -> result.flatMap(m -> this.mergeToMap(m, entry.getKey(), entry.getValue())),
                 OpUtils.noCombiner()
         );
@@ -299,7 +291,7 @@ public final class IDataOps implements DynamicOps<IData> {
     public DataResult<IData> mergeToMap(final IData map, final MapLike<IData> values) {
         
         return values.entries().reduce(
-                DataResult.success(map == empty() ? new MapData() : map),
+                DataResult.success(map),
                 (result, pair) -> result.flatMap(m -> this.mergeToMap(m, pair.getFirst(), pair.getSecond())),
                 OpUtils.noCombiner()
         );

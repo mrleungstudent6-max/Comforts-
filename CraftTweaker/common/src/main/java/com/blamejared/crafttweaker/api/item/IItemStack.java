@@ -16,6 +16,7 @@ import com.blamejared.crafttweaker.api.ingredient.transformer.IngredientTransfor
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientIItemStack;
 import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.api.util.random.Percentaged;
+import com.blamejared.crafttweaker.mixin.common.access.item.AccessItem;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.mojang.datafixers.util.Pair;
@@ -26,24 +27,19 @@ import net.minecraft.core.component.DataComponentHolder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.entity.DecoratedPotPattern;
-import net.minecraft.world.level.block.entity.DecoratedPotPatterns;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.openzen.zencode.java.ZenCodeType;
@@ -52,6 +48,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
@@ -66,35 +63,12 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     Codec<IItemStack> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ItemStack.CODEC.fieldOf("item").forGetter(IItemStack::getInternal),
             Codec.BOOL.fieldOf("mutable").forGetter(IItemStack::isMutable),
-            IngredientConditions.CODEC.optionalFieldOf("conditions", IngredientConditions.EMPTY)
-                    .forGetter(IItemStack::conditions),
-            IngredientTransformers.CODEC.optionalFieldOf("transformers", IngredientTransformers.EMPTY)
-                    .forGetter(IItemStack::transformers)
-    ).apply(instance, IItemStack::of));
+            IngredientConditions.CODEC.optionalFieldOf("conditions", IngredientConditions.EMPTY).forGetter(IItemStack::conditions),
+            IngredientTransformers.CODEC.optionalFieldOf("transformers", IngredientTransformers.EMPTY).forGetter(IItemStack::transformers)
+            ).apply(instance, IItemStack::of));
     
     StreamCodec<RegistryFriendlyByteBuf, IItemStack> STREAM_CODEC = StreamCodec.composite(
             ItemStack.STREAM_CODEC,
-            IItemStack::getInternal,
-            ByteBufCodecs.BOOL,
-            IItemStack::isMutable,
-            IngredientConditions.STREAM_CODEC,
-            IItemStack::conditions,
-            IngredientTransformers.STREAM_CODEC,
-            IItemStack::transformers,
-            IItemStack::of
-    );
-    
-    Codec<IItemStack> OPTIONAL_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ItemStack.OPTIONAL_CODEC.fieldOf("item").forGetter(IItemStack::getInternal),
-            Codec.BOOL.fieldOf("mutable").forGetter(IItemStack::isMutable),
-            IngredientConditions.CODEC.optionalFieldOf("conditions", IngredientConditions.EMPTY)
-                    .forGetter(IItemStack::conditions),
-            IngredientTransformers.CODEC.optionalFieldOf("transformers", IngredientTransformers.EMPTY)
-                    .forGetter(IItemStack::transformers)
-    ).apply(instance, IItemStack::of));
-    
-    StreamCodec<RegistryFriendlyByteBuf, IItemStack> OPTIONAL_STREAM_CODEC = StreamCodec.composite(
-            ItemStack.OPTIONAL_STREAM_CODEC,
             IItemStack::getInternal,
             ByteBufCodecs.BOOL,
             IItemStack::isMutable,
@@ -109,10 +83,10 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     String CRAFTTWEAKER_DATA_KEY = "CraftTweakerData";
     
     @ZenCodeType.Field
-    ResourceLocation BASE_ATTACK_DAMAGE_ID = Item.BASE_ATTACK_DAMAGE_ID;
+    UUID BASE_ATTACK_DAMAGE_UUID = AccessItem.crafttweaker$getBASE_ATTACK_DAMAGE_UUID();
     
     @ZenCodeType.Field
-    ResourceLocation BASE_ATTACK_SPEED_ID = Item.BASE_ATTACK_SPEED_ID;
+    UUID BASE_ATTACK_SPEED_UUID = AccessItem.crafttweaker$getBASE_ATTACK_SPEED_UUID();
     
     static IItemStack empty() {
         
@@ -219,17 +193,6 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     }
     
     @ZenCodeType.Method
-    default IItemStack withoutComponents() {
-        
-        return modify(itemStack -> {
-            
-            for(TypedDataComponent<?> component : itemStack.getComponents()) {
-                itemStack.remove(component.type());
-            }
-        });
-    }
-    
-    @ZenCodeType.Method
     default IItemStack withJsonComponent(DataComponentType type, @ZenCodeType.Nullable IData value) {
         
         return modify(itemStack -> {
@@ -237,7 +200,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
                 itemStack.remove(type);
             } else {
                 Codec<?> codec = type.codecOrThrow();
-                DataResult<? extends Pair<?, IData>> decode = codec.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+                DataResult<? extends Pair<?, IData>> decode = codec.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
                 itemStack.set(type, decode.getOrThrow().getFirst());
             }
         });
@@ -247,7 +210,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     default IItemStack withJsonComponents(IData value) {
         
         return modify(itemStack -> {
-            DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+            DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
             Pair<DataComponentPatch, IData> pair = decoded.getOrThrow();
             itemStack.applyComponents(pair.getFirst());
         });
@@ -485,16 +448,14 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     }
     
     /**
-     * Gets the use duration of the ItemStack for the given entity
+     * Gets the use duration of the ItemStack
      *
      * @return use duration
-     *
-     * @docParam entity entity
      */
-    @ZenCodeType.Method
-    default int getUseDuration(LivingEntity entity) {
+    @ZenCodeType.Getter("useDuration")
+    default int getUseDuration() {
         
-        return getInternal().getUseDuration(entity);
+        return getInternal().getUseDuration();
     }
     
     /**
@@ -512,22 +473,6 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     default int getBurnTime() {
         
         return Services.EVENT.getBurnTime(this);
-    }
-    
-    @ZenCodeType.Method
-    @ZenCodeType.Getter("potPatternId")
-    @ZenCodeType.Nullable
-    default ResourceKey<DecoratedPotPattern> getPotPatternId() {
-        
-        return DecoratedPotPatterns.getPatternFromItem(getInternal().getItem());
-    }
-    
-    @ZenCodeType.Method
-    @ZenCodeType.Getter("potPattern")
-    @ZenCodeType.Nullable
-    default DecoratedPotPattern getPotPattern() {
-        
-        return BuiltInRegistries.DECORATED_POT_PATTERN.get(this.getPotPatternId());
     }
     
     @ZenCodeType.Method

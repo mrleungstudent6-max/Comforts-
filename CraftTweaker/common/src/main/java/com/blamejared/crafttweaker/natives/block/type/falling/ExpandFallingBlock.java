@@ -34,15 +34,7 @@ public class ExpandFallingBlock {
         return FallingBlock.isFree(state);
     }
     
-    /**
-     * Gets the dust color of the falling block.
-     *
-     * @param state The state of the block.
-     * @param level The level the block is falling in.
-     * @param pos   The position of the block.
-     *
-     * @return The dust color of the falling block.
-     */
+    @ZenCodeType.Method
     public static int getDustColor(FallingBlock internal, BlockState state, Level level, BlockPos pos) {
         
         return internal.getDustColor(state, level, pos);

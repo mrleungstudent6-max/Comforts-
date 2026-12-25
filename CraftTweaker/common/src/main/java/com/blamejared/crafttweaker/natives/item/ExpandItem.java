@@ -96,7 +96,7 @@ public class ExpandItem {
             remove(internal, type);
         } else {
             Codec<?> codec = type.codecOrThrow();
-            DataResult<? extends Pair<?, IData>> decode = codec.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
+            DataResult<? extends Pair<?, IData>> decode = codec.decode(IDataOps.INSTANCE.withRegistryAccess(), value);
             setComponent(internal, type, decode.getOrThrow().getFirst());
         }
     }
@@ -167,7 +167,7 @@ public class ExpandItem {
         ItemEnchantments enchantments = internal.components()
                 .getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(enchantments);
-        mutable.set(Services.REGISTRY.holderOrThrow(Registries.ENCHANTMENT, enchantment), level);
+        mutable.set(enchantment, level);
         setComponent(internal, DataComponents.ENCHANTMENTS, mutable.toImmutable());
     }
     
@@ -195,9 +195,6 @@ public class ExpandItem {
         ItemAttributeModifiers modifiers = internal.components()
                 .getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
         
-        if(modifiers.modifiers().isEmpty()) {
-            modifiers = internal.getDefaultAttributeModifiers();
-        }
         setComponent(internal, DataComponents.ATTRIBUTE_MODIFIERS, modifiers.withModifierAdded(Services.REGISTRY.holderOrThrow(Registries.ATTRIBUTE, attribute), modifier, slot));
     }
     

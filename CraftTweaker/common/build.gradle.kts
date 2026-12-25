@@ -1,17 +1,14 @@
+import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
 
 plugins {
     id("crafttweaker.java-conventions")
-    id("net.neoforged.moddev")
+    id("org.spongepowered.gradle.vanilla") version "0.2.1-SNAPSHOT"
 }
 
-neoForge {
-    neoFormVersion = Versions.NEO_FORM
-    accessTransformers.add(project.file("src/main/resources/META-INF/accesstransformer.cfg").absolutePath)
-    parchment {
-        minecraftVersion = Versions.PARCHMENT_MINECRAFT
-        mappingsVersion = Versions.PARCHMENT
-    }
+minecraft {
+    version(Versions.MINECRAFT)
+    accessWideners(project.file("src/main/resources/${Properties.MOD_ID}.accesswidener"))
 }
 
 dependencies {

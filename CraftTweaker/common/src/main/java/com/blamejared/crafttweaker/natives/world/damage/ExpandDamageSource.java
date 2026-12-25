@@ -39,10 +39,10 @@ public class ExpandDamageSource {
         return internal.getFoodExhaustion();
     }
     
-    @ZenCodeType.Getter("isDirect")
-    public static boolean isDirect(DamageSource internal) {
+    @ZenCodeType.Getter("indirect")
+    public static boolean isIndirect(DamageSource internal) {
         
-        return internal.isDirect();
+        return internal.isIndirect();
     }
     
     @ZenCodeType.Nullable

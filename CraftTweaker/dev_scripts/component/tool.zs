@@ -4,11 +4,11 @@ var tool = <item:minecraft:diamond_pickaxe>.getComponent<Tool>(<componenttype:mi
 println(tool.damagePerBlock);
 
 val rules = [
-    ToolRule.minesAndDrops(<tag:block:minecraft:planks>, 6.0f)
+    ToolRule.minesAndDrops(<tag:blocks:minecraft:planks>, 6.0f)
 ];
 val myStickAxe = <item:minecraft:stick>.withTool(rules, 0.25f, 2)
     .withMaxDamage(10)
     .withDamage(0)
-    .withCustomName("Stickaxe");    
+    .withCustomName("Stickaxe");
 
 craftingTable.addShaped("stick_axe", myStickAxe, [[<item:minecraft:stick>, <item:minecraft:stick>]]);

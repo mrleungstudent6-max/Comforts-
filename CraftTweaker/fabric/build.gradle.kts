@@ -7,7 +7,7 @@ import net.darkhax.curseforgegradle.Constants as CFG_Constants
 
 plugins {
     id("crafttweaker.modloader-conventions")
-    id("fabric-loom")
+    id("fabric-loom") version "1.6-SNAPSHOT"
 }
 
 dependencies {
@@ -20,6 +20,9 @@ dependencies {
     modImplementation("net.fabricmc:fabric-loader:${Versions.FABRIC_LOADER}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${Versions.FABRIC}")
 
+//    modLocalRuntime("me.shedaniel:RoughlyEnoughItems-api-fabric:${Versions.REI}") {
+//        exclude("net.fabricmc", "fabric-loader")
+//    }
     modLocalRuntime("me.shedaniel:RoughlyEnoughItems-fabric:${Versions.REI}") {
         exclude("net.fabricmc", "fabric-loader")
     }

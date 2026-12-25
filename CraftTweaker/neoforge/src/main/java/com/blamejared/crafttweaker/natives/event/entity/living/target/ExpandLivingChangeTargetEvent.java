@@ -24,16 +24,16 @@ public class ExpandLivingChangeTargetEvent {
             NeoForgeEventCancellationCarrier.of()
     );
     
-    @ZenCodeType.Getter("newAboutToBeSetTarget")
-    public static LivingEntity getNewAboutToBeSetTarget(LivingChangeTargetEvent internal) {
+    @ZenCodeType.Getter("newTarget")
+    public static LivingEntity getNewTarget(LivingChangeTargetEvent internal) {
         
-        return internal.getNewAboutToBeSetTarget();
+        return internal.getNewTarget();
     }
     
-    @ZenCodeType.Setter("newAboutToBeSetTarget")
-    public static void setNewAboutToBeSetTarget(LivingChangeTargetEvent internal, LivingEntity newTarget) {
+    @ZenCodeType.Setter("newTarget")
+    public static void setNewTarget(LivingChangeTargetEvent internal, LivingEntity newTarget) {
         
-        internal.setNewAboutToBeSetTarget(newTarget);
+        internal.setNewTarget(newTarget);
     }
     
     @ZenCodeType.Getter("targetType")
@@ -42,10 +42,10 @@ public class ExpandLivingChangeTargetEvent {
         return internal.getTargetType();
     }
     
-    @ZenCodeType.Getter("originalAboutToBeSetTarget")
-    public static LivingEntity getOriginalAboutToBeSetTarget(LivingChangeTargetEvent internal) {
+    @ZenCodeType.Getter("originalTarget")
+    public static LivingEntity getOriginalTarget(LivingChangeTargetEvent internal) {
         
-        return internal.getOriginalAboutToBeSetTarget();
+        return internal.getOriginalTarget();
     }
     
 }

@@ -17,14 +17,12 @@ import com.blamejared.crafttweaker.api.data.op.IDataOps;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
-import com.blamejared.crafttweaker.api.recipe.RecipeList;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.NameUtil;
 import com.blamejared.crafttweaker.api.zencode.util.PositionUtil;
 import com.blamejared.crafttweaker.impl.helper.AccessibleElementsProvider;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import com.mojang.serialization.DataResult;
 import net.minecraft.ResourceLocationException;
 import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,7 +30,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import org.openzen.zencode.java.ZenCodeGlobals;
 import org.openzen.zencode.java.ZenCodeType;
@@ -113,8 +110,8 @@ public class GenericRecipesManager {
         
         final ResourceLocation serializerKey = Util.make(() -> {
             try {
-                return ResourceLocation.parse(requestedSerializer.getAsString());
-            } catch(final ClassCastException | IllegalStateException | ResourceLocationException ex) {
+                return new ResourceLocation(requestedSerializer.getAsString());
+            } catch (final ClassCastException | IllegalStateException | ResourceLocationException ex) {
                 throw new IllegalArgumentException("Expected 'type' field to be a valid resource location", ex);
             }
         });
@@ -123,33 +120,17 @@ public class GenericRecipesManager {
                 .orElseThrow(() -> new IllegalArgumentException("Recipe Serializer '%s' does not exist.".formatted(requestedSerializer)));
         
         final ResourceLocation recipeName = CraftTweakerConstants.rl(fixedName);
-        final Recipe<?> recipe = serializer.codec()
-                .codec()
-                .parse(IDataOps.INSTANCE.withTagAddingRegistryAccess(), data)
-                .getOrThrow(IllegalArgumentException::new);
+        final Recipe<?> recipe = serializer.codec().codec().parse(IDataOps.INSTANCE.withRegistryAccess(), data).getOrThrow(IllegalArgumentException::new);
         
         final IRecipeManager<?> manager = RecipeTypeBracketHandler.getOrDefault(recipe.getType());
         final RecipeHolder<?> holder = new RecipeHolder<>(recipeName, recipe);
         CraftTweakerAPI.apply(new ActionAddRecipe<>(manager, GenericUtil.uncheck(holder)));
     }
     
-    // ShapedRecipes received from the network cannot be serialized in a codec...
-//    @ZenCodeType.Method
-//    @ZenCodeType.Nullable
-//    public IData getRecipeAsJson(String name) {
-//
-//        RecipeHolder<Recipe<RecipeInput>> recipeByName = getRecipeByName(name);
-//        if(recipeByName != null) {
-//            DataResult<IData> iDataDataResult = Recipe.CODEC.encodeStart(IDataOps.INSTANCE, recipeByName.value());
-//            return iDataDataResult.getOrThrow();
-//        }
-//        return null;
-//    }
-    
     @ZenCodeType.Method
-    public RecipeHolder<Recipe<RecipeInput>> getRecipeByName(String name) {
+    public RecipeHolder<Recipe<Container>> getRecipeByName(String name) {
         
-        RecipeHolder<Recipe<RecipeInput>> recipe = getRecipeMap().get(ResourceLocation.parse(name));
+        RecipeHolder<Recipe<Container>> recipe = getRecipeMap().get(new ResourceLocation(name));
         if(recipe == null) {
             throw new IllegalArgumentException("No recipe found with name: \"" + name + "\"");
         }
@@ -157,7 +138,7 @@ public class GenericRecipesManager {
     }
     
     @ZenCodeType.Method
-    public List<RecipeHolder<Recipe<RecipeInput>>> getRecipesByOutput(IIngredient output) {
+    public List<RecipeHolder<Recipe<Container>>> getRecipesByOutput(IIngredient output) {
         
         return getAllRecipes().stream()
                 .filter(recipe -> output.matches(IItemStack.of(AccessibleElementsProvider.get()
@@ -166,7 +147,7 @@ public class GenericRecipesManager {
     }
     
     @ZenCodeType.Method
-    public List<RecipeHolder<Recipe<RecipeInput>>> getRecipesMatching(Predicate<RecipeHolder<Recipe<RecipeInput>>> predicate) {
+    public List<RecipeHolder<Recipe<Container>>> getRecipesMatching(Predicate<RecipeHolder<Recipe<Container>>> predicate) {
         
         return getAllRecipes().stream()
                 .filter(predicate)
@@ -175,14 +156,20 @@ public class GenericRecipesManager {
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("allRecipes")
-    public List<RecipeHolder<Recipe<RecipeInput>>> getAllRecipes() {
+    public List<RecipeHolder<Recipe<Container>>> getAllRecipes() {
         
-        return GenericUtil.uncheck(getAllRecipesRaw());
+        return GenericUtil.uncheck(getAllManagers().stream()
+                .map(IRecipeManager::getAllRecipes)
+                .flatMap(Collection::stream)
+                .collect(Collectors.toList()));
     }
     
     public List<RecipeHolder<?>> getAllRecipesRaw() {
         
-        return new ArrayList<>(getRecipeMap().values());
+        return getAllManagers().stream()
+                .map(IRecipeManager::getAllRecipes)
+                .flatMap(Collection::stream)
+                .collect(Collectors.toList());
     }
     
     /**
@@ -192,11 +179,14 @@ public class GenericRecipesManager {
      */
     @ZenCodeType.Method
     @ZenCodeType.Getter("recipeMap")
-    public Map<ResourceLocation, RecipeHolder<Recipe<RecipeInput>>> getRecipeMap() {
+    public Map<ResourceLocation, RecipeHolder<Recipe<Container>>> getRecipeMap() {
         
-        return GenericUtil.uncheck(CraftTweakerAPI.getAccessibleElementsProvider()
-                .accessibleRecipeManager()
-                .crafttweaker$getByName());
+        return GenericUtil.uncheck(getAllManagers().stream()
+                .map(IRecipeManager::getRecipeMap)
+                .flatMap(recipeMap -> recipeMap
+                        .entrySet()
+                        .stream())
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
     }
     
     /**
@@ -238,7 +228,7 @@ public class GenericRecipesManager {
     public void removeByName(String... names) {
         
         CraftTweakerAPI.apply(new ActionRemoveGenericRecipeByName(Arrays.stream(names)
-                .map(ResourceLocation::parse)
+                .map(ResourceLocation::new)
                 .toArray(ResourceLocation[]::new)));
     }
     
@@ -296,7 +286,7 @@ public class GenericRecipesManager {
      * @docParam predicate (holder) => "wool" in holder.id.path
      */
     @ZenCodeType.Method
-    public void removeMatching(Predicate<RecipeHolder<Recipe<RecipeInput>>> predicate) {
+    public void removeMatching(Predicate<RecipeHolder<Recipe<Container>>> predicate) {
         
         CraftTweakerAPI.apply(new ActionRemoveGenericRecipe(predicate));
     }
