@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 Prior to version 6.0.0, this project used MCVERSION-MAJORMOD.MAJORAPI.MINOR.PATCH.
 
+## [18.1.1+26.4.1] - 2026.12.25
+Unofficial port, not released or supported by Illusive Soulworks.
+### Fixed
+- Fabric: Fixed players floating above sleeping bags and hammocks while sleeping
+- Forge: Fixed sleeping bags not being slept in when used from the hand
+
 ## [18.1.0+26.4.1] - 2026.12.24
 Unofficial port, not released or supported by Illusive Soulworks.
 ### Added

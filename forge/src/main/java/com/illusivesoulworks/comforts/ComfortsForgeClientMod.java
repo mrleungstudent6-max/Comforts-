@@ -43,12 +43,13 @@ public class ComfortsForgeClientMod {
   private static final DeferredRegister<BlockEntityRendererProvider<?, ?>> BLOCK_ENTITY_RENDERERS =
       DeferredRegister.create(ClientRegistries.BLOCK_ENTITY_RENDERER, ComfortsConstants.MOD_ID);
 
-  @SubscribeEvent
-  public static void clientSetup(final FMLClientSetupEvent evt) {
+  private static void clientSetup(final FMLClientSetupEvent evt) {
     BusGroup.DEFAULT.register(MethodHandles.lookup(), new ComfortsClientEventsListener());
   }
 
   public static void init(final BusGroup busGroup) {
+    // Fired on the mod bus, which the annotation of this class does not cover
+    FMLClientSetupEvent.getBus(busGroup).addListener(ComfortsForgeClientMod::clientSetup);
     registerRenderer(ComfortsRegistry.SLEEPING_BAG_BLOCK_ENTITY, SleepingBagBlockEntityRenderer::new);
     registerRenderer(ComfortsRegistry.HAMMOCK_BLOCK_ENTITY, HammockBlockEntityRenderer::new);
     BLOCK_ENTITY_RENDERERS.register(busGroup);
