@@ -302,7 +302,7 @@ public final class LootTableEditor {
         return switch(type) {
             case "minecraft:item" -> entry.get("name").getAsString();
             case "minecraft:dynamic" -> type + ":" + entry.get("name").getAsString();
-            case "minecraft:tag" -> plain(entry.get("items"), type);
+            case "minecraft:tag" -> "#" + entry.get("name").getAsString();
             case "minecraft:loot_table" -> plain(entry.get("value"), type);
             default -> type.startsWith("minecraft:") ? type.substring("minecraft:".length()) : type;
         };
@@ -373,7 +373,7 @@ public final class LootTableEditor {
             
             final ProblemReporter.Collector problems = new ProblemReporter.Collector();
             decoded.validate(new ValidationContext(problems, table.getParamSet()));
-            if(problems.hasAnyProblems()) {
+            if(!problems.isEmpty()) {
                 CraftTweakerAPI.getLogger("LootTweaker").warn("The pool '{}' may not work as intended: {}", this.name, problems.getReport());
             }
             this.pool = decoded;

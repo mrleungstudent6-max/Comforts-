@@ -86,10 +86,10 @@ public final class TweakedLootPool {
             final JsonObject entry = LootJson.with(LootJson.typed("minecraft:item"), "name", BuiltInRegistries.ITEM.getKey(internal.getItem()).toString());
             final List<JsonElement> own = new ArrayList<>();
             if(internal.getCount() != 1) {
-                own.add(LootJson.with(LootJson.typed("minecraft:set_count"), "count", internal.getCount()));
+                own.add(LootJson.with(LootJson.function("minecraft:set_count"), "count", internal.getCount()));
             }
             if(!internal.getComponentsPatch().isEmpty()) {
-                own.add(LootJson.with(LootJson.typed("minecraft:set_components"), "components",
+                own.add(LootJson.with(LootJson.function("minecraft:set_components"), "components",
                         DataComponentPatch.CODEC.encodeStart(LootTableEditor.ops(), internal.getComponentsPatch()).getOrThrow(IllegalArgumentException::new)));
             }
             LootJson.addFunctions(entry, own);
@@ -116,7 +116,7 @@ public final class TweakedLootPool {
                                        @ZenCodeType.OptionalString final String name) {
         
         return this.addEntry(tag.getCommandString(), name, () -> complete(
-                LootJson.with(LootJson.with(LootJson.typed("minecraft:tag"), "items", "#" + tag.id()), "expand", true), weight, quality, functions, conditions));
+                LootJson.with(LootJson.with(LootJson.typed("minecraft:tag"), "name", tag.id().toString()), "expand", true), weight, quality, functions, conditions));
     }
     
     /**
@@ -219,7 +219,7 @@ public final class TweakedLootPool {
     @ZenCodeType.Method
     public TweakedLootPool clearEntryFunctions(final String entry) {
         
-        return this.editEntry("Removing the functions of", entry, it -> it.remove("modifier"));
+        return this.editEntry("Removing the functions of", entry, it -> it.remove("functions"));
     }
     
     /**
@@ -242,7 +242,7 @@ public final class TweakedLootPool {
     @ZenCodeType.Method
     public TweakedLootPool clearEntryConditions(final String entry) {
         
-        return this.editEntry("Removing the conditions of", entry, it -> it.remove("condition"));
+        return this.editEntry("Removing the conditions of", entry, it -> it.remove("conditions"));
     }
     
     /**
@@ -284,7 +284,7 @@ public final class TweakedLootPool {
     @ZenCodeType.Method
     public TweakedLootPool clearConditions() {
         
-        return this.edit("Removing the conditions of", it -> it.remove("condition"));
+        return this.edit("Removing the conditions of", it -> it.remove("conditions"));
     }
     
     /**
@@ -302,7 +302,7 @@ public final class TweakedLootPool {
     @ZenCodeType.Method
     public TweakedLootPool clearFunctions() {
         
-        return this.edit("Removing the functions of", it -> it.remove("modifier"));
+        return this.edit("Removing the functions of", it -> it.remove("functions"));
     }
     
     private static JsonObject complete(final JsonObject entry, final int weight, final int quality, final LootFunction[] functions, final LootCondition[] conditions) {
