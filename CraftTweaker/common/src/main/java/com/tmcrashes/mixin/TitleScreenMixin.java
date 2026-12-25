@@ -19,7 +19,7 @@ public abstract class TitleScreenMixin extends Screen {
    @Inject(method = "init", at = @At("TAIL"))
    private void tmcrashes$addButton(CallbackInfo ci) {
       this.addRenderableWidget(
-         Button.builder(Component.literal("TmCrashes"), b -> this.minecraft.gui.setScreen(new ReportScreen(this))).bounds(4, 4, 90, 20).build()
+         Button.builder(Component.literal("TmCrashes"), b -> this.minecraft.setScreen(new ReportScreen(this))).bounds(4, 4, 90, 20).build()
       );
    }
 }

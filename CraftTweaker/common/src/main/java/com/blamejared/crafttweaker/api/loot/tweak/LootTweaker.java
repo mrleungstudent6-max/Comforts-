@@ -5,7 +5,7 @@ import com.blamejared.crafttweaker.api.action.loot.ActionTweakLootTable;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.impl.loot.tweak.LootTableEditor;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeType;
 
 /**
@@ -35,7 +35,7 @@ public final class LootTweaker {
     @ZenCodeType.Method
     public static TweakedLootTable getTable(final String id) {
         
-        return new TweakedLootTable(Identifier.parse(id));
+        return new TweakedLootTable(ResourceLocation.parse(id));
     }
     
     /**
@@ -48,7 +48,7 @@ public final class LootTweaker {
     @ZenCodeType.Method
     public static boolean hasTable(final String id) {
         
-        return LootTableEditor.available() && LootTableEditor.find(Identifier.parse(id)).isPresent();
+        return LootTableEditor.available() && LootTableEditor.find(ResourceLocation.parse(id)).isPresent();
     }
     
     /**
@@ -64,8 +64,8 @@ public final class LootTweaker {
     @ZenCodeType.Method
     public static TweakedLootTable newTable(final String id, @ZenCodeType.OptionalString("minecraft:generic") final String type) {
         
-        final Identifier tableId = Identifier.parse(id);
-        CraftTweakerAPI.apply(new ActionTweakLootTable("Creating the loot table '" + tableId + "'", () -> LootTableEditor.create(tableId, Identifier.parse(type))));
+        final ResourceLocation tableId = ResourceLocation.parse(id);
+        CraftTweakerAPI.apply(new ActionTweakLootTable("Creating the loot table '" + tableId + "'", () -> LootTableEditor.create(tableId, ResourceLocation.parse(type))));
         return new TweakedLootTable(tableId);
     }
     
