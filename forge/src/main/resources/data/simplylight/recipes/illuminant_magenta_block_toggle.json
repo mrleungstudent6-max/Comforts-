@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "simplylight:illuminant_magenta_block_on"
+    }
+  ],
+  "result": {
+    "item": "simplylight:illuminant_magenta_block"
+  }
+}

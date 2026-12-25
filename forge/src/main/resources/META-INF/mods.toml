@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[46,)"
-license="${license}"
+license="${license} AND MIT"
 logoBlur=false
 issueTrackerURL="${issue_tracker}"
 logoFile="${mod_id}_icon.png"
@@ -11,6 +11,25 @@ displayName="${mod_name}"
 authors="${mod_author}"
 description='''
 ${mod_description}
+'''
+[[mods]]
+modId="decorative_blocks"
+version="${decorative_blocks_version}"
+displayName="Decorative Blocks (bundled with ${mod_name})"
+authors="Lilypuree"
+credits="Thanks for stohun for the amazing models"
+logoFile="decorative_blocks_logo.png"
+description='''
+Adds several new decorative blocks
+'''
+[[mods]]
+modId="simplylight"
+version="${simplylight_version}"
+displayName="Simply Light (bundled with ${mod_name})"
+authors="Flanks255"
+logoFile="simplylight_logo.png"
+description='''
+Simple light, for a complicated world.
 '''
 [[dependencies.comforts]]
     modId="forge"

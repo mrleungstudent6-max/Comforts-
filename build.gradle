@@ -11,6 +11,9 @@ subprojects {
     jar {
         archiveClassifier.set("slim")
         from(rootProject.file("LICENSE"))
+        from(rootProject.file("LICENSE-Decorative-Blocks.txt"))
+        from(rootProject.file("LICENSE-Simply-Light.txt"))
+        from(rootProject.file("THIRD-PARTY-NOTICES.md"))
         from(rootProject.file("COPYING"))
         from(rootProject.file("COPYING.LESSER"))
         from(rootProject.file("README.md"))
@@ -33,6 +36,9 @@ subprojects {
 
     sourcesJar {
         from(rootProject.file("LICENSE"))
+        from(rootProject.file("LICENSE-Decorative-Blocks.txt"))
+        from(rootProject.file("LICENSE-Simply-Light.txt"))
+        from(rootProject.file("THIRD-PARTY-NOTICES.md"))
         from(rootProject.file("COPYING"))
         from(rootProject.file("COPYING.LESSER"))
         from(rootProject.file("README.md"))
@@ -60,6 +66,12 @@ subprojects {
         maven {
             name = 'Illusive Soulworks'
             url = 'https://maven.theillusivec4.top/'
+        }
+
+        maven {
+            name = 'Modrinth'
+            url = 'https://api.modrinth.com/maven'
+            content { includeGroup 'maven.modrinth' }
         }
     }
 
@@ -92,9 +104,6 @@ def publishDiscord() {
             cfLinks.add("[Forge](${project(':forge').findProperty('curse_link')})")
         }
 
-        if (project(':quilt').hasProperty('curse_link')) {
-            cfLinks.add("[Quilt](${project(':quilt').findProperty('curse_link')})")
-        }
         def modrinthLinks = new StringJoiner('\\n')
 
         if (project(':fabric').hasProperty('modrinth_link')) {
@@ -105,9 +114,6 @@ def publishDiscord() {
             modrinthLinks.add("[Forge](${project(':forge').findProperty('modrinth_link')})")
         }
 
-        if (project(':quilt').hasProperty('modrinth_link')) {
-            modrinthLinks.add("[Quilt](${project(':quilt').findProperty('modrinth_link')})")
-        }
         println(cfLinks)
         println(modrinthLinks)
         def changelog = file("CHANGELOG_LATEST.md").getText()
@@ -171,32 +177,18 @@ def publishDiscord() {
     }
 }
 
-tasks.getByPath(':quilt:publishCurseForge').configure {
-    mustRunAfter(':quilt:assemble')
-}
 tasks.getByPath(':fabric:publishCurseForge').configure {
     mustRunAfter(':fabric:assemble')
-    mustRunAfter(':quilt:publishCurseForge')
 }
 tasks.getByPath(':forge:publishCurseForge').configure {
     mustRunAfter(':forge:assemble')
     mustRunAfter(':fabric:publishCurseForge')
 }
-tasks.getByPath(':fabric:modrinth').mustRunAfter(':quilt:modrinth')
 tasks.getByPath(':forge:modrinth').mustRunAfter(':fabric:modrinth')
 
-tasks.register('publishQuilt') {
-    dependsOn ':quilt:modrinth'
-    dependsOn ':quilt:publishCurseForge'
-
-    doLast {
-        publishDiscord()
-    }
-}
-
-tasks.register('publishFabricForgeQuilt') {
-    dependsOn ':fabric:modrinth', ':forge:modrinth', ':quilt:modrinth'
-    dependsOn ':fabric:publishCurseForge', ':forge:publishCurseForge', ':quilt:publishCurseForge'
+tasks.register('publishFabricForge') {
+    dependsOn ':fabric:modrinth', ':forge:modrinth'
+    dependsOn ':fabric:publishCurseForge', ':forge:publishCurseForge'
 
     doLast {
         publishDiscord()

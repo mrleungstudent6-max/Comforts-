@@ -2,8 +2,8 @@ plugins {
     id 'fabric-loom' version '1.7-SNAPSHOT'
     id 'maven-publish'
     id 'idea'
-    id 'net.darkhax.curseforgegradle' version '1.+'
-    id 'com.modrinth.minotaur' version '2.+'
+    id 'net.darkhax.curseforgegradle' version '1.1.26'
+    id 'com.modrinth.minotaur' version '2.8.7'
 }
 
 archivesBaseName = "${mod_id}-fabric"
@@ -29,6 +29,8 @@ dependencies {
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${cca_version}"
     modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${cca_version}"
     modImplementation group: 'com.illusivesoulworks.spectrelib', name: 'spectrelib-fabric', version: "${spectrelib_range}"
+
+    modCompileOnly "maven.modrinth:soul-fire-d:${soul_fire_d_fabric_version}"
 
     // Embedded
     include "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${cca_version}"
