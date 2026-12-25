@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "lumien.custommainmenu.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "SetScreenMixin",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "crafttweaker.refmap.json"
+}

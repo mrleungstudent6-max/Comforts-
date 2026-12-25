@@ -1,7 +1,6 @@
 import com.blamejared.crafttweaker.gradle.Dependencies
 import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
-import com.blamejared.gradle.mod.utils.GMUtils
 import org.gradle.jvm.tasks.Jar
 import java.nio.charset.StandardCharsets
 import java.text.SimpleDateFormat
@@ -14,8 +13,8 @@ plugins {
     `maven-publish`
 }
 
-base.archivesName.set("${Properties.MOD_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
-version = GMUtils.updatingVersion(Versions.MOD)
+base.archivesName.set("${Properties.FILE_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
+version = Versions.MOD
 group = Properties.GROUP
 
 java {
@@ -156,6 +155,7 @@ tasks {
                 "MODRINTH_PROJECT_ID" to Properties.MODRINTH_PROJECT_ID,
                 "GIT_REPO" to Properties.GIT_REPO,
                 "DESCRIPTION" to Properties.DESCRIPTION,
+                "LICENSE" to Properties.LICENSE,
                 "ITEM_ICON" to Properties.ITEM_ICON,
         )
         inputs.properties(properties)
@@ -164,7 +164,10 @@ tasks {
         }
     }
     withType<Jar>().matching { notNeoTask(it) }.configureEach {
-        from(project.rootProject.file("LICENSE"))
+        from(project.rootProject.file("LICENSE"), project.rootProject.file("NOTICE.md"))
+        from(project.rootProject.file("licenses")) {
+            into("licenses")
+        }
         manifest {
             attributes["Specification-Title"] = Properties.MOD_NAME
             attributes["Specification-Vendor"] = Properties.SIMPLE_AUTHOR

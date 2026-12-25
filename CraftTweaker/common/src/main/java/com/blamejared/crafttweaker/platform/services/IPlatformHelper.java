@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.platform.services;
 
+import net.minecraft.world.level.storage.loot.LootTable;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.type.IIngredientConditioned;
@@ -109,6 +110,8 @@ public interface IPlatformHelper {
     Map<ResourceLocation, ILootModifier> getLootModifiersMap();
     
     IInventoryWrapper getPlayerInventory(Player player);
+    
+    default void setLootTableId(LootTable table, ResourceLocation id) {}
     
     default boolean canItemStacksStack(ItemStack first, ItemStack second) {
         

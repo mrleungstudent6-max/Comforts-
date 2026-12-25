@@ -1,7 +1,6 @@
 import com.blamejared.crafttweaker.gradle.Dependencies
 import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
-import com.blamejared.gradle.mod.utils.GMUtils
 import gradle.kotlin.dsl.accessors._8347e3f88f0262002bff02c22a2fad22.*
 import gradle.kotlin.dsl.accessors._8347e3f88f0262002bff02c22a2fad22.base
 import gradle.kotlin.dsl.accessors._8347e3f88f0262002bff02c22a2fad22.java
@@ -28,7 +27,7 @@ plugins {
     `java-library`
 }
 
-base.archivesName.set("${Properties.MOD_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
+base.archivesName.set("${Properties.FILE_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
 group = "org.openzen.zencode"
 version = Versions.ZENCODE
 

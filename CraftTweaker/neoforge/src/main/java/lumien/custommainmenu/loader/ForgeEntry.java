@@ -1,0 +1,18 @@
+package lumien.custommainmenu.loader;
+
+import lumien.custommainmenu.CustomMainMenu;
+import lumien.custommainmenu.gui.ConfigScreen;
+import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.neoforge.client.ConfigScreenHandler;
+
+/** Called by CraftTweakerForge, on the client only. */
+public final class ForgeEntry {
+	private ForgeEntry() {}
+
+	public static void init(ModLoadingContext context) {
+		LoaderHooks.setPlatform(new PlatformHooks());
+		CustomMainMenu.init();
+		context.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
+				() -> new ConfigScreenHandler.ConfigScreenFactory((minecraft, parent) -> new ConfigScreen(parent)));
+	}
+}
