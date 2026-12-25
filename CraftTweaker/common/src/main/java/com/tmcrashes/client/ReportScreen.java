@@ -1,5 +1,6 @@
 package com.tmcrashes.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.tmcrashes.TmCrashes;
 import com.tmcrashes.core.Finding;
 import java.nio.ByteBuffer;
@@ -334,7 +335,7 @@ public final class ReportScreen extends Screen {
       if (super.mouseClicked(event, doubleClick)) {
          return true;
       } else {
-         if (this.tab >= 0 && this.tab < 4 && event.button() == 0) {
+         if (this.tab >= 0 && this.tab < 4 && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             int f = this.hoveredFinding(this.buildLines(), event.x(), event.y());
             if (f >= 0) {
                if (!this.expanded.remove(f)) {
