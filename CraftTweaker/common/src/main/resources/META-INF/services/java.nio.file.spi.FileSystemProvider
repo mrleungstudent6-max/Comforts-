@@ -1,2 +1,0 @@
-# Fabric messes up the following line in dev, so we keep our Unsafe hacks even for them
-#com.blamejared.crafttweaker.impl.script.recipefs.RecipeFileSystemProvider

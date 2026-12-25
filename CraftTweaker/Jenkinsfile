@@ -7,18 +7,17 @@ def botUsername = 'crafttweakerbot'
 def botEmail = 'crafttweakerbot@gmail.com'
 
 def documentationDir = 'CrafttweakerDocumentation'
-def exportDirInRepo = 'docs_exported/1.21.1/crafttweaker'
+def exportDirInRepo = 'docs_exported/1.18/crafttweaker'
 
-def branchName = "1.21.1"
+def branchName = "1.18";
 
 pipeline {
     agent any
     tools {
-        jdk "jdk-21"
+        jdk "jdk-17.0.1"
     }
 
     environment {
-        modrinth_token = credentials('modrinth_token')
         curseforgeApiToken = credentials('curseforge_token')
         discordCFWebhook = credentials('discord_cf_webhook')
         versionTrackerKey = credentials('version_tracker_key')
@@ -45,7 +44,13 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Running tests'
-                sh './gradlew check' // TODO 1.21 re-enable gameTest
+                sh './gradlew check gameTest'
+            }
+        }
+
+        stage('Git Changelog') {
+            steps {
+                sh './gradlew genGitChangelog'
             }
         }
 
@@ -88,7 +93,7 @@ pipeline {
                                 echo 'Skipping CurseForge due to [skip deploy]'
                             } else {
                                 echo 'Deploying to CurseForge'
-                                sh './gradlew publishCurseForge modrinth postDiscord'
+                                sh './gradlew publishCurseForge postDiscord'
                             }
                         }
 
@@ -134,6 +139,16 @@ pipeline {
         }
     }
 
+    post {
+        always {
+            archiveArtifacts 'Common/build/libs/**.jar'
+            archiveArtifacts 'Fabric/build/libs/**.jar'
+            archiveArtifacts 'Forge/build/libs/**.jar'
+            junit 'ZenCode/ScriptingExample/build/test-results/**/*.xml'
+            junit 'Fabric/run_game_test/game-test-results.xml'
+            junit 'Forge/run_game_test/game-test-results.xml'
+        }
+    }
     options {
         disableConcurrentBuilds()
     }
