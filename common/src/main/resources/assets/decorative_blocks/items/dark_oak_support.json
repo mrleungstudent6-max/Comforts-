@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": "{up:1}",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "decorative_blocks:block/dark_oak_upside_down_support_inventory"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "decorative_blocks:item/dark_oak_support"
+    }
+  }
+}

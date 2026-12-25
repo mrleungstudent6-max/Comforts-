@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "minecraft:iron_bars"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "decorative_blocks:bar_panel",
+    "count": 2
+  },
+  "show_notification": true
+}

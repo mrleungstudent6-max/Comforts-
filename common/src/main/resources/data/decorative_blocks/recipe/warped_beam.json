@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_beams",
+  "key": {
+    "x": "minecraft:stripped_warped_stem"
+  },
+  "pattern": [
+    " x ",
+    " x "
+  ],
+  "result": {
+    "id": "decorative_blocks:warped_beam",
+    "count": 2
+  },
+  "show_notification": true
+}
