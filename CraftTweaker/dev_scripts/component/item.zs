@@ -1,11 +1,12 @@
 import crafttweaker.api.item.component.CustomData;
+import crafttweaker.api.item.component.Unbreakable;
 import crafttweaker.api.text.Component;
 import crafttweaker.api.item.component.ItemAttributeModifiers;
 import crafttweaker.api.entity.attribute.AttributeModifier;
 
 <item:minecraft:dirt>.definition.maxStackSize = 59;
 <item:minecraft:diamond_shovel>.definition.maxDamage = 5;
-<item:minecraft:diamond_sword>.definition.unbreakable = true;
+<item:minecraft:diamond_sword>.definition.unbreakable = Unbreakable.of(true);
 <item:minecraft:stick>.definition.customName = Component.literal("Walking stick");
 
 val attributes = ItemAttributeModifiers.builder();
