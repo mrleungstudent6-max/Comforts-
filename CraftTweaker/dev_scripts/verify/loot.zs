@@ -45,6 +45,7 @@ reward.addPool("raw", 2, 2).addEntry({type: "minecraft:item", name: "minecraft:c
 reward.addPool("when", 1, 1).addItemEntry(<item:minecraft:arrow>, 1, 0, [Functions.setCount(9, 9).when(Conditions.randomChance(0.0))]);
 reward.getPool("when").addFunctions(Functions.zenscript((stack, context) => stack * 9).when(Conditions.randomChance(0.0)));
 reward.addPool("whenyes", 1, 1).addItemEntry(<item:minecraft:bow>, 1, 0, [Functions.zenscript((stack, context) => stack * 2).when(Conditions.randomChance(1.0))]);
+reward.addPool("bool", 1, 1).addItemEntry(<item:minecraft:flint>, 1, 0, [Functions.setCount(3, 3), Functions.of({type: "minecraft:set_count", count: 2, add: true})]);
 println("CTTEST new " + LootTweaker.hasTable("cttest:reward") + " " + reward.pools.length);
 
 // Mistakes are reported, and the rest still works
