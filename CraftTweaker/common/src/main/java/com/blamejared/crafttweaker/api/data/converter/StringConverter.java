@@ -122,7 +122,7 @@ public class StringConverter {
                     String content = parser.required(tokenType, "String expected").getContent();
                     key = content.substring(1, content.length() - 1); // remove quotation mark wraps fast
                 }
-                default -> key = parser.required(T_IDENTIFIER, "ResourceLocation expected").getContent();
+                default -> key = parser.required(T_IDENTIFIER, "Identifier expected").getContent();
             }
             parser.required(T_COLON, ": expected");
             result.put(key, parse(parser));
