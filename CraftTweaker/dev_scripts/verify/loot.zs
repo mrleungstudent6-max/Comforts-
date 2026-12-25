@@ -41,7 +41,7 @@ reward.addPool("scriptno", 1, 1).addItemEntry(<item:minecraft:barrier>, 1, 0, nu
 reward.addPool("tag", 1, 1).addTagEntry(<tag:item:minecraft:beds>, 1);
 reward.addPool("table", 1, 1).addLootTableEntry("minecraft:entities/sheep/white", 1);
 reward.addPool("empty", 1, 1).addEmptyEntry(1);
-reward.addPool("raw", 2, 2).addEntry({type: "minecraft:item", name: "minecraft:clay_ball"}).addFunctions(Functions.of({type: "minecraft:set_count", count: 4}));
+reward.addPool("raw", 2, 2).addEntry({type: "minecraft:item", name: "minecraft:clay_ball"}).addFunctions(Functions.of({function: "minecraft:set_count", count: 4}));
 reward.addPool("when", 1, 1).addItemEntry(<item:minecraft:arrow>, 1, 0, [Functions.setCount(9, 9).when(Conditions.randomChance(0.0))]);
 println("CTTEST new " + LootTweaker.hasTable("cttest:reward") + " " + reward.pools.length);
 

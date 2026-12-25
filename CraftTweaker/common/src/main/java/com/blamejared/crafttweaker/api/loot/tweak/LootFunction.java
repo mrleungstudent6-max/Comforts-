@@ -39,7 +39,7 @@ public final class LootFunction {
         return new LootFunction(() -> {
             JsonElement json = this.toJson();
             if(!json.isJsonObject()) {
-                json = LootJson.with(LootJson.typed("minecraft:sequence"), "functions", LootJson.array(json.isJsonArray() ? json.getAsJsonArray().asList().stream() : java.util.stream.Stream.of(json)));
+                json = LootJson.with(LootJson.function("minecraft:sequence"), "functions", LootJson.array(json.isJsonArray() ? json.getAsJsonArray().asList().stream() : java.util.stream.Stream.of(json)));
             }
             final JsonObject function = json.getAsJsonObject().deepCopy();
             LootJson.addConditions(function, Arrays.stream(conditions).map(LootCondition::toJson).toList());
