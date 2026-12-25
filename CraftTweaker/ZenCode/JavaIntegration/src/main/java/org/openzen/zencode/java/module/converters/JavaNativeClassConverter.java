@@ -305,7 +305,7 @@ public class JavaNativeClassConverter {
 	}
 
 	private boolean isOverridden(Class<?> cls, Method method) {
-		return !method.getDeclaringClass().equals(cls) || method.isBridge();
+		return !method.getDeclaringClass().equals(cls);
 	}
 
 	private void fillConstructor(Class<?> cls, HighLevelDefinition definition, JavaClass javaClass, boolean foundRegistry) {
@@ -365,11 +365,9 @@ public class JavaNativeClassConverter {
 		}
 
 		try {
-			Enum<?> enumConstant = (Enum<?>) field.get(null);
-			final int ordinal = enumConstant.ordinal();
-			final EnumConstantMember enumConstantMember = new EnumConstantMember(CodePosition.NATIVE, definition, enumConstant.name(), ordinal);
+			final int ordinal = ((Enum<?>) field.get(null)).ordinal();
+			final EnumConstantMember enumConstantMember = new EnumConstantMember(CodePosition.NATIVE, definition, field.getName(), ordinal);
 			((EnumDefinition) definition).addEnumConstant(enumConstantMember);
-			typeConversionContext.compiled.getEnumMapper().registerMapping((EnumDefinition) definition, enumConstantMember, field.getName());
 		} catch (IllegalAccessException ex) {
 			throw new IllegalArgumentException("Could not add enum member: " + ex);
 		}

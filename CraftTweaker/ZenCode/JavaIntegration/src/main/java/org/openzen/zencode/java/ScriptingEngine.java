@@ -21,12 +21,9 @@ import org.openzen.zenscript.codemodel.type.GlobalTypeRegistry;
 import org.openzen.zenscript.codemodel.type.ISymbol;
 import org.openzen.zenscript.javabytecode.JavaBytecodeRunUnit;
 import org.openzen.zenscript.javabytecode.JavaCompiler;
-import org.openzen.zenscript.javashared.JavaCompiledModule;
-import org.openzen.zenscript.javashared.JavaEnumMapper;
 import org.openzen.zenscript.javashared.SimpleJavaCompileSpace;
 import org.openzen.zenscript.lexer.ParseException;
 import org.openzen.zenscript.parser.BracketExpressionParser;
-import org.openzen.zenscript.parser.ModuleLoader;
 import org.openzen.zenscript.parser.ParsedFile;
 import org.openzen.zenscript.parser.ZippedPackage;
 import org.openzen.zenscript.validator.Validator;
@@ -67,17 +64,16 @@ public class ScriptingEngine {
         this.logger = logger;
         try {
             ZippedPackage stdlibs = new ZippedPackage(resourceGetter.apply("/StdLibs.jar"));
-			registerModule("stdlib", stdlib, stdlibs);
-			registerModule("math", root.getOrCreatePackage("math"), stdlibs);
-			registerModule("collections", root.getOrCreatePackage("collections"), stdlibs);
-			registerModule("uuid", root.getOrCreatePackage("uuid"), stdlibs);
+			registerLibFromStdLibs(logger, stdlibs, "stdlib", stdlib);
+			registerLibFromStdLibs(logger, stdlibs, "math", root.getOrCreatePackage("math"));
 		} catch (CompileException | ParseException | IOException ex) {
             throw new RuntimeException(ex);
         }
     }
 
-	public void registerModule(String name, ZSPackage zsPackage, ModuleLoader loader) throws CompileException, ParseException {
-		SemanticModule stdlibModule = loader.loadModule(space, name, null, SemanticModule.NONE, FunctionParameter.NONE, zsPackage, logger);
+
+	private void registerLibFromStdLibs(ScriptingEngineLogger logger, ZippedPackage stdlibs, String name, ZSPackage zsPackage) throws ParseException, CompileException {
+		SemanticModule stdlibModule = stdlibs.loadModule(space, name, null, SemanticModule.NONE, FunctionParameter.NONE, zsPackage, logger);
 		stdlibModule = Validator.validate(stdlibModule, logger);
 		space.addModule(name, stdlibModule);
 		registerCompiled(stdlibModule);
@@ -160,17 +156,14 @@ public class ScriptingEngine {
 
 	public JavaBytecodeRunUnit createRunUnit() {
 		SimpleJavaCompileSpace javaSpace = new SimpleJavaCompileSpace(registry);
-		JavaEnumMapper enumMapper = new JavaEnumMapper();
-		for (JavaNativeModule nativeModule : nativeModules) {
-			JavaCompiledModule compiled = nativeModule.getCompiled();
-			javaSpace.register(compiled);
-			enumMapper.merge(compiled.getEnumMapper());
-		}
+		for (JavaNativeModule nativeModule : nativeModules)
+			javaSpace.register(nativeModule.getCompiled());
 
 		JavaCompiler compiler = new JavaCompiler(logger);
+
 		JavaBytecodeRunUnit runUnit = new JavaBytecodeRunUnit(logger);
 		for (SemanticModule compiled : compiledModules)
-			runUnit.add(compiler.compile(compiled.name, compiled, javaSpace, enumMapper));
+			runUnit.add(compiler.compile(compiled.name, compiled, javaSpace));
 		if (debug)
 			runUnit.dump(new File("classes"));
 
@@ -189,9 +182,5 @@ public class ScriptingEngine {
 
 	public List<JavaNativeModule> getNativeModules() {
 		return Collections.unmodifiableList(this.nativeModules);
-	}
-
-	public ZSPackage getRoot() {
-		return root;
 	}
 }

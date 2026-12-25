@@ -10,7 +10,7 @@ import java.util.List;
 
 public class FunctionTypeID implements TypeID {
 	public final FunctionHeader header;
-	protected final FunctionTypeID normalized;
+	private final FunctionTypeID normalized;
 
 	public FunctionTypeID(GlobalTypeRegistry registry, FunctionHeader header) {
 		this.header = header;
@@ -47,6 +47,11 @@ public class FunctionTypeID implements TypeID {
 	@Override
 	public boolean isValueType() {
 		return false;
+	}
+
+	@Override
+	public boolean hasInferenceBlockingTypeParameters(TypeParameter[] parameters) {
+		return header.hasInferenceBlockingTypeParameters(parameters);
 	}
 
 	@Override

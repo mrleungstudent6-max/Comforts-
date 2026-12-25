@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-public class ZippedPackage implements ModuleLoader {
+public class ZippedPackage {
 	private Map<String, List<SourceFile>> files = new HashMap<>();
 
 	public ZippedPackage(InputStream input) throws IOException {
@@ -41,9 +41,7 @@ public class ZippedPackage implements ModuleLoader {
 					while (read < data.length)
 						read += zipInput.read(data, read, data.length - read);
 
-					if(filename.endsWith(".zs")){
-						files.get(moduleName).add(new LiteralSourceFile(filename, new String(data, StandardCharsets.UTF_8)));
-					}
+					files.get(moduleName).add(new LiteralSourceFile(filename, new String(data, StandardCharsets.UTF_8)));
 				}
 
 				zipInput.closeEntry();

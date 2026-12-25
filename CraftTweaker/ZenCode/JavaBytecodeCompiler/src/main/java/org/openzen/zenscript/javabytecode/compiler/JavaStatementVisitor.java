@@ -120,7 +120,7 @@ public class JavaStatementVisitor implements StatementVisitor<Boolean> {
 		}
 
 		//javaWriter.label(min);
-		JavaForeachWriter iteratorWriter = new JavaForeachWriter(this, statement, start, end);
+		JavaForeachWriter iteratorWriter = new JavaForeachWriter(this, statement.loopVariables, statement.content, start, end);
 		if (statement.iterator.target.getBuiltin() == null) {
 			iteratorWriter.visitCustomIterator();
 		} else {
@@ -221,9 +221,6 @@ public class JavaStatementVisitor implements StatementVisitor<Boolean> {
 		statement.value.accept(expressionVisitor);
 		if (statement.value.type == BasicTypeID.STRING)
 			javaWriter.invokeVirtual(JavaExpressionVisitor.OBJECT_HASHCODE);
-		if (statement.value.type.isEnum()) {
-			javaWriter.invokeVirtual(JavaExpressionVisitor.ENUM_ORDINAL);
-		}
 		boolean out = false;
 
 		final boolean hasNoDefault = hasNoDefault(statement);
@@ -300,9 +297,10 @@ public class JavaStatementVisitor implements StatementVisitor<Boolean> {
 			final Label catchStart = new Label();
 			javaWriter.label(catchStart);
 
-			catchClause.exceptionVariable.accept(this);
-			final JavaLocalVariableInfo localVariable = javaWriter.getLocalVariable(catchClause.exceptionVariable.variable);
-			javaWriter.store(localVariable.type, localVariable.local);
+			//final Type exceptionType = Type.getType(RuntimeException.class);
+			final Type exceptionType = context.getType(catchClause.exceptionVariable.type);
+			final int local = javaWriter.local(exceptionType);
+			javaWriter.store(exceptionType, local);
 
 			catchClause.content.accept(this);
 			final Label catchFinish = new Label();
@@ -313,7 +311,7 @@ public class JavaStatementVisitor implements StatementVisitor<Boolean> {
 				javaWriter.tryCatch(catchStart, catchFinish, finallyStart, null);
 			}
 
-			javaWriter.tryCatch(tryCatchStart, tryFinish, catchStart, localVariable.type.getInternalName());
+			javaWriter.tryCatch(tryCatchStart, tryFinish, catchStart, exceptionType.getInternalName());
 			javaWriter.goTo(tryCatchFinish);
 		}
 

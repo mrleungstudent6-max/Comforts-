@@ -20,7 +20,6 @@ import org.openzen.zenscript.javashared.*;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * @author Hoofdgebruiker
@@ -34,24 +33,6 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 	private final JavaCompiledModule module;
 
 	{
-		{
-			JavaNativeClass cls = new JavaNativeClass(new JavaClass("java.util", "Set", JavaClass.Kind.INTERFACE));
-			cls.addInstanceMethod("add", "add", "(Ljava/lang/Object;)Z");
-			cls.addInstanceMethod("remove", "remove", "(Ljava/lang/Object;)Z");
-			cls.addInstanceMethod("contains", "contains", "(Ljava/lang/Object;)Z");
-			cls.addMethod("toArray", new JavaMethod((expression, translator) -> translator.setToArray((CastExpression) expression)));
-			cls.addInstanceMethod("length", "size", "()I");
-			cls.addInstanceMethod("isEmpty", "isEmpty", "()Z");
-			cls.addInstanceMethod("iterate", "iterator", "()Ljava/util/Iterator;");
-			nativeClasses.put("collections::Set", cls);
-		}
-
-		{
-			JavaNativeClass cls = new JavaNativeClass(new JavaClass("java.util", "HashSet", JavaClass.Kind.INTERFACE));
-			cls.addConstructor("constructor", "()V");
-			nativeClasses.put("collections::HashSet", cls);
-		}
-
 		{
 			JavaNativeClass cls = new JavaNativeClass(new JavaClass("java.lang", "StringBuilder", JavaClass.Kind.CLASS));
 			cls.addConstructor("constructor", "()V");
@@ -83,12 +64,12 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 			list.addMethod("constructor", JavaMethod.getNativeConstructor(arrayList, "()V"));
 			list.addInstanceMethod("add", "add", "(Ljava/lang/Object;)Z");
 			list.addInstanceMethod("insert", "add", "(ILjava/lang/Object;)V");
-			list.addInstanceMethod("remove", "remove", "(I)Ljava/lang/Object;", true);
+			list.addInstanceMethod("remove", "remove", "(I)Ljava/lang/Object;");
 			list.addInstanceMethod("removeValue", "remove", "(Ljava/lang/Object;)Z");
 			list.addInstanceMethod("indexOf", "indexOf", "(Ljava/lang/Object;)I");
 			list.addInstanceMethod("lastIndexOf", "lastIndexOf", "(Ljava/lang/Object;)I");
-			list.addInstanceMethod("getAtIndex", "get", "(I)Ljava/lang/Object;", true);
-			list.addInstanceMethod("setAtIndex", "set", "(ILjava/lang/Object;)Ljava/lang/Object;", true);
+			list.addInstanceMethod("getAtIndex", "get", "(I)Ljava/lang/Object;");
+			list.addInstanceMethod("setAtIndex", "set", "(ILjava/lang/Object;)Ljava/lang/Object;");
 			list.addInstanceMethod("contains", "contains", "(Ljava/lang/Object;)Z");
 			list.addMethod("toArray", new JavaMethod((expression, translator) -> translator.listToArray((CastExpression) expression)));
 			list.addInstanceMethod("length", "size", "()I");
@@ -107,7 +88,7 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 			JavaNativeClass iterator = new JavaNativeClass(new JavaClass("java.util", "Iterator", JavaClass.Kind.INTERFACE));
 			iterator.addMethod("empty", new JavaMethod(JavaClass.COLLECTIONS, JavaMethod.Kind.STATIC, "emptyIterator", false, "()Ljava/lang/Iterator;", JavaModifiers.STATIC | JavaModifiers.PUBLIC, false));
 			iterator.addInstanceMethod("hasNext", "hasNext", "()Z");
-			iterator.addInstanceMethod("next", "next", "()Ljava/lang/Object;", true);
+			iterator.addInstanceMethod("next", "next", "()Ljava/lang/Object;");
 			nativeClasses.put("stdlib::Iterator", iterator);
 		}
 
@@ -138,10 +119,6 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 				Expression character = call.arguments.arguments[0];
 				return translator.containsAsIndexOf(str, character);
 			}));
-			cls.addInstanceMethod("compareToIgnoreCase","compareToIgnoreCase", "(Ljava/lang/String;)I");
-			cls.addInstanceMethod("endsWith","endsWith", "(Ljava/lang/String;)Z");
-			cls.addInstanceMethod("equalsIgnoreCase","equalsIgnoreCase", "(Ljava/lang/String;)Z");
-
 			cls.addInstanceMethod("indexOfFrom","indexOf", "(II)I");
 			cls.addInstanceMethod("lastIndexOf", "lastIndexOf", "(I)I");
 			cls.addInstanceMethod("lastIndexOfFrom", "lastIndexOf", "(II)I");
@@ -151,7 +128,6 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 			cls.addInstanceMethod("lastIndexOfString", "lastIndexOf", "(Ljava/lang/String;)I");
 			cls.addInstanceMethod("lastIndexOfStringFrom", "lastIndexOf", "(Ljava/lang/String;I)I");
 
-			cls.addInstanceMethod("replace", "replace", "(CC)Ljava/lang/String;");
 			cls.addInstanceMethod("trim", "trim", "()Ljava/lang/String;");
 			cls.addInstanceMethod("startsWith", "startsWith", "(Ljava/lang/String;)Z");
 			cls.addInstanceMethod("endsWith", "endsWith", "(Ljava/lang/String;)Z");
@@ -177,7 +153,7 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 		{
 			JavaClass arrays = JavaClass.ARRAYS;
 			JavaNativeClass cls = new JavaNativeClass(arrays);
-			cls.addMethod("sort", JavaMethod.getNativeExpansion(arrays, "sort", "([Ljava/lang/Object;)V"));
+			cls.addMethod("sort", JavaMethod.getNativeExpansion(arrays, "sort", "([Ljava/lang/Object;)[Ljava/lang/Object;"));
 			cls.addMethod("sorted", new JavaMethod((expression, translator) -> {
 				return translator.sorted(((CallExpression) expression).target);
 			}));
@@ -273,15 +249,6 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 
 			 nativeClasses.put("math::Functions", mathFunctions);
 		 }
-
-		{
-			final JavaClass uuid = new JavaClass("java.util", "UUID", JavaClass.Kind.CLASS);
-			JavaNativeClass cls = new JavaNativeClass(new JavaClass("java.util", "UUID", JavaClass.Kind.CLASS));
-			cls.addMethod("random", JavaMethod.getNativeStatic(uuid, "randomUUID", "()Ljava/util/UUID;"));
-			cls.addInstanceMethod("toString", "toString", "()Ljava/lang/String;");
-			cls.addMethod("parse", JavaMethod.getNativeStatic(uuid, "fromString", "(Ljava/lang/String;)Ljava/util/UUID;"));
-			nativeClasses.put("uuid::uuid", cls);
-		}
 	}
 
 	public JavaPrepareDefinitionVisitor(JavaContext context, JavaCompiledModule module, String filename, JavaClass outerClass) {

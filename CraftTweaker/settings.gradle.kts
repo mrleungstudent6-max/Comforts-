@@ -3,109 +3,62 @@ import java.io.FileFilter
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        mavenCentral()
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.fabricmc.net") {
-                    name = "Fabric"
-                }
-            }
-            filter {
-                includeGroup("net.fabricmc")
-                includeGroup("fabric-loom")
-            }
+        maven("https://maven.fabricmc.net/") {
+            name = "Fabric"
         }
-        maven("https://maven.neoforged.net/releases") {
-            content {
-//                includeModule("net.neoforged.moddev", "net.neoforged.moddev.gradle.plugin")
-//                includeModule("net.neoforged.moddev.junit", "net.neoforged.moddev.junit.gradle.plugin")
-                includeGroupAndSubgroups("net.neoforged")
-            }
+        maven("https://repo.spongepowered.org/repository/maven-public/") {
+            name = "Sponge Snapshots"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://repo.spongepowered.org/repository/maven-public") {
-                    name = "Sponge"
-                }
-            }
-            filter {
-                includeGroupAndSubgroups("org.spongepowered")
-            }
+        maven("https://maven.minecraftforge.net") {
+            name = "Forge"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.minecraftforge.net") {
-                    name = "Forge"
-                }
-            }
-            filter {
-                includeGroup("net.minecraftforge")
-            }
+        maven("https://maven.parchmentmc.org") {
+            name = "ParchmentMC"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.parchmentmc.org") {
-                    name = "ParchmentMC"
-                }
-            }
-            filter {
-                includeGroup("org.parchmentmc.data")
-            }
+        maven("https://maven.blamejared.com") {
+            name = "BlameJared"
         }
-
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.blamejared.com") {
-                    name = "BlameJared"
-                }
-            }
-            filter {
-                includeGroupAndSubgroups("com.blamejared")
-                includeGroupAndSubgroups("net.darkhax")
-            }
-        }
-
     }
-}
-
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.id == "net.minecraftforge.gradle") {
+                useModule("${requested.id}:ForgeGradle:${requested.version}")
+            }
+            if (requested.id.id == "org.spongepowered.mixin") {
+                useModule("org.spongepowered:mixingradle:${requested.version}")
+            }
+            if (requested.id.id == "com.blamejared.modtemplate") {
+                useModule("com.blamejared:ModTemplate:${requested.version}")
+            }
+        }
+    }
 }
 
 rootProject.name = "CraftTweaker"
 val excludedProjects = setOf(
-        "buildSrc",
-        "ModuleDeserializer",
-        "ModuleSerializationShared",
-        "ModuleSerializer",
-        "JavaSource",
-        "JavaSourceCompiler",
-        "IDE",
-        "Constructor",
-        "DrawableGui",
-        "DrawableGuiIconConverter",
-        "CompilerShared"
+    "ModuleDeserializer",
+    "ModuleSerializationShared",
+    "ModuleSerializer",
+    "JavaSource",
+    "JavaSourceCompiler",
+    "IDE",
+    "Constructor",
+    "DrawableGui",
+    "DrawableGuiIconConverter",
+    "CompilerShared"
 )
 
 include("ZenCode")
 collectSubProjects("ZenCode")
+collectSubProjects("Annotations")
 
-include("common")
-include("fabric")
-//include("forge")
-include("neoforge")
-
-if (file("CraftTweaker-Annotation-Processors").exists()) {
-    includeBuild("CraftTweaker-Annotation-Processors") {
-        dependencySubstitution {
-            substitute(module("com.blamejared.crafttweaker:Crafttweaker_Annotation_Processors")).using(project(":"))
-        }
-    }
-}
+include("Common")
+include("Fabric")
+include("Forge")
 
 fun collectSubProjects(folder: String) {
 
-    file(folder).listFiles(FileFilter {
+    File(rootDir, folder).listFiles(FileFilter {
 
         if (!it.isDirectory || excludedProjects.contains(it.name)) {
             return@FileFilter false

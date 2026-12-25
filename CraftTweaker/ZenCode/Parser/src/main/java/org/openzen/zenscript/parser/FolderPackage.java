@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class FolderPackage implements ModuleLoader {
+public class FolderPackage {
 
 	private Map<String, List<SourceFile>> files = new HashMap<>();
 

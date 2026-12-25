@@ -28,10 +28,6 @@ public class ArrayTypeID implements TypeID {
 		this.normalized = elementType.getNormalized() == elementType ? this : registry.getArray(elementType.getNormalized(), dimension);
 	}
 
-	public TypeID removeOneDimension() {
-		return dimension > 1 ? new ArrayTypeID(elementType, dimension - 1) : elementType;
-	}
-
 	@Override
 	public Expression getDefaultValue() {
 		return new ArrayExpression(CodePosition.UNKNOWN, Expression.NONE, this);
@@ -65,6 +61,11 @@ public class ArrayTypeID implements TypeID {
 	@Override
 	public TypeID instance(GenericMapper mapper) {
 		return mapper.registry.getArray(elementType.instance(mapper), dimension);
+	}
+
+	@Override
+	public boolean hasInferenceBlockingTypeParameters(TypeParameter[] parameters) {
+		return elementType.hasInferenceBlockingTypeParameters(parameters);
 	}
 
 	@Override

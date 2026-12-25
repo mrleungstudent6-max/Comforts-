@@ -34,19 +34,11 @@ public class JavaNativeClass {
 	}
 
 	public void addInstanceMethod(String key, String name, String descriptor) {
-		addInstanceMethod(key, name, descriptor, false);
-	}
-
-	public void addInstanceMethod(String key, String name, String descriptor, boolean genericReturnType) {
-		methods.put(key, createMethod(name, descriptor, JavaMethod.Kind.INSTANCE, genericReturnType));
+		methods.put(key, createMethod(name, descriptor, JavaMethod.Kind.INSTANCE));
 	}
 
 	public JavaMethod createMethod(String name, String descriptor, JavaMethod.Kind instance) {
-		return createMethod(name, descriptor, instance, false);
-	}
-
-	public JavaMethod createMethod(String name, String descriptor, JavaMethod.Kind instance, boolean genericReturnType) {
-		return new JavaMethod(cls, instance, name, false, descriptor, JavaModifiers.PUBLIC, genericReturnType);
+		return new JavaMethod(cls, instance, name, false, descriptor, JavaModifiers.PUBLIC, false);
 	}
 
 	public JavaMethod createInstanceMethod(String name, String descriptor) {

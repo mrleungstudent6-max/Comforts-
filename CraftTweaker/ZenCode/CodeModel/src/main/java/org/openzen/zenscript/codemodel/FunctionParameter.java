@@ -52,7 +52,7 @@ public class FunctionParameter extends Taggable {
 
 	public FunctionParameter withGenericArguments(GenericMapper mapper) {
 		TypeID instanced = type.instance(mapper);
-		if (Objects.equals(instanced,type))
+		if (instanced.equals(type))
 			return this;
 
 		FunctionParameter result = new FunctionParameter(instanced, name, defaultValue, variadic);

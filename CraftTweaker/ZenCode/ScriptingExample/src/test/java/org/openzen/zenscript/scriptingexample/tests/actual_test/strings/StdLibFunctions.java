@@ -1,6 +1,5 @@
 package org.openzen.zenscript.scriptingexample.tests.actual_test.strings;
 
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -12,30 +11,6 @@ import java.util.Arrays;
 import static org.openzen.zencode.shared.StringExpansion.unescape;
 
 public class StdLibFunctions extends ZenCodeTest {
-
-	@Test
-	public void fromAsciiBytes() {
-		ScriptBuilder.create()
-				.add("var x = string.fromAsciiBytes([65]);")
-				.add("println(x);")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "A");
-	}
-
-	@Test
-	public void fromUTF8Bytes() {
-		ScriptBuilder.create()
-				.add("var x = string.fromUTF8Bytes([65]);")
-				.add("println(x);")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "A");
-	}
 
 	@ParameterizedTest
 	@CsvSource({
@@ -250,85 +225,6 @@ public class StdLibFunctions extends ZenCodeTest {
 
 		logger.assertPrintOutputSize(1);
 		logger.assertPrintOutput(0, paddedString);
-	}
-
-	@Test
-	public void isBlank(){
-		ScriptBuilder.create()
-				.add("println(\"    \".blank);")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "true");
-	}
-
-	@Test
-	public void compareToIgnoreCase(){
-		ScriptBuilder.create()
-				.add("println(\"B\".compareToIgnoreCase(\"a\") > 0);")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "true");
-	}
-
-	@Test
-	public void endsWith(){
-		ScriptBuilder.create()
-				.add("println(\"Hello World!\".endsWith(\"World!\"));")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "true");
-	}
-
-	@Test
-	public void equalsIgnoreCase(){
-		ScriptBuilder.create()
-				.add("println(\"Hello World!\".equalsIgnoreCase(\"Hello World!\"));")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "true");
-	}
-
-	@Test
-	public void replace(){
-		ScriptBuilder.create()
-				.add("println(\"Hello World!\".replace(\"l\", \"w\"));")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "Hewwo Worwd!");
-	}
-
-	@Test
-	public void toAsciiiBytes() {
-		ScriptBuilder.create()
-				.add("var x = \"A\".toAsciiBytes();")
-				.add("println(x[0]);")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "65");
-	}
-
-	@Test
-	public void toUTF8Bytes() {
-		ScriptBuilder.create()
-				.add("var x = \"A\".toUTF8Bytes();")
-				.add("println(x[0]);")
-				.execute(this);
-
-		logger.assertNoErrors();
-		logger.assertNoWarnings();
-		logger.assertPrintOutput(0, "65");
 	}
 
 	private String makeString(int size, char filler) {

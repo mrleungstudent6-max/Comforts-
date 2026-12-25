@@ -8,7 +8,6 @@ import org.openzen.zencode.shared.CodePosition;
 import org.openzen.zenscript.codemodel.CompareType;
 import org.openzen.zenscript.codemodel.FunctionParameter;
 import org.openzen.zenscript.codemodel.annotations.NativeTag;
-import org.openzen.zenscript.codemodel.definition.ExpansionDefinition;
 import org.openzen.zenscript.codemodel.expression.*;
 import org.openzen.zenscript.codemodel.expression.switchvalue.VariantOptionSwitchValue;
 import org.openzen.zenscript.codemodel.generic.TypeParameter;
@@ -100,7 +99,6 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 	private static final JavaField CHARACTER_MAX_VALUE = new JavaField(JavaClass.CHARACTER, "MAX_VALUE", "C");
 	private static final JavaMethod CHARACTER_TO_STRING = JavaMethod.getNativeStatic(JavaClass.CHARACTER, "toString", "(C)Ljava/lang/String;");
 	private static final JavaMethod STRING_INIT_CHARACTERS = JavaMethod.getNativeConstructor(JavaClass.STRING, "([C)V");
-	private static final JavaMethod STRING_INIT_BYTES_CHARSET = JavaMethod.getNativeConstructor(JavaClass.STRING, "([BLjava/nio/charset/Charset;)V");
 	private static final JavaMethod STRING_COMPARETO = JavaMethod.getNativeVirtual(JavaClass.STRING, "compareTo", "(Ljava/lang/String;)I");
 	private static final JavaMethod STRING_CONCAT = JavaMethod.getNativeVirtual(JavaClass.STRING, "concat", "(Ljava/lang/String;)Ljava/lang/String;");
 	private static final JavaMethod STRING_CHAR_AT = JavaMethod.getNativeVirtual(JavaClass.STRING, "charAt", "(I)C");
@@ -111,13 +109,12 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 	private static final JavaMethod STRING_LENGTH = JavaMethod.getNativeVirtual(JavaClass.STRING, "length", "()I");
 	private static final JavaMethod STRING_CHARACTERS = JavaMethod.getNativeVirtual(JavaClass.STRING, "toCharArray", "()[C");
 	private static final JavaMethod STRING_ISEMPTY = JavaMethod.getNativeVirtual(JavaClass.STRING, "isEmpty", "()Z");
-	private static final JavaMethod STRING_GET_BYTES = JavaMethod.getNativeVirtual(JavaClass.STRING, "getBytes", "(Ljava/nio/charset/Charset;)[B");
 	private static final JavaMethod ENUM_COMPARETO = JavaMethod.getNativeVirtual(JavaClass.ENUM, "compareTo", "(Ljava/lang/Enum;)I");
 	private static final JavaMethod ENUM_NAME = JavaMethod.getNativeVirtual(JavaClass.ENUM, "name", "()Ljava/lang/String;");
-	public static final JavaMethod ENUM_ORDINAL = JavaMethod.getNativeVirtual(JavaClass.ENUM, "ordinal", "()I");
+	private static final JavaMethod ENUM_ORDINAL = JavaMethod.getNativeVirtual(JavaClass.ENUM, "ordinal", "()I");
 	private static final JavaMethod HASHMAP_INIT = JavaMethod.getNativeConstructor(JavaClass.HASHMAP, "()V");
-	private static final JavaMethod MAP_GET = JavaMethod.getInterface(JavaClass.MAP, "get", "(Ljava/lang/Object;)Ljava/lang/Object;", true);
-	private static final JavaMethod MAP_PUT = JavaMethod.getInterface(JavaClass.MAP, "put", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", true);
+	private static final JavaMethod MAP_GET = JavaMethod.getInterface(JavaClass.MAP, "get", "(Ljava/lang/Object;)Ljava/lang/Object;");
+	private static final JavaMethod MAP_PUT = JavaMethod.getInterface(JavaClass.MAP, "put", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
 	private static final JavaMethod MAP_PUT_ALL = JavaMethod.getInterface(JavaClass.MAP, "putAll", "(Ljava/util/Map;)V");
 	private static final JavaMethod MAP_CONTAINS_KEY = JavaMethod.getInterface(JavaClass.MAP, "containsKey", "(Ljava/lang/Object;)Z");
 	private static final JavaMethod MAP_SIZE = JavaMethod.getInterface(JavaClass.MAP, "size", "()I");
@@ -426,11 +423,14 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			final boolean variadic = expression.instancedHeader.isVariadicCall(expression.arguments) && ((arguments.length != parameters.length) || !parameters[parameters.length - 1].type
 					.equals(arguments[arguments.length - 1].type));
 
-			FunctionParameter[] originalParameters = expression.member.getTarget().getHeader().parameters;
-			handleCallArguments(arguments, parameters, variadic, originalParameters);
+			handleCallArguments(arguments, parameters, variadic);
+
 
 			if (!checkAndExecuteMethodInfo(expression.member, expression.type, expression))
 				throw new IllegalStateException("Call target has no method info!");
+
+			if (expression.member.getTarget().header.getReturnType().isGeneric())
+				javaWriter.checkCast(context.getInternalName(expression.type));
 
 			return null;
 		}
@@ -938,7 +938,10 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 				type.keyType.accept(type.keyType, boxingTypeVisitor);
 				javaWriter.invokeInterface(MAP_GET);
 
-				handleGenericReturnValue(type.valueType);
+				type.valueType.accept(type.valueType, unboxingTypeVisitor);
+				if (!CompilerUtils.isPrimitive(type.valueType)) {
+					javaWriter.checkCast(context.getType(type.valueType));
+				}
 				break;
 			}
 			case ASSOC_CONTAINS:
@@ -1017,15 +1020,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			case ARRAY_INDEXSET: {
 				//TODO multi-dim arrays?
 				ArrayTypeID type = (ArrayTypeID) expression.target.type;
-				if (type.elementType == BasicTypeID.BYTE) {
-					javaWriter.i2b();
-					javaWriter.arrayStore(Type.BYTE_TYPE);
-				} else if (type.elementType == BasicTypeID.USHORT) {
-					javaWriter.i2s();
-					javaWriter.arrayStore(Type.SHORT_TYPE);
-				} else {
-					javaWriter.arrayStore(context.getType(type.elementType));
-				}
+				javaWriter.arrayStore(context.getType(type.elementType));
 				break;
 			}
 			case ARRAY_INDEXGETRANGE: {
@@ -1197,10 +1192,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 				break;
 			}
 			case FUNCTION_CALL:
-				FunctionTypeID expressionType = (FunctionTypeID) expression.target.type;
-				JavaMethod functionalInterface = context.getFunctionalInterface(expressionType);
-				javaWriter.invokeInterface(functionalInterface);
-				handleReturnValue(context.getFunction(expressionType).getHeader().getReturnType(), expression.instancedHeader.getReturnType());
+				javaWriter.invokeInterface(context.getFunctionalInterface(expression.target.type));
 				break;
 			default:
 				throw new UnsupportedOperationException("Unknown builtin: " + builtin);
@@ -1231,26 +1223,8 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		JavaMethod methodInfo = context.getJavaMethod(member);
 
 		if (methodInfo.compile) {
-			if (typeParameters.size() == (member.getTarget().definition.getNumberOfGenericParameters() + arguments.typeArguments.length)) {
+			if (typeParameters.size() == arguments.typeArguments.length) {
 				final JavaTypeExpressionVisitor javaTypeExpressionVisitor = new JavaTypeExpressionVisitor(context);
-
-				// Try to load all type parameters of "this" to the stack, if an expansion
-				if (member.getTarget().definition instanceof ExpansionDefinition) {
-					if (((ExpansionDefinition) member.getTarget().definition).target instanceof ArrayTypeID
-							&& member.getOwnerType() instanceof ArrayTypeID) {
-						//FIXME: Dirty hack until we get this to work better
-						// Problem: How can we get the TypeParameters of e.g. T[] when all info we have uses the filled in type info?
-						final TypeID elementType = ((ArrayTypeID) member.getOwnerType()).elementType;
-						elementType.accept(javaWriter, javaTypeExpressionVisitor);
-					} else {
-						for (int i = 0; i < member.getTarget().definition.getNumberOfGenericParameters(); i++) {
-
-							javaWriter.aConstNull(); // TODO: Replace with actual class
-							javaWriter.checkCast("java/lang/Class");
-						}
-					}
-				}
-
 				for (TypeID typeArgument : arguments.typeArguments) {
 					typeArgument.accept(javaWriter, javaTypeExpressionVisitor);
 				}
@@ -1272,8 +1246,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 		handleTypeArguments(expression.member, expression.arguments);
 
-		FunctionParameter[] originalParameters = expression.member.getTarget().getHeader().parameters;
-		handleCallArguments(arguments, parameters, variadic, originalParameters);
+		handleCallArguments(arguments, parameters, variadic);
 
 		BuiltinID builtin = expression.member.getBuiltin();
 		if (builtin == null) {
@@ -1355,15 +1328,10 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		return null;
 	}
 
-	private void handleCallArguments(Expression[] arguments, FunctionParameter[] parameters, boolean variadic, FunctionParameter[] originalParameters) {
+	private void handleCallArguments(Expression[] arguments, FunctionParameter[] parameters, boolean variadic) {
 		if (variadic) {
 			for (int i = 0; i < parameters.length - 1; i++) {
 				arguments[i].accept(this);
-				if (originalParameters[i].type.isGeneric()) {
-					if (CompilerUtils.isPrimitive(parameters[i].type)) {
-						parameters[i].type.accept(parameters[i].type, boxingTypeVisitor);
-					}
-				}
 			}
 
 			final int arrayCount = (arguments.length - parameters.length) + 1;
@@ -1379,30 +1347,9 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 
 		} else {
-			for (int i = 0; i < arguments.length; i++) {
-				arguments[i].accept(this);
-				if (originalParameters[i].type.isGeneric()) {
-					if (CompilerUtils.isPrimitive(parameters[i].type)) {
-						parameters[i].type.accept(parameters[i].type, boxingTypeVisitor);
-					}
-				}
+			for (Expression argument : arguments) {
+				argument.accept(this);
 			}
-		}
-	}
-
-	private void handleReturnValue(TypeID original, TypeID actual) {
-		if (original.isGeneric()) {
-			handleGenericReturnValue(actual);
-		}
-	}
-
-	private void handleGenericReturnValue(TypeID actual) {
-		if (CompilerUtils.isPrimitive(actual)) {
-			getJavaWriter().checkCast(context.getInternalName(new OptionalTypeID(null, actual)));
-			actual.accept(actual, unboxingTypeVisitor);
-		} else {
-			Type asmType = Type.getType(context.getType(actual).getDescriptor());
-			getJavaWriter().checkCast(asmType);
 		}
 	}
 
@@ -2112,7 +2059,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 	@Override
 	public Void visitEnumConstant(EnumConstantExpression expression) {
-		javaWriter.getStaticField(context.getInternalName(expression.type), module.getEnumMapper().getMapping(expression.value).orElseGet(() -> expression.value.name), context.getDescriptor(expression.type));
+		javaWriter.getStaticField(context.getInternalName(expression.type), expression.value.name, context.getDescriptor(expression.type));
 		return null;
 	}
 
@@ -2161,7 +2108,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		//Bridge method!!!
 		if (!Objects.equals(methodInfo.descriptor, descriptor)) {
 			final JavaMethod bridgeMethodInfo = new JavaMethod(methodInfo.cls, methodInfo.kind, methodInfo.name, methodInfo.compile, methodInfo.descriptor, methodInfo.modifiers | JavaModifiers.BRIDGE | JavaModifiers.SYNTHETIC, methodInfo.genericResult, methodInfo.typeParameterArguments);
-			final JavaWriter bridgeWriter = new JavaWriter(context.logger, expression.position, lambdaCW, bridgeMethodInfo, null, methodInfo.descriptor, null, "Ljava/lang/Override;");
+			final JavaWriter bridgeWriter = new JavaWriter(context.logger, expression.position, lambdaCW, bridgeMethodInfo, null, methodInfo.descriptor, null, "java/lang/Override");
 			bridgeWriter.start();
 
 			//This.name(parameters, casted)
@@ -2194,9 +2141,9 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			//No @Override
 			functionWriter = new JavaWriter(context.logger, expression.position, lambdaCW, actualMethod, null, signature, null);
 		} else {
-			functionWriter = new JavaWriter(context.logger, expression.position, lambdaCW, methodInfo, null, signature, null, "Ljava/lang/Override;");
+			functionWriter = new JavaWriter(context.logger, expression.position, lambdaCW, methodInfo, null, signature, null, "java/lang/Override");
 		}
-		functionWriter.clazzVisitor.visitSource(expression.position.getFilename(), null);
+
 		javaWriter.newObject(className);
 		javaWriter.dup();
 
@@ -2284,7 +2231,9 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 	public Void visitGetField(GetFieldExpression expression) {
 		expression.target.accept(this);
 		getField(expression.field);
-		handleReturnValue(expression.field.member.getType(), expression.field.getType());
+		if (!CompilerUtils.isPrimitive(expression.field.member.getType())) {
+			javaWriter.checkCast(context.getType(expression.field.getType()));
+		}
 		return null;
 	}
 
@@ -2334,7 +2283,9 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		if (builtin == null) {
 			if (context.hasJavaField(expression.getter)) {
 				javaWriter.getField(context.getJavaField(expression.getter));
-				handleReturnValue(expression.getter.member.getType(), expression.getter.getType());
+				if (!CompilerUtils.isPrimitive(expression.getter.member.getType())) {
+					javaWriter.checkCast(context.getType(expression.getter.getType()));
+				}
 				return null;
 			}
 
@@ -2351,8 +2302,9 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 			if (!checkAndExecuteMethodInfo(expression.getter, expression.type, expression))
 				throw new IllegalStateException("Call target has no method info!");
-
-			handleReturnValue(expression.getter.member.getType(), expression.getter.getType());
+			if (!CompilerUtils.isPrimitive(expression.getter.member.getType())) {
+				javaWriter.checkCast(context.getType(expression.getter.getType()));
+			}
 			return null;
 		}
 
@@ -2645,8 +2597,6 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		}
 
 		javaWriter.label(end);
-
-		// TODO: what's this one exactly for?
 		if (!CompilerUtils.isPrimitive(expression.type)) {
 			javaWriter.checkCast(context.getType(expression.type));
 		}
@@ -2667,16 +2617,15 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 		if (!expression.constructor.getTarget().hasTag(NativeTag.class)) {
 			for (TypeID typeArgument : ((DefinitionTypeID) expression.type).typeArguments) {
-				javaWriter.aConstNull(); // TODO: get the correct type
+				javaWriter.aConstNull();
 				javaWriter.checkCast("java/lang/Class");
 			}
 		}
 
-		handleCallArguments(
-				expression.arguments.arguments,
-				expression.instancedHeader.parameters,
-				expression.instancedHeader.isVariadic(),
-				expression.constructor.getTarget().getHeader().parameters);
+
+		for (Expression argument : expression.arguments.arguments) {
+			argument.accept(this);
+		}
 
 		javaWriter.invokeSpecial(method);
 		return null;
@@ -2702,7 +2651,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			case ARRAY_CONSTRUCTOR_INITIAL_VALUE: {
 				ArrayTypeID type = (ArrayTypeID) expression.type;
 
-				final ArrayHelperType ASMType = new ArrayHelperType(type, context);
+				final Type ASMType = context.getType(expression.type);
 				final Type ASMElementType = context.getType(type.elementType);
 
 				final Label begin = new Label();
@@ -2734,7 +2683,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 				final Label end = new Label();
 				javaWriter.label(begin);
 
-				final ArrayHelperType ASMElementType = new ArrayHelperType(expression.type, context);
+				final Type ASMElementType = context.getType(expression.type);
 				final int dimension = ((ArrayTypeID) expression.type).dimension;
 				final int[] arraySizes = ArrayInitializerHelper.getArraySizeLocationsFromConstructor(dimension, expression.arguments.arguments, this);
 				ArrayInitializerHelper.visitMultiDimArray(javaWriter, arraySizes, new int[dimension], dimension, ASMElementType, (elementType, counterLocations) -> {
@@ -2761,7 +2710,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 				final Type originArrayType = context.getType(expression.arguments.arguments[0].type);
 				final int originArrayLocation = javaWriter.local(originArrayType);
 				javaWriter.storeObject(originArrayLocation);
-				ArrayHelperType destinationArrayType = new ArrayHelperType(type, context);
+				Type destinationArrayType = context.getType(expression.type);
 
 				final boolean indexed = builtin == BuiltinID.ARRAY_CONSTRUCTOR_PROJECTED_INDEXED;
 				final boolean canBeInLined = ArrayInitializerHelper.canBeInLined(expression.arguments.arguments[1]);
@@ -2901,12 +2850,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 	@Override
 	public Void visitPlatformSpecific(Expression expression) {
 		if (expression instanceof JavaFunctionInterfaceCastExpression) {
-			JavaFunctionInterfaceCastExpression jficExpression = (JavaFunctionInterfaceCastExpression) expression;
-			if (jficExpression.value.type instanceof JavaFunctionalInterfaceTypeID) {
-				jficExpression.value.accept(this);
-			} else {
-				visitFunctionalInterfaceWrapping(jficExpression);
-			}
+			visitFunctionalInterfaceWrapping((JavaFunctionInterfaceCastExpression) expression);
 		} else {
 			throw new AssertionError("Unrecognized platform expression: " + expression);
 		}
@@ -3257,7 +3201,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		final String className = "zsynthetic/" + lambdaName;
 
 		String[] interfaces;
-		String wrappedFromSignature = context.getDescriptor(fromType);
+		String wrappedSignature;
 		String methodDescriptor;
 		Type[] methodParameterTypes;
 		JavaMethod implementationMethod;
@@ -3276,6 +3220,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			final Method functionalInterfaceMethod = ((JavaFunctionalInterfaceTypeID) toType).functionalInterfaceMethod;
 
 			methodDescriptor = Type.getMethodDescriptor(functionalInterfaceMethod);
+			wrappedSignature = context.getDescriptor(toType);
 			interfaces = new String[]{Type.getInternalName(functionalInterfaceMethod.getDeclaringClass())};
 
 			final Class<?>[] methodParameterClasses = functionalInterfaceMethod.getParameterTypes();
@@ -3285,7 +3230,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 				methodParameterTypes[i] = Type.getType(methodParameterType);
 			}
 		} else {
-			wrappedFromSignature = context.getMethodSignature(toType.header, true);
+			wrappedSignature = context.getMethodSignature(toType.header, true);
 			methodDescriptor = context.getMethodDescriptor(toType.header);
 			interfaces = new String[]{context.getInternalName(toType)};
 
@@ -3308,14 +3253,14 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		}
 
 		final JavaMethod wrappedMethod = context.getFunctionalInterface(fromType);
-		final String constructorDesc = "(" + wrappedFromSignature + ")V";
+		final String constructorDesc = "(" + wrappedSignature + ")V";
 
 		final ClassWriter lambdaCW = new JavaClassWriter(ClassWriter.COMPUTE_FRAMES);
 		lambdaCW.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC, className, null, "java/lang/Object", interfaces);
 
 		//The field storing the wrapped object
 		{
-			lambdaCW.visitField(Modifier.PRIVATE | Modifier.FINAL, "wrapped", wrappedFromSignature, null, null).visitEnd();
+			lambdaCW.visitField(Modifier.PRIVATE | Modifier.FINAL, "wrapped", wrappedSignature, null, null).visitEnd();
 		}
 
 		//Constructor
@@ -3327,7 +3272,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			constructorWriter.invokeSpecial(Object.class, "<init>", "()V");
 
 			constructorWriter.loadObject(1);
-			constructorWriter.putField(className, "wrapped", wrappedFromSignature);
+			constructorWriter.putField(className, "wrapped", wrappedSignature);
 
 			constructorWriter.ret();
 			constructorWriter.end();
@@ -3335,12 +3280,12 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 		//The actual method
 		{
-			final JavaWriter functionWriter = new JavaWriter(context.logger, position, lambdaCW, implementationMethod, null, methodDescriptor, null, "Ljava/lang/Override;");
+			final JavaWriter functionWriter = new JavaWriter(context.logger, position, lambdaCW, implementationMethod, null, methodDescriptor, null, "java/lang/Override");
 			functionWriter.start();
 
 			//this.wrapped
 			functionWriter.loadObject(0);
-			functionWriter.getField(className, "wrapped", wrappedFromSignature);
+			functionWriter.getField(className, "wrapped", wrappedSignature);
 
 			//Load all function parameters
 			for (int i = 0; i < methodParameterTypes.length; i++) {
@@ -3489,7 +3434,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			getJavaWriter().invokeVirtual(methodInfo);
 		}
 		if (methodInfo.genericResult) {
-			handleGenericReturnValue(resultType);
+			getJavaWriter().checkCast(context.getInternalName(resultType));
 		}
 
 		//Make sure that method results are popped if ZC thinks its a void but it actually is not.
@@ -3528,18 +3473,6 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 	public Void listToArray(CastExpression value) {
 		//value.target.accept(this);
 		javaWriter.iConst0();
-		final ArrayHelperType arrayHelperType = new ArrayHelperType(((ArrayTypeID)value.type).elementType, context);
-		arrayHelperType.newArray(javaWriter);
-		final JavaMethod toArray = new JavaMethod(JavaClass.COLLECTION, JavaMethod.Kind.INSTANCE, "toArray", true, "([Ljava/lang/Object;)[Ljava/lang/Object;", 0, true);
-		javaWriter.invokeInterface(toArray);
-		javaWriter.checkCast(context.getType(value.type));
-		return null;
-	}
-
-	@Override
-	public Void setToArray(CastExpression value) {
-		//value.target.accept(this);
-		javaWriter.iConst0();
 		final Type type = context.getType(((ArrayTypeID) value.type).elementType);
 		javaWriter.newArray(type);
 		final JavaMethod toArray = new JavaMethod(JavaClass.COLLECTION, JavaMethod.Kind.INSTANCE, "toArray", true, "([Ljava/lang/Object;)[Ljava/lang/Object;", 0, true);
@@ -3565,7 +3498,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		javaWriter.dup();
 
 		// Todo: Primitive method overloads if primitive Array!
-		final JavaMethod sort = JavaMethod.getNativeExpansion(JavaClass.ARRAYS, "sort", "([Ljava/lang/Object;)V");
+		final JavaMethod sort = JavaMethod.getNativeExpansion(JavaClass.ARRAYS, "sort", "([Ljava/lang/Object;)[Ljava/lang/Object;");
 		javaWriter.invokeStatic(sort);
 		return null;
 	}
@@ -3607,7 +3540,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 		final JavaMethod copyOf = JavaMethod.getNativeStatic(JavaClass.ARRAYS, "copyOf", methodDescriptor);
 		javaWriter.invokeStatic(copyOf);
-		if (!primitive) {
+		if(!primitive) {
 			javaWriter.checkCast(context.getDescriptor(value.type));
 		}
 		return null;
@@ -3631,45 +3564,21 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 	@Override
 	public Void stringToAscii(Expression value) {
-		final JavaClass standardCharsets = JavaClass.fromInternalName("java/nio/charset/StandardCharsets", JavaClass.Kind.CLASS);
-		final JavaField charset = new JavaField(standardCharsets, "US_ASCII", "Ljava/nio/charset/Charset;");
-		javaWriter.getStaticField(charset);
-		javaWriter.invokeVirtual(STRING_GET_BYTES);
 		return null;
 	}
 
 	@Override
 	public Void stringToUTF8(Expression value) {
-		final JavaClass standardCharsets = JavaClass.fromInternalName("java/nio/charset/StandardCharsets", JavaClass.Kind.CLASS);
-		final JavaField charset = new JavaField(standardCharsets, "UTF_8", "Ljava/nio/charset/Charset;");
-		javaWriter.getStaticField(charset);
-		javaWriter.invokeVirtual(STRING_GET_BYTES);
 		return null;
 	}
 
 	@Override
 	public Void bytesAsciiToString(Expression value) {
-		final JavaClass standardCharsets = JavaClass.fromInternalName("java/nio/charset/StandardCharsets", JavaClass.Kind.CLASS);
-		final JavaField charset = new JavaField(standardCharsets, "US_ASCII", "Ljava/nio/charset/Charset;");
-
-		javaWriter.newObject(JavaClass.STRING);
-		javaWriter.dupX1();
-		javaWriter.swap();
-		javaWriter.getStaticField(charset);
-		javaWriter.invokeSpecial(STRING_INIT_BYTES_CHARSET);
 		return null;
 	}
 
 	@Override
 	public Void bytesUTF8ToString(Expression value) {
-		final JavaClass standardCharsets = JavaClass.fromInternalName("java/nio/charset/StandardCharsets", JavaClass.Kind.CLASS);
-		final JavaField charset = new JavaField(standardCharsets, "UTF_8", "Ljava/nio/charset/Charset;");
-
-		javaWriter.newObject(JavaClass.STRING);
-		javaWriter.dupX1();
-		javaWriter.swap();
-		javaWriter.getStaticField(charset);
-		javaWriter.invokeSpecial(STRING_INIT_BYTES_CHARSET);
 		return null;
 	}
 

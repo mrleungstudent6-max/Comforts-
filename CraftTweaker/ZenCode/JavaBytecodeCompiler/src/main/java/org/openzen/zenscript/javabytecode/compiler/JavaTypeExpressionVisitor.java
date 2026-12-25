@@ -7,7 +7,6 @@ package org.openzen.zenscript.javabytecode.compiler;
 
 import org.openzen.zenscript.codemodel.type.*;
 import org.openzen.zenscript.javabytecode.JavaBytecodeContext;
-import org.openzen.zenscript.javashared.JavaClass;
 import org.openzen.zenscript.javashared.JavaTypeParameterInfo;
 
 import java.util.Iterator;
@@ -27,36 +26,36 @@ public class JavaTypeExpressionVisitor implements TypeVisitorWithContext<JavaWri
 	public Void visitBasic(JavaWriter writer, BasicTypeID basic) {
 		switch (basic) {
 			case BOOL:
-				writer.constantClass(JavaClass.BOOLEAN);
+				writer.constant(Boolean.class);
 				return null;
 			case SBYTE:
-				writer.constantClass(JavaClass.BYTE);
+				writer.constant(Byte.class);
 				return null;
 			case SHORT:
-				writer.constantClass(JavaClass.SHORT);
+				writer.constant(Short.class);
 				return null;
 			case BYTE:
 			case USHORT:
 			case INT:
 			case UINT:
 			case USIZE:
-				writer.constantClass(JavaClass.INTEGER);
+				writer.constant(Integer.class);
 				return null;
 			case LONG:
 			case ULONG:
-				writer.constantClass(JavaClass.LONG);
+				writer.constant(Long.class);
 				return null;
 			case FLOAT:
-				writer.constantClass(JavaClass.FLOAT);
+				writer.constant(Float.class);
 				return null;
 			case DOUBLE:
-				writer.constantClass(JavaClass.DOUBLE);
+				writer.constant(Double.class);
 				return null;
 			case CHAR:
-				writer.constantClass(JavaClass.CHARACTER);
+				writer.constant(Character.class);
 				return null;
 			case STRING:
-				writer.constantClass(JavaClass.STRING);
+				writer.constant(String.class);
 				return null;
 			default:
 				throw new IllegalArgumentException();
@@ -70,19 +69,19 @@ public class JavaTypeExpressionVisitor implements TypeVisitorWithContext<JavaWri
 
 	@Override
 	public Void visitAssoc(JavaWriter writer, AssocTypeID assoc) {
-		writer.constantClass(JavaClass.MAP);
+		writer.constant(Map.class);
 		return null;
 	}
 
 	@Override
 	public Void visitGenericMap(JavaWriter writer, GenericMapTypeID map) {
-		writer.constantClass(JavaClass.MAP);
+		writer.constant(Map.class);
 		return null;
 	}
 
 	@Override
 	public Void visitIterator(JavaWriter writer, IteratorTypeID iterator) {
-		writer.constantClass(JavaClass.ITERATOR);
+		writer.constant(Iterator.class);
 		return null;
 	}
 

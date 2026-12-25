@@ -8,13 +8,9 @@ import org.openzen.zenscript.codemodel.generic.TypeParameter;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
 
 public class GlobalTypeRegistry {
 	public final ZSPackage stdlib;
-	// Allows for internalizing any TypeID not defined here.
-	private final Map<Class<?>, Map<?, ? extends TypeID>> identityMaps = new HashMap<>();
-
 	private final Map<ArrayTypeID, ArrayTypeID> arrayTypes = new HashMap<>();
 	private final Map<AssocTypeID, AssocTypeID> assocTypes = new HashMap<>();
 	private final Map<GenericMapTypeID, GenericMapTypeID> genericMapTypes = new HashMap<>();
@@ -33,15 +29,6 @@ public class GlobalTypeRegistry {
 
 		rangeTypes.put(RangeTypeID.INT, RangeTypeID.INT);
 		rangeTypes.put(RangeTypeID.USIZE, RangeTypeID.USIZE);
-		identityMaps.put(ArrayTypeID.class, arrayTypes);
-		identityMaps.put(AssocTypeID.class, assocTypes);
-		identityMaps.put(GenericMapTypeID.class, genericMapTypes);
-		identityMaps.put(IteratorTypeID.class, iteratorTypes);
-		identityMaps.put(FunctionTypeID.class, functionTypes);
-		identityMaps.put(RangeTypeID.class, rangeTypes);
-		identityMaps.put(DefinitionTypeID.class, definitionTypes);
-		identityMaps.put(GenericTypeID.class, genericTypes);
-		identityMaps.put(OptionalTypeID.class, optionalTypes);
 	}
 
 	public ArrayTypeID getArray(TypeID baseType, int dimension) {
@@ -112,28 +99,6 @@ public class GlobalTypeRegistry {
 		} else {
 			identityMap.put(id, id);
 			return id;
-		}
-	}
-
-	public <T extends TypeID> T internalize(Class<T> clazz, T id) {
-		Map<T, T> identityMap = (Map<T, T>) identityMaps.computeIfAbsent(clazz, aClass -> new HashMap<>());
-		if (identityMap.containsKey(id)) {
-			return identityMap.get(id);
-		} else {
-			identityMap.put(id, id);
-			return id;
-		}
-	}
-
-	public <ID, TYPE extends TypeID> TYPE internalize(Class<TYPE> typeClass, ID id, Function<ID, TYPE> generator) {
-
-		Map<ID, TYPE> identityMap = (Map<ID, TYPE>) identityMaps.computeIfAbsent(typeClass, aClass -> new HashMap<>());
-		if (identityMap.containsKey(id)) {
-			return identityMap.get(id);
-		} else {
-			TYPE value = generator.apply(id);
-			identityMap.put(id, value);
-			return value;
 		}
 	}
 

@@ -1,13 +1,9 @@
-[Native("uuid::uuid")]
-public class UUID {
-
-	[Native("parse")]
-	public static parse(name as string) as UUID;
-
+[Native("uuid")]
+export class UUID {
 	[Native("random")]
-	public static random() as UUID;
+	static random() as UUID;
 	
 	[Native("toString")]
-	public as string;
+	as string;
 }
 
