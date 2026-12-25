@@ -18,6 +18,8 @@
   "crafttweaker.command.description.dump" : "导出 dump 命令所有可用的子命令",
   "crafttweaker.command.description.dump.brackets" : "导出所有尖括号语句至 /ct_dumps 文件夹内",
   "crafttweaker.command.description.dump.info" : "输出一个包含所有已知的尖括号 '%s' 的列表",
+  "crafttweaker.command.description.license" : "显示本模组各部分的版权声明",
+  "crafttweaker.command.description.loot_table" : "显示战利品表的随机池和条目名称，供 LootTweaker 脚本使用",
   "crafttweaker.command.description.dump.loot_modifiers" : "输出所有已注册战利品修饰符的名称",
   "crafttweaker.command.description.dump.loot_tables" : "输出所有注册的战利品表的名称",
   "crafttweaker.command.description.dump.biomes" : "输出所有注册生物群系的名称",
