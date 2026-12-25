@@ -25,6 +25,12 @@ public final class LootJson {
         return object;
     }
     
+    public static boolean isType(final JsonElement json, final String key, final String type) {
+        
+        final JsonElement found = json.getAsJsonObject().get(key);
+        return found != null && found.isJsonPrimitive() && (found.getAsString().equals(type) || ("minecraft:" + found.getAsString()).equals(type));
+    }
+    
     public static JsonObject with(final JsonObject object, final String key, final JsonElement value) {
         
         object.add(key, value);
