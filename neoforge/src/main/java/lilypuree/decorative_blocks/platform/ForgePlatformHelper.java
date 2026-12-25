@@ -1,0 +1,41 @@
+package lilypuree.decorative_blocks.platform;
+
+import lilypuree.decorative_blocks.fluid.ForgeThatchFluid;
+import lilypuree.decorative_blocks.fluid.ForgeThatchFluidBlock;
+import lilypuree.decorative_blocks.fluid.ThatchFluid;
+import lilypuree.decorative_blocks.platform.services.IPlatformHelper;
+import com.illusivesoulworks.comforts.common.registry.RegistryObject;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.neoforged.fml.ModList;
+
+public class ForgePlatformHelper implements IPlatformHelper {
+
+    @Override
+    public boolean isModLoaded(String modid) {
+        return ModList.get().isLoaded(modid);
+    }
+
+    @Override
+    public LiquidBlock createThatchFluidBlock(RegistryObject<FlowingFluid> fluid, BlockBehaviour.Properties properties) {
+        return new ForgeThatchFluidBlock(fluid, properties);
+    }
+
+    @Override
+    public ThatchFluid createThatchFlowingFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
+        return new ForgeThatchFluid.Flowing(referenceHolder);
+    }
+
+    @Override
+    public ThatchFluid createThatchStillFluid(ThatchFluid.FluidReferenceHolder referenceHolder) {
+        return new ForgeThatchFluid.Source(referenceHolder);
+    }
+
+    @Override
+    public CreativeModeTab.Builder createModTab() {
+        return CreativeModeTab.builder();
+    }
+
+}
