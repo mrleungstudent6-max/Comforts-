@@ -14,7 +14,7 @@ LootTweaker. Please do not report problems to them.*
 | ZenCode | Copyright (c) 2022 ZenCode language team | MIT | `licenses/ZenCode.txt` |
 | ZenCode StdLibs | Copyright (c) 2018 Stan Hebben | MIT | `licenses/ZenCode-StdLibs.txt` |
 | LootTweaker | Copyright (c) 2019 Daomephsta | MIT | `licenses/LootTweaker.txt` |
-| TmCrashes (Too Many Crashes) | Copyright (c) 2026 mrleungstudent6-max | All Rights Reserved | `licenses/TmCrashes.txt` |
+| TmCrashes (Too Many Crashes) | Copyright (c) 2026 mrleungstudent6-max | All Rights Reserved，准許放入 modpack / modpacks allowed | `licenses/TmCrashes.txt` |
 | 本 fork 嘅改動 Changes of this fork | Copyright (c) 2026 mrleungstudent6-max | MIT | `LICENSE` |
 | Reflections 0.10.2（只限 Fabric 版 Fabric only） | Reflections 作者 its authors | Apache 2.0 | `licenses/Apache-2.0.txt` |
 | Javassist 3.30.2-GA（只限 Fabric 版 Fabric only） | Shigeru Chiba 及貢獻者 and contributors | Apache 2.0 | `licenses/Apache-2.0.txt` |
@@ -27,6 +27,9 @@ LootTweaker. Please do not report problems to them.*
   *The features and names follow the original; the code was written anew.*
 - **TmCrashes**：原創模組，由原作者放入本模組。範圍係 `com.tmcrashes` package 同 `tmcrashes.mixins.json`。
   MIT 唔適用於呢部分。*The MIT license does not cover this part.*
+- **Modpack**：准許將未經修改嘅官方 jar 放入 modpack，唔使另外問。但因為 jar 入面有 TmCrashes，唔可以單獨重新上載。
+  *You may put the official, unmodified jar in modpacks without asking. Because it contains TmCrashes, you may not
+  upload it on its own.*
 - 轉載或者修改 MIT 部分時，必須保留以上版權聲明同授權全文。
   *Keep these notices and license texts when you share or change the MIT parts.*
 

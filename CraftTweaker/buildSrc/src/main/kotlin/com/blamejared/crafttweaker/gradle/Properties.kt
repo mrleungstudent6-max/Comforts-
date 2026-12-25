@@ -13,7 +13,7 @@ object Properties {
     const val MODRINTH_PROJECT_ID = "Xg35A4rS"
     const val GIT_REPO = "https://github.com/mrleungstudent6-max/Comforts-"
     const val DESCRIPTION = "CraftTweaker scripts, LootTweaker loot tables and the TmCrashes conflict report in one mod. Unofficial fork, not supported by the CraftTweaker team."
-    const val LICENSE = "MIT; TmCrashes part: All Rights Reserved"
+    const val LICENSE = "MIT; TmCrashes part: All Rights Reserved, allowed in modpacks"
     const val ITEM_ICON = "minecraft:crafting_table"
     const val DOCS_OUTPUT_DIR = "docsOut"
 }

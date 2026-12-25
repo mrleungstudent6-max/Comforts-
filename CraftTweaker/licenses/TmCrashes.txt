@@ -3,4 +3,17 @@ TmCrashes (Too Many Crashes)
 Copyright (c) 2026 mrleungstudent6-max. All Rights Reserved.
 
 This applies to the files in the package com.tmcrashes and to
-tmcrashes.mixins.json. The rest of the mod has its own licenses, see NOTICE.md.
+tmcrashes.mixins.json ("TmCrashes"). The rest of the mod has its own licenses,
+see NOTICE.md.
+
+Modpack permission: you may include the official, unmodified mod file in a
+modpack, public or private, and share it as a part of that modpack. You do not
+have to ask.
+
+Without written permission you may not
+- upload the mod file on its own, outside of a modpack, or
+- change TmCrashes, or copy it into another mod.
+
+中文說明:准許將未經修改嘅官方模組檔案放入 modpack(公開或者私人),並隨 modpack
+一齊分享,唔使另外問。未經書面批准,唔可以單獨重新上載模組檔案,亦唔可以修改
+TmCrashes 或者將佢抄入其他模組。

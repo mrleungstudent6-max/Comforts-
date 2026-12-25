@@ -30,7 +30,7 @@ public final class MiscCommands {
             "ZenCode - Copyright (c) 2022 ZenCode language team - MIT",
             "ZenCode StdLibs - Copyright (c) 2018 Stan Hebben - MIT",
             "LootTweaker (design) - Copyright (c) 2019 Daomephsta - MIT",
-            "TmCrashes (Too Many Crashes) - Copyright (c) 2026 mrleungstudent6-max - All Rights Reserved",
+            "TmCrashes (Too Many Crashes) - Copyright (c) 2026 mrleungstudent6-max - All Rights Reserved, allowed in modpacks",
             "The full texts are in NOTICE.md and the licenses folder of the mod file"
     );
     
