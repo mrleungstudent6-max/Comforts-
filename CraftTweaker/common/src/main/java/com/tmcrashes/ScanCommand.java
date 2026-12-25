@@ -4,7 +4,6 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.tmcrashes.core.Finding;
 import com.tmcrashes.platform.TmPlatform;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -19,8 +18,8 @@ public final class ScanCommand {
                .requires(
                   Commands.hasPermission(
                      TmPlatform.INSTANCE.isDedicatedServer()
-                        ? CommandPermissionLevels.LEVEL_GAMEMASTERS
-                        : CommandPermissionLevels.LEVEL_ALL
+                        ? Commands.LEVEL_GAMEMASTERS
+                        : Commands.LEVEL_ALL
                   )
                )
             .then(

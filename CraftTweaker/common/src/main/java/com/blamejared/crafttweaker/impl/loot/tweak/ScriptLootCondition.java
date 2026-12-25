@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
 import java.util.function.Predicate;
 
@@ -13,6 +13,7 @@ public final class ScriptLootCondition implements LootItemCondition {
     
     private static final ScriptObjects<ScriptLootCondition> OBJECTS = new ScriptObjects<>();
     public static final MapCodec<ScriptLootCondition> CODEC = OBJECTS.codec(it -> it.id);
+    public static final LootItemConditionType TYPE = new LootItemConditionType(CODEC);
     
     private final int id = OBJECTS.nextId();
     private final Predicate<LootContext> condition;
@@ -29,17 +30,9 @@ public final class ScriptLootCondition implements LootItemCondition {
     }
     
     @Override
-    public MapCodec<ScriptLootCondition> codec() {
+    public LootItemConditionType getType() {
         
-        return CODEC;
-    }
-    
-    // Only known when it is tested
-    @Nullable
-    @Override
-    public Boolean constantValue(final LootItemCondition.ConstantConditionEvaluationContext context) {
-        
-        return null;
+        return TYPE;
     }
     
     @Override

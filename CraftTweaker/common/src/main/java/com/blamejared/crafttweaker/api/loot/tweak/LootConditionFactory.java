@@ -30,7 +30,7 @@ public final class LootConditionFactory {
     @ZenCodeType.Method
     public static LootCondition killedByPlayer() {
         
-        return new LootCondition(() -> LootJson.typed("minecraft:killed_by_player"));
+        return new LootCondition(() -> LootJson.condition("minecraft:killed_by_player"));
     }
     
     /** Met when the entity was not killed by a player. */
@@ -48,7 +48,7 @@ public final class LootConditionFactory {
     @ZenCodeType.Method
     public static LootCondition randomChance(final float chance) {
         
-        return new LootCondition(() -> LootJson.with(LootJson.typed("minecraft:random_chance"), "chance", chance));
+        return new LootCondition(() -> LootJson.with(LootJson.condition("minecraft:random_chance"), "chance", chance));
     }
     
     /**
@@ -64,7 +64,7 @@ public final class LootConditionFactory {
             final JsonObject enchanted = LootJson.typed("minecraft:linear");
             LootJson.with(enchanted, "base", chance + lootingMultiplier);
             LootJson.with(enchanted, "per_level_above_first", lootingMultiplier);
-            final JsonObject json = LootJson.typed("minecraft:random_chance_with_enchanted_bonus");
+            final JsonObject json = LootJson.condition("minecraft:random_chance_with_enchanted_bonus");
             LootJson.with(json, "unenchanted_chance", chance);
             LootJson.with(json, "enchanted_chance", enchanted);
             return LootJson.with(json, "enchantment", LOOTING);
@@ -75,28 +75,28 @@ public final class LootConditionFactory {
     @ZenCodeType.Method
     public static LootCondition survivesExplosion() {
         
-        return new LootCondition(() -> LootJson.typed("minecraft:survives_explosion"));
+        return new LootCondition(() -> LootJson.condition("minecraft:survives_explosion"));
     }
     
     /** Met when the other condition is not. */
     @ZenCodeType.Method
     public static LootCondition not(final LootCondition condition) {
         
-        return new LootCondition(() -> LootJson.with(LootJson.typed("minecraft:inverted"), "term", condition.toJson()));
+        return new LootCondition(() -> LootJson.with(LootJson.condition("minecraft:inverted"), "term", condition.toJson()));
     }
     
     /** Met when at least one of the conditions is. */
     @ZenCodeType.Method
     public static LootCondition anyOf(final LootCondition... conditions) {
         
-        return new LootCondition(() -> LootJson.with(LootJson.typed("minecraft:any_of"), "terms", LootJson.array(Arrays.stream(conditions).map(LootCondition::toJson))));
+        return new LootCondition(() -> LootJson.with(LootJson.condition("minecraft:any_of"), "terms", LootJson.array(Arrays.stream(conditions).map(LootCondition::toJson))));
     }
     
     /** Met when all the conditions are. */
     @ZenCodeType.Method
     public static LootCondition allOf(final LootCondition... conditions) {
         
-        return new LootCondition(() -> LootJson.with(LootJson.typed("minecraft:all_of"), "terms", LootJson.array(Arrays.stream(conditions).map(LootCondition::toJson))));
+        return new LootCondition(() -> LootJson.with(LootJson.condition("minecraft:all_of"), "terms", LootJson.array(Arrays.stream(conditions).map(LootCondition::toJson))));
     }
     
     /** Met when the function of the script says so. */
@@ -104,7 +104,7 @@ public final class LootConditionFactory {
     public static LootCondition zenscript(final Predicate<LootContext> condition) {
         
         final ScriptLootCondition script = new ScriptLootCondition(condition);
-        return new LootCondition(() -> LootJson.with(LootJson.typed("crafttweaker:script"), "id", script.id()));
+        return new LootCondition(() -> LootJson.with(LootJson.condition("crafttweaker:script"), "id", script.id()));
     }
     
     /**
@@ -112,12 +112,12 @@ public final class LootConditionFactory {
      *
      * @param data The condition.
      *
-     * @docParam data {type: "minecraft:weather_check", raining: true}
+     * @docParam data {"condition": "minecraft:weather_check", raining: true}
      */
     @ZenCodeType.Method
     public static LootCondition of(final IData data) {
         
-        return new LootCondition(() -> LootJson.of(data));
+        return new LootCondition(() -> LootJson.conditionOf(data));
     }
     
     /** Uses a condition of {@code crafttweaker.api.loot.condition}. */
