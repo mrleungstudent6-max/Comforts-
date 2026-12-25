@@ -2,24 +2,37 @@
   "schemaVersion": 1,
   "id": "${mod_id}",
   "version": "${version}",
+  "provides": [
+    "decorative_blocks",
+    "simplylight"
+  ],
   "name": "${mod_name}",
   "description": "${description}",
   "authors": [
-    "${mod_author}"
+    "${mod_author}",
+    "Lilypuree, Stohun (Decorative Blocks)",
+    "Flanks255 (Simply Light)"
   ],
   "contact": {
     "sources": "${sources_url}",
     "issues": "${issues_url}"
   },
-  "license": "${license}",
+  "license": [
+    "${license}",
+    "MIT"
+  ],
   "icon": "${mod_id}_icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.illusivesoulworks.comforts.ComfortsFabricMod"
+      "com.illusivesoulworks.comforts.ComfortsFabricMod",
+      "lilypuree.decorative_blocks.DecorativeBlocks",
+      "com.flanks255.simplylight.SimplyLightFabric"
     ],
     "client": [
-      "com.illusivesoulworks.comforts.ComfortsFabricClientMod"
+      "com.illusivesoulworks.comforts.ComfortsFabricClientMod",
+      "lilypuree.decorative_blocks.ClientInitializer",
+      "com.flanks255.simplylight.SimplyLightFabricClient"
     ],
     "spectrelib-config": [
       "com.illusivesoulworks.comforts.ComfortsConfigInitializer"
@@ -27,7 +40,8 @@
   },
   "mixins": [
     "${mod_id}.mixins.json",
-    "${mod_id}.fabric.mixins.json"
+    "${mod_id}.fabric.mixins.json",
+    "decorative_blocks.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.15",

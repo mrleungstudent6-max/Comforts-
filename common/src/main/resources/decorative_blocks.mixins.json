@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "lilypuree.decorative_blocks.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FireBlockInvoker",
+    "GameRuleRegistryFixMixin",
+    "ItemEntityMixin",
+    "WalkNodeEvaluatorMixin",
+    "ItemAccessor"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "FogRendererMixin"
+  ]
+}

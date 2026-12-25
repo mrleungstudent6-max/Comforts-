@@ -29,17 +29,22 @@ repositories {
         name = 'Illusive Soulworks'
         url = 'https://maven.theillusivec4.top'
     }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'mezz.jei' }
+    }
 }
 
 sourcesJar {
     from(rootProject.file(legal_dir)) {
-        include("LICENSE", "COPYING", "COPYING.LESSER", "README.md", "CHANGELOG.md")
+        include("LICENSE", "LICENSE-Decorative-Blocks.txt", "LICENSE-Simply-Light.txt", "THIRD-PARTY-NOTICES.md", "COPYING", "COPYING.LESSER", "README.md", "CHANGELOG.md")
     }
 }
 
 jar {
     from(rootProject.file(legal_dir)) {
-        include("LICENSE", "COPYING", "COPYING.LESSER", "README.md", "CHANGELOG.md")
+        include("LICENSE", "LICENSE-Decorative-Blocks.txt", "LICENSE-Simply-Light.txt", "THIRD-PARTY-NOTICES.md", "COPYING", "COPYING.LESSER", "README.md", "CHANGELOG.md")
     }
 
     manifest {
@@ -75,7 +80,9 @@ processResources {
             "neoforge_version_range"     : neoforge_version_range,
             "forge_version"              : forge_version,
             "forge_version_range"        : forge_version_range,
-            "java_version"               : java_version
+            "java_version"               : java_version,
+            "decorative_blocks_version"  : decorative_blocks_version,
+            "simplylight_version"        : simplylight_version
     ]
     var jsonExpandProps = expandProps.collectEntries {
         key, value -> [(key): value instanceof String ? value.replace("\n", "\\\\n") : value]

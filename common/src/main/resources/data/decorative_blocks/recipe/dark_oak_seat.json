@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_seats",
+  "key": {
+    "x": "minecraft:dark_oak_slab",
+    "y": "minecraft:dark_oak_fence"
+  },
+  "pattern": [
+    "x  ",
+    "y  "
+  ],
+  "result": {
+    "id": "decorative_blocks:dark_oak_seat",
+    "count": 6
+  },
+  "show_notification": true
+}
