@@ -7,7 +7,7 @@ import com.blamejared.crafttweaker.api.loot.LootManager;
 import com.blamejared.crafttweaker.api.plugin.ICommandRegistrationHandler;
 import com.blamejared.crafttweaker.api.tag.CraftTweakerTagRegistry;
 import com.blamejared.crafttweaker.api.tag.MCTag;
-import com.blamejared.crafttweaker.api.util.GenericUtil;
+import com.blamejared.crafttweaker.api.tag.manager.ITagManager;
 import com.blamejared.crafttweaker.api.util.PathUtil;
 import com.blamejared.crafttweaker.api.villager.CTVillagerTrades;
 import com.blamejared.crafttweaker.impl.command.CtCommands;
@@ -18,34 +18,27 @@ import com.blamejared.crafttweaker.natives.world.biome.ExpandBiome;
 import com.blamejared.crafttweaker.platform.Services;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.core.Holder;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.TagKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.npc.VillagerTrades;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.storage.loot.LootDataType;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.Function;
 
 public final class DumpCommands {
     
@@ -112,17 +105,18 @@ public final class DumpCommands {
                 builder -> builder.executes(context -> {
                     CommandSourceStack source = context.getSource();
                     ServerLevel level = source.getLevel();
-                    AccessRecipeManager recipeManager = (AccessRecipeManager) level.getRecipeManager();
-                    recipeManager.crafttweaker$getByType().keySet().stream()
+                    BuiltInRegistries.RECIPE_TYPE.stream()
                             .peek(type -> CommandUtilities.COMMAND_LOGGER.info(type.toString()))
-                            .map(it -> recipeManager.crafttweaker$getByType().get(it))
+                            .map(it -> ((AccessRecipeManager) level
+                                    .getRecipeManager()).crafttweaker$getRecipes()
+                                    .getOrDefault(it, Collections.emptyMap())
+                                    .keySet())
                             .flatMap(Collection::stream)
-                            .map(RecipeHolder::id)
                             .map(ResourceLocation::toString)
                             .forEach(CommandUtilities.COMMAND_LOGGER::info);
                     
-                    CommandUtilities.openLogFile(context.getSource(), Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes")), CommandUtilities.getFormattedLogFile())
-                            .withStyle(ChatFormatting.GREEN));
+                    CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes")), CommandUtilities.getFormattedLogFile())
+                            .withStyle(ChatFormatting.GREEN)));
                     
                     return Command.SINGLE_SUCCESS;
                 })
@@ -137,8 +131,8 @@ public final class DumpCommands {
                             .getAllNames()
                             .forEach(CommandUtilities.COMMAND_LOGGER::info);
                     
-                    CommandUtilities.openLogFile(context.getSource(), Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.loot_modifiers")), CommandUtilities.getFormattedLogFile())
-                            .withStyle(ChatFormatting.GREEN));
+                    CommandUtilities.send(context.getSource(), CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.loot_modifiers")), CommandUtilities.getFormattedLogFile())
+                            .withStyle(ChatFormatting.GREEN)));
                     
                     return Command.SINGLE_SUCCESS;
                 })
@@ -150,17 +144,14 @@ public final class DumpCommands {
                 builder -> builder.executes(context -> {
                     
                     CommandSourceStack source = context.getSource();
-                    CraftTweakerAPI.getAccessibleElementsProvider()
-                            .registryAccess()
-                            .lookupOrThrow(Registries.LOOT_TABLE)
-                            .listElementIds()
-                            .map(ResourceKey::location)
+                    source.getServer().getLootData().getKeys(LootDataType.TABLE)
+                            .stream()
                             .map(ResourceLocation::toString)
                             .sorted()
                             .forEach(CommandUtilities.COMMAND_LOGGER::info);
                     
-                    CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.loot_tables")), CommandUtilities.getFormattedLogFile())
-                            .withStyle(ChatFormatting.GREEN));
+                    CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.loot_tables")), CommandUtilities.getFormattedLogFile())
+                            .withStyle(ChatFormatting.GREEN)));
                     
                     return Command.SINGLE_SUCCESS;
                 })
@@ -180,8 +171,8 @@ public final class DumpCommands {
                                 .forEach(CommandUtilities.COMMAND_LOGGER::info);
                     });
                     
-                    CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.biomes")), CommandUtilities.getFormattedLogFile())
-                            .withStyle(ChatFormatting.GREEN));
+                    CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.biomes")), CommandUtilities.getFormattedLogFile())
+                            .withStyle(ChatFormatting.GREEN)));
                     
                     return Command.SINGLE_SUCCESS;
                 })
@@ -211,8 +202,9 @@ public final class DumpCommands {
                                     CommandUtilities.COMMAND_LOGGER.info(iTrade.getClass().getSimpleName() + tradeStr);
                                 });
                     });
-                    CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.villager.trades")), CommandUtilities.getFormattedLogFile())
-                            .withStyle(ChatFormatting.GREEN));
+                    
+                    CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.villager.trades")), CommandUtilities.getFormattedLogFile())
+                            .withStyle(ChatFormatting.GREEN)));
                     return Command.SINGLE_SUCCESS;
                 })
         );
@@ -240,8 +232,8 @@ public final class DumpCommands {
                                 CommandUtilities.COMMAND_LOGGER.info(iTrade.getClass().getSimpleName() + tradeStr);
                             });
                     
-                    CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.wandering.trades")), CommandUtilities.getFormattedLogFile())
-                            .withStyle(ChatFormatting.GREEN));
+                    CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.wandering.trades")), CommandUtilities.getFormattedLogFile())
+                            .withStyle(ChatFormatting.GREEN)));
                     return Command.SINGLE_SUCCESS;
                 })
         );
@@ -253,33 +245,21 @@ public final class DumpCommands {
                     CommandSourceStack source = context.getSource();
                     
                     CommandUtilities.COMMAND_LOGGER.info("All Tag Contents");
-                    RegistryAccess registryAccess = context.getSource().registryAccess();
-                    registryAccess.registries()
-                            .sorted(Comparator.comparing(o -> o.key().location()))
-                            .forEach(entry -> {
-                                Registry<?> registry = entry.value();
-                                String tagFolder = CraftTweakerTagRegistry.INSTANCE.makeTagFolder(registry.key());
-                                CommandUtilities.COMMAND_LOGGER.info("Contents of '{}' tags:", tagFolder);
-                                registry.getTags()
-                                        .sorted(Comparator.comparing((Pair<? extends TagKey<?>, ? extends HolderSet.Named<?>> o) -> o.getFirst()
-                                                .location()))
-                                        .forEach(pair -> {
-                                            CommandUtilities.COMMAND_LOGGER.info("<tag:" + tagFolder + ":" + pair.getFirst()
-                                                    .location() + ">");
-                                            
-                                            Function<Holder<?>, ResourceLocation> keyExtractor = holder -> holder.unwrap()
-                                                    .map(ResourceKey::location, o -> registry.getKey(GenericUtil.uncheck(o)));
-                                            pair.getSecond()
-                                                    .stream()
-                                                    .map(keyExtractor)
-                                                    .sorted(ResourceLocation::compareTo)
-                                                    .forEach(resourceLocation -> {
-                                                        CommandUtilities.COMMAND_LOGGER.info("\t- {}", resourceLocation);
-                                                    });
-                                        });
-                            });
-                    CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.tag.contents")), CommandUtilities.getFormattedLogFile())
-                            .withStyle(ChatFormatting.GREEN));
+                    CraftTweakerTagRegistry.INSTANCE.managers()
+                            .stream()
+                            .sorted(ITagManager::compareTo)
+                            .peek(it -> CommandUtilities.COMMAND_LOGGER.info("Contents of '{}' tags:", it.tagFolder()))
+                            .flatMap(it -> it.tags().stream().sorted(MCTag::compareTo))
+                            .peek(it -> CommandUtilities.COMMAND_LOGGER.info(it.getCommandString()))
+                            .flatMap(it -> it.idElements()
+                                    .stream()
+                                    .sorted(Comparator.comparing(ResourceLocation::getPath)
+                                            .thenComparing(ResourceLocation::getNamespace))
+                                    .map(o -> getTagAsString(source, it, o)))
+                            .forEach(it -> CommandUtilities.COMMAND_LOGGER.info("\t- {}", it));
+                    
+                    CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.tag.contents")), CommandUtilities.getFormattedLogFile())
+                            .withStyle(ChatFormatting.GREEN)));
                     return Command.SINGLE_SUCCESS;
                 })
         );
@@ -297,8 +277,8 @@ public final class DumpCommands {
                             .sorted()
                             .forEach(CommandUtilities.COMMAND_LOGGER::info);
                     
-                    CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.biomes")), CommandUtilities.getFormattedLogFile())
-                            .withStyle(ChatFormatting.GREEN));
+                    CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.biomes")), CommandUtilities.getFormattedLogFile())
+                            .withStyle(ChatFormatting.GREEN)));
                     
                     return Command.SINGLE_SUCCESS;
                 })
@@ -311,8 +291,8 @@ public final class DumpCommands {
                         .map(it -> it.getName() + " -> " + it.getId())
                         .forEach(it -> CraftTweakerCommon.logger().info(it));
                 
-                CommandUtilities.openLogFile(context.getSource(), Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.fake_players")), CommandUtilities.getFormattedLogFile())
-                        .withStyle(ChatFormatting.GREEN));
+                CommandUtilities.send(context.getSource(), CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.fake_players")), CommandUtilities.getFormattedLogFile())
+                        .withStyle(ChatFormatting.GREEN)));
                 
                 return Command.SINGLE_SUCCESS;
             });
@@ -363,7 +343,8 @@ public final class DumpCommands {
                         CommandUtilities.COMMAND_LOGGER.error("Error writing to file '" + dumpedFileName + "'", e);
                     }
                 });
-        CommandUtilities.open(context.getSource(), "ct_dumps");
+        CommandUtilities.send(context.getSource(), CommandUtilities.openingFile(Component.translatable("crafttweaker.command.files.created")
+                .withStyle(ChatFormatting.GREEN), "ct_dumps"));
     }
     
 }

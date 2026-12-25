@@ -70,10 +70,11 @@ public class ExpandPlayerList {
         return internal.getPlayer(uuid);
     }
     
-    @ZenCodeType.Getter("allowCommandsForAllPlayers")
-    public static boolean isAllowCommandsForAllPlayers(PlayerList internal) {
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("isAllowCheatsForAllPlayers")
+    public static boolean isAllowCheatsForAllPlayers(PlayerList internal) {
         
-        return internal.isAllowCommandsForAllPlayers();
+        return internal.isAllowCheatsForAllPlayers();
     }
     
 }

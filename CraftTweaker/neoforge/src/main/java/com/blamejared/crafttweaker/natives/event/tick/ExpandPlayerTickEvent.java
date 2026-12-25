@@ -2,43 +2,40 @@ package com.blamejared.crafttweaker.natives.event.tick;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.event.ZenEvent;
-import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker.api.event.bus.NeoForgeEventBusWire;
+import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.event.TickEvent;
+import org.openzen.zencode.java.ZenCodeType;
+
+import java.util.function.Consumer;
 
 @ZenRegister
+@ZenEvent
 @Document("neoforge/api/event/tick/PlayerTickEvent")
-@NativeTypeRegistration(value = PlayerTickEvent.class, zenCodeName = "crafttweaker.neoforge.api.event.tick.PlayerTickEvent")
+@NativeTypeRegistration(value = TickEvent.PlayerTickEvent.class, zenCodeName = "crafttweaker.neoforge.api.event.tick.PlayerTickEvent")
 public class ExpandPlayerTickEvent {
     
-    @ZenRegister
-    @ZenEvent
-    @Document("neoforge/api/event/tick/PlayerTickPreEvent")
-    @NativeTypeRegistration(value = PlayerTickEvent.Pre.class, zenCodeName = "crafttweaker.neoforge.api.event.tick.PlayerTickPreEvent")
-    public static class ExpandServerTickPreEvent {
+    @ZenEvent.Bus
+    public static final IEventBus<TickEvent.PlayerTickEvent> BUS = IEventBus.direct(
+            TickEvent.PlayerTickEvent.class,
+            NeoForgeEventBusWire.of()
+    );
+    
+    @ZenCodeType.Getter("player")
+    public static Player getPlayer(TickEvent.PlayerTickEvent internal) {
         
-        @ZenEvent.Bus
-        public static final IEventBus<PlayerTickEvent.Pre> BUS = IEventBus.direct(
-                PlayerTickEvent.Pre.class,
-                NeoForgeEventBusWire.of()
-        );
-        
+        return internal.player;
     }
     
-    @ZenRegister
-    @ZenEvent
-    @Document("neoforge/api/event/tick/PlayerTickPostEvent")
-    @NativeTypeRegistration(value = PlayerTickEvent.Post.class, zenCodeName = "crafttweaker.neoforge.api.event.tick.PlayerTickPostEvent")
-    public static class ExpandServerTickPostEvent {
+    @ZenCodeType.Method
+    public static void every(TickEvent.PlayerTickEvent internal, int ticks, Consumer<TickEvent.PlayerTickEvent> event) {
         
-        @ZenEvent.Bus
-        public static final IEventBus<PlayerTickEvent.Post> BUS = IEventBus.direct(
-                PlayerTickEvent.Post.class,
-                NeoForgeEventBusWire.of()
-        );
-        
+        if(internal.player.level().getGameTime() % ticks == 0) {
+            event.accept(internal);
+        }
     }
     
 }

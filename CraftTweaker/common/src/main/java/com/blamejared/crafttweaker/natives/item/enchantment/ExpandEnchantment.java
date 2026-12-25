@@ -1,19 +1,18 @@
 package com.blamejared.crafttweaker.natives.item.enchantment;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
-import com.blamejared.crafttweaker.api.item.IItemStack;
-import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import com.blamejared.crafttweaker_annotations.annotations.TaggableElement;
-import com.google.common.collect.Maps;
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -26,27 +25,36 @@ import java.util.Map;
 public class ExpandEnchantment {
     
     @ZenCodeType.Method
-    public static int getMinCost(Enchantment internal, int level) {
+    public static Map<EquipmentSlot, ItemStack> getSlotItems(Enchantment internal, LivingEntity entity) {
         
-        return internal.getMinCost(level);
+        return internal.getSlotItems(entity);
     }
     
-    @ZenCodeType.Getter("definition")
-    public static Enchantment.EnchantmentDefinition definition(Enchantment internal) {
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("rarity")
+    public static Enchantment.Rarity getRarity(Enchantment internal) {
         
-        return internal.definition();
+        return internal.getRarity();
     }
     
-    @ZenCodeType.Getter
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("minLevel")
+    public static int getMinLevel(Enchantment internal) {
+        
+        return internal.getMinLevel();
+    }
+    
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("maxLevel")
     public static int getMaxLevel(Enchantment internal) {
         
         return internal.getMaxLevel();
     }
     
-    @ZenCodeType.Getter("description")
-    public static Component description(Enchantment internal) {
+    @ZenCodeType.Method
+    public static int getMinCost(Enchantment internal, int level) {
         
-        return internal.description();
+        return internal.getMinCost(level);
     }
     
     @ZenCodeType.Method
@@ -56,90 +64,93 @@ public class ExpandEnchantment {
     }
     
     @ZenCodeType.Method
-    public static Map<EquipmentSlot, IItemStack> getSlotItems(Enchantment internal, LivingEntity entity) {
+    public static int getDamageProtection(Enchantment internal, int level, DamageSource source) {
         
-        return Maps.transformValues(internal.getSlotItems(entity), IItemStack::of);
+        return internal.getDamageProtection(level, source);
     }
     
     @ZenCodeType.Method
-    public static boolean matchingSlot(Enchantment internal, EquipmentSlot slot) {
+    public static float getDamageBonus(Enchantment internal, int level, MobType mobType) {
         
-        return internal.matchingSlot(slot);
-    }
-    
-    //TODO 1.21.x when we have non item data component types
-    //    @ZenCodeType.Getter("effects")
-    //    public static DataComponentMap effects(Enchantment internal) {
-    //
-    //        return internal.effects();
-    //    }
-    //
-    //    public static <T> List<T> getEffects(Enchantment internal, DataComponentType<List<T>> $$0) {
-    //        return internal.getEffects($$0);
-    //    }
-    
-    @ZenCodeType.Getter("supportedItems")
-    public static Item[] getSupportedItems(Enchantment internal) {
-        
-        return internal.getSupportedItems().stream().map(Holder::value).toArray(Item[]::new);
-    }
-    
-    @ZenCodeType.Getter("exclusiveSet")
-    public static Enchantment[] exclusiveSet(Enchantment internal) {
-        
-        return internal.exclusiveSet()
-                .stream()
-                .map(Holder::value)
-                .toArray(Enchantment[]::new);
+        return internal.getDamageBonus(level, mobType);
     }
     
     @ZenCodeType.Method
-    public static boolean isPrimaryItem(Enchantment internal, IItemStack stack) {
+    public static boolean isCompatibleWith(Enchantment internal, Enchantment other) {
         
-        return internal.isPrimaryItem(stack.getInternal());
+        return internal.isCompatibleWith(other);
     }
     
     @ZenCodeType.Method
-    public static boolean canEnchant(Enchantment internal, IItemStack stack) {
+    @ZenCodeType.Getter("descriptionId")
+    public static String getDescriptionId(Enchantment internal) {
         
-        return internal.canEnchant(stack.getInternal());
+        return internal.getDescriptionId();
     }
     
     @ZenCodeType.Method
-    public static boolean isSupportedItem(Enchantment internal, IItemStack stack) {
+    public static Component getFullname(Enchantment internal, int level) {
         
-        return internal.isSupportedItem(stack.getInternal());
+        return internal.getFullname(level);
     }
     
-    @ZenCodeType.Getter("anvilCost")
-    public static int getAnvilCost(Enchantment internal) {
+    @ZenCodeType.Method
+    public static boolean canEnchant(Enchantment internal, ItemStack stack) {
         
-        return internal.getAnvilCost();
+        return internal.canEnchant(stack);
     }
     
-    
-    @ZenCodeType.Getter("weight")
-    public static int getWeight(Enchantment internal) {
+    @ZenCodeType.Method
+    public static void doPostAttack(Enchantment internal, LivingEntity source, Entity target, int level) {
         
-        return internal.getWeight();
+        internal.doPostAttack(source, target, level);
     }
     
-    @ZenCodeType.Getter("minLevel")
-    public static int getMinLevel(Enchantment internal) {
+    @ZenCodeType.Method
+    public static void doPostHurt(Enchantment internal, LivingEntity source, Entity target, int level) {
         
-        return internal.getMinLevel();
+        internal.doPostHurt(source, target, level);
     }
     
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("isTreasureOnly")
+    public static boolean isTreasureOnly(Enchantment internal) {
+        
+        return internal.isTreasureOnly();
+    }
+    
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("isCurse")
+    public static boolean isCurse(Enchantment internal) {
+        
+        return internal.isCurse();
+    }
+    
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("isTradeable")
+    public static boolean isTradeable(Enchantment internal) {
+        
+        return internal.isTradeable();
+    }
+    
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("isDiscoverable")
+    public static boolean isDiscoverable(Enchantment internal) {
+        
+        return internal.isDiscoverable();
+    }
+    
+    @ZenCodeType.Method
     @ZenCodeType.Getter("registryName")
     public static ResourceLocation getRegistryName(Enchantment internal) {
         
-        return Services.REGISTRY.keyOrThrow(Registries.ENCHANTMENT, internal);
+        return BuiltInRegistries.ENCHANTMENT.getKey(internal);
     }
     
     @ZenCodeType.Getter("commandString")
     public static String getCommandString(Enchantment internal) {
         
-        return "<enchantment:" + getRegistryName(internal) + ">";
+        return "<enchantment:" + BuiltInRegistries.ENCHANTMENT.getKey(internal) + ">";
     }
     
 }

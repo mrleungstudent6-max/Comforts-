@@ -2,8 +2,8 @@ package com.blamejared.crafttweaker.natives.event.entity.player;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.event.ZenEvent;
-import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker.api.event.bus.NeoForgeEventBusWire;
+import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.world.entity.Entity;
@@ -28,22 +28,22 @@ public class ExpandCriticalHitEvent {
         return internal.getTarget();
     }
     
-    @ZenCodeType.Setter("damageMultiplier")
-    public static void setDamageMultiplier(CriticalHitEvent internal, float mult) {
+    @ZenCodeType.Setter("damageModifier")
+    public static void setDamageModifier(CriticalHitEvent internal, float mod) {
         
-        internal.setDamageMultiplier(mult);
+        internal.setDamageModifier(mod);
     }
     
-    @ZenCodeType.Getter("damageMultiplier")
-    public static float getDamageMultiplier(CriticalHitEvent internal) {
+    @ZenCodeType.Getter("damageModifier")
+    public static float getDamageModifier(CriticalHitEvent internal) {
         
-        return internal.getDamageMultiplier();
+        return internal.getDamageModifier();
     }
     
-    @ZenCodeType.Getter("vanillaMultiplier")
-    public static float getVanillaMultiplier(CriticalHitEvent internal) {
+    @ZenCodeType.Getter("oldDamageModifier")
+    public static float getOldDamageModifier(CriticalHitEvent internal) {
         
-        return internal.getVanillaMultiplier();
+        return internal.getOldDamageModifier();
     }
     
     @ZenCodeType.Getter("isVanillaCritical")

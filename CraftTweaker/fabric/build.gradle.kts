@@ -6,8 +6,11 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 import net.darkhax.curseforgegradle.Constants as CFG_Constants
 
 plugins {
-    id("crafttweaker.modloader-conventions")
-    id("fabric-loom")
+    id("fabric-loom") version "1.4-SNAPSHOT"
+    id("com.blamejared.crafttweaker.default")
+    id("com.blamejared.crafttweaker.loader")
+    id("net.darkhax.curseforgegradle")
+    id("com.modrinth.minotaur")
 }
 
 dependencies {
@@ -19,28 +22,40 @@ dependencies {
     implementation("org.jetbrains:annotations:23.0.0")
     modImplementation("net.fabricmc:fabric-loader:${Versions.FABRIC_LOADER}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${Versions.FABRIC}")
+    compileOnly(project(":common"))
 
-    modLocalRuntime("me.shedaniel:RoughlyEnoughItems-fabric:${Versions.REI}") {
-        exclude("net.fabricmc", "fabric-loader")
-    }
+//    modLocalRuntime("me.shedaniel:RoughlyEnoughItems-api-fabric:${Versions.REI}") {
+//        exclude("net.fabricmc", "fabric-loader")
+//    }
+//    modLocalRuntime("me.shedaniel:RoughlyEnoughItems-fabric:${Versions.REI}") {
+//        exclude("net.fabricmc", "fabric-loader")
+//    }
 
     implementation("org.reflections:reflections:${Versions.REFLECTIONS}")?.let { include(it) }
     implementation("org.javassist:javassist:${Versions.JAVA_ASSIST}")?.let { include(it) } // required for reflections
 
     modImplementation("com.faux.fauxcustomentitydata:FauxCustomEntityData-fabric-${Versions.MINECRAFT}:${Versions.FAUX_CUSTOM_ENTITY_DATA}")
+
+    gametestCompileOnly(files(project(":common").dependencyProject.sourceSets.gametest.get().java.srcDirs))
+    Dependencies.ZENCODE_TEST.forEach {
+        gametestImplementation(project(it).dependencyProject.sourceSets.test.get().output)
+    }
 }
 
 loom {
     accessWidenerPath.set(project(":common").file("src/main/resources/${Properties.MOD_ID}.accesswidener"))
-    @Suppress("UnstableApiUsage")
     mixin {
         this.defaultRefmapName.set("${Properties.MOD_ID}.refmap.json")
-        useLegacyMixinAp = false
     }
     mods {
         register("crafttweaker") {
             sourceSet(sourceSets.main.get())
+            sourceSet(sourceSets.gametest.get())
             Dependencies.ZENCODE.forEach {
+                sourceSet(project(it).sourceSets.main.get())
+                sourceSet(project(it).sourceSets.test.get())
+            }
+            Dependencies.ZENCODE_TEST.forEach {
                 sourceSet(project(it).sourceSets.main.get())
                 sourceSet(project(it).sourceSets.test.get())
             }
@@ -54,7 +69,6 @@ loom {
             runDir("run")
             programArg("--username=Dev")
             environmentVariable("crafttweaker.logger.forward_to_latest_log", true)
-            environmentVariable("crafttweaker.scripts.directory", rootProject.file("dev_scripts"))
         }
         named("server") {
             server()
@@ -62,7 +76,14 @@ loom {
             ideConfigGenerated(true)
             runDir("run_server")
             environmentVariable("crafttweaker.logger.forward_to_latest_log", true)
-            environmentVariable("crafttweaker.scripts.directory", rootProject.file("dev_scripts"))
+        }
+        create("GameTest") {
+            server()
+            source(sourceSets.gametest.get())
+            vmArgs("-Dfabric-api.gametest=1")
+            configName = "Fabric Game Test"
+            ideConfigGenerated(true)
+            runDir("run_game_test")
         }
     }
 }

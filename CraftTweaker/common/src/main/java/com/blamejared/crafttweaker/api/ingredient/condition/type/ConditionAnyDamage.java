@@ -2,23 +2,26 @@ package com.blamejared.crafttweaker.api.ingredient.condition.type;
 
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
+import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.condition.IIngredientCondition;
-import com.blamejared.crafttweaker.api.ingredient.condition.IIngredientConditionSerializer;
 import com.blamejared.crafttweaker.api.ingredient.condition.serializer.ConditionAnyDamagedSerializer;
+import com.blamejared.crafttweaker.api.ingredient.condition.serializer.IIngredientConditionSerializer;
 import com.blamejared.crafttweaker.api.item.IItemStack;
+import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
 import org.openzen.zencode.java.ZenCodeType;
-
-import java.util.function.Predicate;
 
 @ZenRegister
 @ZenCodeType.Name("crafttweaker.api.ingredient.condition.type.ConditionAnyDamage")
 @Document("vanilla/api/ingredient/condition/type/ConditionAnyDamage")
-public class ConditionAnyDamage implements IIngredientCondition {
+public class ConditionAnyDamage<T extends IIngredient> implements IIngredientCondition<T> {
     
-    public static final ConditionAnyDamage INSTANCE = new ConditionAnyDamage();
+    public static final ConditionAnyDamage<?> INSTANCE_RAW = new ConditionAnyDamage<>();
+    
+    public static <T extends IIngredient> ConditionAnyDamage<T> getInstance() {
+        
+        return GenericUtil.uncheck(INSTANCE_RAW);
+    }
     
     private ConditionAnyDamage() {}
     
@@ -29,19 +32,19 @@ public class ConditionAnyDamage implements IIngredientCondition {
     }
     
     @Override
-    public Predicate<DataComponentType<?>> componentFilter() {
+    public boolean ignoresDamage() {
         
-        return dataComponentType -> dataComponentType != DataComponents.DAMAGE;
+        return true;
     }
     
     @Override
-    public String getCommandString(String base) {
+    public String getCommandString(IIngredient ingredient) {
         
-        return "%s.anyDamage()".formatted(base);
+        return ingredient.getCommandString() + ".anyDamage()";
     }
     
     @Override
-    public ConditionAnyDamagedSerializer getSerializer() {
+    public IIngredientConditionSerializer<ConditionAnyDamage<?>> getSerializer() {
         
         return ConditionAnyDamagedSerializer.INSTANCE;
     }

@@ -88,7 +88,7 @@ public final class RecipeComponentBracketHandler implements BracketExpressionPar
         
         final ResourceLocation rl;
         try {
-            rl = ResourceLocation.parse(name);
+            rl = new ResourceLocation(name);
         } catch(final ResourceLocationException e) {
             throw new ParseException(position, "Invalid name, expected <recipecomponent:modid:location>", e);
         }

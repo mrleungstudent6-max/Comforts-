@@ -13,7 +13,7 @@ public class ActionAddTooltip extends ActionTooltipBase {
         
         super(stack);
         this.content = content;
-        this.function = (stack1, tooltip, context, flag) -> {
+        this.function = (stack1, tooltip, context) -> {
             tooltip.add(content);
         };
         

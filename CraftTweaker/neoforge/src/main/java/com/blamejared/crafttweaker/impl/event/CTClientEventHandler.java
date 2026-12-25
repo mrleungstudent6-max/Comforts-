@@ -10,16 +10,16 @@ import com.blamejared.crafttweaker.platform.Services;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.Event;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import net.neoforged.neoforge.client.event.RenderNameTagEvent;
-import net.neoforged.neoforge.common.util.TriState;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.function.Predicate;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = CraftTweakerConstants.MOD_ID)
+@Mod.EventBusSubscriber(value = Dist.CLIENT, modid = CraftTweakerConstants.MOD_ID)
 public class CTClientEventHandler {
     
     @SubscribeEvent
@@ -31,22 +31,23 @@ public class CTClientEventHandler {
     @SubscribeEvent
     public static void handleTooltips(ItemTooltipEvent e) {
         
-        Services.CLIENT.applyTooltips(e.getItemStack(), e.getContext(), e.getFlags(), e.getToolTip());
+        Services.CLIENT.applyTooltips(e.getItemStack(), e.getFlags(), e.getToolTip());
     }
     
     @SubscribeEvent
     public static void nameTag(RenderNameTagEvent e) {
         
         Entity entity = e.getEntity();
-        TriState canRender = e.canRender();
+        Event.Result eventResult = e.getResult();
+        Boolean result = eventResult == Event.Result.DEFAULT ? null : eventResult == Event.Result.ALLOW;
         Component content = e.getContent();
         Component originalContent = e.getOriginalContent();
         for(Predicate<Entity> predicate : Services.CLIENT.NAMETAGS.keySet()) {
             if(predicate.test(entity)) {
                 try {
-                    NameTagResult nameTagResult = new NameTagResult(canRender.isTrue(), content, originalContent);
+                    NameTagResult nameTagResult = new NameTagResult(result, content, originalContent);
                     Services.CLIENT.NAMETAGS.get(predicate).apply(entity, nameTagResult);
-                    e.setCanRender(nameTagResult.getResult() == null ? TriState.DEFAULT : nameTagResult.getResult() ? TriState.TRUE : TriState.FALSE);
+                    e.setResult(nameTagResult.getResult() == null ? Event.Result.DEFAULT : nameTagResult.getResult() ? Event.Result.ALLOW : Event.Result.DENY);
                     e.setContent(nameTagResult.getContent());
                 } catch(final Exception exception) {
                     CommonLoggers.api().error(

@@ -10,7 +10,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
@@ -54,27 +53,27 @@ public interface IClientHelper {
         return TOOLTIPS;
     }
     
-    default void applyTooltips(ItemStack stack, Item.TooltipContext context, TooltipFlag flag, List<Component> lines) {
+    default void applyTooltips(ItemStack stack, TooltipFlag context, List<Component> lines) {
         
         IItemStack ctStack = IItemStack.of(stack);
-        Services.CLIENT.getTooltips().forEach((ingredient, functions) -> {
-            
-            if(ingredient.matches(ctStack)) {
-                functions.forEach(function -> {
-                    try {
-                        function.apply(ctStack, lines, context, flag);
-                    } catch(final Exception exception) {
-                        CommonLoggers.api().error(
-                                "Unable to run one of the tooltip functions for {} on {} due to an error (for experts, refer to {})",
-                                ingredient.getCommandString(),
-                                ctStack.getCommandString(),
-                                function.getClass().getName(),
-                                exception
-                        );
-                    }
-                });
+        for(IIngredient ingredient : Services.CLIENT.getTooltips().keySet()) {
+            if(!ingredient.matches(ctStack)) {
+                continue;
             }
-        });
+            Services.CLIENT.getTooltips().get(ingredient).forEach(function -> {
+                try {
+                    function.apply(ctStack, lines, context);
+                } catch(final Exception exception) {
+                    CommonLoggers.api().error(
+                            "Unable to run one of the tooltip functions for {} on {} due to an error (for experts, refer to {})",
+                            ingredient.getCommandString(),
+                            ctStack.getCommandString(),
+                            function.getClass().getName(),
+                            exception
+                    );
+                }
+            });
+        }
     }
     
 }

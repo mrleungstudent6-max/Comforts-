@@ -93,8 +93,8 @@ public final class RecipeCommands {
         
         dumpRecipes(source, it -> true);
         
-        CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes.list")), CommandUtilities.getFormattedLogFile())
-                .withStyle(ChatFormatting.GREEN));
+        CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes.list")), CommandUtilities.getFormattedLogFile())
+                .withStyle(ChatFormatting.GREEN)));
         return Command.SINGLE_SUCCESS;
     }
     
@@ -105,8 +105,8 @@ public final class RecipeCommands {
         final RecipeType<?> type = manager.getRecipeType();
         dumpRecipes(source, it -> Objects.equals(it, type));
         
-        CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes.list")), CommandUtilities.getFormattedLogFile())
-                .withStyle(ChatFormatting.GREEN));
+        CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes.list")), CommandUtilities.getFormattedLogFile())
+                .withStyle(ChatFormatting.GREEN)));
         return Command.SINGLE_SUCCESS;
     }
     
@@ -126,29 +126,27 @@ public final class RecipeCommands {
                 return Command.SINGLE_SUCCESS;
             }
             
-            final IItemStack workingStack = IItemStack.of(stack.copy()).withAmount(1);
+            final IItemStack workingStack = IItemStack.of(stack.copy()).setAmount(1);
             
             CommandUtilities.COMMAND_LOGGER.info("Dumping all recipes that output {}!", ItemStackUtil.getCommandString(workingStack.getInternal()));
             
-            ((AccessRecipeManager) source.getLevel().getRecipeManager()).crafttweaker$getByType()
-                    .asMap()
-                    .forEach((recipeType, recipes) ->
-                            dumpRecipe(recipeType, recipes, it -> workingStack.matches(IItemStack.of(AccessibleElementsProvider.get()
+            ((AccessRecipeManager) source.getLevel().getRecipeManager()).crafttweaker$getRecipes()
+                    .forEach((recipeType, map) ->
+                            dumpRecipe(recipeType, map.values(), it -> workingStack.matches(IItemStack.of(AccessibleElementsProvider.get()
                                     .registryAccess(it.value()::getResultItem))), true));
         }
-        CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes.list")), CommandUtilities.getFormattedLogFile())
-                .withStyle(ChatFormatting.GREEN));
+        CommandUtilities.send(source, CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.recipes.list")), CommandUtilities.getFormattedLogFile())
+                .withStyle(ChatFormatting.GREEN)));
         return Command.SINGLE_SUCCESS;
     }
     
     private static void dumpRecipes(final CommandSourceStack source, final Predicate<RecipeType<?>> typeFilter) {
         
-        ((AccessRecipeManager) source.getLevel().getRecipeManager()).crafttweaker$getByType()
-                .asMap()
+        ((AccessRecipeManager) source.getLevel().getRecipeManager()).crafttweaker$getRecipes()
                 .entrySet()
                 .stream()
                 .filter(it -> typeFilter.test(it.getKey()))
-                .forEach(it -> dumpRecipe(it.getKey(), it.getValue(), recipe -> true, false));
+                .forEach(it -> dumpRecipe(it.getKey(), it.getValue().values(), recipe -> true, false));
     }
     
     private static void dumpRecipe(final RecipeType<?> type, final Collection<RecipeHolder<?>> recipes, final Predicate<RecipeHolder<?>> filter, final boolean hideEmpty) {

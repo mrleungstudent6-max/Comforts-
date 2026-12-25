@@ -13,19 +13,15 @@ import java.util.LinkedList;
 public abstract class ActionTooltipBase extends CraftTweakerAction implements IUndoableAction {
     
     protected final IIngredient stack;
-    private LinkedList<ITooltipFunction> functions;
     
     public ActionTooltipBase(IIngredient stack) {
         
         this.stack = stack;
-        this.functions = null;
     }
     
     public LinkedList<ITooltipFunction> getTooltip() {
-        if(functions == null) {
-            functions = Services.CLIENT.getTooltips().computeIfAbsent(stack, iItemStack -> new LinkedList<>());
-        }
-        return functions;
+        
+        return Services.CLIENT.getTooltips().computeIfAbsent(stack, iItemStack -> new LinkedList<>());
     }
     
     @Override

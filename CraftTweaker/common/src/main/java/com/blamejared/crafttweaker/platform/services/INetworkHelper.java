@@ -1,11 +1,10 @@
 package com.blamejared.crafttweaker.platform.services;
 
-import com.blamejared.crafttweaker.impl.network.packet.ClientBoundCopyPacket;
-import com.blamejared.crafttweaker.impl.network.packet.CraftTweakerPacket;
+import com.blamejared.crafttweaker.impl.network.message.MessageCopy;
 import net.minecraft.server.level.ServerPlayer;
 
 public interface INetworkHelper {
     
-    <T extends CraftTweakerPacket> void sendPacket(ServerPlayer target, T packet);
+    void sendCopyMessage(ServerPlayer target, MessageCopy message);
     
 }

@@ -10,15 +10,14 @@ import java.util.*
 plugins {
     java
     idea
-    id("net.neoforged.moddev") version ("0.1.126") apply false
-    id("fabric-loom") version "1.7-SNAPSHOT" apply false
+    id("org.jetbrains.gradle.plugin.idea-ext") version "1.1.7"
 }
 
 version = GMUtils.updatingVersion(Versions.MOD)
 
 tasks.wrapper {
     //Define wrapper values here to not have to always do so when updating gradlew.properties
-    gradleVersion = "8.6"
+    gradleVersion = "8.5"
     distributionType = Wrapper.DistributionType.BIN
 }
 
@@ -26,18 +25,18 @@ subprojects {
 
     // We can't add this plugin to the ZC build.gradle
     if (project.projectDir.parent == rootProject.file("ZenCode").absolutePath) {
-        apply(plugin = "crafttweaker.zencode-conventions")
+        apply(plugin = "com.blamejared.crafttweaker.zencode")
     }
 }
 
 tasks.create("gameTest") {
-    dependsOn(":fabric:runGameTest", /*":forge:GameTest",*/ ":neoforge:runGameTestServer")
+    dependsOn(":fabric:runGameTest", ":forge:GameTest", ":neoforge:runGameTestServer")
     group = "verification"
 }
 
 tasks.create("postDiscord") {
     val taskName = "publishCurseForge"
-    dependsOn(":fabric:${taskName}", /*":forge:${taskName}",*/ ":neoforge:${taskName}")
+    dependsOn(":fabric:${taskName}", ":forge:${taskName}", ":neoforge:${taskName}")
     doLast {
         try {
 
@@ -53,13 +52,13 @@ tasks.create("postDiscord") {
             val embed = Embed()
             val downloadSources = StringJoiner("\n")
 
-            mapOf(Pair("fabric", "<:fabric:932163720568782878>"), /*Pair("forge", "<:forge:932163698003443804>"),*/ Pair("neoforge", "<:neoforged:1184738260371644446>"))
+            mapOf(Pair("fabric", "<:fabric:932163720568782878>"), Pair("forge", "<:forge:932163698003443804>"), Pair("neoforge", "<:neoforged:1184738260371644446>"))
                     .filter {
                         project(":${it.key}").ext.has("curse_file_url")
-                    }.map { "${it.value} [${it.key.replaceFirstChar { char -> if (char.isLowerCase()) char.titlecase(Locale.ENGLISH) else char.toString() }}](${project(":${it.key}").ext.get("curse_file_url")})" }
+                    }.map { "${it.value} [${it.key.capitalize(Locale.ENGLISH)}](${project(":${it.key}").ext.get("curse_file_url")})" }
                     .forEach { downloadSources.add(it) }
 
-            listOf("common", "fabric",/* "forge",*/ "neoforge")
+            listOf("common", "fabric", "forge", "neoforge")
                     .map { project(":${it}") }
                     .map { "<:maven:932165250738970634> `\"${it.group}:${it.base.archivesName.get()}:${it.version}\"`" }
                     .forEach { downloadSources.add(it) }
