@@ -1,39 +1,44 @@
-# eclipse
-bin
-*.launch
-.settings
-.metadata
-.classpath
-.project
+*.class
 
-# idea
-out
+# Package Files #
+*.war
+*.ear
+/build
+/eclipse
+/bin
+/out
+
+*.classpath
+*.project
+/.gradle
+/.settings
+/.idea
+*.iml
 *.ipr
 *.iws
-*.iml
-.idea/*
-!.idea/scopes
+/.metadata/*
+*.eml
+/run
+/runServer
+/run_server
+*.stackdump
+*.log
+*/.settings
+*/build
 
-# gradle
-build
-.gradle
+*.launch
 
-# other
-eclipse
-run
-run_server
-run_game_test
-runs
-
-docsOut
-
-classes
-logs
-
-fabric-game-tests.html
+*.db
+/classes/
+desktop.ini
+runServer/
+changelog.md
 
 secrets.json
-changelog.md
-CraftTweaker-Annotation-Processors
-dev_scripts/private/*
-!dev_scripts/private/.gitkeep
+
+docsOut/
+src/generated/
+src/main/resources/__StdLibs__/
+CrafttweakerDocumentation/
+lsp
+docsRepo

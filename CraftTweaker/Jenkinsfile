@@ -7,23 +7,21 @@ def botUsername = 'crafttweakerbot'
 def botEmail = 'crafttweakerbot@gmail.com'
 
 def documentationDir = 'CrafttweakerDocumentation'
-def exportDirInRepo = 'docs_exported/1.21.1/crafttweaker'
+def exportDirInRepo = 'docs_exported/1.16/crafttweaker'
 
-def branchName = "1.21.1"
+
+def branchName = "1.16";
 
 pipeline {
     agent any
     tools {
-        jdk "jdk-21"
+        jdk "jdk8u292-b10"
     }
 
     environment {
-        modrinth_token = credentials('modrinth_token')
-        curseforgeApiToken = credentials('curseforge_token')
-        discordCFWebhook = credentials('discord_cf_webhook')
-        versionTrackerKey = credentials('version_tracker_key')
-        versionTrackerAPI = credentials('version_tracker_api')
+        ORG_GRADLE_PROJECT_secretFile = credentials('mod_build_secrets')
     }
+
 
     stages {
         stage('Clean') {
@@ -31,7 +29,6 @@ pipeline {
                 echo 'Cleaning Project'
                 sh 'chmod +x gradlew'
                 sh './gradlew clean'
-                sh "rm -rf $docsOutDir"
             }
         }
 
@@ -44,8 +41,14 @@ pipeline {
 
         stage('Test') {
             steps {
-                echo 'Running tests'
-                sh './gradlew check' // TODO 1.21 re-enable gameTest
+                echo 'Checking'
+                sh './gradlew check'
+            }
+        }
+
+        stage('Git Changelog') {
+            steps {
+                sh './gradlew genGitChangelog'
             }
         }
 
@@ -53,7 +56,7 @@ pipeline {
             stages {
                 stage('Updating Version') {
                     when {
-                        branch branchName
+                        branch '1.16'
                     }
                     steps {
                         script {
@@ -88,7 +91,7 @@ pipeline {
                                 echo 'Skipping CurseForge due to [skip deploy]'
                             } else {
                                 echo 'Deploying to CurseForge'
-                                sh './gradlew publishCurseForge modrinth postDiscord'
+                                sh './gradlew curseforge'
                             }
                         }
 
@@ -117,6 +120,7 @@ pipeline {
                         sh "mkdir --parents ./$documentationDir/$exportDirInRepo"
                         sh "mv ./$docsOutDir/* ./$documentationDir/$exportDirInRepo/"
 
+
                         echo "Committing and Pushing to the repository"
                         dir(documentationDir) {
                             sshagent([gitSshCredentialsId]) {
@@ -134,6 +138,13 @@ pipeline {
         }
     }
 
+    post {
+        always {
+            archiveArtifacts 'build/libs/**.jar'
+            archiveArtifacts 'changelog.md'
+            junit 'build/test-results/**/*.xml'
+        }
+    }
     options {
         disableConcurrentBuilds()
     }
