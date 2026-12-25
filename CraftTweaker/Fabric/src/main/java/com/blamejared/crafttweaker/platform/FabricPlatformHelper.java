@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.platform;
 
+import com.blamejared.crafttweaker.mixin.common.access.loot.AccessLootTablePools;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
 import com.blamejared.crafttweaker.api.fluid.*;
 import com.blamejared.crafttweaker.api.item.*;
 import com.blamejared.crafttweaker.api.loot.LootModifierManager;
@@ -12,7 +15,7 @@ import com.blamejared.crafttweaker.mixin.common.access.item.AccessBucketItem;
 import com.blamejared.crafttweaker.platform.helper.inventory.IInventoryWrapper;
 import com.blamejared.crafttweaker.platform.helper.world.inventory.TAInventoryWrapper;
 import com.blamejared.crafttweaker.platform.services.IPlatformHelper;
-import com.faux.customentitydata.api.CustomDataHelper;
+import com.blamejared.crafttweaker.impl.entity.EntityDataHolder;
 import com.google.common.base.Suppliers;
 import com.mojang.datafixers.util.Either;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
@@ -259,13 +262,25 @@ public class FabricPlatformHelper implements IPlatformHelper {
     @Override
     public CompoundTag getCustomData(Entity entity) {
         
-        return CustomDataHelper.getCustomData(entity);
+        return ((EntityDataHolder) entity).crafttweaker$customData();
     }
     
     @Override
     public CompoundTag getPersistentData(ServerPlayer player) {
         
-        return CustomDataHelper.getPersistentData(player);
+        return ((EntityDataHolder) player).crafttweaker$persistentData();
+    }
+    
+    @Override
+    public List<LootPool> getLootPools(final LootTable table) {
+        
+        return List.of(((AccessLootTablePools) table).crafttweaker$getPools());
+    }
+    
+    @Override
+    public void setLootPools(final LootTable table, final List<LootPool> pools) {
+        
+        ((AccessLootTablePools) table).crafttweaker$setPools(pools.toArray(LootPool[]::new));
     }
     
 }
