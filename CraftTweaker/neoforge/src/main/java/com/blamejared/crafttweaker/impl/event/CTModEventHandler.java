@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-@EventBusSubscriber(modid = CraftTweakerConstants.MOD_ID)
+@EventBusSubscriber(modid = CraftTweakerConstants.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
 public class CTModEventHandler {
     
     @SubscribeEvent
