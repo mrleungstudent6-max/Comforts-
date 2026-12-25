@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.plugin.crafttweaker;
 
+import com.blamejared.crafttweaker.impl.command.type.LootTableCommands;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.bracket.custom.EnumConstantBracketHandler;
 import com.blamejared.crafttweaker.api.bracket.custom.RecipeComponentBracketHandler;
@@ -168,6 +169,7 @@ public final class CommonCraftTweakerPlugin implements ICraftTweakerPlugin {
         InventoryCommands.registerCommands(handler);
         HandCommands.registerCommands(handler);
         ScriptCommands.registerCommands(handler);
+        LootTableCommands.registerCommands(handler);
         MiscCommands.registerCommands(handler);
         ModCommands.registerCommands(handler);
         RecipeCommands.registerCommands(handler);

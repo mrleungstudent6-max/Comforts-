@@ -1,5 +1,9 @@
 package com.blamejared.crafttweaker;
 
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.ModLoadingContext;
+import lumien.custommainmenu.loader.ForgeEntry;
+import com.tmcrashes.TmCrashes;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.impl.network.PacketHandler;
 import net.neoforged.bus.api.IEventBus;
@@ -21,6 +25,10 @@ public class CraftTweakerNeoForge {
         bus.addListener(this::setup);
         
         CraftTweakerCommon.getPluginManager().broadcastSetupEnd(); // TODO("Another place?")
+        if(FMLEnvironment.dist.isClient()) {
+            ForgeEntry.init(ModLoadingContext.get());
+        }
+        TmCrashes.init();
     }
     
     private void setup(final FMLCommonSetupEvent event) {
