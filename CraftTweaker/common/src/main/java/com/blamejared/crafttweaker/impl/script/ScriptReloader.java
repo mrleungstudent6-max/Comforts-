@@ -1,5 +1,10 @@
 package com.blamejared.crafttweaker.impl.script;
 
+import com.blamejared.crafttweaker.mixin.common.access.registry.AccessHolderSetNamed;
+import net.minecraft.core.HolderSet;
+import java.util.IdentityHashMap;
+import java.util.Collections;
+import java.util.Set;
 import com.blamejared.crafttweaker.api.ingredient.IngredientItemsCache;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
@@ -43,11 +48,11 @@ public final class ScriptReloader {
     /**
      * The tags of a registry, bound to the tag registry, together with what they were before the scripts were run.
      */
-    private record TrackedTags<T>(Registry<T> registry, TagLoadResult<T> result, Map<ResourceLocation, List<Holder<T>>> before) {
+    private record TrackedTags<T>(Registry<T> registry, TagLoadResult<T> result, Map<ResourceLocation, List<Holder<T>>> before, Set<HolderSet.Named<T>> replaced) {
         
         static <T> TrackedTags<T> of(final Registry<T> registry, final TagLoadResult<T> result) {
             
-            return new TrackedTags<>(registry, result, result.snapshot());
+            return new TrackedTags<>(registry, result, result.snapshot(), Collections.newSetFromMap(new IdentityHashMap<>()));
         }
         
         boolean changed() {
@@ -58,6 +63,22 @@ public final class ScriptReloader {
         Registry.PendingTags<T> prepare() {
             
             return this.registry().prepareTagReload(this.result().toVanilla());
+        }
+        
+        /**
+         * Applies the changes. The game makes new tags when it does that, but ingredients that are already loaded keep
+         * the old ones and look at their content, so the old ones are updated as well.
+         */
+        void apply() {
+            
+            this.registry().getTags().forEach(this.replaced()::add);
+            this.prepare().apply();
+            this.replaced().forEach(it -> {
+                final List<Holder<?>> contents = new ArrayList<>();
+                this.registry().get(it.key()).ifPresent(tag -> tag.forEach(contents::add));
+                ((AccessHolderSetNamed) (Object) it).crafttweaker$bind(contents);
+            });
+            IngredientItemsCache.invalidate();
         }
         
     }
@@ -132,10 +153,7 @@ public final class ScriptReloader {
         final RunPreparation preparation = prepareRun();
         CraftTweakerTagRegistry.INSTANCE.changeListener(key -> tracked.stream()
                 .filter(it -> it.registry().key().equals(key))
-                .forEach(it -> {
-                    it.prepare().apply();
-                    IngredientItemsCache.invalidate();
-                }));
+                .forEach(TrackedTags::apply));
         try {
             preparation.run().execute();
         } catch(final Throwable e) {
@@ -145,9 +163,7 @@ public final class ScriptReloader {
             CraftTweakerTagRegistry.INSTANCE.changeListener(null);
             tracked.stream()
                     .filter(TrackedTags::changed)
-                    .map(TrackedTags::prepare)
-                    .forEach(Registry.PendingTags::apply);
-            IngredientItemsCache.invalidate();
+                    .forEach(TrackedTags::apply);
         }
         ScriptSynchronizer.scripts(preparation.scripts().stream().map(it -> read(it, preparation.root())).toList());
         Services.PLATFORM.sendReloadFeedback(Component.translatable("crafttweaker.reload.complete"));
