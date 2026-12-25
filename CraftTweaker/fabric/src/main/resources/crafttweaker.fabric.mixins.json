@@ -7,6 +7,8 @@
   "mixins": [
     "common.access.fabric.AccessFakePlayer",
     "common.access.item.AccessBucketItem",
+    "common.transform.entity.MixinEntityData",
+    "common.transform.entity.MixinServerPlayerData",
     "common.transform.loot.MixinLootTableFabric",
     "common.transform.server.MixinReloadableServerResources"
   ],

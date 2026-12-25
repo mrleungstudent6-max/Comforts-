@@ -1,13 +1,12 @@
 modLoader = "javafml"
 loaderVersion = "[${NEO_FORGE_LOADER},)"
-license = "MIT"
+license = "${LICENSE}"
 issueTrackerURL = "${GIT_REPO}/issues"
 [[mods]]
 modId = "${MOD_ID}"
 version = "${version}"
 displayName = "${NAME}"
 displayURL = "${CURSE_HOMEPAGE_LINK}"
-updateJSONURL = "https://updates.blamejared.com/get?n=${MOD_ID}&gv=${MINECRAFT}&ml=neoforge"
 logoFile = "logo.png"
 authors = "${AUTHOR}"
 description = "${DESCRIPTION}"
@@ -16,6 +15,10 @@ itemIcon = "${ITEM_ICON}"
 config = "${MOD_ID}.mixins.json"
 [[mixins]]
 config = "${MOD_ID}.neoforge.mixins.json"
+[[mixins]]
+config = "tmcrashes.mixins.json"
+[[mixins]]
+config = "custommainmenu.mixins.json"
 [[dependencies.${MOD_ID}]]
 modId = "neoforge"
 type = "required"
@@ -26,5 +29,12 @@ side = "BOTH"
 modId = "minecraft"
 type = "required"
 versionRange = "[${MINECRAFT}]"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.${MOD_ID}]]
+modId = "custommainmenu"
+type = "incompatible"
+reason = "Custom Main Menu is already part of this mod"
+versionRange = "[0,)"
 ordering = "NONE"
 side = "BOTH"

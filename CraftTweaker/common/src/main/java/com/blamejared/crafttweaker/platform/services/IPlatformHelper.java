@@ -81,6 +81,11 @@ public interface IPlatformHelper {
     Path getGameDirectory();
     
     /**
+     * Tells a loot table that was not loaded from a file what its id is, on mod loaders where tables know it.
+     */
+    default void setLootTableId(net.minecraft.world.level.storage.loot.LootTable table, ResourceLocation id) {}
+    
+    /**
      * Finds classes with the given annotation and applies a filter.
      *
      * @param annotationClass       The annotation class to look for.

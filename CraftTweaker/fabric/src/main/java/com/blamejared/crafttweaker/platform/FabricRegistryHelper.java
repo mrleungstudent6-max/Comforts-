@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.platform;
 
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
 import com.blamejared.crafttweaker.CraftTweakerRegistries;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.command.argument.IItemStackArgument;
@@ -41,6 +43,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
         
         Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("table_id"), LootTableIdCondition.LOOT_TABLE_ID);
         Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("regex_table_id"), LootTableIdRegexCondition.LOOT_TABLE_ID_REGEX);
+        Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootCondition.TYPE);
+        Registry.register(BuiltInRegistries.LOOT_FUNCTION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootFunction.TYPE);
         
         CustomIngredientSerializer.register(CraftTweakerIngredients.Serializers.ANY);
         CustomIngredientSerializer.register(CraftTweakerIngredients.Serializers.LIST);
