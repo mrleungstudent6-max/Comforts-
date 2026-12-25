@@ -1,4 +1,4 @@
-# TripleTweaker（CraftTweaker fork）：來源、移植紀錄同 roadmap
+# Modpack Change & Resolve 4-in-1（CraftTweaker fork）：來源、移植紀錄同 roadmap
 
 由 2.1.0 開始,一個模組包四個功能(2.0.0 係三個)。非官方;版權睇 [NOTICE.md](NOTICE.md),請保留 `licenses/` 入面嘅檔案。
 模組 id 仍然係 `crafttweaker`,等現有 script 同附加模組用得返。因為版本號由 26.4.1.0 改做 2.0.0,
