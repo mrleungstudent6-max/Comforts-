@@ -1,3 +1,7 @@
+> **TripleTweaker** – an unofficial fork of CraftTweaker that also has the features of LootTweaker and TmCrashes.
+> See [FORK.md](FORK.md) for what is different and [NOTICE.md](NOTICE.md) for the copyright notices.
+> The text below is the original readme.
+
 <p align="center"><img width=12.5% src="https://i.blamejared.com/crafttweaker.svg"></p>
 <p align="center"><img width=60% src="https://i.blamejared.com/crafttweaker_banner.png"></p>
 
