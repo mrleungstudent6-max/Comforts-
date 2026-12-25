@@ -10,6 +10,7 @@ import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -30,13 +31,11 @@ public final class LootTableCommands {
                 Component.translatable("crafttweaker.command.description.loot_table"),
                 builder -> builder.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("table", IdentifierArgument.id())
-                                .suggests((context, suggestions) -> SuggestionContext.suggestResource(context.getSource()
-                                        .getServer()
-                                        .reloadableRegistries()
+                                .suggests(SuggestionProviders.serverOnly((server, context, suggestions) -> SuggestionContext.suggestResource(server.reloadableRegistries()
                                         .lookup()
                                         .lookupOrThrow(Registries.LOOT_TABLE)
                                         .listElementIds()
-                                        .map(ResourceKey::identifier), suggestions))
+                                        .map(ResourceKey::identifier), suggestions)))
                                 .executes(LootTableCommands::show))
         );
     }

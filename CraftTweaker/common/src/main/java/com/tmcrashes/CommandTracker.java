@@ -95,8 +95,12 @@ public final class CommandTracker {
       return cls.startsWith("com.mojang.brigadier.")
          || cls.startsWith("com.tmcrashes.")
          || cls.startsWith("net.fabricmc.fabric.")
-         || cls.startsWith("net.neoforged.")
-         || cls.startsWith("net.minecraftforge.")
+         || cls.startsWith("net.neoforged.bus.")
+         || cls.startsWith("net.neoforged.fml.")
+         || cls.startsWith("net.neoforged.neoforge.event.")
+         || cls.startsWith("net.minecraftforge.eventbus.")
+         || cls.startsWith("net.minecraftforge.fml.")
+         || cls.startsWith("net.minecraftforge.event.")
          || cls.startsWith("java.")
          || cls.startsWith("jdk.");
    }

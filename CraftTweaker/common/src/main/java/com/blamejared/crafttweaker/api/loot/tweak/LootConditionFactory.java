@@ -7,10 +7,12 @@ import com.blamejared.crafttweaker.impl.loot.tweak.LootTableEditor;
 import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.google.gson.JsonObject;
+import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.Arrays;
+import java.util.function.Predicate;
 
 /**
  * Creates the conditions of loot tables.
@@ -99,7 +101,7 @@ public final class LootConditionFactory {
     
     /** Met when the function of the script says so. */
     @ZenCodeType.Method
-    public static LootCondition zenscript(final CustomLootCondition condition) {
+    public static LootCondition zenscript(final Predicate<LootContext> condition) {
         
         final ScriptLootCondition script = new ScriptLootCondition(condition);
         return new LootCondition(() -> LootJson.with(LootJson.typed("crafttweaker:script"), "id", script.id()));

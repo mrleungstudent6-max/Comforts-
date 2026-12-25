@@ -42,7 +42,7 @@ public final class ScriptLootFunction implements LootItemFunction {
         
         try {
             return this.function.apply(IItemStack.of(stack), context).getImmutableInternal();
-        } catch(final RuntimeException e) {
+        } catch(final RuntimeException | LinkageError e) {
             CraftTweakerAPI.getLogger("LootTweaker").error("A loot function of a script failed", e);
             return stack;
         }
