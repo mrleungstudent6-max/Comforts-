@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.impl.loot;
 
-import java.util.Comparator;
 import java.util.ArrayList;
 import java.util.List;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
@@ -89,13 +88,12 @@ public final class CraftTweakerPrivilegedLootModifierMap extends AbstractMap<Ide
     }
     
     /**
-     * Gets the modifiers in the order that they are applied: the ones from data packs by priority, then the ones from scripts.
+     * Gets the modifiers in the order that they are applied: the ones from data packs, then the ones from scripts.
      */
     public List<IGlobalLootModifier> sorted() {
         
         final List<IGlobalLootModifier> sorted = new ArrayList<>(this.size());
         sorted.addAll(this.defaultMap.values());
-        sorted.sort(Comparator.comparingInt(modifier -> -modifier.priority()));
         sorted.addAll(this.ctMap.values());
         return sorted;
     }

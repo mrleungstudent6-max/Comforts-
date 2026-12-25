@@ -74,7 +74,7 @@ public class SmithingRecipeManager implements IRecipeManager<SmithingRecipe> {
     @ZenCodeType.Method
     public void addTrimRecipe(String recipeName, IIngredient template, IIngredient base, IIngredient addition, TrimPattern pattern) {
         
-        final SmithingRecipe recipe = new SmithingTrimRecipe(RecipeUtil.commonInfo(), template.asVanillaIngredient(), base.asVanillaIngredient(), addition.asVanillaIngredient(), Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, pattern));
+        final SmithingRecipe recipe = new SmithingTrimRecipe(template.asVanillaIngredient(), base.asVanillaIngredient(), addition.asVanillaIngredient(), Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, pattern));
         CraftTweakerAPI.apply(new ActionAddRecipe<>(this, createHolder(fixRecipeId(recipeName), recipe), "trim"));
     }
     
@@ -95,7 +95,7 @@ public class SmithingRecipeManager implements IRecipeManager<SmithingRecipe> {
     @ZenCodeType.Method
     public void addTransformRecipe(String recipeName, IItemStack result, IIngredient template, IIngredient base, IIngredient addition) {
         
-        final SmithingRecipe recipe = new SmithingTransformRecipe(RecipeUtil.commonInfo(), template.asOptionalVanillaIngredient(), base.asVanillaIngredient(), addition.asOptionalVanillaIngredient(), RecipeUtil.template(result));
+        final SmithingRecipe recipe = new SmithingTransformRecipe(template.asOptionalVanillaIngredient(), base.asVanillaIngredient(), addition.asOptionalVanillaIngredient(), RecipeUtil.transmuteResult(result));
         CraftTweakerAPI.apply(new ActionAddRecipe<>(this, createHolder(fixRecipeId(recipeName), recipe), "transform"));
     }
     

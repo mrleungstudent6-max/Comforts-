@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.recipe.type;
 
+import net.minecraft.core.HolderLookup;
 import java.util.Optional;
 import java.util.List;
 import com.blamejared.crafttweaker.api.util.RecipeUtil;
@@ -42,7 +43,7 @@ public class CTShapelessRecipe extends ShapelessRecipe {
     
     public CTShapelessRecipe(CraftingBookCategory category, IItemStack output, IIngredient[] ingredients, @Nullable RecipeFunction1D function) {
         
-        super(RecipeUtil.commonInfo(), RecipeUtil.craftingInfo("", category), RecipeUtil.template(output), toVanilla(ingredients));
+        super("", category, RecipeUtil.template(output), toVanilla(ingredients));
         
         this.output = output;
         this.function = function;
@@ -102,7 +103,7 @@ public class CTShapelessRecipe extends ShapelessRecipe {
     
     
     @Override
-    public ItemStack assemble(CraftingInput inv) {
+    public ItemStack assemble(CraftingInput inv, HolderLookup.Provider registries) {
         
         if(this.function == null) {
             return this.output.getInternal().copy();

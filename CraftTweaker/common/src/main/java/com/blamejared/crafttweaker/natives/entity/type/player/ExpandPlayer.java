@@ -279,11 +279,7 @@ public class ExpandPlayer {
     @ZenCodeType.Method
     public static void displayClientMessage(Player internal, Component component, boolean actionBar) {
 
-        if(actionBar) {
-            internal.sendOverlayMessage(component);
-        } else {
-            internal.sendSystemMessage(component);
-        }
+        internal.displayClientMessage(component, actionBar);
     }
     
     /**
@@ -663,7 +659,7 @@ public class ExpandPlayer {
     @ZenCodeType.Method
     public static void sendMessage(Player internal, Component text) {
         
-        internal.sendSystemMessage(text);
+        internal.displayClientMessage(text, false);
     }
     
     /**

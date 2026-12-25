@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.mixin.common.transform.world.level;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedData;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedDataHolder;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.storage.SavedDataStorage;
+import net.minecraft.world.level.storage.DimensionDataStorage;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MixinServerLevel implements CraftTweakerSavedDataHolder {
     
     @Shadow
-    public abstract SavedDataStorage getDataStorage();
+    public abstract DimensionDataStorage getDataStorage();
     
     @Unique
     private CraftTweakerSavedData crafttweaker$crafttweakerSavedData;

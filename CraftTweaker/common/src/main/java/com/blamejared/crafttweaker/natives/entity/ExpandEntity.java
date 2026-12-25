@@ -125,7 +125,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("tags")
     public static Set<String> getTags(Entity internal) {
         
-        return internal.entityTags();
+        return internal.getTags();
     }
     
     /**

@@ -29,12 +29,6 @@ final class CraftTweakerLootModifierAdapter implements IGlobalLootModifier {
     }
     
     @Override
-    public int priority() {
-        
-        return IGlobalLootModifier.DEFAULT_PRIORITY;
-    }
-    
-    @Override
     public MapCodec<? extends IGlobalLootModifier> codec() {
         
         throw new UnsupportedOperationException("Data generation of loot modifiers is not supported");

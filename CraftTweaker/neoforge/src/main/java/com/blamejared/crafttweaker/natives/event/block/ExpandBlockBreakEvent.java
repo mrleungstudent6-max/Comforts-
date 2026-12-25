@@ -8,24 +8,24 @@ import com.blamejared.crafttweaker.api.event.bus.IEventBus;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
 @ZenEvent
 @Document("neoforge/api/event/block/BlockBreakEvent")
-@NativeTypeRegistration(value = BreakBlockEvent.class, zenCodeName = "crafttweaker.neoforge.api.event.block.BlockBreakEvent")
+@NativeTypeRegistration(value = BlockEvent.BreakEvent.class, zenCodeName = "crafttweaker.neoforge.api.event.block.BlockBreakEvent")
 public class ExpandBlockBreakEvent {
     
     @ZenEvent.Bus
-    public static final IEventBus<BreakBlockEvent> BUS = IEventBus.cancelable(
-            BreakBlockEvent.class,
+    public static final IEventBus<BlockEvent.BreakEvent> BUS = IEventBus.cancelable(
+            BlockEvent.BreakEvent.class,
             NeoForgeEventBusWire.of(),
             NeoForgeEventCancellationCarrier.of()
     );
     
     @ZenCodeType.Getter("player")
-    public static Player getPlayer(BreakBlockEvent internal) {
+    public static Player getPlayer(BlockEvent.BreakEvent internal) {
         
         return internal.getPlayer();
     }

@@ -3,14 +3,15 @@ import com.blamejared.crafttweaker.gradle.Versions
 
 plugins {
     id("crafttweaker.modloader-conventions")
-    id("net.fabricmc.fabric-loom")
+    id("net.fabricmc.fabric-loom-remap")
 }
 
 dependencies {
     minecraft("com.mojang:minecraft:${Versions.MINECRAFT}")
+    mappings(loom.officialMojangMappings())
     implementation("org.jetbrains:annotations:23.0.0")
-    implementation("net.fabricmc:fabric-loader:${Versions.FABRIC_LOADER}")
-    implementation("net.fabricmc.fabric-api:fabric-api:${Versions.FABRIC}")
+    modImplementation("net.fabricmc:fabric-loader:${Versions.FABRIC_LOADER}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${Versions.FABRIC}")
 
 
     implementation("org.reflections:reflections:${Versions.REFLECTIONS}")?.let { include(it) }
@@ -20,6 +21,10 @@ dependencies {
 
 loom {
     accessWidenerPath.set(project(":common").file("src/main/resources/${Properties.MOD_ID}.accesswidener"))
+    @Suppress("UnstableApiUsage")
+    mixin {
+        useLegacyMixinAp = false
+    }
     mods {
         register("crafttweaker") {
             sourceSet(sourceSets.main.get())

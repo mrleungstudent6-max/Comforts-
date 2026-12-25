@@ -24,8 +24,8 @@ public abstract class MixinReloadableServerResources {
         return ScriptReloader.runTagScripts(updatedContextTags, contextLayers.compositeAccess());
     }
     
-    // This is the first moment where both the tags and the default components of items can be used
-    @Inject(method = "updateComponentsAndStaticRegistryTags", at = @At("TAIL"))
+    // This is the first moment where the tags can be used
+    @Inject(method = "updateStaticRegistryTags", at = @At("TAIL"))
     private void crafttweaker$runScripts(CallbackInfo ci) {
         
         ScriptReloader.runScripts((ReloadableServerResources) (Object) this);

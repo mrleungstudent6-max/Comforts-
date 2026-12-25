@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.loot.condition;
 
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.impl.loot.ILootTableIdHolder;
 import com.google.gson.JsonObject;
@@ -22,6 +23,7 @@ public record LootTableIdRegexCondition(Pattern regex) implements LootItemCondit
     public static final MapCodec<LootTableIdRegexCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             ExtraCodecs.PATTERN.fieldOf("pattern").forGetter(LootTableIdRegexCondition::regex)
     ).apply(instance, LootTableIdRegexCondition::new));
+    public static final LootItemConditionType TYPE = new LootItemConditionType(CODEC);
     
     public static Builder builder(final Pattern id) {
         
@@ -34,9 +36,9 @@ public record LootTableIdRegexCondition(Pattern regex) implements LootItemCondit
     }
     
     @Override
-    public MapCodec<LootTableIdRegexCondition> codec() {
+    public LootItemConditionType getType() {
         
-        return CODEC;
+        return TYPE;
     }
     
     @Override

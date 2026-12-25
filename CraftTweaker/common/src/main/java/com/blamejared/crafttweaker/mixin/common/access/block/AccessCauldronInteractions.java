@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.mixin.common.access.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.cauldron.CauldronInteractions;
+import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 
-@Mixin(CauldronInteractions.class)
+@Mixin(CauldronInteraction.class)
 public interface AccessCauldronInteractions {
     
     @Invoker("fillWaterInteraction")

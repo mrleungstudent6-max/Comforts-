@@ -1,5 +1,8 @@
 package com.blamejared.crafttweaker.platform;
 
+import com.blamejared.crafttweaker.mixin.common.access.neoforge.AccessNeoForgeEventHandler;
+import com.blamejared.crafttweaker.mixin.common.access.villager.AccessBasicTrade;
+import com.blamejared.crafttweaker.api.villager.trade.type.IBasicItemListing;
 import java.util.IdentityHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
@@ -9,7 +12,6 @@ import com.blamejared.crafttweaker.mixin.common.access.neoforge.AccessBaseMapped
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.minecraft.server.ReloadableServerResources;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -219,7 +221,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
             // There are no loot modifiers when connected to a server
             return Collections.emptyMap();
         }
-        final ScriptedLootModifierManager manager = GenericUtil.uncheck(resources.getListener(NeoForgeReloadListeners.LOOT_MODIFIERS_KEY));
+        final ScriptedLootModifierManager manager = GenericUtil.uncheck(AccessNeoForgeEventHandler.crafttweaker$getLootModifierManager());
         return NeoForgeLootModifierMapAdapter.adapt(manager.crafttweaker$modifiers());
     }
     
@@ -296,8 +298,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public IItemStack getRemainingItem(ItemStack stack) {
         
-        final ItemStackTemplate remainder = stack.getItem().getCraftingRemainder(stack);
-        return remainder == null ? IItemStack.empty() : IItemStack.of(remainder.create());
+        return IItemStack.of(stack.getItem().getCraftingRemainder(stack));
     }
     
     @Override
@@ -369,6 +370,60 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
         final ResourceKey<Item> key = Services.REGISTRY.resourceKeyOrThrow(Registries.ITEM, stack.getInternal().getItem());
         value.ifPresentOrElse(it -> compostables.put(key, new Compostable(it)), () -> compostables.remove(key));
         registry.crafttweaker$getDataMaps().put(NeoForgeDataMaps.COMPOSTABLES, Collections.unmodifiableMap(compostables));
+    }
+    
+    @Override
+    public ItemStack getBasicTradePrice(IBasicItemListing internal) {
+        
+        if(internal instanceof AccessBasicTrade abt) {
+            return abt.crafttweaker$getPrice();
+        }
+        return IPlatformHelper.super.getBasicTradePrice(internal);
+    }
+    
+    @Override
+    public ItemStack getBasicTradePrice2(IBasicItemListing internal) {
+        
+        if(internal instanceof AccessBasicTrade abt) {
+            return abt.crafttweaker$getPrice2();
+        }
+        return IPlatformHelper.super.getBasicTradePrice2(internal);
+    }
+    
+    @Override
+    public ItemStack getBasicTradeForSale(IBasicItemListing internal) {
+        
+        if(internal instanceof AccessBasicTrade abt) {
+            return abt.crafttweaker$getForSale();
+        }
+        return IPlatformHelper.super.getBasicTradeForSale(internal);
+    }
+    
+    @Override
+    public int getBasicTradeMaxTrades(IBasicItemListing internal) {
+        
+        if(internal instanceof AccessBasicTrade abt) {
+            return abt.crafttweaker$getMaxTrades();
+        }
+        return IPlatformHelper.super.getBasicTradeMaxTrades(internal);
+    }
+    
+    @Override
+    public int getBasicTradeXp(IBasicItemListing internal) {
+        
+        if(internal instanceof AccessBasicTrade abt) {
+            return abt.crafttweaker$getXp();
+        }
+        return IPlatformHelper.super.getBasicTradeXp(internal);
+    }
+    
+    @Override
+    public float getBasicTradePriceMult(IBasicItemListing internal) {
+        
+        if(internal instanceof AccessBasicTrade abt) {
+            return abt.crafttweaker$getPriceMult();
+        }
+        return IPlatformHelper.super.getBasicTradePriceMult(internal);
     }
     
 }

@@ -78,7 +78,7 @@ public final class SmithingTrimRecipeHandler implements IRecipeHandler<SmithingT
         final Ingredient template = ingredients.get(0).asVanillaIngredient();
         final Ingredient base = ingredients.get(1).asVanillaIngredient();
         final Ingredient addition = ingredients.get(2).asVanillaIngredient();
-        return Optional.of(new SmithingTrimRecipe(RecipeUtil.commonInfo(), template, base, addition, Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, SmithingRecipeManager.findPattern(ingredients.get(0)))));
+        return Optional.of(new SmithingTrimRecipe(template, base, addition, Services.REGISTRY.holderOrThrow(Registries.TRIM_PATTERN, SmithingRecipeManager.findPattern(ingredients.get(0)))));
     }
     
 }

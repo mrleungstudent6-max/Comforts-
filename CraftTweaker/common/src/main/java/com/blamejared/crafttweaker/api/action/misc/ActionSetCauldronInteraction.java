@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.api.action.misc;
 
-import com.blamejared.crafttweaker.mixin.common.access.block.AccessCauldronInteractionDispatcher;
 import java.util.Map;
 import com.blamejared.crafttweaker.api.action.base.IUndoableAction;
 import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
@@ -9,12 +8,12 @@ import net.minecraft.world.item.Item;
 
 public class ActionSetCauldronInteraction extends CraftTweakerAction implements IUndoableAction {
     
-    private final CauldronInteraction.Dispatcher map;
+    private final CauldronInteraction.InteractionMap map;
     private final Item key;
     private final CauldronInteraction interaction;
     private CauldronInteraction previous;
     
-    public ActionSetCauldronInteraction(CauldronInteraction.Dispatcher map, Item key, CauldronInteraction interaction) {
+    public ActionSetCauldronInteraction(CauldronInteraction.InteractionMap map, Item key, CauldronInteraction interaction) {
         
         this.map = map;
         this.key = key;
@@ -33,7 +32,7 @@ public class ActionSetCauldronInteraction extends CraftTweakerAction implements 
     
     private Map<Item, CauldronInteraction> items() {
         
-        return ((AccessCauldronInteractionDispatcher) map).crafttweaker$getItems();
+        return map.map();
     }
     
     @Override

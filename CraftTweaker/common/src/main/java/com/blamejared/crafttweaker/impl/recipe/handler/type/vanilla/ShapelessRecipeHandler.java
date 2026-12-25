@@ -80,7 +80,7 @@ public final class ShapelessRecipeHandler implements IRecipeHandler<ShapelessRec
         final List<Ingredient> recipeIngredients = ingredients.stream()
                 .map(IIngredient::asVanillaIngredient)
                 .toList();
-        return Optional.of(new ShapelessRecipe(RecipeUtil.commonInfo(), RecipeUtil.craftingInfo(group, category), RecipeUtil.template(output), recipeIngredients));
+        return Optional.of(new ShapelessRecipe(group, category, RecipeUtil.template(output), recipeIngredients));
     }
     
 }

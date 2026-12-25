@@ -294,7 +294,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isSpawningMonsters")
     public static boolean isSpawningMonsters(MinecraftServer internal) {
         
-        return internal.getGlobalGameRules().get(GameRules.SPAWN_MONSTERS);
+        return internal.getWorldData().getGameRules().get(GameRules.SPAWN_MONSTERS);
     }
     
     /**
@@ -318,7 +318,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isSpawningAnimals")
     public static boolean isSpawningAnimals(MinecraftServer internal) {
         
-        return internal.getGlobalGameRules().get(GameRules.SPAWN_MOBS);
+        return internal.getWorldData().getGameRules().get(GameRules.SPAWN_MOBS);
     }
     
     /**
@@ -330,7 +330,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isPvpAllowed")
     public static boolean isPvpAllowed(MinecraftServer internal) {
         
-        return internal.getGlobalGameRules().get(GameRules.PVP);
+        return internal.getWorldData().getGameRules().get(GameRules.PVP);
     }
     
     /**
@@ -341,7 +341,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static void setPvpAllowed(MinecraftServer internal, boolean pvpAllowed) {
         
-        internal.getGlobalGameRules().set(GameRules.PVP, pvpAllowed, internal);
+        internal.getWorldData().getGameRules().set(GameRules.PVP, pvpAllowed, internal);
     }
     
     /**
@@ -378,7 +378,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isCommandBlockEnabled")
     public static boolean isCommandBlockEnabled(MinecraftServer internal) {
         
-        return internal.getGlobalGameRules().get(GameRules.COMMAND_BLOCKS_WORK);
+        return internal.getWorldData().getGameRules().get(GameRules.COMMAND_BLOCKS_WORK);
     }
     
     /**
@@ -500,7 +500,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static int getSpawnRadius(MinecraftServer internal, @ZenCodeType.Nullable ServerLevel level) {
         
-        return (level == null ? internal.getGlobalGameRules() : level.getGameRules()).get(GameRules.RESPAWN_RADIUS);
+        return (level == null ? internal.getWorldData().getGameRules() : level.getGameRules()).get(GameRules.RESPAWN_RADIUS);
     }
     
     /**

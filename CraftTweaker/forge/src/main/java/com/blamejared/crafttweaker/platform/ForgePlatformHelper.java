@@ -13,7 +13,6 @@ import com.blamejared.crafttweaker.api.fluid.ForgeFluidComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraftforge.server.ServerLifecycleHooks;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.item.ItemStackTemplate;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.fluid.MCFluidStack;
@@ -81,7 +80,7 @@ import java.util.stream.Stream;
 
 public class ForgePlatformHelper implements IPlatformHelper {
     
-    public final Supplier<List<Mod>> modList = Suppliers.memoize(() -> ModList.getMods()
+    public final Supplier<List<Mod>> modList = Suppliers.memoize(() -> ModList.get().getMods()
             .stream()
             .map(iModInfo -> new Mod(iModInfo.getModId(), iModInfo.getDisplayName(), iModInfo.getVersion().toString()))
             .toList());
@@ -106,7 +105,7 @@ public class ForgePlatformHelper implements IPlatformHelper {
     @Override
     public boolean isModLoaded(String modId) {
         
-        return ModList.isLoaded(modId);
+        return ModList.get().isLoaded(modId);
     }
     
     @Override
@@ -194,7 +193,7 @@ public class ForgePlatformHelper implements IPlatformHelper {
             final Predicate<Either<T, Map<String, Object>>> annotationFilter) {
         
         final Type annotationType = Type.getType(annotationClass);
-        return ModList.getAllScanData()
+        return ModList.get().getAllScanData()
                 .stream()
                 .flatMap(it -> this.fromScanData(annotationType, classProviderConsumer, annotationFilter, it))
                 .map(ForgePlatformHelper::getClassFromType)
@@ -288,8 +287,7 @@ public class ForgePlatformHelper implements IPlatformHelper {
     @Override
     public IItemStack getRemainingItem(ItemStack stack) {
         
-        final ItemStackTemplate remainder = stack.getItem().getCraftingRemainder(stack);
-        return remainder == null ? IItemStack.empty() : IItemStack.of(remainder.create());
+        return IItemStack.of(stack.getItem().getCraftingRemainder(stack));
     }
     
     @Override

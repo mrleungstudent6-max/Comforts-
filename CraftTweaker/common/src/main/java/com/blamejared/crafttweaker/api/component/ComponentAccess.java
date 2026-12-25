@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.api.component;
 
+import net.minecraft.core.Holder;
+import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import org.jetbrains.annotations.ApiStatus;
 import com.blamejared.crafttweaker.natives.item.component.ExpandLockCode;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
@@ -1215,7 +1217,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     default boolean isFireResistant() {
         
         return _has(DataComponents.DAMAGE_RESISTANT)
-                && this.<DamageResistant> _get(DataComponents.DAMAGE_RESISTANT).types().unwrapKey().filter(DamageTypeTags.IS_FIRE::equals).isPresent();
+                && this.<DamageResistant> _get(DataComponents.DAMAGE_RESISTANT).types().equals(DamageTypeTags.IS_FIRE);
     }
     
     /**
@@ -1226,8 +1228,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withFireResistant() {
         
-        return _with(DataComponents.DAMAGE_RESISTANT, new DamageResistant(Services.REGISTRY.registryOrThrow(Registries.DAMAGE_TYPE)
-                .getOrThrow(DamageTypeTags.IS_FIRE)));
+        return _with(DataComponents.DAMAGE_RESISTANT, new DamageResistant(DamageTypeTags.IS_FIRE));
     }
     
     /**
@@ -1692,7 +1693,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withChargedProjectiles(List<IItemStack> items) {
         
-        return withChargedProjectiles(new ChargedProjectiles(items.stream().map(RecipeUtil::template).toList()));
+        return withChargedProjectiles(ChargedProjectiles.of(items.stream().map(RecipeUtil::template).toList()));
     }
     
     /**
@@ -2302,7 +2303,10 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("instrument")
     default Instrument getInstrument() {
         
-        return this.<InstrumentComponent> _get(DataComponents.INSTRUMENT).instrument().value();
+        return this.<InstrumentComponent> _get(DataComponents.INSTRUMENT)
+                .unwrap(CraftTweakerAPI.getAccessibleElementsProvider().registryAccess())
+                .map(Holder::value)
+                .orElse(null);
     }
     
     /**

@@ -288,8 +288,7 @@ public class ExpandItem {
     public static void setFireResistant(Item internal, boolean intangibleProjectile) {
         
         if(intangibleProjectile) {
-            setComponent(internal, DataComponents.DAMAGE_RESISTANT, new DamageResistant(Services.REGISTRY.registryOrThrow(Registries.DAMAGE_TYPE)
-                    .getOrThrow(DamageTypeTags.IS_FIRE)));
+            setComponent(internal, DataComponents.DAMAGE_RESISTANT, new DamageResistant(DamageTypeTags.IS_FIRE));
         } else {
             remove(internal, DataComponents.DAMAGE_RESISTANT);
         }

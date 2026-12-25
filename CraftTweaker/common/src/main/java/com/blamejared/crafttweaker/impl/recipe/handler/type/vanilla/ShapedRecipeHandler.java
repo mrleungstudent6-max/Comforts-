@@ -93,7 +93,7 @@ public final class ShapedRecipeHandler implements IRecipeHandler<ShapedRecipe> {
         final List<Optional<Ingredient>> recipeIngredients = ingredients.stream()
                 .map(IIngredient::asOptionalVanillaIngredient)
                 .toList();
-        return Optional.of(new ShapedRecipe(RecipeUtil.commonInfo(), RecipeUtil.craftingInfo(group, category), RecipeUtil.createPattern(recipeIngredients, width, height), RecipeUtil.template(output)));
+        return Optional.of(new ShapedRecipe(group, category, RecipeUtil.createPattern(recipeIngredients, width, height), RecipeUtil.template(output)));
     }
     
 }

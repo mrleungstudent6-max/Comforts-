@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.natives.loot.condition;
 
-import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.core.registries.Registries;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -18,7 +17,7 @@ public final class ExpandTimeCheck {
     @ZenCodeType.StaticExpansionMethod
     public static TimeCheck.Builder create(final IntRange range) {
         
-        return TimeCheck.time(Services.REGISTRY.holderOrThrow(Registries.WORLD_CLOCK, WorldClocks.OVERWORLD.identifier()), range);
+        return TimeCheck.time(range);
     }
     
 }

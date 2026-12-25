@@ -105,7 +105,7 @@ public class ExpandLevel {
     @ZenCodeType.Getter("daytime")
     public static long getDayTime(Level internal) {
         
-        return internal.getDefaultClockTime();
+        return internal.getDayTime();
     }
     
     

@@ -23,7 +23,7 @@ public interface CraftTweakerVanillaIngredient {
     
     default Stream<Holder<Item>> items() {
         
-        return getMatchingStacks().stream().filter(it -> !it.isEmpty()).map(ItemStack::typeHolder).distinct();
+        return getMatchingStacks().stream().filter(it -> !it.isEmpty()).map(ItemStack::getItemHolder).distinct();
     }
     
     default boolean singleton() {

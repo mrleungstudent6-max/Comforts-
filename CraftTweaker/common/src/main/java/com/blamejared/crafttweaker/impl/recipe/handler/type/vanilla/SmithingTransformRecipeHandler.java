@@ -84,7 +84,7 @@ public final class SmithingTransformRecipeHandler implements IRecipeHandler<Smit
         final Optional<Ingredient> template = ingredients.get(0).asOptionalVanillaIngredient();
         final Ingredient base = ingredients.get(1).asVanillaIngredient();
         final Optional<Ingredient> addition = ingredients.get(2).asOptionalVanillaIngredient();
-        return Optional.of(new SmithingTransformRecipe(RecipeUtil.commonInfo(), template, base, addition, RecipeUtil.template(output)));
+        return Optional.of(new SmithingTransformRecipe(template, base, addition, RecipeUtil.transmuteResult(output)));
     }
     
 }

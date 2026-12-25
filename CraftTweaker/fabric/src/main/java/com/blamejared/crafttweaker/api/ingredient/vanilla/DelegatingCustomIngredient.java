@@ -18,7 +18,7 @@ public record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient
     }
     
     @Override
-    public Stream<Holder<Item>> items() {
+    public Stream<Holder<Item>> getMatchingItems() {
         
         return internal.items();
     }

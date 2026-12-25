@@ -35,8 +35,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, CraftTweakerConstants.rl("shapeless"), CTShapelessRecipeSerializer.INSTANCE);
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, CraftTweakerConstants.rl("shaped"), CTShapedRecipeSerializer.INSTANCE);
         
-        Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("table_id"), LootTableIdCondition.CODEC);
-        Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("regex_table_id"), LootTableIdRegexCondition.CODEC);
+        Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("table_id"), LootTableIdCondition.TYPE);
+        Registry.register(BuiltInRegistries.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("regex_table_id"), LootTableIdRegexCondition.TYPE);
         
         CustomIngredientSerializer.register(CraftTweakerIngredients.Serializers.ANY);
         CustomIngredientSerializer.register(CraftTweakerIngredients.Serializers.LIST);

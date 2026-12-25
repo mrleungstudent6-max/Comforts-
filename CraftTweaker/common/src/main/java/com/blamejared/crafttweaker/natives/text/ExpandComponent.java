@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.text;
 
+import net.minecraft.commands.arguments.selector.SelectorPattern;
 import com.mojang.serialization.JavaOps;
 import net.minecraft.commands.arguments.selector.EntitySelector;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -67,7 +68,7 @@ public class ExpandComponent {
     @ZenCodeType.StaticExpansionMethod
     public static MutableComponent selector(String pattern, @ZenCodeType.Nullable @ZenCodeType.Optional Component separator) {
         
-        return Component.selector(EntitySelector.COMPILABLE_CODEC.parse(JavaOps.INSTANCE, pattern).getOrThrow(IllegalArgumentException::new), Optional.ofNullable(separator));
+        return Component.selector(SelectorPattern.parse(pattern).getOrThrow(IllegalArgumentException::new), Optional.ofNullable(separator));
     }
     
     @ZenCodeType.Method

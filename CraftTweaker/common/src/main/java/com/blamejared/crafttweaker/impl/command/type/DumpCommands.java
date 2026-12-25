@@ -1,11 +1,11 @@
 package com.blamejared.crafttweaker.impl.command.type;
 
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import com.blamejared.crafttweaker.api.villager.VillagerTradeLists;
+import com.blamejared.crafttweaker.api.villager.CTVillagerTrades;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.world.entity.npc.villager.VillagerData;
-import net.minecraft.world.item.trading.TradeSet;
 import com.blamejared.crafttweaker.impl.recipe.RecipeMaps;
-import com.blamejared.crafttweaker.api.action.villager.ActionTradeBase;
-import com.blamejared.crafttweaker.api.villager.VillagerTradeUtil;
 import com.blamejared.crafttweaker.api.villager.CTTradeObject;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
@@ -191,11 +191,10 @@ public final class DumpCommands {
                 Component.translatable("crafttweaker.command.description.dump.villager.trades"),
                 builder -> builder.executes(context -> {
                     CommandSourceStack source = context.getSource();
-                    final Registry<TradeSet> tradeSets = source.registryAccess().lookupOrThrow(Registries.TRADE_SET);
                     source.registryAccess().lookupOrThrow(Registries.VILLAGER_PROFESSION).forEach(profession -> {
                         CommandUtilities.COMMAND_LOGGER.info("Trades for: " + ExpandVillagerProfession.getCommandString(profession));
                         for(int level = VillagerData.MIN_VILLAGER_LEVEL; level <= VillagerData.MAX_VILLAGER_LEVEL; level++) {
-                            dumpTrades(tradeSets, level, profession.getTrades(level));
+                            dumpTrades(level, VillagerTradeLists.villager(profession, level));
                         }
                     });
                     CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.villager.trades")), CommandUtilities.getFormattedLogFile())
@@ -210,9 +209,8 @@ public final class DumpCommands {
                 builder -> builder.executes(context -> {
                     CommandSourceStack source = context.getSource();
                     CommandUtilities.COMMAND_LOGGER.info("Wandering Trader Trades");
-                    final Registry<TradeSet> tradeSets = source.registryAccess().lookupOrThrow(Registries.TRADE_SET);
                     for(int rarity = 1; rarity <= 3; rarity++) {
-                        dumpTrades(tradeSets, rarity, ActionTradeBase.wanderingTradeSet(rarity));
+                        dumpTrades(rarity, VillagerTradeLists.wandering(rarity));
                     }
                     CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.wandering.trades")), CommandUtilities.getFormattedLogFile())
                             .withStyle(ChatFormatting.GREEN));
@@ -291,18 +289,17 @@ public final class DumpCommands {
         });
     }
     
-    private static void dumpTrades(Registry<TradeSet> tradeSets, int level, @Nullable ResourceKey<TradeSet> key) {
+    private static void dumpTrades(int level, VillagerTradeLists.Key key) {
         
-        final TradeSet tradeSet = key == null ? null : tradeSets.getValue(key);
-        if(tradeSet == null || tradeSet.getTrades().size() == 0) {
+        final VillagerTrades.ItemListing[] trades = VillagerTradeLists.get(key);
+        if(trades.length == 0) {
             return;
         }
         CommandUtilities.COMMAND_LOGGER.info("Level " + level + " trades");
-        tradeSet.getTrades().stream().forEach(holder -> {
-            final CTTradeObject trade = VillagerTradeUtil.describe(holder.value());
-            final String name = holder.unwrapKey().map(it -> it.identifier().toString()).orElse("script");
-            CommandUtilities.COMMAND_LOGGER.info(" - " + name + ": " + (trade == null ? "Unable to display trade." : trade));
-        });
+        for(VillagerTrades.ItemListing trade : trades) {
+            final Function<VillagerTrades.ItemListing, CTTradeObject> converter = CTVillagerTrades.TRADE_CONVERTER.get(trade.getClass());
+            CommandUtilities.COMMAND_LOGGER.info(" - " + trade.getClass().getSimpleName() + ": " + (converter == null ? "Unable to display trade." : converter.apply(trade)));
+        }
     }
     
     private static String getTagAsString(CommandSourceStack source, MCTag tag, Object o) {

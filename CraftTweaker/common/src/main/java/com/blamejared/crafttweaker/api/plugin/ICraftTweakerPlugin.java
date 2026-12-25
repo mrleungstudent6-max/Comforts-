@@ -150,4 +150,14 @@ public interface ICraftTweakerPlugin {
      */
     default void registerEvents(final IEventRegistrationHandler handler) {}
     
+    /**
+     * Manages the registration of elements necessary to manipulate villager trades.
+     *
+     * @param handler The handler responsible for registration.
+     *
+     * @see IVillagerTradeRegistrationHandler
+     * @since 9.1.0
+     */
+    default void registerVillagerTradeConverters(final IVillagerTradeRegistrationHandler handler) {}
+    
 }

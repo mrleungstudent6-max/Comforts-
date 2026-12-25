@@ -77,7 +77,7 @@ public class ExpandLivingDamageEvent {
         @ZenCodeType.Getter("newDamage")
         public static float getNewDamage(LivingDamageEvent.Post internal) {
             
-            return internal.getHealthDamage();
+            return internal.getNewDamage();
         }
         
         @ZenCodeType.Getter("source")

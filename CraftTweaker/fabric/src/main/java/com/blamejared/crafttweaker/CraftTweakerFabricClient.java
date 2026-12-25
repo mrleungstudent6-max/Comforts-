@@ -23,7 +23,7 @@ public class CraftTweakerFabricClient implements ClientModInitializer {
         
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> CraftTweakerLog4jEditor.removePlayer(client.player));
         
-        ClientTickEvents.START_LEVEL_TICK.register(world -> {
+        ClientTickEvents.START_WORLD_TICK.register(world -> {
             if(world.dimension() == Level.OVERWORLD) {
                 SequenceManager.tick(SequenceType.CLIENT_THREAD_LEVEL);
             }

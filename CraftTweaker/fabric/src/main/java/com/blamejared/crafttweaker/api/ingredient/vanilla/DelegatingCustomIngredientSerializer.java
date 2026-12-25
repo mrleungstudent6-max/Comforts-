@@ -32,7 +32,7 @@ record DelegatingCustomIngredientSerializer<T extends CraftTweakerVanillaIngredi
     }
     
     @Override
-    public StreamCodec<RegistryFriendlyByteBuf, DelegatingCustomIngredient<T>> getStreamCodec() {
+    public StreamCodec<RegistryFriendlyByteBuf, DelegatingCustomIngredient<T>> getPacketCodec() {
         
         StreamCodec<RegistryFriendlyByteBuf, DelegatingCustomIngredient<?>> codec = STREAM_CODEC_CACHE.computeIfAbsent(internal.streamCodec(), c -> c.map(CraftTweakerIngredients.Ingredients::of, delegatingCustomIngredient -> GenericUtil.uncheck(delegatingCustomIngredient.internal())));
         return GenericUtil.uncheck(codec);

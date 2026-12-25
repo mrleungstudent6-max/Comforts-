@@ -84,7 +84,7 @@ public class ExpandDataComponentPatch {
     @ZenCodeType.Nullable
     public static <T> T getComponent(DataComponentPatch internal, DataComponentType<T> type) {
         
-        return internal.get(DataComponentMap.EMPTY, type);
+        return Optionull.map(internal.get(type), it -> it.orElse(null));
     }
     
     /**

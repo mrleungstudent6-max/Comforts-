@@ -46,8 +46,8 @@ public class ForgeRegistryHelper implements IRegistryHelper {
         RegisterEvent.getBus(modBus).addListener((Consumer<RegisterEvent>) event -> {
             if(Registries.LOOT_CONDITION_TYPE.equals(event.getRegistryKey())) {
                 event.register(Registries.LOOT_CONDITION_TYPE, helper -> {
-                    helper.register(CraftTweakerConstants.rl("table_id"), LootTableIdCondition.CODEC);
-                    helper.register(CraftTweakerConstants.rl("loot_table_id_regex"), LootTableIdRegexCondition.CODEC);
+                    helper.register(CraftTweakerConstants.rl("table_id"), LootTableIdCondition.TYPE);
+                    helper.register(CraftTweakerConstants.rl("loot_table_id_regex"), LootTableIdRegexCondition.TYPE);
                 });
             } else if(Registries.RECIPE_SERIALIZER.equals(event.getRegistryKey())) {
                 event.register(Registries.RECIPE_SERIALIZER, helper -> {

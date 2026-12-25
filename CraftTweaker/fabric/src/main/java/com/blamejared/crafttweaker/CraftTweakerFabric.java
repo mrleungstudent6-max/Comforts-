@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker;
 
 import java.util.Collection;
 import com.blamejared.crafttweaker.api.item.IItemStack;
-import net.fabricmc.fabric.api.registry.FuelValueEvents;
+import net.fabricmc.fabric.api.registry.FuelRegistryEvents;
 import net.minecraft.server.packs.PackType;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import com.blamejared.crafttweaker.impl.loot.modifier.LootModifierManagerReloadListener;
@@ -30,9 +30,9 @@ public class CraftTweakerFabric implements ModInitializer {
         FabricRegistryHelper.init();
         FabricEntityData.init();
         ResourceLoader.get(PackType.SERVER_DATA)
-                .registerReloadListener(LootModifierManagerReloadListener.RELOAD_LISTENER_ID, new LootModifierManagerReloadListener());
+                .registerReloader(LootModifierManagerReloadListener.RELOAD_LISTENER_ID, new LootModifierManagerReloadListener());
         // Fuels do not depend on the recipe type here
-        FuelValueEvents.BUILD.register((builder, context) -> Services.EVENT.getBurnTimes()
+        FuelRegistryEvents.BUILD.register((builder, context) -> Services.EVENT.getBurnTimes()
                 .values()
                 .stream()
                 .flatMap(Collection::stream)
@@ -60,7 +60,7 @@ public class CraftTweakerFabric implements ModInitializer {
             return InteractionResult.PASS;
         });
         
-        ServerTickEvents.START_LEVEL_TICK.register(world -> {
+        ServerTickEvents.START_WORLD_TICK.register(world -> {
             if(world.dimension() == Level.OVERWORLD) {
                 SequenceManager.tick(SequenceType.SERVER_THREAD_LEVEL);
             }
@@ -71,7 +71,7 @@ public class CraftTweakerFabric implements ModInitializer {
         CraftTweakerCommon.loadInitScripts();
         
         for(ClientBoundPackets packet : ClientBoundPackets.values()) {
-            PayloadTypeRegistry.clientboundPlay().register(packet.type(), packet.streamCodec());
+            PayloadTypeRegistry.playS2C().register(packet.type(), packet.streamCodec());
         }
         
     }

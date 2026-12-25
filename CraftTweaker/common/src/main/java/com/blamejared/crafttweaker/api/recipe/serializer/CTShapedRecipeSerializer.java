@@ -62,7 +62,21 @@ public final class CTShapedRecipeSerializer {
     );
     
     
-    public static final RecipeSerializer<CTShapedRecipe> INSTANCE = new RecipeSerializer<>(CODEC, STREAM_CODEC);
+    public static final RecipeSerializer<CTShapedRecipe> INSTANCE = new RecipeSerializer<>() {
+        
+        @Override
+        public MapCodec<CTShapedRecipe> codec() {
+            
+            return CODEC;
+        }
+        
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, CTShapedRecipe> streamCodec() {
+            
+            return STREAM_CODEC;
+        }
+        
+    };
     
     private CTShapedRecipeSerializer() {}
     

@@ -16,7 +16,7 @@ public class ExpandSelectorContents {
     @ZenCodeType.Getter("pattern")
     public static String getPattern(SelectorContents internal) {
         
-        return internal.selector().source();
+        return internal.selector().pattern();
     }
     
     @ZenCodeType.Method

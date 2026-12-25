@@ -30,7 +30,7 @@ public class SmokerRecipeManager implements ICookingRecipeManager<SmokingRecipe>
     @Override
     public RecipeHolder<SmokingRecipe> makeRecipe(String name, CookingBookCategory category, IItemStack output, IIngredient input, float xp, int cookTime) {
         
-        return createHolder(fixRecipeId(name), new SmokingRecipe(RecipeUtil.commonInfo(), new AbstractCookingRecipe.CookingBookInfo(category, ""), input.asVanillaIngredient(), RecipeUtil.template(output), xp, cookTime));
+        return createHolder(fixRecipeId(name), new SmokingRecipe("", category, input.asVanillaIngredient(), RecipeUtil.template(output), xp, cookTime));
     }
     
     @Override

@@ -37,7 +37,7 @@ public record ClientBoundSendOpenFileMessagePacket(Component chatComponent, Comp
                         .copy())))
                 .withStyle(style -> style.withClickEvent(new ClickEvent.OpenFile(this.path())));
         
-        Minecraft.getInstance().player.sendSystemMessage(component);
+        Minecraft.getInstance().player.displayClientMessage(component, false);
         if(!component.getString().isBlank()) {
             CommandUtilities.COMMAND_LOGGER.info(component.getString());
         }

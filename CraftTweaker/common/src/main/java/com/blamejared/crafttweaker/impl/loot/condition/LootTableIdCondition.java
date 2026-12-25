@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.loot.condition;
 
+import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.impl.loot.ILootTableIdHolder;
 import com.mojang.serialization.Codec;
@@ -14,6 +15,7 @@ public record LootTableIdCondition(Identifier tableId) implements LootItemCondit
     public static final MapCodec<LootTableIdCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Identifier.CODEC.fieldOf("table_id").forGetter(LootTableIdCondition::tableId)
     ).apply(instance, LootTableIdCondition::new));
+    public static final LootItemConditionType TYPE = new LootItemConditionType(CODEC);
     
     public static Builder builder(final Identifier id) {
         
@@ -21,9 +23,9 @@ public record LootTableIdCondition(Identifier tableId) implements LootItemCondit
     }
     
     @Override
-    public MapCodec<LootTableIdCondition> codec() {
+    public LootItemConditionType getType() {
         
-        return CODEC;
+        return TYPE;
     }
     
     @Override

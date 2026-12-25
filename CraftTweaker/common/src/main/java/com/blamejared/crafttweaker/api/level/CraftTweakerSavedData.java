@@ -46,7 +46,7 @@ public class CraftTweakerSavedData extends SavedData {
             Codec.STRING.listOf().optionalFieldOf("booleanKeys", List.of()).forGetter(it -> List.copyOf(it.data.boolDataKeys()))
     ).apply(instance, (data, booleanKeys) -> new CraftTweakerSavedData(new MapData(data.copy(), new HashSet<>(booleanKeys)))));
     
-    public static final SavedDataType<CraftTweakerSavedData> TYPE = new SavedDataType<>(CraftTweakerConstants.rl("saved_data"), CraftTweakerSavedData::new, CODEC, DataFixTypes.OPTIONS);
+    public static final SavedDataType<CraftTweakerSavedData> TYPE = new SavedDataType<>("crafttweaker_saved_data", CraftTweakerSavedData::new, CODEC, DataFixTypes.OPTIONS);
     
     
     @ZenCodeType.Method

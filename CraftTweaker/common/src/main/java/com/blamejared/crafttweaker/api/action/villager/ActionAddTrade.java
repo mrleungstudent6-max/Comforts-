@@ -1,25 +1,24 @@
 package com.blamejared.crafttweaker.api.action.villager;
 
-import net.minecraft.core.Holder;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
-import net.minecraft.world.item.trading.VillagerTrade;
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
 
 import java.util.List;
 
 public class ActionAddTrade extends ActionTradeBase {
     
-    private final VillagerTrade trade;
+    private final VillagerTrades.ItemListing trade;
     
-    public ActionAddTrade(VillagerProfession profession, int level, VillagerTrade trade) {
+    public ActionAddTrade(VillagerProfession profession, int level, VillagerTrades.ItemListing trade) {
         
         super(profession, level);
         this.trade = trade;
     }
     
     @Override
-    protected void apply(List<Holder<VillagerTrade>> trades) {
+    protected void apply(List<VillagerTrades.ItemListing> trades) {
         
-        trades.add(Holder.direct(trade));
+        trades.add(trade);
     }
     
     @Override

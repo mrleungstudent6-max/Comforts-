@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.util;
 
+import net.minecraft.world.item.crafting.TransmuteResult;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import java.util.Optional;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
@@ -7,7 +8,6 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.resources.ResourceKey;
@@ -191,24 +191,20 @@ public class RecipeUtil {
     }
     
     /**
-     * Recipes store results as templates, which cannot be empty.
+     * Gets a copy that a recipe can keep, since the result of a recipe cannot be empty.
      */
-    public static ItemStackTemplate template(final IItemStack stack) {
+    public static ItemStack template(final IItemStack stack) {
         
         if(stack.isEmpty()) {
             throw new IllegalArgumentException("The result of a recipe cannot be empty");
         }
-        return ItemStackTemplate.fromNonEmptyStack(stack.getInternal());
+        return stack.getInternal().copy();
     }
     
-    public static Recipe.CommonInfo commonInfo() {
+    public static TransmuteResult transmuteResult(final IItemStack stack) {
         
-        return new Recipe.CommonInfo(true);
-    }
-    
-    public static CraftingRecipe.CraftingBookInfo craftingInfo(final String group, final CraftingBookCategory category) {
-        
-        return new CraftingRecipe.CraftingBookInfo(category, group);
+        final ItemStack result = template(stack);
+        return new TransmuteResult(result.getItemHolder(), result.getCount(), result.getComponentsPatch());
     }
     
 }

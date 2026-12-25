@@ -127,9 +127,9 @@ public final class PlayerAppender extends AbstractAppender {
         for(int i = 0; i < split.length; i++) {
             final Component line = Component.literal(split[i]).setStyle(style.messageStyle());
             if(i == 0) {
-                player.sendSystemMessage(header.append(line));
+                player.displayClientMessage(header.append(line), false);
             } else {
-                player.sendSystemMessage(line);
+                player.displayClientMessage(line, false);
             }
         }
         

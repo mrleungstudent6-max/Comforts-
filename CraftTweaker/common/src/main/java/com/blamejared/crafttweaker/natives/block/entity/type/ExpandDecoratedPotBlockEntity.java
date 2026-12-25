@@ -21,7 +21,7 @@ public class ExpandDecoratedPotBlockEntity {
     @ZenCodeType.Method
     public static ItemStack getPotAsItem(DecoratedPotBlockEntity internal) {
         
-        return DecoratedPotBlockEntity.createDecoratedPotInstance(internal.getDecorations());
+        return DecoratedPotBlockEntity.createDecoratedPotItem(internal.getDecorations());
     }
     
     /**

@@ -1,5 +1,14 @@
 package com.blamejared.crafttweaker.impl.plugin.crafttweaker;
 
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
+import com.blamejared.crafttweaker.mixin.common.access.villager.AccessTippedArrowForItemsAndEmeralds;
+import com.blamejared.crafttweaker.mixin.common.access.villager.AccessItemsForEmeralds;
+import com.blamejared.crafttweaker.mixin.common.access.villager.AccessItemsAndEmeraldsToItems;
+import com.blamejared.crafttweaker.mixin.common.access.villager.AccessEnchantedItemForEmeralds;
+import com.blamejared.crafttweaker.mixin.common.access.villager.AccessEmeraldForItems;
+import com.blamejared.crafttweaker.mixin.common.access.villager.AccessDyedArmorForEmeralds;
+import com.blamejared.crafttweaker.api.villager.CTTradeObject;
+import com.blamejared.crafttweaker.api.plugin.IVillagerTradeRegistrationHandler;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.bracket.custom.EnumConstantBracketHandler;
 import com.blamejared.crafttweaker.api.bracket.custom.RecipeComponentBracketHandler;
@@ -118,6 +127,60 @@ public final class CommonCraftTweakerPlugin implements ICraftTweakerPlugin {
         
         handler.registerTargetingStrategy(ITargetingStrategy.DEFAULT_STRATEGY_ID, DefaultTargetingStrategies::shallow);
         handler.registerTargetingStrategy(CraftTweakerConstants.rl("deep"), DefaultTargetingStrategies::deep);
+    }
+    
+    @Override
+    public void registerVillagerTradeConverters(final IVillagerTradeRegistrationHandler handler) {
+        
+        final IItemStack emerald = IItemStack.of(new ItemStack(Items.EMERALD));
+        final IItemStack compass = IItemStack.of(new ItemStack(Items.COMPASS));
+        final IItemStack book = IItemStack.of(new ItemStack(Items.BOOK));
+        final IItemStack enchantedBook = IItemStack.of(new ItemStack(Items.ENCHANTED_BOOK));
+        final IItemStack filledMap = IItemStack.of(new ItemStack(Items.FILLED_MAP));
+        final IItemStack suspiciousStew = IItemStack.of(new ItemStack(Items.SUSPICIOUS_STEW));
+        handler.registerTradeConverter(VillagerTrades.DyedArmorForEmeralds.class, trade -> new CTTradeObject(
+                emerald,
+                IItemStack.empty(),
+                IItemStack.of(((AccessDyedArmorForEmeralds) trade).crafttweaker$getItem().getDefaultInstance())));
+        handler.registerTradeConverter(VillagerTrades.EmeraldForItems.class, trade -> new CTTradeObject(
+                IItemStack.of(((AccessEmeraldForItems) trade).crafttweaker$getItemStack().itemStack()),
+                IItemStack.empty(),
+                emerald));
+        handler.registerTradeConverter(VillagerTrades.TreasureMapForEmeralds.class, trade -> new CTTradeObject(
+                emerald,
+                compass,
+                filledMap));
+        handler.registerTradeConverter(VillagerTrades.EmeraldsForVillagerTypeItem.class, trade -> new CTTradeObject(
+                // This trade has random inputs, there isn't a good way to get them, so just going to use air.
+                IItemStack.empty(),
+                IItemStack.empty(),
+                emerald));
+        handler.registerTradeConverter(VillagerTrades.EnchantBookForEmeralds.class, trade -> new CTTradeObject(
+                emerald,
+                book,
+                enchantedBook));
+        handler.registerTradeConverter(VillagerTrades.EnchantedItemForEmeralds.class, trade -> new CTTradeObject(
+                emerald,
+                IItemStack.empty(),
+                IItemStack.ofMutable(((AccessEnchantedItemForEmeralds) trade).crafttweaker$getItemStack())));
+        handler.registerTradeConverter(VillagerTrades.TippedArrowForItemsAndEmeralds.class, trade -> new CTTradeObject(
+                emerald,
+                IItemStack.ofMutable(((AccessTippedArrowForItemsAndEmeralds) trade).crafttweaker$getFromItem()
+                        .getDefaultInstance()),
+                IItemStack.ofMutable(((AccessTippedArrowForItemsAndEmeralds) trade).crafttweaker$getToItem())));
+        handler.registerTradeConverter(VillagerTrades.ItemsAndEmeraldsToItems.class, trade -> new CTTradeObject(
+                emerald,
+                IItemStack.ofMutable(((AccessItemsAndEmeraldsToItems) trade).crafttweaker$getFromItem().itemStack()),
+                IItemStack.ofMutable(((AccessItemsAndEmeraldsToItems) trade).crafttweaker$getToItem())));
+        handler.registerTradeConverter(VillagerTrades.ItemsForEmeralds.class, trade -> new CTTradeObject(
+                emerald,
+                IItemStack.empty(),
+                IItemStack.ofMutable(((AccessItemsForEmeralds) trade).crafttweaker$getItemStack())));
+        handler.registerTradeConverter(VillagerTrades.SuspiciousStewForEmerald.class, trade -> new CTTradeObject(
+                emerald,
+                IItemStack.empty(),
+                suspiciousStew));
+        
     }
     
 }

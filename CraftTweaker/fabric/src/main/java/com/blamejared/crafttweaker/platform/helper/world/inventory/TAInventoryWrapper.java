@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.platform.helper.world.inventory;
 
 import com.blamejared.crafttweaker.platform.helper.inventory.IInventoryWrapper;
-import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
@@ -14,9 +14,9 @@ import net.minecraft.world.item.ItemStack;
 @SuppressWarnings("UnstableApiUsage")
 public class TAInventoryWrapper implements IInventoryWrapper {
     
-    private final ContainerStorage storage;
+    private final InventoryStorage storage;
     
-    public TAInventoryWrapper(ContainerStorage storage) {
+    public TAInventoryWrapper(InventoryStorage storage) {
     
         this.storage = storage;
     }

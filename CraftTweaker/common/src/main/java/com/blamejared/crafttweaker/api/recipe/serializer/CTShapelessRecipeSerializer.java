@@ -33,7 +33,21 @@ public final class CTShapelessRecipeSerializer {
             (iItemStack, iIngredients) -> new CTShapelessRecipe(iItemStack, iIngredients.toArray(IIngredient[]::new))
     );
     
-    public static final RecipeSerializer<CTShapelessRecipe> INSTANCE = new RecipeSerializer<>(CODEC, STREAM_CODEC);
+    public static final RecipeSerializer<CTShapelessRecipe> INSTANCE = new RecipeSerializer<>() {
+        
+        @Override
+        public MapCodec<CTShapelessRecipe> codec() {
+            
+            return CODEC;
+        }
+        
+        @Override
+        public StreamCodec<RegistryFriendlyByteBuf, CTShapelessRecipe> streamCodec() {
+            
+            return STREAM_CODEC;
+        }
+        
+    };
     
     private CTShapelessRecipeSerializer() {}
     

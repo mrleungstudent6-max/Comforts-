@@ -54,7 +54,7 @@ public final class StoneCutterRecipeHandler implements IRecipeHandler<Stonecutte
         
         final IIngredient input = recipe.getOrThrowSingle(BuiltinRecipeComponents.Input.INGREDIENTS);
         final IItemStack output = recipe.getOrThrowSingle(BuiltinRecipeComponents.Output.ITEMS);
-        return Optional.of(new StonecutterRecipe(RecipeUtil.commonInfo(), input.asVanillaIngredient(), RecipeUtil.template(output)));
+        return Optional.of(new StonecutterRecipe("", input.asVanillaIngredient(), RecipeUtil.template(output)));
     }
     
 }

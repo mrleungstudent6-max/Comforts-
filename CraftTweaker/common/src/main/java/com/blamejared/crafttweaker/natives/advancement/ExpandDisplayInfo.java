@@ -58,7 +58,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("icon")
     public static ItemStack getIcon(DisplayInfo internal) {
         
-        return internal.getIcon().create();
+        return internal.getIcon();
     }
     
     /**

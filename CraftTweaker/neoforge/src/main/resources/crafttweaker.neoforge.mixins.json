@@ -2,12 +2,15 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.blamejared.crafttweaker.mixin",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
     "common.access.entity.AccessFakePlayerFactory",
     "common.access.neoforge.AccessBaseMappedRegistry",
+    "common.access.neoforge.AccessNeoForgeEventHandler",
+    "common.access.villager.AccessBasicTrade",
     "common.transform.item.attribute.MixinItemAttributeModifierEvent",
-    "common.transform.loot.MixinLootModifierManager"
+    "common.transform.loot.MixinLootModifierManager",
+    "common.transform.villager.MixinBasicTrade"
   ],
   "client": [],
   "server": [],

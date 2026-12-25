@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.impl.recipe.handler.type.vanilla;
 
-import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.ItemStack;
 import com.blamejared.crafttweaker.api.util.RecipeUtil;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -38,7 +38,7 @@ public final class CookingRecipeHandler implements IRecipeHandler<AbstractCookin
     @FunctionalInterface
     private interface CookingRecipeFactory<T extends AbstractCookingRecipe> {
         
-        T create(final Recipe.CommonInfo commonInfo, final AbstractCookingRecipe.CookingBookInfo bookInfo, final Ingredient ingredient, final ItemStackTemplate result, final float experience, final int cookTime);
+        T create(final String group, final CookingBookCategory category, final Ingredient ingredient, final ItemStack result, final float experience, final int cookTime);
         
     }
     
@@ -113,7 +113,7 @@ public final class CookingRecipeHandler implements IRecipeHandler<AbstractCookin
         }
         
         final CookingRecipeFactory<?> factory = LOOKUP.get(manager.getRecipeType()).getSecond();
-        return Optional.of(factory.create(RecipeUtil.commonInfo(), new AbstractCookingRecipe.CookingBookInfo(category, group), input.asVanillaIngredient(), RecipeUtil.template(output), experience, cookTime));
+        return Optional.of(factory.create(group, category, input.asVanillaIngredient(), RecipeUtil.template(output), experience, cookTime));
     }
     
 }

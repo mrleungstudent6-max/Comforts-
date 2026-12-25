@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.world;
 
+import net.minecraft.world.level.storage.ServerLevelData;
 import net.minecraft.world.DifficultyInstance;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedData;
@@ -99,9 +100,12 @@ public class ExpandServerLevel {
      */
     private static void setClock(ServerLevel internal, long time) {
         
-        internal.dimensionType()
-                .defaultClock()
-                .ifPresent(clock -> internal.clockManager().setTotalTicks(clock, time));
+        internal.setDayTime(time);
+    }
+    
+    private static ServerLevelData levelData(ServerLevel internal) {
+        
+        return (ServerLevelData) internal.getLevelData();
     }
     
     @ZenCodeType.Getter("seed")
@@ -159,49 +163,49 @@ public class ExpandServerLevel {
     @ZenCodeType.Getter("rainTime")
     public static int getRainTime(ServerLevel internal) {
         
-        return internal.getWeatherData().getRainTime();
+        return levelData(internal).getRainTime();
     }
     
     @ZenCodeType.Setter("rainTime")
     public static void setRainTime(ServerLevel internal, int time) {
         
-        internal.getWeatherData().setRainTime(time);
+        levelData(internal).setRainTime(time);
     }
     
     @ZenCodeType.Getter("thunderTime")
     public static int getThunderTime(ServerLevel internal) {
         
-        return internal.getWeatherData().getThunderTime();
+        return levelData(internal).getThunderTime();
     }
     
     @ZenCodeType.Setter("thunderTime")
     public static void setThunderTime(ServerLevel internal, int time) {
         
-        internal.getWeatherData().setThunderTime(time);
+        levelData(internal).setThunderTime(time);
     }
     
     @ZenCodeType.Getter("clearWeatherTime")
     public static int getClearWeatherTime(ServerLevel internal) {
         
-        return internal.getWeatherData().getClearWeatherTime();
+        return levelData(internal).getClearWeatherTime();
     }
     
     @ZenCodeType.Setter("clearWeatherTime")
     public static void setClearWeatherTime(ServerLevel internal, int time) {
         
-        internal.getWeatherData().setClearWeatherTime(time);
+        levelData(internal).setClearWeatherTime(time);
     }
     
     @ZenCodeType.Setter("raining")
     public static void setRaining(ServerLevel internal, boolean raining) {
         
-        internal.getWeatherData().setRaining(raining);
+        levelData(internal).setRaining(raining);
     }
     
     @ZenCodeType.Setter("thundering")
     public static void setThundering(ServerLevel internal, boolean thundering) {
         
-        internal.getWeatherData().setThundering(thundering);
+        levelData(internal).setThundering(thundering);
     }
     
     @ZenCodeType.Getter("server")

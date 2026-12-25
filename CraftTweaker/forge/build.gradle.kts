@@ -7,6 +7,7 @@ plugins {
 }
 
 minecraft {
+    mappings("official", Versions.MINECRAFT)
     accessTransformer.from(project(":common").file("src/main/resources/META-INF/accesstransformer.cfg"))
     runs {
         configureEach {
@@ -36,13 +37,6 @@ dependencies {
 }
 
 tasks {
-    named<ProcessResources>("processResources").configure {
-        // The Mixin version of Forge does not know the levels of newer Java versions, but it does support their class files
-        inputs.property("mixinCompatibilityLevel", "JAVA_21")
-        filesMatching("*.mixins.json") {
-            filter { it.replace("\"JAVA_25\"", "\"JAVA_21\"") }
-        }
-    }
     named<Jar>("jar").configure {
         manifest {
             attributes["MixinConfigs"] = "${Properties.MOD_ID}.mixins.json,${Properties.MOD_ID}.forge.mixins.json"

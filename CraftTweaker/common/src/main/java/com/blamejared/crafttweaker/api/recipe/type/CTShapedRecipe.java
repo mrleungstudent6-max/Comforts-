@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.recipe.type;
 
+import net.minecraft.core.HolderLookup;
 import java.util.Optional;
 import com.blamejared.crafttweaker.api.util.IngredientUtil;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
@@ -46,7 +47,7 @@ public class CTShapedRecipe extends ShapedRecipe {
     
     public CTShapedRecipe(CraftingBookCategory category, IItemStack output, IIngredient[][] ingredients, MirrorAxis mirrorAxis, @Nullable RecipeFunction2D function) {
         
-        super(RecipeUtil.commonInfo(), RecipeUtil.craftingInfo("", category), RecipeUtil.createPattern(ingredients), RecipeUtil.template(output));
+        super("", category, RecipeUtil.createPattern(ingredients), RecipeUtil.template(output));
         this.output = output;
         this.ingredients = RecipeUtil.shrink(ingredients);
         this.mirrorAxis = mirrorAxis;
@@ -154,7 +155,7 @@ public class CTShapedRecipe extends ShapedRecipe {
     }
     
     @Override
-    public ItemStack assemble(CraftingInput container) {
+    public ItemStack assemble(CraftingInput container, HolderLookup.Provider registries) {
         
         final Pair<Integer, Integer> offset = calculateOffset(container);
         if(offset == INVALID) {

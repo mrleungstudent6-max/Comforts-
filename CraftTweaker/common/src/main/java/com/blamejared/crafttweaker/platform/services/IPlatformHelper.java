@@ -1,5 +1,7 @@
 package com.blamejared.crafttweaker.platform.services;
 
+import com.blamejared.crafttweaker.mixin.common.access.item.AccessItem;
+import com.blamejared.crafttweaker.api.villager.trade.type.IBasicItemListing;
 import net.minecraft.core.component.DataComponentMap;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
@@ -131,7 +133,7 @@ public interface IPlatformHelper {
     default IItemStack getRemainingItem(ItemStack stack) {
         
         return Optionull.mapOrDefault(stack.getItem()
-                .getCraftingRemainder(), it -> IItemStack.of(it.create()), IItemStack.empty());
+                .getCraftingRemainder(), IItemStack::of, IItemStack.empty());
     }
     
     Ingredient getIngredientAny();
@@ -172,7 +174,37 @@ public interface IPlatformHelper {
      */
     default void bindComponents(Item item, DataComponentMap components) {
         
-        item.builtInRegistryHolder().bindComponents(components);
+        ((AccessItem) item).crafttweaker$setComponents(components);
+    }
+    
+    default ItemStack getBasicTradePrice(IBasicItemListing internal) {
+        
+        throw new UnsupportedOperationException("Unable to get price for '%s'".formatted(internal));
+    }
+    
+    default ItemStack getBasicTradePrice2(IBasicItemListing internal) {
+        
+        throw new UnsupportedOperationException("Unable to get price2 for '%s'".formatted(internal));
+    }
+    
+    default ItemStack getBasicTradeForSale(IBasicItemListing internal) {
+        
+        throw new UnsupportedOperationException("Unable to get forSale for '%s'".formatted(internal));
+    }
+    
+    default int getBasicTradeMaxTrades(IBasicItemListing internal) {
+        
+        throw new UnsupportedOperationException("Unable to get maxTrades for '%s'".formatted(internal));
+    }
+    
+    default int getBasicTradeXp(IBasicItemListing internal) {
+        
+        throw new UnsupportedOperationException("Unable to get xp for '%s'".formatted(internal));
+    }
+    
+    default float getBasicTradePriceMult(IBasicItemListing internal) {
+        
+        throw new UnsupportedOperationException("Unable to get priceMult for '%s'".formatted(internal));
     }
     
 }

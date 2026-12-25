@@ -1,7 +1,6 @@
 package com.blamejared.crafttweaker.api.misc;
 
 import com.blamejared.crafttweaker.mixin.common.access.block.AccessCauldronInteractions;
-import net.minecraft.core.cauldron.CauldronInteractions;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.action.misc.ActionSetCauldronInteraction;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -49,7 +48,7 @@ public final class CTCauldron {
     @ZenCodeType.Method
     public void addEmptyInteraction(Item item, CTCauldronInteraction interaction) {
         
-        this.addInteraction(CauldronInteractions.EMPTY, item, interaction);
+        this.addInteraction(CauldronInteraction.EMPTY, item, interaction);
     }
     
     /**
@@ -60,7 +59,7 @@ public final class CTCauldron {
     @ZenCodeType.Method
     public void removeEmptyInteraction(Item item) {
         
-        this.removeInteraction(CauldronInteractions.EMPTY, item);
+        this.removeInteraction(CauldronInteraction.EMPTY, item);
     }
     
     /**
@@ -81,7 +80,7 @@ public final class CTCauldron {
     @ZenCodeType.Method
     public void addWaterInteraction(Item item, CTCauldronInteraction interaction) {
         
-        this.addInteraction(CauldronInteractions.WATER, item, interaction);
+        this.addInteraction(CauldronInteraction.WATER, item, interaction);
     }
     
     /**
@@ -92,7 +91,7 @@ public final class CTCauldron {
     @ZenCodeType.Method
     public void removeWaterInteraction(Item item) {
         
-        this.removeInteraction(CauldronInteractions.WATER, item);
+        this.removeInteraction(CauldronInteraction.WATER, item);
     }
     
     /**
@@ -113,7 +112,7 @@ public final class CTCauldron {
     @ZenCodeType.Method
     public void addLavaInteraction(Item item, CTCauldronInteraction interaction) {
         
-        this.addInteraction(CauldronInteractions.LAVA, item, interaction);
+        this.addInteraction(CauldronInteraction.LAVA, item, interaction);
     }
     
     /**
@@ -124,7 +123,7 @@ public final class CTCauldron {
     @ZenCodeType.Method
     public void removeLavaInteraction(Item item) {
         
-        this.removeInteraction(CauldronInteractions.LAVA, item);
+        this.removeInteraction(CauldronInteraction.LAVA, item);
     }
     
     /**
@@ -145,7 +144,7 @@ public final class CTCauldron {
     @ZenCodeType.Method
     public void addPowderSnowInteraction(Item item, CTCauldronInteraction interaction) {
         
-        this.addInteraction(CauldronInteractions.POWDER_SNOW, item, interaction);
+        this.addInteraction(CauldronInteraction.POWDER_SNOW, item, interaction);
     }
     
     /**
@@ -156,7 +155,7 @@ public final class CTCauldron {
     @ZenCodeType.Method
     public void removePowderSnowInteraction(Item item) {
         
-        this.removeInteraction(CauldronInteractions.POWDER_SNOW, item);
+        this.removeInteraction(CauldronInteraction.POWDER_SNOW, item);
     }
     
     /**
@@ -243,12 +242,12 @@ public final class CTCauldron {
         removeInteraction(((AccessAbstractCauldronBlock) cauldron).crafttweaker$getInteractions(), item);
     }
     
-    public void addInteraction(CauldronInteraction.Dispatcher map, Item item, CTCauldronInteraction interaction) {
+    public void addInteraction(CauldronInteraction.InteractionMap map, Item item, CTCauldronInteraction interaction) {
         
         CraftTweakerAPI.apply(new ActionSetCauldronInteraction(map, item, interaction::interact));
     }
     
-    public void removeInteraction(CauldronInteraction.Dispatcher map, Item item) {
+    public void removeInteraction(CauldronInteraction.InteractionMap map, Item item) {
         
         CraftTweakerAPI.apply(new ActionSetCauldronInteraction(map, item, null));
     }

@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.natives.text.content.type;
 
 import java.util.function.Function;
-import net.minecraft.util.CompilableString;
+import net.minecraft.commands.arguments.selector.SelectorPattern;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -17,7 +17,7 @@ public class ExpandScoreContents {
     @ZenCodeType.Getter("name")
     public static String getName(ScoreContents internal) {
         
-        return internal.name().map(CompilableString::source, Function.identity());
+        return internal.name().map(SelectorPattern::pattern, Function.identity());
     }
     
     @ZenCodeType.Method

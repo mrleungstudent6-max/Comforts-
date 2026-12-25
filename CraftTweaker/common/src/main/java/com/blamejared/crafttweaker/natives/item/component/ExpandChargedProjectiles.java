@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.natives.item.component;
 
-import net.minecraft.world.item.ItemStackTemplate;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
@@ -27,7 +26,7 @@ public class ExpandChargedProjectiles {
     @ZenCodeType.StaticExpansionMethod
     public static ChargedProjectiles of(IItemStack stack) {
         
-        return ChargedProjectiles.of(ItemStackTemplate.fromNonEmptyStack(stack.getInternal()));
+        return ChargedProjectiles.of(stack.getInternal().copy());
     }
     
     /**
@@ -40,7 +39,7 @@ public class ExpandChargedProjectiles {
     @ZenCodeType.StaticExpansionMethod
     public static ChargedProjectiles of(List<IItemStack> stacks) {
         
-        return ChargedProjectiles.ofNonEmpty(Lists.transform(stacks, IItemStack::getInternal));
+        return ChargedProjectiles.of(Lists.transform(stacks, IItemStack::getInternal));
     }
     
     /**
@@ -68,7 +67,7 @@ public class ExpandChargedProjectiles {
     @ZenCodeType.Getter("items")
     public static List<IItemStack> getItems(ChargedProjectiles internal) {
         
-        return Lists.transform(internal.itemCopies(), IItemStack::of);
+        return Lists.transform(internal.getItems(), IItemStack::of);
     }
     
     /**

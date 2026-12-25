@@ -29,7 +29,7 @@ public final class ExpandEntityTypePredicate {
     @ZenCodeType.Method
     public static boolean matches(EntityTypePredicate internal, EntityType<?> type) {
         
-        return internal.matches(type.builtInRegistryHolder());
+        return internal.matches(type);
     }
     
 }

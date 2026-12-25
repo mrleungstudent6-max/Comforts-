@@ -10,7 +10,7 @@ public class ClientUtil {
         
         Object gameInstance = FabricLoader.getInstance().getGameInstance();
         if(gameInstance instanceof Minecraft mc && mc.player != null) {
-            mc.player.sendSystemMessage(msg);
+            mc.player.displayClientMessage(msg, false);
             return true;
         }
         return false;

@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.plugin.core;
 
+import com.blamejared.crafttweaker.api.plugin.IVillagerTradeRegistrationHandler;
 import com.blamejared.crafttweaker.api.plugin.IBracketParserRegistrationHandler;
 import com.blamejared.crafttweaker.api.plugin.ICommandRegistrationHandler;
 import com.blamejared.crafttweaker.api.plugin.ICraftTweakerPlugin;
@@ -99,6 +100,12 @@ record DecoratedCraftTweakerPlugin(Identifier id, ICraftTweakerPlugin plugin) im
     public String toString() {
         
         return this.id().toString();
+    }
+    
+    @Override
+    public void registerVillagerTradeConverters(final IVillagerTradeRegistrationHandler handler) {
+        
+        this.plugin().registerVillagerTradeConverters(handler);
     }
     
 }

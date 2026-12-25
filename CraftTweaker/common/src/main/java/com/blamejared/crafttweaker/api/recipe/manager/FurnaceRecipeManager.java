@@ -32,7 +32,7 @@ public class FurnaceRecipeManager implements ICookingRecipeManager<SmeltingRecip
     @Override
     public RecipeHolder<SmeltingRecipe> makeRecipe(String name, CookingBookCategory category, IItemStack output, IIngredient input, float xp, int cookTime) {
         
-        return createHolder(fixRecipeId(name), new SmeltingRecipe(RecipeUtil.commonInfo(), new AbstractCookingRecipe.CookingBookInfo(category, ""), input.asVanillaIngredient(), RecipeUtil.template(output), xp, cookTime));
+        return createHolder(fixRecipeId(name), new SmeltingRecipe("", category, input.asVanillaIngredient(), RecipeUtil.template(output), xp, cookTime));
     }
     
     @Override

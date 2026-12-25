@@ -30,7 +30,7 @@ public class BlastFurnaceRecipeManager implements ICookingRecipeManager<Blasting
     @Override
     public RecipeHolder<BlastingRecipe> makeRecipe(String name, CookingBookCategory category, IItemStack output, IIngredient input, float xp, int cookTime) {
         
-        return createHolder(fixRecipeId(name), new BlastingRecipe(RecipeUtil.commonInfo(), new AbstractCookingRecipe.CookingBookInfo(category, ""), input.asVanillaIngredient(), RecipeUtil.template(output), xp, cookTime));
+        return createHolder(fixRecipeId(name), new BlastingRecipe("", category, input.asVanillaIngredient(), RecipeUtil.template(output), xp, cookTime));
     }
     
     @Override

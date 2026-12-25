@@ -1,25 +1,24 @@
 package com.blamejared.crafttweaker.api.action.villager;
 
-import net.minecraft.core.Holder;
-import net.minecraft.world.item.trading.VillagerTrade;
+import com.blamejared.crafttweaker.api.villager.ITradeRemover;
+import net.minecraft.world.entity.npc.villager.VillagerTrades;
 
 import java.util.List;
-import java.util.function.Predicate;
 
 public class ActionRemoveWanderingTrade extends ActionTradeBase {
     
-    private final Predicate<VillagerTrade> remover;
+    private final ITradeRemover remover;
     
-    public ActionRemoveWanderingTrade(int rarity, Predicate<VillagerTrade> remover) {
+    public ActionRemoveWanderingTrade(int rarity, ITradeRemover remover) {
         
         super(rarity);
         this.remover = remover;
     }
     
     @Override
-    protected void apply(List<Holder<VillagerTrade>> trades) {
+    protected void apply(List<VillagerTrades.ItemListing> trades) {
         
-        trades.removeIf(trade -> remover.test(trade.value()));
+        trades.removeIf(remover::shouldRemove);
     }
     
     @Override
