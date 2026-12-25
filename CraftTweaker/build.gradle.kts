@@ -10,15 +10,13 @@ import java.util.*
 plugins {
     java
     idea
-    id("net.neoforged.moddev") version ("0.1.126") apply false
-    id("fabric-loom") version "1.7-SNAPSHOT" apply false
 }
 
 version = GMUtils.updatingVersion(Versions.MOD)
 
 tasks.wrapper {
     //Define wrapper values here to not have to always do so when updating gradlew.properties
-    gradleVersion = "8.6"
+    gradleVersion = "8.1.1"
     distributionType = Wrapper.DistributionType.BIN
 }
 
@@ -26,23 +24,25 @@ subprojects {
 
     // We can't add this plugin to the ZC build.gradle
     if (project.projectDir.parent == rootProject.file("ZenCode").absolutePath) {
-        apply(plugin = "crafttweaker.zencode-conventions")
+        apply(plugin = "com.blamejared.crafttweaker.zencode")
     }
 }
 
 tasks.create("gameTest") {
-    dependsOn(":fabric:runGameTest", /*":forge:GameTest",*/ ":neoforge:runGameTestServer")
+    dependsOn(":Fabric:runGameTest", ":Forge:GameTest")
     group = "verification"
 }
 
 tasks.create("postDiscord") {
-    val taskName = "publishCurseForge"
-    dependsOn(":fabric:${taskName}", /*":forge:${taskName}",*/ ":neoforge:${taskName}")
+
     doLast {
         try {
 
             // Create a new webhook instance for Discord
-            val webhook = Webhook(GMUtils.locateProperty(project, "discordCFWebhook"), "${Properties.MOD_NAME} CurseForge Gradle Upload")
+            val webhook = Webhook(
+                    System.getenv("discordCFWebhook"),
+                    "${Properties.MOD_NAME} CurseForge Gradle Upload"
+            )
 
             // Craft a message to send to Discord using the webhook.
             val message = Message()
@@ -53,16 +53,20 @@ tasks.create("postDiscord") {
             val embed = Embed()
             val downloadSources = StringJoiner("\n")
 
-            mapOf(Pair("fabric", "<:fabric:932163720568782878>"), /*Pair("forge", "<:forge:932163698003443804>"),*/ Pair("neoforge", "<:neoforged:1184738260371644446>"))
+            mapOf(Pair("Fabric", "<:fabric:932163720568782878>"), Pair("Forge", "<:forge:932163698003443804>"))
                     .filter {
                         project(":${it.key}").ext.has("curse_file_url")
-                    }.map { "${it.value} [${it.key.replaceFirstChar { char -> if (char.isLowerCase()) char.titlecase(Locale.ENGLISH) else char.toString() }}](${project(":${it.key}").ext.get("curse_file_url")})" }
+                    }.map {
+                        val capitalizedName = it.key.capitalize()
+                        "${it.value} [$capitalizedName](${project(":${it.key}").ext.get("curse_file_url")})"
+                    }
                     .forEach { downloadSources.add(it) }
 
-            listOf("common", "fabric",/* "forge",*/ "neoforge")
+            listOf("Common", "Fabric", "Forge")
                     .map { project(":${it}") }
                     .map { "<:maven:932165250738970634> `\"${it.group}:${it.base.archivesName.get()}:${it.version}\"`" }
                     .forEach { downloadSources.add(it) }
+
 
             // Add Curseforge DL link if available.
             val downloadString = downloadSources.toString()
@@ -72,6 +76,7 @@ tasks.create("postDiscord") {
                 embed.addField("Download", downloadString, false)
             }
 
+            // Just use the Forge changelog for now, the files are the same anyway.
             embed.addField("Changelog", GMUtils.smallChangelog(project, Properties.GIT_REPO).take(1000), false)
 
             embed.color = 0xF16436
@@ -81,7 +86,6 @@ tasks.create("postDiscord") {
         } catch (e: IOException) {
 
             project.logger.error("Failed to push CF Discord webhook.")
-            project.file("post_discord_error.log").writeText(e.stackTraceToString())
         }
     }
 
