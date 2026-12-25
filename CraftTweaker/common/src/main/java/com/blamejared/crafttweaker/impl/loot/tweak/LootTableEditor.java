@@ -16,7 +16,7 @@ import net.minecraft.core.RegistrationInfo;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -62,12 +62,12 @@ public final class LootTableEditor {
         return CraftTweakerAPI.getAccessibleElementsProvider().server().hasRegistryAccess();
     }
     
-    public static Optional<LootTable> find(final Identifier id) {
+    public static Optional<LootTable> find(final ResourceLocation id) {
         
         return registry().getOptional(ResourceKey.create(Registries.LOOT_TABLE, id));
     }
     
-    public static LootTable get(final Identifier id) {
+    public static LootTable get(final ResourceLocation id) {
         
         return find(id).orElseThrow(() -> new IllegalArgumentException("There is no loot table '" + id + "'"));
     }
@@ -80,7 +80,7 @@ public final class LootTableEditor {
     /**
      * Adds an empty loot table to the loaded ones.
      */
-    public static void create(final Identifier id, final Identifier type) {
+    public static void create(final ResourceLocation id, final ResourceLocation type) {
         
         if(find(id).isPresent()) {
             throw new IllegalArgumentException("The loot table '" + id + "' already exists");
@@ -302,7 +302,7 @@ public final class LootTableEditor {
         return switch(type) {
             case "minecraft:item" -> entry.get("name").getAsString();
             case "minecraft:dynamic" -> type + ":" + entry.get("name").getAsString();
-            case "minecraft:tag" -> plain(entry.get("items"), type);
+            case "minecraft:tag" -> "#" + entry.get("name").getAsString();
             case "minecraft:loot_table" -> plain(entry.get("value"), type);
             default -> type.startsWith("minecraft:") ? type.substring("minecraft:".length()) : type;
         };
@@ -373,9 +373,7 @@ public final class LootTableEditor {
             
             final ProblemReporter.Collector problems = new ProblemReporter.Collector();
             decoded.validate(new ValidationContext(problems, table.getParamSet()));
-            if(problems.hasAnyProblems()) {
-                CraftTweakerAPI.getLogger("LootTweaker").warn("The pool '{}' may not work as intended: {}", this.name, problems.getReport());
-            }
+            problems.getReport().ifPresent(report -> CraftTweakerAPI.getLogger("LootTweaker").warn("The pool '{}' may not work as intended: {}", this.name, report));
             this.pool = decoded;
             this.model = json;
         }

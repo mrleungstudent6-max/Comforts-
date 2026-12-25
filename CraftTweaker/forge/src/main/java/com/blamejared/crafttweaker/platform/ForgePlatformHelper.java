@@ -187,7 +187,7 @@ public class ForgePlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public void setLootTableId(net.minecraft.world.level.storage.loot.LootTable table, Identifier id) {
+    public void setLootTableId(net.minecraft.world.level.storage.loot.LootTable table, net.minecraft.resources.ResourceLocation id) {
         
         table.setLootTableId(id);
     }

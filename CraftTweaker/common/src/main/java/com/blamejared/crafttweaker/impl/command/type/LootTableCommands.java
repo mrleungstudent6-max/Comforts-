@@ -6,16 +6,13 @@ import com.blamejared.crafttweaker.impl.loot.tweak.LootTableEditor;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.suggestions.SuggestionContext;
-import net.minecraft.commands.suggestions.SuggestionProviders;
-import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.ResourceLocationArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Shows the names that scripts use to change a loot table.
@@ -29,13 +26,9 @@ public final class LootTableCommands {
         handler.registerRootCommand(
                 "loot_table",
                 Component.translatable("crafttweaker.command.description.loot_table"),
-                builder -> builder.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
-                        .then(Commands.argument("table", IdentifierArgument.id())
-                                .suggests(SuggestionProviders.serverOnly((server, context, suggestions) -> SuggestionContext.suggestResource(server.reloadableRegistries()
-                                        .lookup()
-                                        .lookupOrThrow(Registries.LOOT_TABLE)
-                                        .listElementIds()
-                                        .map(ResourceKey::identifier), suggestions)))
+                builder -> builder.requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("table", ResourceLocationArgument.id())
+                                .suggests((context, suggestions) -> SharedSuggestionProvider.suggestResource(context.getSource().getServer().reloadableRegistries().getKeys(Registries.LOOT_TABLE), suggestions))
                                 .executes(LootTableCommands::show))
         );
     }
@@ -43,7 +36,7 @@ public final class LootTableCommands {
     private static int show(final CommandContext<CommandSourceStack> context) {
         
         final CommandSourceStack source = context.getSource();
-        final Identifier id = IdentifierArgument.getId(context, "table");
+        final ResourceLocation id = ResourceLocationArgument.getId(context, "table");
         try {
             final LootTableEditor editor = LootTableEditor.of(LootTableEditor.get(id));
             line(source, Component.literal(id.toString()).withStyle(ChatFormatting.GREEN), id.toString());

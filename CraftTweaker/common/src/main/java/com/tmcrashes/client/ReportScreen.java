@@ -9,14 +9,13 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.FormattedCharSequence;
-import org.lwjgl.sdl.SDLClipboard;
+import org.lwjgl.glfw.GLFW;
 import org.lwjgl.system.MemoryUtil;
 
 public final class ReportScreen extends Screen {
@@ -96,7 +95,7 @@ public final class ReportScreen extends Screen {
             ByteBuffer buf = MemoryUtil.memUTF8(text);
 
             try {
-               SDLClipboard.SDL_SetClipboardText(buf);
+               GLFW.glfwSetClipboardString(this.minecraft.getWindow().getWindow(), buf);
             } finally {
                MemoryUtil.memFree(buf);
             }
@@ -265,18 +264,18 @@ public final class ReportScreen extends Screen {
       return Math.max(0, lines.size() * this.lineH() - visible);
    }
 
-   public void extractRenderState(GuiGraphicsExtractor g) {
-      int mouseX = g.mouseX();
-      int mouseY = g.mouseY();
+   // Drawn as the background, since the screen draws that right before the buttons and would cover anything drawn earlier
+   public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+      super.renderBackground(g, mouseX, mouseY, partialTick);
       g.fill(0, 0, this.width, this.height, -535818224);
       TmCrashes.Summary s = TmCrashes.last;
-      g.centeredText(this.font, Component.literal("TmCrashes - Mod Conflict Report"), this.width / 2, 8, -1);
+      g.drawCenteredString(this.font, Component.literal("TmCrashes - Mod Conflict Report"), this.width / 2, 8, -1);
       String sub = s == null ? "No scan yet" : s.line() + (s.full() ? "" : "  (startup scan only)");
       if (!this.status.isEmpty()) {
          sub = sub + "  |  " + this.status;
       }
 
-      g.centeredText(this.font, Component.literal(sub), this.width / 2, 20, -6647160);
+      g.drawCenteredString(this.font, Component.literal(sub), this.width / 2, 20, -6647160);
       int l = this.listLeft();
       int r = this.listRight();
       int b = this.listBottom();
@@ -300,7 +299,7 @@ public final class ReportScreen extends Screen {
                g.fill(l + 2, y - 1, r - 10, y + lh - 1, 587202559);
             }
 
-            g.text(this.font, line.text(), l + 6 + line.indent(), y, line.color());
+            g.drawString(this.font, line.text(), l + 6 + line.indent(), y, line.color());
          }
       }
 
@@ -313,10 +312,13 @@ public final class ReportScreen extends Screen {
          g.fill(r - 6, by, r - 3, by + bar, -7699848);
       }
 
-      super.extractRenderState(g);
+   }
+
+   public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+      super.render(g, mouseX, mouseY, partialTick);
       if (!l2Done && "true".equals(System.getProperty("tmcrashes.exitOnReport"))) {
          l2Done = true;
-         TmCrashes.LOG.info("[TmCrashes] L2 check: report screen rendered ({} lines)", lines.size());
+         TmCrashes.LOG.info("[TmCrashes] L2 check: report screen rendered ({} lines)", this.buildLines().size());
          this.minecraft.stop();
       }
    }
@@ -330,12 +332,12 @@ public final class ReportScreen extends Screen {
       }
    }
 
-   public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-      if (super.mouseClicked(event, doubleClick)) {
+   public boolean mouseClicked(double mx, double my, int button) {
+      if (super.mouseClicked(mx, my, button)) {
          return true;
       } else {
-         if (this.tab >= 0 && this.tab < 4 && event.button() == 0) {
-            int f = this.hoveredFinding(this.buildLines(), event.x(), event.y());
+         if (this.tab >= 0 && this.tab < 4 && button == 0) {
+            int f = this.hoveredFinding(this.buildLines(), mx, my);
             if (f >= 0) {
                if (!this.expanded.remove(f)) {
                   this.expanded.add(f);
@@ -363,7 +365,7 @@ public final class ReportScreen extends Screen {
    }
 
    public void onClose() {
-      this.minecraft.gui.setScreen(this.parent);
+      this.minecraft.setScreen(this.parent);
    }
 
    public boolean isPauseScreen() {
