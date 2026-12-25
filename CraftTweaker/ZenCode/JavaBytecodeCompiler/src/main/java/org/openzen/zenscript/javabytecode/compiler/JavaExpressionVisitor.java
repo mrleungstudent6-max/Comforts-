@@ -8,7 +8,6 @@ import org.openzen.zencode.shared.CodePosition;
 import org.openzen.zenscript.codemodel.CompareType;
 import org.openzen.zenscript.codemodel.FunctionParameter;
 import org.openzen.zenscript.codemodel.annotations.NativeTag;
-import org.openzen.zenscript.codemodel.definition.ExpansionDefinition;
 import org.openzen.zenscript.codemodel.expression.*;
 import org.openzen.zenscript.codemodel.expression.switchvalue.VariantOptionSwitchValue;
 import org.openzen.zenscript.codemodel.generic.TypeParameter;
@@ -114,10 +113,10 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 	private static final JavaMethod STRING_GET_BYTES = JavaMethod.getNativeVirtual(JavaClass.STRING, "getBytes", "(Ljava/nio/charset/Charset;)[B");
 	private static final JavaMethod ENUM_COMPARETO = JavaMethod.getNativeVirtual(JavaClass.ENUM, "compareTo", "(Ljava/lang/Enum;)I");
 	private static final JavaMethod ENUM_NAME = JavaMethod.getNativeVirtual(JavaClass.ENUM, "name", "()Ljava/lang/String;");
-	public static final JavaMethod ENUM_ORDINAL = JavaMethod.getNativeVirtual(JavaClass.ENUM, "ordinal", "()I");
+	private static final JavaMethod ENUM_ORDINAL = JavaMethod.getNativeVirtual(JavaClass.ENUM, "ordinal", "()I");
 	private static final JavaMethod HASHMAP_INIT = JavaMethod.getNativeConstructor(JavaClass.HASHMAP, "()V");
-	private static final JavaMethod MAP_GET = JavaMethod.getInterface(JavaClass.MAP, "get", "(Ljava/lang/Object;)Ljava/lang/Object;", true);
-	private static final JavaMethod MAP_PUT = JavaMethod.getInterface(JavaClass.MAP, "put", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", true);
+	private static final JavaMethod MAP_GET = JavaMethod.getInterface(JavaClass.MAP, "get", "(Ljava/lang/Object;)Ljava/lang/Object;");
+	private static final JavaMethod MAP_PUT = JavaMethod.getInterface(JavaClass.MAP, "put", "(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;");
 	private static final JavaMethod MAP_PUT_ALL = JavaMethod.getInterface(JavaClass.MAP, "putAll", "(Ljava/util/Map;)V");
 	private static final JavaMethod MAP_CONTAINS_KEY = JavaMethod.getInterface(JavaClass.MAP, "containsKey", "(Ljava/lang/Object;)Z");
 	private static final JavaMethod MAP_SIZE = JavaMethod.getInterface(JavaClass.MAP, "size", "()I");
@@ -1197,10 +1196,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 				break;
 			}
 			case FUNCTION_CALL:
-				FunctionTypeID expressionType = (FunctionTypeID) expression.target.type;
-				JavaMethod functionalInterface = context.getFunctionalInterface(expressionType);
-				javaWriter.invokeInterface(functionalInterface);
-				handleReturnValue(context.getFunction(expressionType).getHeader().getReturnType(), expression.instancedHeader.getReturnType());
+				javaWriter.invokeInterface(context.getFunctionalInterface(expression.target.type));
 				break;
 			default:
 				throw new UnsupportedOperationException("Unknown builtin: " + builtin);
@@ -1231,26 +1227,8 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		JavaMethod methodInfo = context.getJavaMethod(member);
 
 		if (methodInfo.compile) {
-			if (typeParameters.size() == (member.getTarget().definition.getNumberOfGenericParameters() + arguments.typeArguments.length)) {
+			if (typeParameters.size() == arguments.typeArguments.length) {
 				final JavaTypeExpressionVisitor javaTypeExpressionVisitor = new JavaTypeExpressionVisitor(context);
-
-				// Try to load all type parameters of "this" to the stack, if an expansion
-				if (member.getTarget().definition instanceof ExpansionDefinition) {
-					if (((ExpansionDefinition) member.getTarget().definition).target instanceof ArrayTypeID
-							&& member.getOwnerType() instanceof ArrayTypeID) {
-						//FIXME: Dirty hack until we get this to work better
-						// Problem: How can we get the TypeParameters of e.g. T[] when all info we have uses the filled in type info?
-						final TypeID elementType = ((ArrayTypeID) member.getOwnerType()).elementType;
-						elementType.accept(javaWriter, javaTypeExpressionVisitor);
-					} else {
-						for (int i = 0; i < member.getTarget().definition.getNumberOfGenericParameters(); i++) {
-
-							javaWriter.aConstNull(); // TODO: Replace with actual class
-							javaWriter.checkCast("java/lang/Class");
-						}
-					}
-				}
-
 				for (TypeID typeArgument : arguments.typeArguments) {
 					typeArgument.accept(javaWriter, javaTypeExpressionVisitor);
 				}
@@ -1401,8 +1379,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			getJavaWriter().checkCast(context.getInternalName(new OptionalTypeID(null, actual)));
 			actual.accept(actual, unboxingTypeVisitor);
 		} else {
-			Type asmType = Type.getType(context.getType(actual).getDescriptor());
-			getJavaWriter().checkCast(asmType);
+			getJavaWriter().checkCast(context.getInternalName(actual));
 		}
 	}
 
@@ -2161,7 +2138,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		//Bridge method!!!
 		if (!Objects.equals(methodInfo.descriptor, descriptor)) {
 			final JavaMethod bridgeMethodInfo = new JavaMethod(methodInfo.cls, methodInfo.kind, methodInfo.name, methodInfo.compile, methodInfo.descriptor, methodInfo.modifiers | JavaModifiers.BRIDGE | JavaModifiers.SYNTHETIC, methodInfo.genericResult, methodInfo.typeParameterArguments);
-			final JavaWriter bridgeWriter = new JavaWriter(context.logger, expression.position, lambdaCW, bridgeMethodInfo, null, methodInfo.descriptor, null, "Ljava/lang/Override;");
+			final JavaWriter bridgeWriter = new JavaWriter(context.logger, expression.position, lambdaCW, bridgeMethodInfo, null, methodInfo.descriptor, null, "java/lang/Override");
 			bridgeWriter.start();
 
 			//This.name(parameters, casted)
@@ -2194,9 +2171,9 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			//No @Override
 			functionWriter = new JavaWriter(context.logger, expression.position, lambdaCW, actualMethod, null, signature, null);
 		} else {
-			functionWriter = new JavaWriter(context.logger, expression.position, lambdaCW, methodInfo, null, signature, null, "Ljava/lang/Override;");
+			functionWriter = new JavaWriter(context.logger, expression.position, lambdaCW, methodInfo, null, signature, null, "java/lang/Override");
 		}
-		functionWriter.clazzVisitor.visitSource(expression.position.getFilename(), null);
+
 		javaWriter.newObject(className);
 		javaWriter.dup();
 
@@ -2702,7 +2679,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 			case ARRAY_CONSTRUCTOR_INITIAL_VALUE: {
 				ArrayTypeID type = (ArrayTypeID) expression.type;
 
-				final ArrayHelperType ASMType = new ArrayHelperType(type, context);
+				final Type ASMType = context.getType(expression.type);
 				final Type ASMElementType = context.getType(type.elementType);
 
 				final Label begin = new Label();
@@ -2734,7 +2711,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 				final Label end = new Label();
 				javaWriter.label(begin);
 
-				final ArrayHelperType ASMElementType = new ArrayHelperType(expression.type, context);
+				final Type ASMElementType = context.getType(expression.type);
 				final int dimension = ((ArrayTypeID) expression.type).dimension;
 				final int[] arraySizes = ArrayInitializerHelper.getArraySizeLocationsFromConstructor(dimension, expression.arguments.arguments, this);
 				ArrayInitializerHelper.visitMultiDimArray(javaWriter, arraySizes, new int[dimension], dimension, ASMElementType, (elementType, counterLocations) -> {
@@ -2761,7 +2738,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 				final Type originArrayType = context.getType(expression.arguments.arguments[0].type);
 				final int originArrayLocation = javaWriter.local(originArrayType);
 				javaWriter.storeObject(originArrayLocation);
-				ArrayHelperType destinationArrayType = new ArrayHelperType(type, context);
+				Type destinationArrayType = context.getType(expression.type);
 
 				final boolean indexed = builtin == BuiltinID.ARRAY_CONSTRUCTOR_PROJECTED_INDEXED;
 				final boolean canBeInLined = ArrayInitializerHelper.canBeInLined(expression.arguments.arguments[1]);
@@ -3335,7 +3312,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 
 		//The actual method
 		{
-			final JavaWriter functionWriter = new JavaWriter(context.logger, position, lambdaCW, implementationMethod, null, methodDescriptor, null, "Ljava/lang/Override;");
+			final JavaWriter functionWriter = new JavaWriter(context.logger, position, lambdaCW, implementationMethod, null, methodDescriptor, null, "java/lang/Override");
 			functionWriter.start();
 
 			//this.wrapped
@@ -3528,18 +3505,6 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 	public Void listToArray(CastExpression value) {
 		//value.target.accept(this);
 		javaWriter.iConst0();
-		final ArrayHelperType arrayHelperType = new ArrayHelperType(((ArrayTypeID)value.type).elementType, context);
-		arrayHelperType.newArray(javaWriter);
-		final JavaMethod toArray = new JavaMethod(JavaClass.COLLECTION, JavaMethod.Kind.INSTANCE, "toArray", true, "([Ljava/lang/Object;)[Ljava/lang/Object;", 0, true);
-		javaWriter.invokeInterface(toArray);
-		javaWriter.checkCast(context.getType(value.type));
-		return null;
-	}
-
-	@Override
-	public Void setToArray(CastExpression value) {
-		//value.target.accept(this);
-		javaWriter.iConst0();
 		final Type type = context.getType(((ArrayTypeID) value.type).elementType);
 		javaWriter.newArray(type);
 		final JavaMethod toArray = new JavaMethod(JavaClass.COLLECTION, JavaMethod.Kind.INSTANCE, "toArray", true, "([Ljava/lang/Object;)[Ljava/lang/Object;", 0, true);
@@ -3565,7 +3530,7 @@ public class JavaExpressionVisitor implements ExpressionVisitor<Void>, JavaNativ
 		javaWriter.dup();
 
 		// Todo: Primitive method overloads if primitive Array!
-		final JavaMethod sort = JavaMethod.getNativeExpansion(JavaClass.ARRAYS, "sort", "([Ljava/lang/Object;)V");
+		final JavaMethod sort = JavaMethod.getNativeExpansion(JavaClass.ARRAYS, "sort", "([Ljava/lang/Object;)[Ljava/lang/Object;");
 		javaWriter.invokeStatic(sort);
 		return null;
 	}
