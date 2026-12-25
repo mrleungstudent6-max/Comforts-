@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_supports",
+  "key": {
+    "x": "minecraft:crimson_planks"
+  },
+  "pattern": [
+    "xx ",
+    "x  "
+  ],
+  "result": {
+    "id": "decorative_blocks:crimson_support",
+    "count": 6
+  },
+  "show_notification": true
+}

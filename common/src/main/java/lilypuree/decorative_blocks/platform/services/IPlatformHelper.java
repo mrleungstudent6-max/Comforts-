@@ -1,0 +1,22 @@
+package lilypuree.decorative_blocks.platform.services;
+
+import lilypuree.decorative_blocks.fluid.ThatchFluid;
+import com.illusivesoulworks.comforts.common.registry.RegistryObject;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.FlowingFluid;
+
+public interface IPlatformHelper {
+
+    boolean isModLoaded(String modid);
+
+    LiquidBlock createThatchFluidBlock(RegistryObject<FlowingFluid> fluid, BlockBehaviour.Properties properties);
+
+    ThatchFluid createThatchFlowingFluid(ThatchFluid.FluidReferenceHolder referenceHolder);
+
+    ThatchFluid createThatchStillFluid(ThatchFluid.FluidReferenceHolder referenceHolder);
+
+    CreativeModeTab.Builder createModTab();
+
+}

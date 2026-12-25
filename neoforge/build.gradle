@@ -41,6 +41,8 @@ neoForge {
 }
 
 dependencies {
+    compileOnly "mezz.jei:jei-${jei_minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${jei_minecraft_version}-neoforge-api:${jei_version}"
     implementation "net.neoforged:neoforge:${neoforge_version}"
     jarJar(implementation(group: 'com.illusivesoulworks.spectrelib', name: 'spectrelib-neoforge')) {
         version {
