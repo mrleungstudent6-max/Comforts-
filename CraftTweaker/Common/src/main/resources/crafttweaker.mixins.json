@@ -17,6 +17,7 @@
     "common.access.level.damage.AccessDamageSources",
     "common.access.loot.AccessLootContext",
     "common.access.loot.AccessLootContextBuilder",
+    "common.access.loot.AccessLootTables",
     "common.access.predicate.AccessLightningBoltPredicate",
     "common.access.predicate.AccessStatePropertiesPredicateBuilder",
     "common.access.recipe.AccessLegacyUpgradeRecipe",

@@ -1,40 +1,35 @@
 import com.blamejared.crafttweaker.gradle.Dependencies
 import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
-import com.blamejared.gradle.mod.utils.GMUtils
-import net.darkhax.curseforgegradle.TaskPublishCurseForge
-import net.darkhax.curseforgegradle.Constants as CFG_Constants
 
 plugins {
     id("fabric-loom") version "1.2-SNAPSHOT"
     id("com.blamejared.crafttweaker.default")
     id("com.blamejared.crafttweaker.loader")
-    id("net.darkhax.curseforgegradle")
-    id("com.modrinth.minotaur")
+}
+
+repositories {
+    maven("https://maven.terraformersmc.com/releases/") {
+        name = "TerraformersMC"
+        content {
+            includeGroup("com.terraformersmc")
+        }
+    }
 }
 
 dependencies {
     minecraft("com.mojang:minecraft:${Versions.MINECRAFT}")
-    mappings(loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-1.19.3:${Versions.PARCHMENT}@zip")
-    })
+    mappings(loom.officialMojangMappings())
     implementation("org.jetbrains:annotations:23.0.0")
     modImplementation("net.fabricmc:fabric-loader:${Versions.FABRIC_LOADER}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${Versions.FABRIC}")
     compileOnly(project(":Common"))
+    modCompileOnly("com.terraformersmc:modmenu:${Versions.MOD_MENU}") { isTransitive = false }
 
-    modLocalRuntime("me.shedaniel:RoughlyEnoughItems-api-fabric:${Versions.REI}") {
-        exclude("net.fabricmc", "fabric-loader")
-    }
-    modLocalRuntime("me.shedaniel:RoughlyEnoughItems-fabric:${Versions.REI}") {
-        exclude("net.fabricmc", "fabric-loader")
-    }
 
     implementation("org.reflections:reflections:${Versions.REFLECTIONS}")?.let { include(it) }
     implementation("org.javassist:javassist:${Versions.JAVA_ASSIST}")?.let { include(it) } // required for reflections
 
-    modImplementation("com.faux.fauxcustomentitydata:FauxCustomEntityData-fabric-1.19.4:${Versions.FAUX_CUSTOM_ENTITY_DATA}")
 
     gametestCompileOnly(files(project(":Common").dependencyProject.sourceSets.gametest.get().java.srcDirs))
     Dependencies.ZENCODE_TEST.forEach {
@@ -88,32 +83,6 @@ loom {
     }
 }
 
-tasks.create<TaskPublishCurseForge>("publishCurseForge") {
-    apiToken = System.getenv("curseforgeApiToken") ?: 0
 
-    val mainFile = upload(Properties.CURSE_PROJECT_ID, file("${project.buildDir}/libs/${base.archivesName.get()}-$version.jar"))
-    mainFile.changelogType = "markdown"
-    mainFile.changelog = GMUtils.smallChangelog(project, Properties.GIT_REPO)
-    mainFile.releaseType = CFG_Constants.RELEASE_TYPE_RELEASE
-    mainFile.addGameVersion(Versions.MINECRAFT)
-    mainFile.addJavaVersion("Java ${Versions.MOD_JAVA}")
-    mainFile.addRequirement("faux-custom-entity-data")
-    mainFile.addRequirement("fabric-api")
 
-    doLast {
-        project.ext.set("curse_file_url", "${Properties.CURSE_HOMEPAGE_LINK}/files/${mainFile.curseFileId}")
-    }
-}
 
-modrinth {
-    token.set(GMUtils.locateProperty(project, "modrinth_token"))
-    projectId.set(Properties.MODRINTH_PROJECT_ID)
-    changelog.set(GMUtils.smallChangelog(project, Properties.GIT_REPO))
-    versionName.set("Fabric-${Versions.MINECRAFT}-$version")
-    versionType.set("release")
-    uploadFile.set(tasks.remapJar.get())
-    dependencies {
-        required.project("faux-custom-entity-data")
-        required.project("fabric-api")
-    }
-}

@@ -8,6 +8,8 @@ import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.villager.CTTradeObject;
 import com.blamejared.crafttweaker.mixin.common.access.item.AccessIngredient;
 import com.blamejared.crafttweaker.platform.helper.inventory.IInventoryWrapper;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.nbt.CompoundTag;
@@ -26,6 +28,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.Nullable;
 
 import java.lang.annotation.Annotation;
@@ -103,6 +107,17 @@ public interface IPlatformHelper {
     Map<ResourceLocation, ILootModifier> getLootModifiersMap();
     
     IInventoryWrapper getPlayerInventory(Player player);
+    
+    List<LootPool> getLootPools(LootTable table);
+    
+    void setLootPools(LootTable table, List<LootPool> pools);
+    
+    default LootTable readLootTable(Gson gson, ResourceLocation id, JsonObject json) {
+        
+        return gson.fromJson(json, LootTable.class);
+    }
+    
+    default void setLootTableId(LootTable table, ResourceLocation id) {}
     
     default boolean canItemStacksStack(ItemStack first, ItemStack second) {
         

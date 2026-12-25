@@ -1,0 +1,14 @@
+fill 0 90 0 6 90 0 minecraft:chest
+loot insert 0 90 0 loot cttest:reward
+data get block 0 90 0 Items
+ct loot_table minecraft:chests/simple_dungeon
+ct license
+reload
+wait 6
+loot insert 4 90 0 loot cttest:reward
+data get block 4 90 0 Items
+loot insert 6 90 0 loot minecraft:chests/simple_dungeon
+data get block 6 90 0 Items
+tmcrashes scan
+wait 3
+stop
