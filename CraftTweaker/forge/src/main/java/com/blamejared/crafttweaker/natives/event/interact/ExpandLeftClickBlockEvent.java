@@ -1,6 +1,6 @@
 package com.blamejared.crafttweaker.natives.event.interact;
 
-import net.minecraftforge.common.util.Result;
+import net.minecraftforge.eventbus.api.Event.Result;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.event.ForgeEventCancellationCarrier;
 import com.blamejared.crafttweaker.api.event.ZenEvent;

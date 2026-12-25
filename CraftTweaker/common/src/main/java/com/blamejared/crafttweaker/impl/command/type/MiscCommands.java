@@ -29,7 +29,7 @@ public final class MiscCommands {
         handler.registerRootCommand(
                 "give",
                 Component.translatable("crafttweaker.command.description.give"),
-                builder -> builder.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)) // TODO("Permission API")
+                builder -> builder.requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS)) // TODO("Permission API")
                         .then(Commands.argument("item", IItemStackArgument.get())
                                 .executes(context -> {
                                     ExpandPlayer.give(context.getSource()

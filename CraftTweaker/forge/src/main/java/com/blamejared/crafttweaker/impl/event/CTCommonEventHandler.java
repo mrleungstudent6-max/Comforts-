@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.event;
 
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.item.IItemStack;
@@ -15,19 +16,18 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 
 import java.util.List;
-import java.util.function.Predicate;
 
 public class CTCommonEventHandler {
     
     public static void init() {
         
-        TickEvent.LevelTickEvent.Pre.BUS.addListener(CTCommonEventHandler::worldTick);
-        PlayerInteractEvent.RightClickBlock.BUS.addListener((Predicate<PlayerInteractEvent.RightClickBlock>) CTCommonEventHandler::blockInteract);
-        PlayerInteractEvent.EntityInteractSpecific.BUS.addListener((Predicate<PlayerInteractEvent.EntityInteractSpecific>) CTCommonEventHandler::entityInteract);
-        FurnaceFuelBurnTimeEvent.BUS.addListener(CTCommonEventHandler::burnTimeTweaker);
-        PlayerEvent.PlayerLoggedInEvent.BUS.addListener(CTCommonEventHandler::playerLogin);
-        PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(CTCommonEventHandler::playerLogout);
-        RegisterCommandsEvent.BUS.addListener(CTCommonEventHandler::registerCommands);
+        MinecraftForge.EVENT_BUS.addListener(CTCommonEventHandler::worldTick);
+        MinecraftForge.EVENT_BUS.addListener(CTCommonEventHandler::blockInteract);
+        MinecraftForge.EVENT_BUS.addListener(CTCommonEventHandler::entityInteract);
+        MinecraftForge.EVENT_BUS.addListener(CTCommonEventHandler::burnTimeTweaker);
+        MinecraftForge.EVENT_BUS.addListener(CTCommonEventHandler::playerLogin);
+        MinecraftForge.EVENT_BUS.addListener(CTCommonEventHandler::playerLogout);
+        MinecraftForge.EVENT_BUS.addListener(CTCommonEventHandler::registerCommands);
     }
     
     public static void worldTick(TickEvent.LevelTickEvent.Pre e) {
@@ -37,14 +37,18 @@ public class CTCommonEventHandler {
         }
     }
     
-    public static boolean blockInteract(PlayerInteractEvent.RightClickBlock e) {
+    public static void blockInteract(PlayerInteractEvent.RightClickBlock e) {
         
-        return Services.EVENT.onBlockInteract(e.getEntity(), e.getHand(), e.getHitVec());
+        if(Services.EVENT.onBlockInteract(e.getEntity(), e.getHand(), e.getHitVec())) {
+            e.setCanceled(true);
+        }
     }
     
-    public static boolean entityInteract(PlayerInteractEvent.EntityInteractSpecific e) {
+    public static void entityInteract(PlayerInteractEvent.EntityInteractSpecific e) {
         
-        return Services.EVENT.onEntityInteract(e.getEntity(), e.getHand(), e.getTarget());
+        if(Services.EVENT.onEntityInteract(e.getEntity(), e.getHand(), e.getTarget())) {
+            e.setCanceled(true);
+        }
     }
     
     public static void burnTimeTweaker(FurnaceFuelBurnTimeEvent e) {

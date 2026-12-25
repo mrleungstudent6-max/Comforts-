@@ -29,7 +29,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.NewRegistryEvent;
 import net.minecraftforge.registries.RegisterEvent;
@@ -38,12 +38,12 @@ import java.util.function.Consumer;
 
 public class ForgeRegistryHelper implements IRegistryHelper {
     
-    public static void init(BusGroup modBus) {
+    public static void init(IEventBus modBus) {
         
-        NewRegistryEvent.getBus(modBus).addListener((Consumer<NewRegistryEvent>) newRegistry -> CraftTweakerRegistries.init());
+        modBus.addListener((Consumer<NewRegistryEvent>) newRegistry -> CraftTweakerRegistries.init());
         
         // Thank you (neo)forge, very cool.
-        RegisterEvent.getBus(modBus).addListener((Consumer<RegisterEvent>) event -> {
+        modBus.addListener((Consumer<RegisterEvent>) event -> {
             if(Registries.LOOT_CONDITION_TYPE.equals(event.getRegistryKey())) {
                 event.register(Registries.LOOT_CONDITION_TYPE, helper -> {
                     helper.register(CraftTweakerConstants.rl("table_id"), LootTableIdCondition.TYPE);

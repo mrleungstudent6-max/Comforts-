@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.gametest.api.event;
 
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.internal.Event;
+import net.minecraftforge.eventbus.api.Event;
 
 import java.util.function.Consumer;
 

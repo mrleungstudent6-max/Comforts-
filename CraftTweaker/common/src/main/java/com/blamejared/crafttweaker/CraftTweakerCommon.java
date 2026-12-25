@@ -43,7 +43,7 @@ public class CraftTweakerCommon {
         
         final Thread patronThread = new Thread(() -> {
             try {
-                final String ua = CraftTweakerConstants.MOD_NAME + '|' + SharedConstants.getCurrentVersion().name();
+                final String ua = CraftTweakerConstants.MOD_NAME + '|' + SharedConstants.getCurrentVersion().getName();
                 final URL url = new URL("https://blamejared.com/patrons.txt");
                 final URLConnection urlConnection = url.openConnection();
                 urlConnection.setConnectTimeout(15000);

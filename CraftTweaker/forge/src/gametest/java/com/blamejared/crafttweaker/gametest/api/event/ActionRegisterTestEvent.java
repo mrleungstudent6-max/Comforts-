@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.gametest.api.event;
 
 import com.blamejared.crafttweaker.api.action.base.IUndoableAction;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.internal.Event;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 
 import java.util.function.Consumer;

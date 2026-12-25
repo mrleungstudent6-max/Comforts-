@@ -1,29 +1,51 @@
 package com.blamejared.crafttweaker.api.event.bus;
 
-import com.blamejared.crafttweaker.api.event.ForgeEventCancellationCarrier;
 import com.blamejared.crafttweaker.api.event.Phase;
+import com.blamejared.crafttweaker.api.util.GenericUtil;
+import com.google.common.base.Suppliers;
 import com.google.common.reflect.TypeToken;
-import net.minecraftforge.eventbus.api.bus.CancellableEventBus;
-import net.minecraftforge.eventbus.api.bus.EventBus;
-import net.minecraftforge.eventbus.api.listener.Priority;
+import net.minecraft.Util;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.GenericEvent;
+import net.minecraftforge.eventbus.api.IGenericEvent;
+import net.minecraftforge.fml.event.IModBusEvent;
+import org.apache.commons.lang3.NotImplementedException;
 
-import java.lang.reflect.Field;
-import java.util.ArrayList;
-import java.util.List;
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.lang.reflect.WildcardType;
+import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.Objects;
 import java.util.function.Consumer;
-import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 /**
- * Wires the given {@link IEventBus} onto the {@link EventBus} of a Forge event, which is in the {@code BUS} field of its class. Some
- * Forge events are only the parent of the actual events: in that case the buses of the events that are nested in the class are used.
+ * Wires the given {@link IEventBus} onto the default Forge's {@link net.minecraftforge.eventbus.api.IEventBus}.
  *
- * <p>By default, all event {@link Phase}s are automatically wired according to the various {@link Priority} values provided by Forge.</p>
+ * <p>The default event bus is {@link MinecraftForge#EVENT_BUS}.</p>
+ *
+ * <p>By default, all even {@link Phase}s are automatically wired according to the various {@link EventPriority} values
+ * provided by Forge.</p>
  *
  * @since 11.0.0
  */
 public final class ForgeEventBusWire implements IEventBusWire {
     
-    private static final IEventBusWire INSTANCE = new ForgeEventBusWire();
+    @FunctionalInterface
+    private interface ListenerRegistrationHandler<E extends Event> {
+        void register(final EventPriority priority, final boolean receiveCanceled, final Consumer<E> handler);
+    }
+    
+    private static final Supplier<IEventBusWire> INSTANCE = Suppliers.memoize(ForgeEventBusWire::new);
+    private static final Map<Phase, EventPriority> PRIORITIES = Util.make(new EnumMap<>(Phase.class), it -> {
+        it.put(Phase.EARLIEST, EventPriority.HIGHEST);
+        it.put(Phase.NORMAL, EventPriority.NORMAL);
+        it.put(Phase.LATEST, EventPriority.LOWEST);
+    });
     
     private ForgeEventBusWire() {}
     
@@ -35,82 +57,97 @@ public final class ForgeEventBusWire implements IEventBusWire {
      * @since 11.0.0
      */
     public static IEventBusWire of() {
-        
-        return INSTANCE;
+        return INSTANCE.get();
     }
     
     @Override
-    @SuppressWarnings({"rawtypes", "unchecked"})
     public <T> void registerBusForDispatch(final TypeToken<T> eventType, final IEventBus<T> bus) {
         
-        final List<EventBus<?>> forgeBuses = new ArrayList<>();
-        this.discoverBuses(eventType.getRawType(), forgeBuses);
-        if(forgeBuses.isEmpty()) {
-            // Forge posts events without a bus, like CriticalHitEvent, on the bus of the event that they extend
-            this.discoverParentBus(eventType.getRawType().getSuperclass(), forgeBuses);
+        if (!eventType.isSubtypeOf(Event.class)) {
+            throw new IllegalArgumentException("Unable to wire EventBus to Forge bus for type " + eventType);
         }
-        if(forgeBuses.isEmpty()) {
-            throw new IllegalArgumentException("Unable to wire EventBus to Forge bus for type " + eventType + ": it has no bus");
-        }
-        forgeBuses.forEach(forgeBus -> this.wire((EventBus) forgeBus, eventType.getRawType(), bus));
+        
+        this.registerBus(GenericUtil.uncheck(eventType), GenericUtil.uncheck(bus));
     }
     
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private <T> void wire(final EventBus forgeBus, final Class<? super T> eventType, final IEventBus<T> bus) {
+    private <T extends Event> void registerBus(final TypeToken<T> eventType, final IEventBus<T> bus) {
         
-        for(final Phase phase : Phase.values()) {
-            final byte priority = switch(phase) {
-                case EARLIEST -> Priority.HIGHEST;
-                case NORMAL -> Priority.NORMAL;
-                case LATEST -> Priority.LOWEST;
-            };
-            final Consumer<T> handler = event -> {
-                if(eventType.isInstance(event)) {
-                    bus.post(phase, event);
-                }
-            };
-            if(forgeBus instanceof final CancellableEventBus cancellable) {
-                final Predicate<T> listener = event -> ForgeEventCancellationCarrier.dispatch(event, handler);
-                cancellable.addListener(priority, listener);
-            } else {
-                forgeBus.addListener(priority, handler);
+        final ListenerRegistrationHandler<T> registrationHandler = this.discoverRegistrationHandler(eventType);
+        PRIORITIES.forEach((phase, priority) -> registrationHandler.register(priority, true, e -> bus.post(phase, e)));
+    }
+    
+    private <T extends Event> ListenerRegistrationHandler<T> discoverRegistrationHandler(final TypeToken<T> token) {
+        
+        final net.minecraftforge.eventbus.api.IEventBus bus = this.discoverBus(token);
+        final boolean isGeneric = token.isSubtypeOf(IGenericEvent.class);
+        final Class<T> rawClass = GenericUtil.uncheck(token.getRawType());
+        if (!isGeneric) {
+            return (priority, receiveCanceled, handler) -> bus.addListener(priority, receiveCanceled, rawClass, handler);
+        }
+        
+        return GenericUtil.uncheck(this.discoverGenericHandler(GenericUtil.uncheck(token), GenericUtil.uncheck(rawClass), bus));
+    }
+    
+    private <T extends Event> net.minecraftforge.eventbus.api.IEventBus discoverBus(final TypeToken<T> token) {
+        if (token.isSubtypeOf(IModBusEvent.class)) {
+            // TODO("")
+            throw new NotImplementedException("TODO");
+        }
+        
+        return MinecraftForge.EVENT_BUS;
+    }
+    
+    private <E, T extends GenericEvent<? extends E>> ListenerRegistrationHandler<T> discoverGenericHandler(
+            final TypeToken<T> token,
+            final Class<T> rawType,
+            final net.minecraftforge.eventbus.api.IEventBus bus
+    ) {
+        final Class<E> genericType = GenericUtil.uncheck(this.determineGeneric(token.getType()));
+        // TODO("Remove when Forge fixes the bug")
+        Objects.requireNonNull(genericType, "Expected a generic type for a generic event: buses listening to all instances are unsupported as of now");
+        return (priority, receiveCanceled, handler) -> bus.addGenericListener(genericType, priority, receiveCanceled, rawType, handler);
+    }
+    
+    private Class<?> determineGeneric(final Type type) {
+        if (!(type instanceof ParameterizedType generic)) {
+            throw new IllegalArgumentException("Generic event must be specified by a parameterized type, not " + type.getTypeName() + '/' + type.getClass().getName());
+        }
+        
+        final Type[] generics = generic.getActualTypeArguments();
+        if (generics.length != 1) {
+            throw new IllegalArgumentException("Generic event on Forge requires only a single parameter type, but got " + Arrays.deepToString(generics));
+        }
+        
+        final Type argument = generics[0];
+        return this.determineInnerGeneric(argument);
+    }
+    
+    private Class<?> determineInnerGeneric(final Type type) {
+        if (type instanceof Class<?> clazz) {
+            // The type is already a raw type
+            return clazz;
+        }
+        
+        if (type instanceof ParameterizedType generic) {
+            // Forge discards any further specifications, so we can just convert it to a raw type and make do with it
+            final Type raw = generic.getRawType();
+            if (!(raw instanceof Class<?> clazz)) {
+                throw new UnsupportedOperationException("Java reflection API has changed");
             }
+            return clazz;
         }
-    }
-    
-    private void discoverParentBus(final Class<?> eventType, final List<EventBus<?>> buses) {
         
-        for(Class<?> type = eventType; type != null && buses.isEmpty(); type = type.getSuperclass()) {
-            this.addOwnBus(type, buses);
-        }
-    }
-    
-    private void discoverBuses(final Class<?> eventType, final List<EventBus<?>> buses) {
-        
-        if(this.addOwnBus(eventType, buses)) {
-            return;
-        }
-        for(final Class<?> child : eventType.getDeclaredClasses()) {
-            if(eventType.isAssignableFrom(child)) {
-                this.discoverBuses(child, buses);
+        if (type instanceof WildcardType wildcard) {
+            final Type[] upperBounds = wildcard.getUpperBounds();
+            final Type[] lowerBounds = wildcard.getLowerBounds();
+            if (upperBounds.length == 1 && lowerBounds.length == 0 && upperBounds[0] == Object.class) {
+                return null;
             }
+            
+            throw new IllegalArgumentException("Generic event on Forge must not be parameterized with wildcards");
         }
-    }
-    
-    private boolean addOwnBus(final Class<?> eventType, final List<EventBus<?>> buses) {
         
-        try {
-            final Field field = eventType.getDeclaredField("BUS");
-            if(EventBus.class.isAssignableFrom(field.getType())) {
-                buses.add((EventBus<?>) field.get(null));
-                return true;
-            }
-        } catch(final NoSuchFieldException e) {
-            // The events that are related to it may have a bus
-        } catch(final IllegalAccessException e) {
-            throw new IllegalArgumentException("Unable to wire EventBus to Forge bus for type " + eventType, e);
-        }
-        return false;
+        throw new IllegalArgumentException("Type " + type.getTypeName() + '/' + type.getClass().getName() + " is unsupported on Forge");
     }
     
 }

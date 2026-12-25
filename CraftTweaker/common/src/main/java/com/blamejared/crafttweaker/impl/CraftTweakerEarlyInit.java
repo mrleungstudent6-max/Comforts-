@@ -32,7 +32,7 @@ public final class CraftTweakerEarlyInit {
         LOGGER.get().info(
                 "{} is running on a Minecraft {} {} {} modded with platform {}",
                 CraftTweakerConstants.MOD_NAME,
-                SharedConstants.getCurrentVersion().name(),
+                SharedConstants.getCurrentVersion().getName(),
                 Services.PLATFORM.isDevelopmentEnvironment() ? "development" : "production",
                 Services.DISTRIBUTION.getDistributionType(),
                 Services.PLATFORM.getPlatformName()

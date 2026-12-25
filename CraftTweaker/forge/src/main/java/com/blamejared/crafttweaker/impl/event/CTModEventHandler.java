@@ -1,7 +1,7 @@
 package com.blamejared.crafttweaker.impl.event;
 
-import net.minecraftforge.eventbus.api.bus.BusGroup;
-import net.minecraftforge.eventbus.api.listener.Priority;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.EventPriority;
 import com.blamejared.crafttweaker.api.tag.TagLoadResult;
 import com.blamejared.crafttweaker.api.tag.CraftTweakerTagRegistry;
 import net.minecraft.core.Registry;
@@ -15,9 +15,9 @@ import java.util.List;
 
 public class CTModEventHandler {
     
-    public static void init(final BusGroup bus) {
+    public static void init(final IEventBus bus) {
         
-        GatherDataEvent.getBus(bus).addListener(Priority.HIGHEST, CTModEventHandler::gatherData);
+        bus.addListener(EventPriority.HIGHEST, CTModEventHandler::gatherData);
     }
     
     public static void gatherData(GatherDataEvent event) {

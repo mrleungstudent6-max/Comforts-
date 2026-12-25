@@ -3,7 +3,6 @@ package com.blamejared.crafttweaker.natives.entity;
 import net.minecraft.world.item.component.CustomData;
 import com.blamejared.crafttweaker.api.util.TypedEntityDataUtil;
 import net.minecraft.world.entity.LivingEntity;
-import com.blamejared.crafttweaker.api.util.ValueIoUtil;
 import net.minecraft.server.level.ServerLevel;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.data.MapData;
@@ -767,7 +766,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("canBeCollidedWith")
     public static boolean canBeCollidedWith(Entity internal) {
         
-        return internal.canBeCollidedWith(null);
+        return internal.canBeCollidedWith();
     }
     
     /**
@@ -1907,7 +1906,7 @@ public class ExpandEntity {
     @ZenCodeType.Getter("data")
     public static MapData getData(Entity internal) {
         
-        return new MapData(ValueIoUtil.save(internal.registryAccess(), internal::saveWithoutId));
+        return new MapData(internal.saveWithoutId(new CompoundTag()));
     }
     
     /**
@@ -1920,8 +1919,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void updateData(Entity internal, MapData data) {
         
-        internal.load(ValueIoUtil.input(internal.registryAccess(), ValueIoUtil.save(internal.registryAccess(), internal::saveWithoutId)
-                .merge(data.getInternal())));
+        internal.load(internal.saveWithoutId(new CompoundTag()).merge(data.getInternal()));
     }
     
     /**

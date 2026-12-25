@@ -22,7 +22,7 @@ public final class OnlyIfParameterGameVersion extends OnlyIfParameter {
             return OnlyIfParameterHit.invalid();
         }
         
-        final String gameVersion = SharedConstants.getCurrentVersion().name();
+        final String gameVersion = SharedConstants.getCurrentVersion().getName();
         final boolean conditionMet = Arrays.asList(additionalArguments).contains(gameVersion);
         return OnlyIfParameterHit.basedOn(conditionMet, additionalArguments.length);
     }

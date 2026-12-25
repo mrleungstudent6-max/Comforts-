@@ -6,7 +6,7 @@ import com.blamejared.crafttweaker.impl.event.CTCommonEventHandler;
 import com.blamejared.crafttweaker.impl.event.CTModEventHandler;
 import com.blamejared.crafttweaker.platform.ForgeRegistryHelper;
 import com.blamejared.crafttweaker.platform.network.ForgeNetworkHelper;
-import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -17,14 +17,14 @@ public class CraftTweakerForge {
     
     public CraftTweakerForge(FMLJavaModLoadingContext context) {
         
-        final BusGroup bus = context.getModBusGroup();
+        final IEventBus bus = context.getModEventBus();
         
         CraftTweakerCommon.init();
         ForgeRegistryHelper.init(bus);
         CraftTweakerCommon.getPluginManager().loadPlugins();
         ForgeNetworkHelper.init();
         
-        FMLCommonSetupEvent.getBus(bus).addListener(this::setup);
+        bus.addListener(this::setup);
         CTModEventHandler.init(bus);
         CTCommonEventHandler.init();
         if(FMLEnvironment.dist.isClient()) {
