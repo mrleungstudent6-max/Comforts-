@@ -1,2 +1,0 @@
-#noload
-panic "test";

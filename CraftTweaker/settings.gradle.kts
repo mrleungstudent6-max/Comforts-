@@ -3,78 +3,26 @@ import java.io.FileFilter
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        mavenCentral()
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.fabricmc.net") {
-                    name = "Fabric"
-                }
-            }
-            filter {
-                includeGroup("net.fabricmc")
-                includeGroup("fabric-loom")
-            }
+        maven("https://maven.fabricmc.net/") {
+            name = "Fabric"
         }
-        maven("https://maven.neoforged.net/releases") {
-            content {
-//                includeModule("net.neoforged.moddev", "net.neoforged.moddev.gradle.plugin")
-//                includeModule("net.neoforged.moddev.junit", "net.neoforged.moddev.junit.gradle.plugin")
-                includeGroupAndSubgroups("net.neoforged")
-            }
+        maven("https://repo.spongepowered.org/repository/maven-public/") {
+            name = "Sponge Snapshots"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://repo.spongepowered.org/repository/maven-public") {
-                    name = "Sponge"
-                }
-            }
-            filter {
-                includeGroupAndSubgroups("org.spongepowered")
-            }
+        maven("https://maven.minecraftforge.net") {
+            name = "Forge"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.minecraftforge.net") {
-                    name = "Forge"
-                }
-            }
-            filter {
-                includeGroup("net.minecraftforge")
-            }
+        maven("https://maven.parchmentmc.org") {
+            name = "ParchmentMC"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.parchmentmc.org") {
-                    name = "ParchmentMC"
-                }
-            }
-            filter {
-                includeGroup("org.parchmentmc.data")
-            }
+        maven("https://maven.blamejared.com") {
+            name = "BlameJared"
         }
-
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.blamejared.com") {
-                    name = "BlameJared"
-                }
-            }
-            filter {
-                includeGroupAndSubgroups("com.blamejared")
-                includeGroupAndSubgroups("net.darkhax")
-            }
-        }
-
     }
-}
-
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.8.0"
 }
 
 rootProject.name = "CraftTweaker"
 val excludedProjects = setOf(
-        "buildSrc",
         "ModuleDeserializer",
         "ModuleSerializationShared",
         "ModuleSerializer",
@@ -90,10 +38,9 @@ val excludedProjects = setOf(
 include("ZenCode")
 collectSubProjects("ZenCode")
 
-include("common")
-include("fabric")
-//include("forge")
-include("neoforge")
+include("Common")
+include("Fabric")
+include("Forge")
 
 if (file("CraftTweaker-Annotation-Processors").exists()) {
     includeBuild("CraftTweaker-Annotation-Processors") {
