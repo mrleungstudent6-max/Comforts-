@@ -2,7 +2,7 @@ package com.blamejared.crafttweaker.gradle
 
 object Versions {
 
-    const val MOD = "11.0"
+    const val MOD = "2.1.0"
     const val MOD_JAVA = "17"
     const val ZENCODE = "0.3.8"
     const val ZENCODE_JAVA = "8"
@@ -11,6 +11,7 @@ object Versions {
     const val FORGE = "44.1.17"
     const val FABRIC = "0.75.1+1.19.3"
     const val FABRIC_LOADER = "0.14.17"
+    const val MOD_MENU = "5.1.0"
     const val PARCHMENT = "2023.02.05"
     const val MIXIN = "0.8.5"
 

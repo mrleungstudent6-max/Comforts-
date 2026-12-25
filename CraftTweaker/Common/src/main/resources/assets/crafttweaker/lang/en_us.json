@@ -15,6 +15,8 @@
   "crafttweaker.command.description.ctgui" : "Provides info on the state of CTGUI",
   "crafttweaker.command.description.discord" : "Provides a link to the CraftTweaker discord server",
   "crafttweaker.command.description.docs" : "Opens a link to the docs",
+  "crafttweaker.command.description.license" : "Shows the copyright notices of the parts of this mod",
+  "crafttweaker.command.description.loot_table" : "Shows the pools and entries of a loot table, for LootTweaker scripts",
   "crafttweaker.command.description.dump" : "Dumps available sub commands for the dump command",
   "crafttweaker.command.description.dump.brackets" : "Dumps available Bracket Expressions into the /ct_dumps folder",
   "crafttweaker.command.description.dump.info" : "Outputs a list of all known '%s' Brackets",

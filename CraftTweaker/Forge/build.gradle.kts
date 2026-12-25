@@ -1,19 +1,13 @@
 import com.blamejared.crafttweaker.gradle.Dependencies
 import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
-import com.blamejared.gradle.mod.utils.GMUtils
-import net.darkhax.curseforgegradle.TaskPublishCurseForge
 import org.gradle.kotlin.dsl.publishing
-import net.darkhax.curseforgegradle.Constants as CFG_Constants
 
 plugins {
     id("com.blamejared.crafttweaker.default")
     id("com.blamejared.crafttweaker.loader")
     id("net.minecraftforge.gradle") version ("[6.0,6.2)")
-    id("org.parchmentmc.librarian.forgegradle") version ("1.+")
     id("org.spongepowered.mixin") version ("0.7-SNAPSHOT")
-    id("net.darkhax.curseforgegradle")
-    id("com.modrinth.minotaur")
 }
 
 mixin {
@@ -21,6 +15,8 @@ mixin {
 
     config("${Properties.MOD_ID}.mixins.json")
     config("${Properties.MOD_ID}.forge.mixins.json")
+    config("tmcrashes.mixins.json")
+    config("custommainmenu.mixins.json")
 }
 
 dependencies {
@@ -29,13 +25,12 @@ dependencies {
 
     compileOnly(fg.deobf("mezz.jei:jei-${Versions.MINECRAFT}-common-api:${Versions.JEI}"))
     compileOnly(fg.deobf("mezz.jei:jei-${Versions.MINECRAFT}-forge-api:${Versions.JEI}"))
-    localOnlyRuntime(fg.deobf("mezz.jei:jei-${Versions.MINECRAFT}-forge:${Versions.JEI}"))
 
     annotationProcessor("org.spongepowered:mixin:${Versions.MIXIN}-SNAPSHOT:processor")
 }
 
 minecraft {
-    mappings("parchment", "${Versions.MINECRAFT}-${Versions.PARCHMENT}-${Versions.MINECRAFT}")
+    mappings("official", Versions.MINECRAFT)
     accessTransformer(file("src/main/resources/META-INF/accesstransformer.cfg"))
 
     runs {
@@ -140,26 +135,5 @@ publishing {
     }
 }
 
-tasks.create<TaskPublishCurseForge>("publishCurseForge") {
-    apiToken = GMUtils.locateProperty(project, "curseforgeApiToken") ?: 0
 
-    val mainFile = upload(Properties.CURSE_PROJECT_ID, file("${project.buildDir}/libs/${base.archivesName.get()}-$version.jar"))
-    mainFile.changelogType = "markdown"
-    mainFile.changelog = GMUtils.smallChangelog(project, Properties.GIT_REPO)
-    mainFile.releaseType = CFG_Constants.RELEASE_TYPE_RELEASE
-    mainFile.addJavaVersion("Java ${Versions.MOD_JAVA}")
-//    mainFile.addRequirement("jeitweaker")
 
-    doLast {
-        project.ext.set("curse_file_url", "${Properties.CURSE_HOMEPAGE_LINK}/files/${mainFile.curseFileId}")
-    }
-}
-
-modrinth {
-    token.set(GMUtils.locateProperty(project, "modrinth_token"))
-    projectId.set(Properties.MODRINTH_PROJECT_ID)
-    changelog.set(GMUtils.smallChangelog(project, Properties.GIT_REPO))
-    versionName.set("Forge-${Versions.MINECRAFT}-$version")
-    versionType.set("release")
-    uploadFile.set(tasks.jar.get())
-}
