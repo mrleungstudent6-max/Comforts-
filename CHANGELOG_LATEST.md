@@ -2,16 +2,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 This is a copy of the changelog for the most recent version. For the full version history, see [CHANGELOG.md](CHANGELOG.md).
 
-## [17.1.0+26.3] - 2026.12.24
+## [17.1.1+26.3] - 2026.12.25
 Unofficial port, not released or supported by Illusive Soulworks.
-### Added
-- Added Forge support
-### Changed
-- Updated to Minecraft 26.3
-- Updated to SpectreLib 0.23.0
-- Fabric: sleep data is now stored with the Fabric API attachments instead of Cardinal Components, saved sleep data from
-  older Fabric versions is not carried over
-- Recipes, loot tables, tags and models are now maintained by hand, the data generators were removed
 ### Fixed
-- Fixed the optional shapeless Rope and Nail recipe and its advancement using different load conditions, which stopped
-  worlds from loading on this Minecraft version
+- Fabric: Fixed players floating above sleeping bags and hammocks while sleeping
+- Forge: Fixed sleeping bags not being slept in when used from the hand

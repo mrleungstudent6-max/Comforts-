@@ -39,6 +39,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class ComfortsFabricMod implements ModInitializer {
 
@@ -57,6 +58,17 @@ public class ComfortsFabricMod implements ModInitializer {
         return EventResult.ALLOW;
       }
       return EventResult.PASS;
+    });
+    // Fabric API swaps the block for a vanilla bed while the sleeping position is calculated, which
+    // leaves players floating above the lower sleeping bags and hammocks
+    EntitySleepEvents.START_SLEEPING.register((entity, sleepingPos) -> {
+      BlockState state = entity.level().getBlockState(sleepingPos);
+
+      if (state.getBlock() instanceof BaseComfortsBlock comfortsBlock) {
+        comfortsBlock.getSleepHeight(state, entity.level(), sleepingPos).ifPresent(
+            height -> entity.setPos(sleepingPos.getX() + 0.5D, sleepingPos.getY() + height + 0.125D,
+                sleepingPos.getZ() + 0.5D));
+      }
     });
     EntitySleepEvents.STOP_SLEEPING.register((entity, sleepingPos) -> {
 
