@@ -20,9 +20,17 @@ public final class LootJson {
     
     public static JsonObject typed(final String type) {
         
-        final JsonObject object = new JsonObject();
-        object.addProperty("type", type);
-        return object;
+        return with(new JsonObject(), "type", type);
+    }
+    
+    public static JsonObject condition(final String type) {
+        
+        return with(new JsonObject(), "condition", type);
+    }
+    
+    public static JsonObject function(final String type) {
+        
+        return with(new JsonObject(), "function", type);
     }
     
     public static JsonObject with(final JsonObject object, final String key, final JsonElement value) {
@@ -70,37 +78,31 @@ public final class LootJson {
     }
     
     /**
-     * Adds conditions to the single {@code condition} that pools, entries, and functions have.
+     * Adds conditions to the {@code conditions} that pools, entries, and functions have.
      */
     public static void addConditions(final JsonObject owner, final List<JsonElement> conditions) {
         
-        if(conditions.isEmpty()) {
-            return;
-        }
-        final JsonArray terms = new JsonArray();
-        final JsonElement existing = owner.get("condition");
-        if(existing != null) {
-            if(existing.isJsonObject() && existing.getAsJsonObject().get("type").getAsString().equals("minecraft:all_of")
-                    && existing.getAsJsonObject().get("terms").isJsonArray()) {
-                terms.addAll(existing.getAsJsonObject().getAsJsonArray("terms"));
-            } else {
-                terms.add(existing);
-            }
-        }
-        conditions.forEach(terms::add);
-        owner.add("condition", terms.size() == 1 ? terms.get(0) : with(typed("minecraft:all_of"), "terms", terms));
+        append(owner, "conditions", conditions);
     }
     
     /**
-     * Adds functions to the single {@code modifier} that pools and entries have.
+     * Adds functions to the {@code functions} that pools and entries have.
      */
     public static void addFunctions(final JsonObject owner, final List<JsonElement> functions) {
         
-        if(functions.isEmpty()) {
+        if(!functions.isEmpty() && owner.has("children")) {
+            throw new IllegalArgumentException("An entry that holds other entries cannot have functions in this version of the game");
+        }
+        append(owner, "functions", functions);
+    }
+    
+    private static void append(final JsonObject owner, final String key, final List<JsonElement> elements) {
+        
+        if(elements.isEmpty()) {
             return;
         }
         final JsonArray all = new JsonArray();
-        final JsonElement existing = owner.get("modifier");
+        final JsonElement existing = owner.get(key);
         if(existing != null) {
             if(existing.isJsonArray()) {
                 all.addAll(existing.getAsJsonArray());
@@ -108,8 +110,8 @@ public final class LootJson {
                 all.add(existing);
             }
         }
-        functions.forEach(all::add);
-        owner.add("modifier", all.size() == 1 ? all.get(0) : all);
+        elements.forEach(all::add);
+        owner.add(key, all);
     }
     
 }
