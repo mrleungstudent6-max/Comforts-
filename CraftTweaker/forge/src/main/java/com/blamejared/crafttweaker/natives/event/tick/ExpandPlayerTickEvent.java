@@ -27,10 +27,7 @@ public class ExpandPlayerTickEvent {
     @ZenCodeType.Getter("player")
     public static Player getPlayer(TickEvent.PlayerTickEvent internal) {
         
-        return switch(internal) {
-            case TickEvent.PlayerTickEvent.Pre event -> event.player();
-            case TickEvent.PlayerTickEvent.Post event -> event.player();
-        };
+        return internal.player;
     }
     
     @ZenCodeType.Method

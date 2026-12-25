@@ -9,7 +9,7 @@ public class NeoForgeDistributionHelper implements IDistributionHelper {
     @Override
     public DistributionType getDistributionType() {
         
-        return DistributionType.from(FMLLoader.getCurrent().getDist());
+        return DistributionType.from(FMLLoader.getDist());
     }
     
 }

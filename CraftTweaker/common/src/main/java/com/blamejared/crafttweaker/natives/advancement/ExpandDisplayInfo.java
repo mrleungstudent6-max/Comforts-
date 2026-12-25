@@ -70,7 +70,7 @@ public class ExpandDisplayInfo {
     @ZenCodeType.Getter("background")
     public static ResourceLocation getBackground(DisplayInfo internal) {
         
-        return internal.getBackground().map(ClientAsset.ResourceTexture::id).orElse(null);
+        return internal.getBackground().map(ClientAsset::id).orElse(null);
     }
     
     /**

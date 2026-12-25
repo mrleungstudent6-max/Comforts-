@@ -278,7 +278,7 @@ public final class DumpCommands {
             builder.executes(context -> {
                 
                 Services.PLATFORM.fakePlayers()
-                        .map(it -> it.name() + " -> " + it.id())
+                        .map(it -> it.getName() + " -> " + it.getId())
                         .forEach(it -> CraftTweakerCommon.logger().info(it));
                 
                 CommandUtilities.openLogFile(context.getSource(), Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.fake_players")), CommandUtilities.getFormattedLogFile())

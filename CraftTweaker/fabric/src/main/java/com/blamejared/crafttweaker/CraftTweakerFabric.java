@@ -4,7 +4,7 @@ import java.util.Collection;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import net.fabricmc.fabric.api.registry.FuelRegistryEvents;
 import net.minecraft.server.packs.PackType;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import com.blamejared.crafttweaker.impl.loot.modifier.LootModifierManagerReloadListener;
 import com.blamejared.crafttweaker.impl.entity.FabricEntityData;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceManager;
@@ -29,8 +29,8 @@ public class CraftTweakerFabric implements ModInitializer {
         CraftTweakerCommon.init();
         FabricRegistryHelper.init();
         FabricEntityData.init();
-        ResourceLoader.get(PackType.SERVER_DATA)
-                .registerReloader(LootModifierManagerReloadListener.RELOAD_LISTENER_ID, new LootModifierManagerReloadListener());
+        ResourceManagerHelper.get(PackType.SERVER_DATA)
+                .registerReloadListener(new LootModifierManagerReloadListener());
         // Fuels do not depend on the recipe type here
         FuelRegistryEvents.BUILD.register((builder, context) -> Services.EVENT.getBurnTimes()
                 .values()

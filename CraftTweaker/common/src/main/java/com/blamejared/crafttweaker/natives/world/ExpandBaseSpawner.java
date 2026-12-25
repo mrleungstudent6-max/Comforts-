@@ -42,7 +42,7 @@ public class ExpandBaseSpawner {
     @ZenCodeType.Getter("oSpin")
     public static double getoSpin(BaseSpawner internal) {
         
-        return internal.getOSpin();
+        return internal.getoSpin();
     }
     
 }

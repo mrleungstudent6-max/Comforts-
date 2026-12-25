@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.component;
 
+import com.blamejared.crafttweaker.api.util.TypedEntityDataUtil;
 import net.minecraft.core.Holder;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import org.jetbrains.annotations.ApiStatus;
@@ -12,7 +13,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.component.Bees;
 import net.minecraft.world.item.component.OminousBottleAmplifier;
 import net.minecraft.world.item.component.InstrumentComponent;
@@ -2140,7 +2140,29 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("entityData")
     default CustomData getEntityData() {
         
-        return CustomData.of(this.<TypedEntityData<EntityType<?>>> _get(DataComponents.ENTITY_DATA).copyTagWithoutId());
+        return _get(DataComponents.ENTITY_DATA);
+    }
+    
+    /**
+     * Sets the &lt;componenttype:minecraft:entity_data&gt; of the ComponentAccess to have the given {@link MapData}
+     *
+     * @return The new instance with the modified data.
+     */
+    @ZenCodeType.Method
+    default T withEntityData(MapData data) {
+        
+        return withEntityData(CustomData.of(data.getInternal()));
+    }
+    
+    /**
+     * Sets the &lt;componenttype:minecraft:entity_data&gt; of the ComponentAccess to have the given {@link CustomData}, which has the type in the `id` tag.
+     *
+     * @return The new instance with the modified data.
+     */
+    @ZenCodeType.Method
+    default T withEntityData(CustomData data) {
+        
+        return _with(DataComponents.ENTITY_DATA, data);
     }
     
     /**
@@ -2162,7 +2184,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withEntityData(EntityType<Entity> type, CustomData data) {
         
-        return _with(DataComponents.ENTITY_DATA, TypedEntityData.of(GenericUtil.uncheck(type), data.copyTag()));
+        return _with(DataComponents.ENTITY_DATA, TypedEntityDataUtil.entity(type, data));
     }
     
     /**
@@ -2249,7 +2271,29 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Getter("blockEntityData")
     default CustomData getBlockEntityData() {
         
-        return CustomData.of(this.<TypedEntityData<BlockEntityType<?>>> _get(DataComponents.BLOCK_ENTITY_DATA).copyTagWithoutId());
+        return _get(DataComponents.BLOCK_ENTITY_DATA);
+    }
+    
+    /**
+     * Sets the &lt;componenttype:minecraft:block_entity_data&gt; of the ComponentAccess to have the given {@link MapData}
+     *
+     * @return The new instance with the modified data.
+     */
+    @ZenCodeType.Method
+    default T withBlockEntityData(MapData data) {
+        
+        return withBlockEntityData(CustomData.of(data.getInternal()));
+    }
+    
+    /**
+     * Sets the &lt;componenttype:minecraft:block_entity_data&gt; of the ComponentAccess to have the given {@link CustomData}, which has the type in the `id` tag.
+     *
+     * @return The new instance with the modified data.
+     */
+    @ZenCodeType.Method
+    default T withBlockEntityData(CustomData data) {
+        
+        return _with(DataComponents.BLOCK_ENTITY_DATA, data);
     }
     
     /**
@@ -2271,7 +2315,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withBlockEntityData(BlockEntityType<BlockEntity> type, CustomData data) {
         
-        return _with(DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(GenericUtil.uncheck(type), data.copyTag()));
+        return _with(DataComponents.BLOCK_ENTITY_DATA, TypedEntityDataUtil.blockEntity(type, data));
     }
     
     /**

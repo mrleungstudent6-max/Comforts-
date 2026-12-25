@@ -17,7 +17,7 @@ public class ExpandWritableLevelData {
     @ZenCodeType.Method
     public static void setSpawn(WritableLevelData internal, BlockPos pos, float spawnAngle) {
         
-        internal.setSpawn(LevelData.RespawnData.of(internal.getRespawnData().dimension(), pos, spawnAngle, 0));
+        internal.setSpawn(pos, spawnAngle);
     }
     
 }

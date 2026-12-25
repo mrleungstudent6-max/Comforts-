@@ -32,7 +32,7 @@ public class ExpandItemCraftedEvent {
     @ZenCodeType.Getter("inventory")
     public static Container getInventory(PlayerEvent.ItemCraftedEvent internal) {
         
-        return internal.getContainer();
+        return internal.getInventory();
     }
     
 }

@@ -15,7 +15,7 @@ public class ExpandLevelData {
     @ZenCodeType.Getter("spawnAngle")
     public static float getSpawnAngle(LevelData internal) {
         
-        return internal.getRespawnData().yaw();
+        return internal.getSpawnAngle();
     }
     
     @ZenCodeType.Getter("gameTime")

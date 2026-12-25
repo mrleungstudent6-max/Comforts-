@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.item;
 
+import com.blamejared.crafttweaker.api.util.TypedEntityDataUtil;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.resources.ResourceKey;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
@@ -11,7 +12,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.item.component.Bees;
 import net.minecraft.world.item.component.OminousBottleAmplifier;
 import net.minecraft.world.item.component.InstrumentComponent;
-import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.component.DamageResistant;
 import net.minecraft.world.item.component.TooltipDisplay;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
@@ -384,10 +384,16 @@ public class ExpandItem {
         setComponent(internal, DataComponents.DEBUG_STICK_STATE, debugStickState);
     }
     
+    @ZenCodeType.Setter("entityData")
+    public static void setEntityData(Item internal, CustomData data) {
+        
+        setComponent(internal, DataComponents.ENTITY_DATA, data);
+    }
+    
     @ZenCodeType.Method
     public static void setEntityData(Item internal, EntityType<Entity> type, CustomData data) {
         
-        setComponent(internal, DataComponents.ENTITY_DATA, TypedEntityData.of(GenericUtil.uncheck(type), data.copyTag()));
+        setComponent(internal, DataComponents.ENTITY_DATA, TypedEntityDataUtil.entity(type, data));
     }
     
     @ZenCodeType.Setter("bucketEntityData")
@@ -396,10 +402,16 @@ public class ExpandItem {
         setComponent(internal, DataComponents.BUCKET_ENTITY_DATA, data);
     }
     
+    @ZenCodeType.Setter("blockEntityData")
+    public static void setBlockEntityData(Item internal, CustomData data) {
+        
+        setComponent(internal, DataComponents.BLOCK_ENTITY_DATA, data);
+    }
+    
     @ZenCodeType.Method
     public static void setBlockEntityData(Item internal, BlockEntityType<BlockEntity> type, CustomData data) {
         
-        setComponent(internal, DataComponents.BLOCK_ENTITY_DATA, TypedEntityData.of(GenericUtil.uncheck(type), data.copyTag()));
+        setComponent(internal, DataComponents.BLOCK_ENTITY_DATA, TypedEntityDataUtil.blockEntity(type, data));
     }
     
     @ZenCodeType.Setter("instrument")

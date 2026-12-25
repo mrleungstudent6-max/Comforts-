@@ -16,13 +16,13 @@ public class ExpandGameProfile {
     @ZenCodeType.Getter("id")
     public static UUID getId(GameProfile internal) {
         
-        return internal.id();
+        return internal.getId();
     }
     
     @ZenCodeType.Getter("name")
     public static String getName(GameProfile internal) {
         
-        return internal.name();
+        return internal.getName();
     }
     
 }

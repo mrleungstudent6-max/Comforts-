@@ -1,7 +1,6 @@
 package com.blamejared.crafttweaker.natives.game;
 
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.dedicated.DedicatedServer;
 import net.minecraft.world.level.GameRules;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.level.CraftTweakerSavedData;
@@ -100,7 +99,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("operatorUserPermissionLevel")
     public static int getOperatorUserPermissionLevel(MinecraftServer internal) {
         
-        return internal.operatorUserPermissionLevel();
+        return internal.getOperatorUserPermissionLevel();
     }
     
     /**
@@ -341,7 +340,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static void setPvpAllowed(MinecraftServer internal, boolean pvpAllowed) {
         
-        internal.getWorldData().getGameRules().getRule(GameRules.RULE_PVP).set(pvpAllowed, internal);
+        internal.setPvpAllowed(pvpAllowed);
     }
     
     /**
@@ -353,7 +352,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("isFlightAllowed")
     public static boolean isFlightAllowed(MinecraftServer internal) {
         
-        return internal.allowFlight();
+        return internal.isFlightAllowed();
     }
     
     /**
@@ -364,9 +363,7 @@ public class ExpandServer {
     @ZenCodeType.Method
     public static void setFlightAllowed(MinecraftServer internal, boolean flightAllowed) {
         
-        if(internal instanceof DedicatedServer server) {
-            server.setAllowFlight(flightAllowed);
-        }
+        internal.setFlightAllowed(flightAllowed);
     }
     
     /**
@@ -460,7 +457,7 @@ public class ExpandServer {
     @ZenCodeType.Getter("spawnProtectionRadius")
     public static int getSpawnProtectionRadius(MinecraftServer internal) {
         
-        return internal instanceof DedicatedServer server ? server.spawnProtectionRadius() : 0;
+        return internal.getSpawnProtectionRadius();
     }
     
     /**

@@ -13,9 +13,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import net.minecraft.server.ReloadableServerResources;
 import net.minecraft.server.MinecraftServer;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.fluid.MCFluidStack;
@@ -121,7 +119,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public boolean isDevelopmentEnvironment() {
         
-        return !FMLLoader.getCurrent().isProduction();
+        return !FMLLoader.isProduction();
     }
     
     @Override
@@ -228,19 +226,19 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public IItemHandlerWrapper getPlayerInventory(Player player) {
         
-        return new IItemHandlerWrapper(IItemHandler.of(player.getCapability(Capabilities.Item.ENTITY)));
+        return new IItemHandlerWrapper(player.getCapability(Capabilities.ItemHandler.ENTITY));
     }
     
     @Override
     public Set<MutableComponent> getFluidsForDump(ItemStack stack, Player player, InteractionHand hand) {
         
-        final ResourceHandler<FluidResource> handler = ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
+        final IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
         if(handler == null) {
             return Set.of();
         }
         Set<MutableComponent> components = new HashSet<>();
-        for(int i = 0; i < handler.size(); i++) {
-            components.add(Component.literal(IFluidStack.of(handler.getResource(i).toStack(handler.getAmountAsInt(i))).getCommandString()));
+        for(int i = 0; i < handler.getTanks(); i++) {
+            components.add(Component.literal(IFluidStack.of(handler.getFluidInTank(i)).getCommandString()));
         }
         return components;
     }

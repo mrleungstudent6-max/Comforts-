@@ -32,8 +32,8 @@ public class CTCommonEventHandler {
     
     public static void worldTick(TickEvent.LevelTickEvent.Pre e) {
         
-        if(e.level().dimension() == Level.OVERWORLD) {
-            SequenceManager.tick(e.level().isClientSide() ? SequenceType.CLIENT_THREAD_LEVEL : SequenceType.SERVER_THREAD_LEVEL);
+        if(e.level.dimension() == Level.OVERWORLD) {
+            SequenceManager.tick(e.level.isClientSide() ? SequenceType.CLIENT_THREAD_LEVEL : SequenceType.SERVER_THREAD_LEVEL);
         }
     }
     

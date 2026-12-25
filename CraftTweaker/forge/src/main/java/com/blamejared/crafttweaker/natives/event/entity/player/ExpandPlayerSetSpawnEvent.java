@@ -35,14 +35,14 @@ public class ExpandPlayerSetSpawnEvent {
     @ZenCodeType.Getter("newSpawn")
     public static BlockPos getNewSpawn(PlayerSetSpawnEvent internal) {
         
-        return internal.getConfig() == null ? null : internal.getConfig().respawnData().pos();
+        return internal.getConfig() == null ? null : internal.getConfig().pos();
     }
     
     @ZenCodeType.Nullable
     @ZenCodeType.Getter("spawnLevel")
     public static ResourceLocation getSpawnLevel(PlayerSetSpawnEvent internal) {
         
-        return internal.getConfig() == null ? null : internal.getConfig().respawnData().dimension().location();
+        return internal.getConfig() == null ? null : internal.getConfig().dimension().location();
     }
     
 }

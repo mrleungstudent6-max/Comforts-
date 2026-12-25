@@ -19,9 +19,9 @@ public class FabricClientHelper implements IClientHelper {
             Window window = Minecraft.getInstance().getWindow();
             try {
                 if(key.getType() == InputConstants.Type.KEYSYM) {
-                    return InputConstants.isKeyDown(window, keyCode);
+                    return InputConstants.isKeyDown(window.getWindow(), keyCode);
                 } else if(key.getType() == InputConstants.Type.MOUSE) {
-                    return GLFW.glfwGetMouseButton(window.handle(), keyCode) == GLFW.GLFW_PRESS;
+                    return GLFW.glfwGetMouseButton(window.getWindow(), keyCode) == GLFW.GLFW_PRESS;
                 }
             } catch(Exception ignored) {
             }

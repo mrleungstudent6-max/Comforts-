@@ -15,19 +15,13 @@ public class ExpandTickEvent {
     @ZenCodeType.Getter("side")
     public static LogicalSide getSide(TickEvent internal) {
         
-        return switch(internal) {
-            case TickEvent.LevelTickEvent event -> event.side();
-            case TickEvent.PlayerTickEvent event -> event.side();
-            case TickEvent.ServerTickEvent ignored -> LogicalSide.SERVER;
-            default -> LogicalSide.CLIENT;
-        };
+        return internal.side;
     }
     
     @ZenCodeType.Getter("isStart")
     public static boolean isStart(TickEvent internal) {
         
-        return internal instanceof TickEvent.LevelTickEvent.Pre || internal instanceof TickEvent.PlayerTickEvent.Pre
-                || internal instanceof TickEvent.ServerTickEvent.Pre || internal instanceof TickEvent.ClientTickEvent.Pre;
+        return internal.phase == TickEvent.Phase.START;
     }
     
     @ZenCodeType.Getter("isEnd")

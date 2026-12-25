@@ -18,7 +18,7 @@ public class ExpandResolvableProfile {
     @ZenCodeType.Nullable
     public static UUID id(ResolvableProfile internal) {
         
-        return internal.partialProfile().id();
+        return internal.id().orElse(null);
     }
     
     @ZenCodeType.Getter("name")
@@ -31,7 +31,7 @@ public class ExpandResolvableProfile {
     @ZenCodeType.Getter("gameProfile")
     public static GameProfile gameProfile(ResolvableProfile internal) {
         
-        return internal.partialProfile();
+        return internal.gameProfile();
     }
     
 }

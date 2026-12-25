@@ -1,7 +1,8 @@
 package com.blamejared.crafttweaker.natives.entity;
 
+import net.minecraft.world.item.component.CustomData;
+import com.blamejared.crafttweaker.api.util.TypedEntityDataUtil;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.component.TypedEntityData;
 import com.blamejared.crafttweaker.api.util.ValueIoUtil;
 import net.minecraft.server.level.ServerLevel;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -41,7 +42,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static void updateCustomEntityTag(Entity internal, Level level, @ZenCodeType.Nullable Player player, MapData data) {
         
-        EntityType.updateCustomEntityTag(level, player, internal, TypedEntityData.of(internal.getType(), data.getInternal()));
+        EntityType.updateCustomEntityTag(level, player, internal, TypedEntityDataUtil.entity(internal.getType(), CustomData.of(data.getInternal())));
     }
     
     /**
@@ -816,7 +817,7 @@ public class ExpandEntity {
     @ZenCodeType.Method
     public static boolean startRiding(Entity internal, Entity entity, boolean force) {
         
-        return internal.startRiding(entity, force, true);
+        return internal.startRiding(entity, force);
     }
     
     /**

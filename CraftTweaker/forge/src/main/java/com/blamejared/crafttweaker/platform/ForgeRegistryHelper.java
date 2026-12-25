@@ -40,7 +40,7 @@ public class ForgeRegistryHelper implements IRegistryHelper {
     
     public static void init(BusGroup modBus) {
         
-        NewRegistryEvent.BUS.addListener((Consumer<NewRegistryEvent>) newRegistry -> CraftTweakerRegistries.init());
+        NewRegistryEvent.getBus(modBus).addListener((Consumer<NewRegistryEvent>) newRegistry -> CraftTweakerRegistries.init());
         
         // Thank you (neo)forge, very cool.
         RegisterEvent.getBus(modBus).addListener((Consumer<RegisterEvent>) event -> {

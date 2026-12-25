@@ -1,8 +1,5 @@
 package com.blamejared.crafttweaker.api.capability;
 
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.Direction;
@@ -10,6 +7,9 @@ import net.neoforged.neoforge.capabilities.BlockCapability;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.EntityCapability;
 import net.neoforged.neoforge.capabilities.ItemCapability;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -18,10 +18,10 @@ import org.openzen.zencode.java.ZenCodeType;
 public class FluidHandlerCaps {
     
     @ZenCodeType.Field
-    public static final BlockCapability<ResourceHandler<FluidResource>, @ZenCodeType.Nullable Direction> BLOCK = Capabilities.Fluid.BLOCK;
+    public static final BlockCapability<IFluidHandler, @ZenCodeType.Nullable Direction> BLOCK = Capabilities.FluidHandler.BLOCK;
     @ZenCodeType.Field
-    public static final EntityCapability<ResourceHandler<FluidResource>, @ZenCodeType.Nullable Direction> ENTITY = Capabilities.Fluid.ENTITY;
+    public static final EntityCapability<IFluidHandler, @ZenCodeType.Nullable Direction> ENTITY = Capabilities.FluidHandler.ENTITY;
     @ZenCodeType.Field
-    public static final ItemCapability<ResourceHandler<FluidResource>, ItemAccess> ITEM = Capabilities.Fluid.ITEM;
+    public static final ItemCapability<IFluidHandlerItem, Void> ITEM = Capabilities.FluidHandler.ITEM;
     
 }
