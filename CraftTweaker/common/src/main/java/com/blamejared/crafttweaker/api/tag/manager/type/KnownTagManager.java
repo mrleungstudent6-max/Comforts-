@@ -78,7 +78,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
             CraftTweakerAPI.apply(new ActionKnownTagCreate<>(to));
         }
         List<T> actualValues = Arrays.stream(values)
-                .map(resourceLocation -> Services.REGISTRY.holderFromLocationOrThrow(resourceKey(), resourceLocation))
+                .map(resourceLocation -> Services.REGISTRY.makeHolder(resourceKey(), resourceLocation))
                 .map(Holder::value)
                 .map(o -> (T) o)
                 .toList();
@@ -93,7 +93,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
             throw new IllegalArgumentException("Cannot remove elements from empty tag: " + from);
         }
         List<T> actualValues = Arrays.stream(values)
-                .map(resourceLocation -> Services.REGISTRY.holderFromLocationOrThrow(resourceKey(), resourceLocation))
+                .map(resourceLocation -> Services.REGISTRY.makeHolder(resourceKey(), resourceLocation))
                 .map(Holder::value)
                 .map(o -> (T) o)
                 .toList();
@@ -120,7 +120,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
      *
      * @return The list of elements in the tag.
      *
-     * @docParam of <tag:item:minecraft:dirt>
+     * @docParam of <tag:items:minecraft:dirt>
      */
     @ZenCodeType.Method
     public List<T> elements(KnownTag<T> of) {
@@ -145,7 +145,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     @ZenCodeType.Method
     public KnownTag<T> tag(String id) {
         
-        return tag(ResourceLocation.parse(id));
+        return tag(new ResourceLocation(id));
     }
     
     @ZenCodeType.Method
@@ -181,7 +181,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     
     @Nullable
     public Collection<Holder<T>> getInternal(KnownTag<T> tag) {
-        
+    
         return backingResult.tagMap().get(tag.id());
     }
     
@@ -200,7 +200,7 @@ public class KnownTagManager<T> implements ITagManager<KnownTag<T>> {
     
     @Override
     public <U> void addTag(ResourceLocation id, Collection<Holder<U>> tag) {
-        
+    
         this.backingResult.addTag(id, GenericUtil.uncheck(tag));
         recalculate();
     }

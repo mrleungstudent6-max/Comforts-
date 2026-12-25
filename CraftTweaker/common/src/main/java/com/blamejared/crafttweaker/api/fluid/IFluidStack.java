@@ -2,20 +2,13 @@ package com.blamejared.crafttweaker.api.fluid;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.bracket.CommandStringDisplayable;
-import com.blamejared.crafttweaker.api.component.ComponentAccess;
 import com.blamejared.crafttweaker.api.data.IData;
-import com.blamejared.crafttweaker.api.data.op.IDataOps;
-import com.blamejared.crafttweaker.api.data.visitor.DataToStringVisitor;
-import com.blamejared.crafttweaker.natives.component.ExpandDataComponentType;
+import com.blamejared.crafttweaker.api.data.MapData;
+import com.blamejared.crafttweaker.natives.resource.ExpandResourceLocation;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import com.mojang.serialization.Codec;
-import net.minecraft.core.component.DataComponentHolder;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
@@ -23,14 +16,11 @@ import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.BiFunction;
-import java.util.function.Predicate;
-import java.util.function.UnaryOperator;
 
 @ZenRegister
 @ZenCodeType.Name("crafttweaker.api.fluid.IFluidStack")
 @Document("vanilla/api/fluid/IFluidStack")
-public interface IFluidStack extends CommandStringDisplayable, DataComponentHolder, ComponentAccess<IFluidStack> {
+public interface IFluidStack extends CommandStringDisplayable {
     
     /**
      * Gets the empty IFluidStack
@@ -61,12 +51,12 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
     
     static IFluidStack of(final Fluid fluid, final long amount) {
         
-        return Services.PLATFORM.createFluidStack(fluid, amount, DataComponentPatch.EMPTY);
+        return Services.PLATFORM.createFluidStack(fluid, amount, null);
     }
     
-    static IFluidStack of(final Fluid fluid, final long amount, final DataComponentPatch components) {
+    static IFluidStack of(final Fluid fluid, final long amount, final @Nullable CompoundTag tag) {
         
-        return Services.PLATFORM.createFluidStack(fluid, amount, components);
+        return Services.PLATFORM.createFluidStack(fluid, amount, tag);
     }
     
     /**
@@ -88,12 +78,12 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
     
     static IFluidStack of(final Fluid fluid, final long amount, final boolean mutable) {
         
-        return mutable ? ofMutable(fluid, amount, DataComponentPatch.EMPTY) : of(fluid, amount, DataComponentPatch.EMPTY);
+        return mutable ? ofMutable(fluid, amount, null) : of(fluid, amount, null);
     }
     
-    static IFluidStack of(final Fluid fluid, final long amount, final DataComponentPatch components, final boolean mutable) {
+    static IFluidStack of(final Fluid fluid, final long amount, final @Nullable CompoundTag tag, final boolean mutable) {
         
-        return mutable ? ofMutable(fluid, amount, components) : of(fluid, amount, components);
+        return mutable ? ofMutable(fluid, amount, tag) : of(fluid, amount, tag);
     }
     
     /**
@@ -114,12 +104,12 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
     
     static IFluidStack ofMutable(final Fluid fluid, final long amount) {
         
-        return Services.PLATFORM.createFluidStackMutable(fluid, amount, DataComponentPatch.EMPTY);
+        return Services.PLATFORM.createFluidStackMutable(fluid, amount, null);
     }
     
-    static IFluidStack ofMutable(final Fluid fluid, final long amount, final DataComponentPatch components) {
+    static IFluidStack ofMutable(final Fluid fluid, final long amount, final @Nullable CompoundTag tag) {
         
-        return Services.PLATFORM.createFluidStackMutable(fluid, amount, components);
+        return Services.PLATFORM.createFluidStackMutable(fluid, amount, tag);
     }
     
     /**
@@ -231,6 +221,35 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
     @ZenCodeType.Caster(implicit = true)
     Fluid getFluid();
     
+    /**
+     * Returns the NBT tag attached to this FluidStack.
+     *
+     * @return MapData of the FluidStack's NBT Tag, null if it doesn't exist.
+     */
+    @ZenCodeType.Getter("tag")
+    @ZenCodeType.Method
+    IData getTag();
+    
+    /**
+     * Sets the tag for the FluidStack.
+     *
+     * @param tag The tag to set.
+     *
+     * @return This FluidStack if it is mutable, a new one with the changed property otherwise
+     *
+     * @docParam tag {Display: {lore: ["Hello"]}}
+     */
+    @ZenCodeType.Method
+    IFluidStack withTag(@ZenCodeType.Nullable IData tag);
+    
+    /**
+     * Returns true if this FluidStack has a Tag
+     *
+     * @return true if tag is present.
+     */
+    @ZenCodeType.Getter("hasTag")
+    boolean hasTag();
+    
     @ZenCodeType.Caster(implicit = true)
     default CTFluidIngredient asFluidIngredient() {
         
@@ -250,11 +269,14 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
     @ZenCodeType.Caster(implicit = true)
     default IData asIData() {
         
-        return codec().encodeStart(IDataOps.INSTANCE.withRegistryAccess(), this)
-                .getOrThrow(s -> new IllegalStateException("Error while encoding IFluidStack as IData: " + s));
+        MapData data = new MapData();
+        data.put("fluid", ExpandResourceLocation.asData(this.getRegistryName()));
+        //        data.put("amount", new IntData(this.getAmount()));
+        if(this.getTag() != null) {
+            data.put("nbt", this.getTag());
+        }
+        return data;
     }
-    
-    Codec<IFluidStack> codec();
     
     @Override
     default String getCommandString() {
@@ -264,18 +286,14 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
                 .append(BuiltInRegistries.FLUID.getKey(fluid))
                 .append(">");
         
-        DataComponentPatch.SplitResult split = getComponents().asPatch().split();
-        split.added().filter(Predicate.not(DataComponentType::isTransient)).forEach(typedDataComponent -> {
-            builder.append(".withJsonComponent(")
-                    .append(ExpandDataComponentType.getCommandString(typedDataComponent.type()))
-                    .append(", ")
-                    .append(typedDataComponent.encodeValue(IDataOps.INSTANCE.withRegistryAccess()).getOrThrow().accept(DataToStringVisitor.ESCAPE))
-                    .append(")");
-        });
-        split.removed()
-                .forEach(dataComponentType -> builder.append(".without(")
-                        .append(ExpandDataComponentType.getCommandString(dataComponentType))
-                        .append(")"));
+        if(hasTag()) {
+            IData data = getTag().copyInternal();
+            if(!data.isEmpty()) {
+                builder.append(".withTag(");
+                builder.append(data.asString());
+                builder.append(")");
+            }
+        }
         
         if(!isEmpty()) {
             if(getAmount() != 1) {
@@ -285,37 +303,7 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
         return builder.toString();
     }
     
-    PatchedDataComponentMap getComponents();
-    
-    @ZenCodeType.Method
-    <T> IFluidStack with(DataComponentType<T> type, @ZenCodeType.Nullable T value);
-    
-    @ZenCodeType.Method
-    default <T> IFluidStack without(DataComponentType<T> type) {
-        
-        return remove(type);
-    }
-    
-    @ZenCodeType.Method
-    IFluidStack withJsonComponent(DataComponentType type, @ZenCodeType.Nullable IData value);
-    
-    @ZenCodeType.Method
-    IFluidStack withJsonComponents(IData value);
-    
-    @ZenCodeType.Method
-    <T> IFluidStack remove(DataComponentType<T> type);
-    
-    @ZenCodeType.Method
-    <T, U> IFluidStack update(DataComponentType<T> type, T defaultValue, U data, BiFunction<T, U, T> operator);
-    
-    @ZenCodeType.Method
-    <T> IFluidStack update(DataComponentType<T> type, T defaultValue, UnaryOperator<T> operator);
-    
-    @ZenCodeType.Method
-    IFluidStack applyComponents(DataComponentMap map);
-    
-    @ZenCodeType.Method
-    IFluidStack applyComponents(DataComponentPatch patch);
+    CompoundTag getInternalTag();
     
     /**
      * Gets the internal FluidStack that this IFluidStack is based on.
@@ -338,29 +326,5 @@ public interface IFluidStack extends CommandStringDisplayable, DataComponentHold
      * @return A copy of the FluidStack that this IFluidStack is based on.
      */
     <T> T getImmutableInternal();
-    
-    @Override
-    default <U> IFluidStack _without(DataComponentType<U> componentType) {
-        
-        return without(componentType);
-    }
-    
-    @Override
-    default <U> IFluidStack _with(DataComponentType<U> componentType, @Nullable U value) {
-        
-        return with(componentType, value);
-    }
-    
-    @Override
-    default <U> U _get(DataComponentType<? extends U> componentType) {
-        
-        return get(componentType);
-    }
-    
-    @Override
-    default <U> boolean _has(DataComponentType<U> componentType) {
-        
-        return has(componentType);
-    }
     
 }

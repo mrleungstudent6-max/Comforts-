@@ -3,7 +3,6 @@ package com.blamejared.crafttweaker.api.recipe.component;
 import com.blamejared.crafttweaker.api.fluid.CTFluidIngredient;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
-import com.blamejared.crafttweaker.api.ingredient.IIngredientWithAmount;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.util.random.Percentaged;
 
@@ -23,19 +22,14 @@ public final class RecipeComponentEqualityCheckers {
         return Objects.equals(a, b) || (a.contains(b) && b.contains(a));
     }
     
-    public static boolean areIngredientsEqual(final IIngredientWithAmount a, final IIngredientWithAmount b) {
-        
-        return areIngredientsEqual(a.ingredient(), b.ingredient()) && areNumbersEqual(a.amount(), b.amount());
-    }
-    
     public static boolean areStacksEqual(final IItemStack a, final IItemStack b) {
         
-        return a.matches(b);
+        return a.matches(b, false);
     }
     
     public static boolean areStacksEqual(final Percentaged<IItemStack> a, final Percentaged<IItemStack> b) {
         
-        return a.getData().matches(b.getData()) && a.getPercentage() >= b.getPercentage();
+        return a.getData().matches(b.getData(), false) && a.getPercentage() >= b.getPercentage();
     }
     
     public static <T extends Number> boolean areNumbersEqual(final T a, final T b) {
@@ -57,5 +51,4 @@ public final class RecipeComponentEqualityCheckers {
         
         return a.matches(b);
     }
-    
 }

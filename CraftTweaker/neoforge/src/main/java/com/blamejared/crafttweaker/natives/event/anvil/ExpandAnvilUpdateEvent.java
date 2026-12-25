@@ -57,13 +57,13 @@ public class ExpandAnvilUpdateEvent {
     }
     
     @ZenCodeType.Getter("cost")
-    public static long getCost(AnvilUpdateEvent internal) {
+    public static int getCost(AnvilUpdateEvent internal) {
         
         return internal.getCost();
     }
     
     @ZenCodeType.Setter("cost")
-    public static void setCost(AnvilUpdateEvent internal, long cost) {
+    public static void setCost(AnvilUpdateEvent internal, int cost) {
         
         internal.setCost(cost);
     }

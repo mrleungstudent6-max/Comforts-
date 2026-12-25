@@ -1,3 +1,4 @@
+import com.blamejared.crafttweaker.gradle.Dependencies
 import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
 import com.blamejared.gradle.mod.utils.GMUtils
@@ -6,42 +7,48 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 plugins {
     id("crafttweaker.modloader-conventions")
-    id("net.neoforged.moddev")
+    id("net.neoforged.gradle.userdev") version ("7.0.81")
 }
 
-neoForge {
-    version = Versions.NEO_FORGE
-    accessTransformers.add(project(":common").file("src/main/resources/META-INF/accesstransformer.cfg").absolutePath)
-    parchment {
-        minecraftVersion = Versions.PARCHMENT_MINECRAFT
-        mappingsVersion = Versions.PARCHMENT
-    }
-    runs {
-        configureEach {
-            environment("crafttweaker.logger.forward_to_latest_log", "true")
-            environment("crafttweaker.scripts.directory", rootProject.file("dev_scripts").absolutePath)
-            systemProperty("forge.enabledGameTestNamespaces", Properties.MOD_ID)
-        }
-        register("client") {
-            client()
-            gameDirectory.set(file("runs/client"))
+minecraft {
+    accessTransformers.file(file("src/main/resources/META-INF/accesstransformer.cfg"))
+}
 
+runs {
+    configureEach {
+        modSource(project.sourceSets.main.get())
+        modSource(project(":common").sourceSets.main.get())
+        Dependencies.ZENCODE.forEach {
+            modSource(project(it).sourceSets.main.get())
         }
-        register("server") {
-            server()
+        if(!this.name.equals("gameTestServer")) {
+            environmentVariables(mapOf("crafttweaker.logger.forward_to_latest_log" to "true"))
         }
+        systemProperty("forge.enabledGameTestNamespaces", Properties.MOD_ID)
     }
-    mods {
-        register("crafttweaker") {
-            sourceSet(sourceSets.main.get())
+    register("client") {
+    }
+    register("server") {
+        programArgument("--nogui")
+    }
+    register("gameTestServer") {
+        modSource(project.sourceSets.gametest.get())
+        modSource(project(":common").sourceSets.gametest.get())
+        Dependencies.ZENCODE_TEST.forEach {
+            modSource(project(it).sourceSets.test.get())
+        }
+
+        dependencies {
+            runtime(project.configurations.gametestLibrary.get())
         }
     }
 }
 
 dependencies {
-//    localOnlyRuntime("dev.architectury:architectury-neoforge:12.1.3")
-//    localOnlyRuntime("me.shedaniel:RoughlyEnoughItems-neoforge:${Versions.REI}")
-    localOnlyRuntime("mezz.jei:jei-${Versions.MINECRAFT}-neoforge:${Versions.JEI}")
+    implementation("net.neoforged:neoforge:${Versions.NEO_FORGE}")
+    compileOnly(project(":common"))
+    localOnlyRuntime("dev.architectury:architectury-neoforge:11.0.11")
+    localOnlyRuntime("me.shedaniel:RoughlyEnoughItems-neoforge:${Versions.REI}")
 }
 
 tasks.create<TaskPublishCurseForge>("publishCurseForge") {
@@ -55,6 +62,7 @@ tasks.create<TaskPublishCurseForge>("publishCurseForge") {
     mainFile.addJavaVersion("Java ${Versions.MOD_JAVA}")
     mainFile.addGameVersion(Versions.MINECRAFT)
     mainFile.addModLoader("NeoForge")
+
     doLast {
         project.ext.set("curse_file_url", "${Properties.CURSE_HOMEPAGE_LINK}/files/${mainFile.curseFileId}")
     }
@@ -66,8 +74,6 @@ modrinth {
     changelog.set(GMUtils.smallChangelog(project, Properties.GIT_REPO))
     versionName.set("NeoForge-${Versions.MINECRAFT}-$version")
     versionType.set("release")
-
-    loaders.add("neoforge")
     gameVersions.set(listOf(Versions.MINECRAFT))
     uploadFile.set(tasks.jar.get())
 }

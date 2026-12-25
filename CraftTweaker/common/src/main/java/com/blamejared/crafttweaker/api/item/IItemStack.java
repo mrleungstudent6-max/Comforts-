@@ -1,121 +1,71 @@
 package com.blamejared.crafttweaker.api.item;
 
-import com.blamejared.crafttweaker.api.CraftTweakerConstants;
+import com.blamejared.crafttweaker.api.CraftTweakerAPI;
+import com.blamejared.crafttweaker.api.action.item.ActionSetFood;
+import com.blamejared.crafttweaker.api.action.item.ActionSetItemProperty;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
-import com.blamejared.crafttweaker.api.component.ComponentAccess;
 import com.blamejared.crafttweaker.api.data.IData;
 import com.blamejared.crafttweaker.api.data.IntData;
 import com.blamejared.crafttweaker.api.data.MapData;
-import com.blamejared.crafttweaker.api.data.op.IDataOps;
+import com.blamejared.crafttweaker.api.data.converter.tag.TagToDataConverter;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.IIngredientWithAmount;
-import com.blamejared.crafttweaker.api.ingredient.condition.IIngredientCondition;
-import com.blamejared.crafttweaker.api.ingredient.condition.IngredientConditions;
-import com.blamejared.crafttweaker.api.ingredient.transformer.IIngredientTransformer;
-import com.blamejared.crafttweaker.api.ingredient.transformer.IngredientTransformers;
-import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientIItemStack;
+import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientPartialTag;
+import com.blamejared.crafttweaker.api.util.AttributeUtil;
+import com.blamejared.crafttweaker.api.util.EnchantmentUtil;
 import com.blamejared.crafttweaker.api.util.ItemStackUtil;
 import com.blamejared.crafttweaker.api.util.random.Percentaged;
+import com.blamejared.crafttweaker.mixin.common.access.item.AccessItem;
 import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.component.DataComponentHolder;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.TypedDataComponent;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.entity.DecoratedPotPattern;
-import net.minecraft.world.level.block.entity.DecoratedPotPatterns;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiFunction;
+import java.util.UUID;
 import java.util.function.Consumer;
-import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
 
 @ZenRegister
 @ZenCodeType.Name("crafttweaker.api.item.IItemStack")
 @Document("vanilla/api/item/IItemStack")
-public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComponentHolder, ComponentAccess<IItemStack> {
-    
-    ResourceLocation INGREDIENT_ID = CraftTweakerConstants.rl("iitemstack");
+public interface IItemStack extends IIngredient, IIngredientWithAmount {
     
     Codec<IItemStack> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ItemStack.CODEC.fieldOf("item").forGetter(IItemStack::getInternal),
-            Codec.BOOL.fieldOf("mutable").forGetter(IItemStack::isMutable),
-            IngredientConditions.CODEC.optionalFieldOf("conditions", IngredientConditions.EMPTY)
-                    .forGetter(IItemStack::conditions),
-            IngredientTransformers.CODEC.optionalFieldOf("transformers", IngredientTransformers.EMPTY)
-                    .forGetter(IItemStack::transformers)
+            Codec.BOOL.fieldOf("mutable").forGetter(IItemStack::isMutable)
     ).apply(instance, IItemStack::of));
-    
-    StreamCodec<RegistryFriendlyByteBuf, IItemStack> STREAM_CODEC = StreamCodec.composite(
-            ItemStack.STREAM_CODEC,
-            IItemStack::getInternal,
-            ByteBufCodecs.BOOL,
-            IItemStack::isMutable,
-            IngredientConditions.STREAM_CODEC,
-            IItemStack::conditions,
-            IngredientTransformers.STREAM_CODEC,
-            IItemStack::transformers,
-            IItemStack::of
-    );
-    
-    Codec<IItemStack> OPTIONAL_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ItemStack.OPTIONAL_CODEC.fieldOf("item").forGetter(IItemStack::getInternal),
-            Codec.BOOL.fieldOf("mutable").forGetter(IItemStack::isMutable),
-            IngredientConditions.CODEC.optionalFieldOf("conditions", IngredientConditions.EMPTY)
-                    .forGetter(IItemStack::conditions),
-            IngredientTransformers.CODEC.optionalFieldOf("transformers", IngredientTransformers.EMPTY)
-                    .forGetter(IItemStack::transformers)
-    ).apply(instance, IItemStack::of));
-    
-    StreamCodec<RegistryFriendlyByteBuf, IItemStack> OPTIONAL_STREAM_CODEC = StreamCodec.composite(
-            ItemStack.OPTIONAL_STREAM_CODEC,
-            IItemStack::getInternal,
-            ByteBufCodecs.BOOL,
-            IItemStack::isMutable,
-            IngredientConditions.STREAM_CODEC,
-            IItemStack::conditions,
-            IngredientTransformers.STREAM_CODEC,
-            IItemStack::transformers,
-            IItemStack::of
-    );
     
     @ZenCodeType.Field
     String CRAFTTWEAKER_DATA_KEY = "CraftTweakerData";
     
     @ZenCodeType.Field
-    ResourceLocation BASE_ATTACK_DAMAGE_ID = Item.BASE_ATTACK_DAMAGE_ID;
+    UUID BASE_ATTACK_DAMAGE_UUID = AccessItem.crafttweaker$getBASE_ATTACK_DAMAGE_UUID();
     
     @ZenCodeType.Field
-    ResourceLocation BASE_ATTACK_SPEED_ID = Item.BASE_ATTACK_SPEED_ID;
+    UUID BASE_ATTACK_SPEED_UUID = AccessItem.crafttweaker$getBASE_ATTACK_SPEED_UUID();
     
     static IItemStack empty() {
-        
         return IItemStackConstants.EMPTY_STACK.get();
     }
     
@@ -126,12 +76,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     
     static IItemStack of(final ItemStack stack) {
         
-        return Services.PLATFORM.createItemStack(stack, IngredientConditions.EMPTY, IngredientTransformers.EMPTY);
-    }
-    
-    static IItemStack of(final ItemStack stack, final IngredientConditions conditions, final IngredientTransformers transformers) {
-        
-        return Services.PLATFORM.createItemStack(stack, conditions, transformers);
+        return Services.PLATFORM.createItemStack(stack);
     }
     
     static IItemStack of(final ItemStack stack, final boolean mutable) {
@@ -141,17 +86,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     
     static IItemStack ofMutable(final ItemStack stack) {
         
-        return Services.PLATFORM.createItemStackMutable(stack, IngredientConditions.EMPTY, IngredientTransformers.EMPTY);
-    }
-    
-    static IItemStack ofMutable(final ItemStack stack, final IngredientConditions conditions, final IngredientTransformers transformers) {
-        
-        return Services.PLATFORM.createItemStackMutable(stack, conditions, transformers);
-    }
-    
-    static IItemStack of(final ItemStack stack, final boolean mutable, final IngredientConditions conditions, final IngredientTransformers transformers) {
-        
-        return mutable ? ofMutable(stack, conditions, transformers) : of(stack, conditions, transformers);
+        return Services.PLATFORM.createItemStackMutable(stack);
     }
     
     /**
@@ -193,102 +128,85 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
         return getInternal().isEmpty();
     }
     
-    @ZenCodeType.Getter("prototype")
-    default DataComponentMap getPrototype() {
-        
-        return getInternal().getPrototype();
-    }
-    
-    @ZenCodeType.Getter("componentsPatch")
-    default DataComponentPatch getComponentsPatch() {
-        
-        return getInternal().getComponentsPatch();
-    }
-    
+    /**
+     * Returns the max stack size of the Item in the ItemStack
+     *
+     * @return Max stack size of the Item.
+     */
     @ZenCodeType.Method
-    default <T> IItemStack with(DataComponentType<T> type, @ZenCodeType.Nullable T value) {
+    @ZenCodeType.Getter("maxStackSize")
+    default int getMaxStackSize() {
         
-        return modify(itemStack -> itemStack.set(type, value));
+        return getInternal().getItem().getMaxStackSize();
     }
     
-    // The same as remove but with a better name for chaining
+    /**
+     * Sets the max stacksize of the Item.
+     *
+     * @param newMaxStackSize The new max stack size of the Item.
+     *
+     * @docParam newMaxStackSize 16
+     */
     @ZenCodeType.Method
-    default <T> IItemStack without(DataComponentType<T> type) {
+    @ZenCodeType.Setter("maxStackSize")
+    default void setMaxStackSize(int newMaxStackSize) {
         
-        return remove(type);
+        CraftTweakerAPI.apply(new ActionSetItemProperty<>(this, "Max Stack Size", newMaxStackSize, this.getInternal()
+                .getItem().getMaxStackSize(), ((AccessItem) this.getInternal()
+                .getItem())::crafttweaker$setMaxStackSize));
     }
     
+    /**
+     * Returns the rarity of the Item in the ItemStack
+     *
+     * @return Rarity of the Item.
+     */
     @ZenCodeType.Method
-    default IItemStack withoutComponents() {
+    @ZenCodeType.Getter("rarity")
+    default Rarity getRarity() {
+        
+        return getInternal().getRarity();
+    }
+    
+    /**
+     * Sets the rarity of the Item.
+     *
+     * @param newRarity The new rarity of the Item.
+     *
+     * @docParam newRarity Rarity.UNCOMMON
+     */
+    @ZenCodeType.Method
+    @ZenCodeType.Setter("rarity")
+    default void setRarity(Rarity newRarity) {
+        
+        CraftTweakerAPI.apply(new ActionSetItemProperty<>(this, "Rarity", newRarity, this.getInternal()
+                .getRarity(), ((AccessItem) this.getInternal()
+                .getItem())::crafttweaker$setRarity));
+    }
+    
+    
+    /**
+     * Sets the lore of the ItemStack
+     *
+     * @param lore the new Lore of the ItemStack.
+     *
+     * @docParam lore new crafttweaker.api.text.TextComponent("I am the lore I speak for the trees");
+     */
+    @ZenCodeType.Method
+    default IItemStack withLore(@ZenCodeType.Nullable Component... lore) {
         
         return modify(itemStack -> {
-            
-            for(TypedDataComponent<?> component : itemStack.getComponents()) {
-                itemStack.remove(component.type());
-            }
-        });
-    }
-    
-    @ZenCodeType.Method
-    default IItemStack withJsonComponent(DataComponentType type, @ZenCodeType.Nullable IData value) {
-        
-        return modify(itemStack -> {
-            if(value == null) {
-                itemStack.remove(type);
+            CompoundTag tag = itemStack.getOrCreateTagElement(ItemStack.TAG_DISPLAY);
+            if(lore != null && lore.length != 0) {
+                ListTag listtag = new ListTag();
+                for(Component component : lore) {
+                    listtag.add(StringTag.valueOf(Component.Serializer.toJson(component)));
+                }
+                tag.put("Lore", listtag);
             } else {
-                Codec<?> codec = type.codecOrThrow();
-                DataResult<? extends Pair<?, IData>> decode = codec.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
-                itemStack.set(type, decode.getOrThrow().getFirst());
+                tag.remove(ItemStack.TAG_LORE);
             }
         });
-    }
-    
-    @ZenCodeType.Method
-    default IItemStack withJsonComponents(IData value) {
-        
-        return modify(itemStack -> {
-            DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
-            Pair<DataComponentPatch, IData> pair = decoded.getOrThrow();
-            itemStack.applyComponents(pair.getFirst());
-        });
-    }
-    
-    @ZenCodeType.Method
-    default <T, U> IItemStack update(DataComponentType<T> type, T defaultValue, U data, BiFunction<T, U, T> operator) {
-        
-        return modify(itemStack -> {
-            itemStack.update(type, defaultValue, data, operator);
-        });
-    }
-    
-    @ZenCodeType.Method
-    default <T> IItemStack update(DataComponentType<T> type, T defaultValue, UnaryOperator<T> operator) {
-        
-        return modify(itemStack -> itemStack.update(type, defaultValue, operator));
-    }
-    
-    @ZenCodeType.Method
-    default <T> IItemStack remove(DataComponentType<T> type) {
-        
-        return modify(itemStack -> itemStack.remove(type));
-    }
-    
-    @ZenCodeType.Method
-    default IItemStack applyComponents(DataComponentMap map) {
-        
-        return modify(itemStack -> itemStack.applyComponents(map));
-    }
-    
-    @ZenCodeType.Method
-    default IItemStack applyComponents(DataComponentPatch patch) {
-        
-        return modify(itemStack -> itemStack.applyComponents(patch));
-    }
-    
-    @ZenCodeType.Method
-    default IItemStack applyComponentsAndValidate(DataComponentPatch patch) {
-        
-        return modify(itemStack -> itemStack.applyComponentsAndValidate(patch));
     }
     
     /**
@@ -303,16 +221,50 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     }
     
     /**
+     * Sets the display name of the ItemStack
+     *
+     * @param name New name of the stack.
+     *
+     * @docParam name "totally not dirt"
+     */
+    @ZenCodeType.Method
+    default IItemStack withDisplayName(Component name) {
+        
+        return modify(itemStack -> itemStack.setHoverName(name));
+    }
+    
+    /**
      * Gets the hover name of the ItemStack.
      *
      * <p>This will give the raw name without the formatting that 'displayName' applies. </p>
      *
      * @return The hover name of the ItemStack.
      */
+    @ZenCodeType.Method
     @ZenCodeType.Getter("hoverName")
     default Component getHoverName() {
         
         return getInternal().getHoverName();
+    }
+    
+    /**
+     * Clears any custom name set for this ItemStack
+     */
+    @ZenCodeType.Method
+    default void resetHoverName() {
+        
+        getInternal().resetHoverName();
+    }
+    
+    /**
+     * Returns true if the ItemStack has a display name.
+     *
+     * @return true if a display name is present on the ItemStack.
+     */
+    @ZenCodeType.Getter("hasCustomHoverName")
+    default boolean hasDisplayName() {
+        
+        return getInternal().hasCustomHoverName();
     }
     
     /**
@@ -340,12 +292,34 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     }
     
     /**
+     * Is this ItemStack enchanted?
+     *
+     * @return true if this ItemStack is enchanted.
+     */
+    @ZenCodeType.Getter("isEnchanted")
+    default boolean isEnchanted() {
+        
+        return getInternal().isEnchanted();
+    }
+    
+    /**
+     * Gets the base repair cost of the ItemStack, or 0 if no repair is defined.
+     *
+     * @return ItemStack repair cost or 0 if no repair is set.
+     */
+    @ZenCodeType.Getter("baseRepairCost")
+    default int getBaseRepairCost() {
+        
+        return getInternal().getBaseRepairCost();
+    }
+    
+    /**
      * Gets the amount of Items in the ItemStack
      *
      * @return ItemStack's amount
      */
     @ZenCodeType.Getter("amount")
-    default int amount() {
+    default int getAmount() {
         
         return getInternal().getCount();
     }
@@ -358,7 +332,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
      * @docParam amount 3
      */
     @ZenCodeType.Operator(ZenCodeType.OperatorType.MUL)
-    default IItemStack withAmount(int amount) {
+    default IItemStack setAmount(int amount) {
         
         return modify(itemStack -> itemStack.setCount(amount));
     }
@@ -375,7 +349,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     @ZenCodeType.Method
     default IItemStack grow(@ZenCodeType.OptionalInt(1) int amount) {
         
-        return withAmount(amount() + amount);
+        return setAmount(getAmount() + amount);
     }
     
     /**
@@ -390,7 +364,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     @ZenCodeType.Method
     default IItemStack shrink(@ZenCodeType.OptionalInt(1) int amount) {
         
-        return withAmount(amount() - amount);
+        return setAmount(getAmount() - amount);
     }
     
     /**
@@ -406,6 +380,135 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     }
     
     /**
+     * Sets the damage of the ItemStack
+     *
+     * @param damage the new damage value
+     *
+     * @docParam damage 10
+     */
+    @ZenCodeType.Method
+    default IItemStack withDamage(int damage) {
+        
+        return modify(itemStack -> itemStack.setDamageValue(damage));
+    }
+    
+    /**
+     * Adds an AttributeModifier to this IItemStack using a specific UUID.
+     *
+     * The UUID can be used to override an existing attribute on an ItemStack with this new modifier.
+     * You can use `/ct hand attributes` to get the UUID of the attributes on an ItemStack.
+     *
+     * Attributes added with this method will only appear on this specific IItemStack.
+     *
+     * By defaults, adding a modifier will remove the default Attribute Modifiers on the Item, like the Diamond Chestplate's Armor and Toughness values.
+     * When `preserveDefaults` is set to true (by default it is false.), the default Attribute Modifiers will be preserved when adding this modifier.
+     * This means that if you were adding the `forge:nametag_distance` attribute to an Item, it would keep its default attributes (like Armor and Toughness values).
+     *
+     * @param uuid             The unique identifier of the modifier to replace.
+     * @param attribute        The Attribute of the modifier.
+     * @param name             The name of the modifier.
+     * @param value            The value of the modifier.
+     * @param operation        The operation of the modifier.
+     * @param slotTypes        What slots the modifier is valid for.
+     * @param preserveDefaults Should the default Item Attribute Modifiers be preserved when adding this modifier.
+     *
+     * @docParam attribute <attribute:minecraft:generic.attack_damage>
+     * @docParam uuid "8c1b5535-9f79-448b-87ae-52d81480aaa3"
+     * @docParam name "Extra Power"
+     * @docParam value 10
+     * @docParam operation AttributeOperation.ADDITION
+     * @docParam slotTypes [<constant:minecraft:equipmentslot:chest>]
+     * @docParam preserveDefaults true
+     */
+    @ZenCodeType.Method
+    default IItemStack withAttributeModifier(Attribute attribute, String uuid, String name, double value, AttributeModifier.Operation operation, EquipmentSlot[] slotTypes, @ZenCodeType.OptionalBoolean boolean preserveDefaults) {
+        
+        return withAttributeModifier(attribute, UUID.fromString(uuid), name, value, operation, slotTypes, preserveDefaults);
+    }
+    
+    /**
+     * Adds an AttributeModifier to this IItemStack using a specific UUID.
+     *
+     * The UUID can be used to override an existing attribute on an ItemStack with this new modifier.
+     * You can use `/ct hand attributes` to get the UUID of the attributes on an ItemStack.
+     *
+     * Attributes added with this method will only appear on this specific IItemStack.
+     *
+     * By defaults, adding a modifier will remove the default Attribute Modifiers on the Item, like the Diamond Chestplate's Armor and Toughness values.
+     * When `preserveDefaults` is set to true (by default it is false.), the default Attribute Modifiers will be preserved when adding this modifier.
+     * This means that if you were adding the `forge:nametag_distance` attribute to an Item, it would keep its default attributes (like Armor and Toughness values).
+     *
+     * @param uuid             The unique identifier of the modifier to replace.
+     * @param attribute        The Attribute of the modifier.
+     * @param name             The name of the modifier.
+     * @param value            The value of the modifier.
+     * @param operation        The operation of the modifier.
+     * @param slotTypes        What slots the modifier is valid for.
+     * @param preserveDefaults Should the default Item Attribute Modifiers be preserved when adding this modifier.
+     *
+     * @docParam attribute <attribute:minecraft:generic.attack_damage>
+     * @docParam uuid "8c1b5535-9f79-448b-87ae-52d81480aaa3"
+     * @docParam name "Extra Power"
+     * @docParam value 10
+     * @docParam operation AttributeOperation.ADDITION
+     * @docParam slotTypes [<constant:minecraft:equipmentslot:chest>]
+     * @docParam preserveDefaults true
+     */
+    @ZenCodeType.Method
+    default IItemStack withAttributeModifier(Attribute attribute, UUID uuid, String name, double value, AttributeModifier.Operation operation, EquipmentSlot[] slotTypes, @ZenCodeType.OptionalBoolean boolean preserveDefaults) {
+        
+        return modify(itemStack -> {
+            for(EquipmentSlot slotType : slotTypes) {
+                if(preserveDefaults) {
+                    AttributeUtil.addAttributeModifier(itemStack, attribute, new AttributeModifier(uuid, name, value, operation), slotType);
+                } else {
+                    itemStack.addAttributeModifier(attribute, new AttributeModifier(uuid, name, value, operation), slotType);
+                }
+            }
+        });
+    }
+    
+    /**
+     * Adds an AttributeModifier to this IItemStack.
+     *
+     * The UUID can be used to override an existing attribute on an ItemStack with this new modifier.
+     * You can use `/ct hand attributes` to get the UUID of the attributes on an ItemStack.
+     *
+     * Attributes added with this method will only appear on this specific IItemStack.
+     *
+     * By defaults, adding a modifier will remove the default Attribute Modifiers on the Item, like the Diamond Chestplate's Armor and Toughness values.
+     * When `preserveDefaults` is set to true (by default it is false.), the default Attribute Modifiers will be preserved when adding this modifier.
+     * This means that if you were adding the `forge:nametag_distance` attribute to an Item, it would keep its default attributes (like Armor and Toughness values).
+     *
+     * @param attribute        The Attribute of the modifier.
+     * @param name             The name of the modifier.
+     * @param value            The value of the modifier.
+     * @param operation        The operation of the modifier.
+     * @param slotTypes        What slots the modifier is valid for.
+     * @param preserveDefaults Should the default Item Attribute Modifiers be preserved when adding this modifier.
+     *
+     * @docParam attribute <attribute:minecraft:generic.attack_damage>
+     * @docParam name "Extra Power"
+     * @docParam value 10
+     * @docParam operation AttributeOperation.ADDITION
+     * @docParam slotTypes [<constant:minecraft:equipmentslot:chest>]
+     * @docParam preserveDefaults true
+     */
+    @ZenCodeType.Method
+    default IItemStack withAttributeModifier(Attribute attribute, String name, double value, AttributeModifier.Operation operation, EquipmentSlot[] slotTypes, @ZenCodeType.OptionalBoolean boolean preserveDefaults) {
+        
+        return modify(itemStack -> {
+            for(EquipmentSlot slotType : slotTypes) {
+                if(preserveDefaults) {
+                    AttributeUtil.addAttributeModifier(itemStack, attribute, new AttributeModifier(name, value, operation), slotType);
+                } else {
+                    itemStack.addAttributeModifier(attribute, new AttributeModifier(name, value, operation), slotType);
+                }
+            }
+        });
+    }
+    
+    /**
      * Gets the Attributes and the AttributeModifiers on this IItemStack for the given EquipmentSlot
      *
      * @param slotType The slot to get the Attributes for.
@@ -418,10 +521,12 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     default Map<Attribute, List<AttributeModifier>> getAttributes(EquipmentSlot slotType) {
         
         // I don't think we expose Collection, so just convert it to a list.
-        Map<Attribute, List<AttributeModifier>> ret = new HashMap<>();
-        getInternal().forEachModifier(slotType, (attributeHolder, attributeModifier) -> ret.computeIfAbsent(attributeHolder.value(), attribute -> new ArrayList<>())
-                .add(attributeModifier));
-        return ret;
+        return getInternal().getAttributeModifiers(slotType)
+                .asMap()
+                .entrySet()
+                .stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, attributeAttributeModifierEntry -> new ArrayList<>(attributeAttributeModifierEntry
+                        .getValue())));
     }
     
     /**
@@ -461,6 +566,23 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     }
     
     /**
+     * Sets the max damage of the ItemStack.
+     *
+     * Setting the damage to `0` will make the item unbreakable.
+     *
+     * @param newMaxDamage The new max damage of the ItemStack
+     *
+     * @docParam maxDamage 5
+     */
+    @ZenCodeType.Setter("maxDamage")
+    default void setMaxDamage(int newMaxDamage) {
+        
+        CraftTweakerAPI.apply(new ActionSetItemProperty<>(this, "Max Damage", newMaxDamage, this.getInternal()
+                .getMaxDamage(), ((AccessItem) this.getInternal()
+                .getItem())::crafttweaker$setMaxDamage));
+    }
+    
+    /**
      * Returns the unlocalized Name of the Item in the ItemStack
      *
      * @return the unlocalized name.
@@ -471,11 +593,74 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
         return getInternal().getDescriptionId();
     }
     
-    @Override
-    default boolean matches(IItemStack stack) {
+    /**
+     * Sets the tag for the ItemStack.
+     *
+     * @param tag The tag to set.
+     *
+     * @return This itemStack if it is mutable, a new one with the changed property otherwise
+     *
+     * @docParam tag {Display: {lore: ["Hello"]}}
+     */
+    @ZenCodeType.Method
+    default IItemStack withTag(MapData tag) {
         
-        return ItemStackUtil.areStacksTheSame(this.getInternal(), stack.getInternal(), this.conditions()) && this.conditions()
-                .test(stack);
+        return modify(itemStack -> itemStack.setTag(tag.getInternal()));
+    }
+    
+    /**
+     * Removes the tag from this ItemStack.
+     *
+     * @return This itemStack if it is mutable, a new one with the changed property otherwise
+     */
+    @ZenCodeType.Method
+    default IItemStack withoutTag() {
+        
+        return modify(itemStack -> itemStack.setTag(null));
+    }
+    
+    
+    /**
+     * Returns true if this ItemStack has a Tag
+     *
+     * @return true if tag is present.
+     */
+    @ZenCodeType.Getter("hasTag")
+    default boolean hasTag() {
+        
+        return getInternal().hasTag();
+    }
+    
+    /**
+     * Returns the NBT tag attached to this ItemStack.
+     *
+     * @return MapData of the ItemStack NBT Tag, null if it doesn't exist.
+     */
+    @ZenCodeType.Nullable
+    @ZenCodeType.Getter("tag")
+    default IData getTag() {
+        
+        return TagToDataConverter.convert(getInternal().getTag());
+    }
+    
+    /**
+     * Returns the NBT tag attached to this ItemStack or makes a new tag.
+     *
+     * @return MapData of the ItemStack NBT Tag, empty tag if it doesn't exist.
+     */
+    @ZenCodeType.Method
+    default IData getOrCreateTag() {
+        
+        if(getInternal().getTag() == null) {
+            getInternal().setTag(new CompoundTag());
+        }
+        return getTag();
+    }
+    
+    @Override
+    default boolean matches(IItemStack stack, boolean ignoreDamage) {
+        
+        return ItemStackUtil.areStacksTheSame(this.getInternal(), stack.getInternal(), ignoreDamage, true);
     }
     
     @Override
@@ -484,17 +669,16 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
         return ItemStackUtil.getCommandString(this.getInternal(), this.isMutable());
     }
     
+    
     /**
-     * Gets the use duration of the ItemStack for the given entity
+     * Gets the use duration of the ItemStack
      *
      * @return use duration
-     *
-     * @docParam entity entity
      */
-    @ZenCodeType.Method
-    default int getUseDuration(LivingEntity entity) {
+    @ZenCodeType.Getter("useDuration")
+    default int getUseDuration() {
         
-        return getInternal().getUseDuration(entity);
+        return getInternal().getUseDuration();
     }
     
     /**
@@ -508,26 +692,64 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
         return getInternal().useOnRelease();
     }
     
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("food")
+    @ZenCodeType.Nullable
+    default FoodProperties getFood() {
+        
+        return getInternal().getItem().getFoodProperties();
+    }
+    
+    @ZenCodeType.Method
+    @ZenCodeType.Setter("food")
+    default void setFood(@ZenCodeType.Nullable FoodProperties food) {
+        
+        CraftTweakerAPI.apply(new ActionSetFood(this, food, this.getInternal()
+                .getItem()
+                .getFoodProperties()));
+    }
+    
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("isEdible")
+    default boolean isEdible() {
+        
+        return getInternal().isEdible();
+    }
+    
     @ZenCodeType.Getter("burnTime")
     default int getBurnTime() {
         
         return Services.EVENT.getBurnTime(this);
     }
     
+    /**
+     * Checks if this IItemStack burns when thrown into fire / lava or damaged by fire.
+     *
+     * @return True if this IItemStack is immune to fire. False otherwise.
+     */
     @ZenCodeType.Method
-    @ZenCodeType.Getter("potPatternId")
-    @ZenCodeType.Nullable
-    default ResourceKey<DecoratedPotPattern> getPotPatternId() {
+    @ZenCodeType.Getter("fireResistant")
+    default boolean isFireResistant() {
         
-        return DecoratedPotPatterns.getPatternFromItem(getInternal().getItem());
+        return getInternal().getItem().isFireResistant();
     }
     
+    /**
+     * Sets if this IItemStack is immune to fire / lava.
+     *
+     * If true, the item will not burn when thrown into fire or lava.
+     *
+     * @param fireResistant Should the item be immune to fire.
+     *
+     * @docParam immuneToFire true
+     */
     @ZenCodeType.Method
-    @ZenCodeType.Getter("potPattern")
-    @ZenCodeType.Nullable
-    default DecoratedPotPattern getPotPattern() {
+    @ZenCodeType.Setter("fireResistant")
+    default void setFireResistant(boolean fireResistant) {
         
-        return BuiltInRegistries.DECORATED_POT_PATTERN.get(this.getPotPatternId());
+        CraftTweakerAPI.apply(new ActionSetItemProperty<>(this, "Fire Resistant", fireResistant, this.getInternal()
+                .getItem().isFireResistant(), ((AccessItem) this.getInternal()
+                .getItem())::crafttweaker$setFireResistant));
     }
     
     @ZenCodeType.Method
@@ -536,6 +758,12 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
         
         return new Percentaged<>(this, percentage / 100.0D, iItemStack -> iItemStack.getCommandString() + " % " + percentage);
     }
+    
+    //    @ZenCodeType.Method
+    //    default WeightedEntry.Wrapper<IItemStack> weight(double weight) {
+    //
+    //        return new WeightedEntry.Wrapper<>(this, Weight.of(weight));
+    //    }
     
     @ZenCodeType.Caster(implicit = true)
     default Percentaged<IItemStack> asWeightedItemStack() {
@@ -575,6 +803,84 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
         return !isImmutable();
     }
     
+    
+    @ZenCodeType.Getter("damage")
+    default int getDamage() {
+        
+        return getInternal().getDamageValue();
+    }
+    
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("enchantments")
+    default Map<Enchantment, Integer> getEnchantments() {
+        
+        return EnchantmentHelper.getEnchantments(getInternal());
+    }
+    
+    /**
+     * Sets the enchantments on this IItemStack.
+     *
+     * @param enchantments The new enchantments
+     *
+     * @return This itemStack if it is mutable, a new one with the enchantments otherwise
+     */
+    @ZenCodeType.Method
+    @ZenCodeType.Setter("enchantments")
+    default IItemStack setEnchantments(Map<Enchantment, Integer> enchantments) {
+        
+        return modify(newStack -> EnchantmentUtil.setEnchantments(enchantments, newStack));
+    }
+    
+    
+    /**
+     * Gets the level of the given enchantment on the item. Returns 0 if the item doesn't have the given enchantment.
+     */
+    @ZenCodeType.Method
+    default int getEnchantmentLevel(Enchantment enchantment) {
+        
+        return getEnchantments().getOrDefault(enchantment, 0);
+    }
+    
+    /**
+     * Enchants this IItemStack with the given Enchantment.
+     *
+     * @param enchantment The enchantment to add.
+     * @param level       The level of the enchantment
+     *
+     * @return This itemStack if it is mutable, a new one with the enchantment added otherwise
+     *
+     * @docParam enchantment <enchantment:minecraft:riptide>
+     * @docParam level 2
+     */
+    @ZenCodeType.Method
+    default IItemStack withEnchantment(Enchantment enchantment, @ZenCodeType.OptionalInt(1) int level) {
+        
+        return modify(itemStack -> {
+            Map<Enchantment, Integer> enchantments = getEnchantments();
+            enchantments.put(enchantment, level);
+            EnchantmentUtil.setEnchantments(enchantments, itemStack);
+        });
+    }
+    
+    /**
+     * Removes the given enchantment from this IItemStack.
+     *
+     * @param enchantment The enchantment to remove.
+     *
+     * @return This itemStack if it is mutable, a new one with the enchantment removed otherwise
+     *
+     * @docParam enchantment <enchantment:minecraft:riptide>
+     */
+    @ZenCodeType.Method
+    default IItemStack removeEnchantment(Enchantment enchantment) {
+        
+        return modify(itemStack -> {
+            Map<Enchantment, Integer> enchantments = getEnchantments();
+            enchantments.remove(enchantment);
+            EnchantmentUtil.setEnchantments(enchantments, itemStack);
+        });
+    }
+    
     /**
      * Gets the internal {@link ItemStack} for this IItemStack.
      *
@@ -591,7 +897,10 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
             return Ingredient.EMPTY;
         }
         
-        return IngredientIItemStack.ingredient(this);
+        if(!getInternal().hasTag()) {
+            return Ingredient.of(getImmutableInternal());
+        }
+        return IngredientPartialTag.ingredient(getImmutableInternal());
     }
     
     @ZenCodeType.Method
@@ -608,7 +917,7 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
     }
     
     @Override
-    default IItemStack ingredient() {
+    default IItemStack getIngredient() {
         
         return this;
     }
@@ -618,73 +927,10 @@ public interface IItemStack extends IIngredient, IIngredientWithAmount, DataComp
         
         final IData data = IIngredient.super.asIData();
         assert data instanceof MapData;
-        data.put("count", new IntData(this.amount()));
+        data.put("count", new IntData(this.getAmount()));
         return data;
     }
     
-    @Override
-    default IIngredient transform(IIngredientTransformer transformer) {
-        
-        return modifyThis(iItemStack -> iItemStack.transformers().add(transformer));
-    }
-    
-    @Override
-    default IIngredient condition(IIngredientCondition condition) {
-        
-        return modifyThis(iItemStack -> iItemStack.conditions().add(condition));
-    }
-    
     IItemStack modify(Consumer<ItemStack> stackModifier);
-    
-    IItemStack modifyThis(Consumer<IItemStack> modifier);
-    
-    @Override
-    default @NotNull DataComponentMap getComponents() {
-        
-        return getInternal().getComponents();
-    }
-    
-    // Does not need to be exposed
-    @Override
-    default <T> T get(@NotNull DataComponentType<? extends T> type) {
-        
-        return getInternal().get(type);
-    }
-    
-    @Override
-    default <T> @NotNull T getOrDefault(@NotNull DataComponentType<? extends T> type, @NotNull T value) {
-        
-        return getInternal().getOrDefault(type, value);
-    }
-    
-    @Override
-    default boolean has(@NotNull DataComponentType<?> type) {
-        
-        return getInternal().has(type);
-    }
-    
-    @Override
-    default <U> IItemStack _without(DataComponentType<U> componentType) {
-        
-        return without(componentType);
-    }
-    
-    @Override
-    default <U> IItemStack _with(DataComponentType<U> componentType, @Nullable U value) {
-        
-        return with(componentType, value);
-    }
-    
-    @Override
-    default <U> U _get(DataComponentType<? extends U> componentType) {
-        
-        return get(componentType);
-    }
-    
-    @Override
-    default <U> boolean _has(DataComponentType<U> componentType) {
-        
-        return has(componentType);
-    }
     
 }

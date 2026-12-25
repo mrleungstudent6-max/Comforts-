@@ -10,20 +10,14 @@ import com.blamejared.crafttweaker.natives.loot.condition.ExpandLootItemBlockSta
 import com.blamejared.crafttweaker.natives.loot.condition.ExpandMatchTool;
 import com.blamejared.crafttweaker.natives.predicate.ExpandEnchantmentPredicate;
 import com.blamejared.crafttweaker.natives.predicate.ExpandItemPredicate;
-import com.blamejared.crafttweaker.platform.Services;
+import com.blamejared.crafttweaker.natives.predicate.ExpandMinMaxBoundsInts;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.advancements.critereon.ItemEnchantmentsPredicate;
 import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.advancements.critereon.ItemSubPredicates;
-import net.minecraft.advancements.critereon.MinMaxBounds;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
-import net.minecraft.core.component.DataComponentPredicate;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import org.openzen.zencode.java.ZenCodeType;
-
-import java.util.List;
 
 /**
  * Additional methods for easier modification of block-related loot tables.
@@ -59,17 +53,15 @@ public final class ModifierSpecificExpandBlock {
      */
     @ZenCodeType.Method
     public static void addNoSilkTouchLootModifier(final Block internal, final String name, final ILootModifier modifier) {
-        
+    
         LootManager.INSTANCE.getModifierManager().register(
                 name,
                 LootConditions.allOf(
                         ExpandLootItemBlockStatePropertyCondition.create(internal),
                         ExpandInvertedLootItemCondition.create(ExpandMatchTool.create(ExpandItemPredicate.create()
-                                .withSubPredicate(ItemSubPredicates.ENCHANTMENTS,
-                                        ItemEnchantmentsPredicate.enchantments(List.of(
-                                                ExpandEnchantmentPredicate.create(
-                                                        Services.REGISTRY.getOrThrow(Registries.ENCHANTMENT, Enchantments.SILK_TOUCH), MinMaxBounds.Ints.atLeast(1)))))))),
-                
+                                .hasEnchantment(ExpandEnchantmentPredicate.create(Enchantments.SILK_TOUCH))))
+                ),
+            
                 modifier
         );
     }
@@ -112,23 +104,50 @@ public final class ModifierSpecificExpandBlock {
     
     /**
      * Adds an {@link ILootModifier} that fires if this block gets broken with the given tool, optionally considering
+     * its damage.
+     *
+     * <p>Additional parameters that may be attached to the tool, such as NBT or count, are ignored.</p>
+     *
+     * @param internal    The block to add the loot modifier to.
+     * @param name        The name of the loot modifier.
+     * @param tool        The tool the block was broken with.
+     * @param matchDamage Whether to consider damage or not when trying to match the tool.
+     * @param modifier    The loot modifier to add to the block.
+     */
+    @ZenCodeType.Method
+    public static void addToolLootModifier(final Block internal, final String name, final IItemStack tool, final boolean matchDamage, final ILootModifier modifier) {
+        
+        addToolLootModifier(internal, name, tool, matchDamage, false, modifier);
+    }
+    
+    /**
+     * Adds an {@link ILootModifier} that fires if this block gets broken with the given tool, optionally considering
      * its damage or NBT.
      *
      * <p>Additional parameters that may be attached to the tool, such as count, are ignored.</p>
      *
-     * @param internal        The block to add the loot modifier to.
-     * @param name            The name of the loot modifier.
-     * @param tool            The tool the block was broken with.
-     * @param matchComponents Whether to consider components or not when trying to match the tool.
-     * @param modifier        The loot modifier to add to the block.
+     * @param internal    The block to add the loot modifier to.
+     * @param name        The name of the loot modifier.
+     * @param tool        The tool the block was broken with.
+     * @param matchDamage Whether to consider damage or not when trying to match the tool.
+     * @param matchNbt    Whether to consider NBT data or not when trying to match the tool.
+     * @param modifier    The loot modifier to add to the block.
      */
     @ZenCodeType.Method
-    public static void addToolLootModifier(final Block internal, final String name, final IItemStack tool, final boolean matchComponents, final ILootModifier modifier) {
+    public static void addToolLootModifier(final Block internal, final String name, final IItemStack tool, final boolean matchDamage, final boolean matchNbt, final ILootModifier modifier) {
         
         final ItemPredicate.Builder predicateBuilder = ExpandItemPredicate.create(tool);
         
-        if(matchComponents) {
-            predicateBuilder.hasComponents(DataComponentPredicate.allOf(tool.getComponents()));
+        if(matchDamage) {
+            predicateBuilder.hasDurability(ExpandMinMaxBoundsInts.exactly(tool.getDamage()));
+        }
+        
+        if(matchNbt) {
+            final CompoundTag tag = tool.getInternal().getTag();
+            
+            if(tag != null) {
+                predicateBuilder.hasNbt(tag);
+            }
         }
         
         LootManager.INSTANCE.getModifierManager().register(

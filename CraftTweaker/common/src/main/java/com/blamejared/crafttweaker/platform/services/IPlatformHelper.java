@@ -2,53 +2,53 @@ package com.blamejared.crafttweaker.platform.services;
 
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
-import com.blamejared.crafttweaker.api.ingredient.condition.IngredientConditions;
-import com.blamejared.crafttweaker.api.ingredient.transformer.IngredientTransformers;
+import com.blamejared.crafttweaker.api.ingredient.type.IIngredientConditioned;
+import com.blamejared.crafttweaker.api.ingredient.type.IIngredientTransformed;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
 import com.blamejared.crafttweaker.api.mod.Mod;
 import com.blamejared.crafttweaker.api.mod.PlatformMod;
-import com.blamejared.crafttweaker.api.recipe.handler.helper.CraftingTableRecipeConflictChecker;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
+import com.blamejared.crafttweaker.api.villager.CTTradeObject;
 import com.blamejared.crafttweaker.api.villager.trade.type.IBasicItemListing;
 import com.blamejared.crafttweaker.mixin.common.access.item.AccessIngredient;
 import com.blamejared.crafttweaker.platform.helper.inventory.IInventoryWrapper;
 import com.mojang.authlib.GameProfile;
 import com.mojang.datafixers.util.Either;
-import net.minecraft.Optionull;
-import net.minecraft.core.component.DataComponentPatch;
+import com.mojang.datafixers.util.Pair;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.material.Fluid;
+import org.jetbrains.annotations.Nullable;
 
 import java.lang.annotation.Annotation;
 import java.nio.file.Path;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
 public interface IPlatformHelper {
     
     /**
-     * Fabric doesn't have an MC formatting sanitizer.
+     * Fabric doesn't have a MC formatting sanitizer.
      */
     default String getLogFormat() {
         
@@ -67,13 +67,13 @@ public interface IPlatformHelper {
     
     Optional<Mod> getMod(String modid);
     
-    IItemStack createItemStack(ItemStack stack, IngredientConditions conditions, IngredientTransformers transformers);
+    IItemStack createItemStack(ItemStack stack);
     
-    IItemStack createItemStackMutable(ItemStack stack, IngredientConditions conditions, IngredientTransformers transformers);
+    IItemStack createItemStackMutable(ItemStack stack);
     
-    IFluidStack createFluidStack(Fluid fluid, long amount, DataComponentPatch patch);
+    IFluidStack createFluidStack(Fluid fluid, long amount, @Nullable CompoundTag tag);
     
-    IFluidStack createFluidStackMutable(Fluid fluid, long amount, DataComponentPatch patch);
+    IFluidStack createFluidStackMutable(Fluid fluid, long amount, @Nullable CompoundTag tag);
     
     <T> IFluidStack createFluidStack(T stack);
     
@@ -98,34 +98,49 @@ public interface IPlatformHelper {
             final Predicate<Either<T, Map<String, Object>>> annotationFilter
     );
     
-    default String findMappedMethodName(final Class<?> clazz, final String methodName, final Class<?> returnType, final Class<?>... parameterTypes) {
-        
-        return methodName;
-    }
+    String findMappedMethodName(final Class<?> clazz, final String methodName, final Class<?> returnType, final Class<?>... parameterTypes);
     
-    default String findMappedFieldName(final Class<?> clazz, final String fieldName, final Class<?> fieldType) {
-        
-        return fieldName;
+    String findMappedFieldName(final Class<?> clazz, final String fieldName, final Class<?> fieldType);
+    
+    default void registerCustomTradeConverters(Map<Class<? extends VillagerTrades.ItemListing>, Function<VillagerTrades.ItemListing, CTTradeObject>> classFunctionMap) {
+        // no-op
     }
     
     Map<ResourceLocation, ILootModifier> getLootModifiersMap();
     
     IInventoryWrapper getPlayerInventory(Player player);
     
-    /**
-     * @deprecated use CraftingTableRecipeConflictChecker.checkConflicts directly instead
-     */
-    @Deprecated(forRemoval = true)
-    default boolean doCraftingTableRecipesConflict(final IRecipeManager<?> manager, final Recipe<?> first, final Recipe<?> second) {
+    default boolean canItemStacksStack(ItemStack first, ItemStack second) {
         
-        return CraftingTableRecipeConflictChecker.checkConflicts(manager, first, second);
+        if(first.isEmpty() || !ItemStack.isSameItem(first, second) || first.hasTag() != second.hasTag()) {
+            return false;
+        }
+        
+        return (!first.hasTag() || first.getTag().equals(second.getTag()));
     }
+    
+    boolean doCraftingTableRecipesConflict(final IRecipeManager<?> manager, final Recipe<?> first, final Recipe<?> second);
     
     Set<MutableComponent> getFluidsForDump(ItemStack stack, Player player, InteractionHand hand);
     
     CompoundTag getCustomData(Entity entity);
     
     CompoundTag getPersistentData(ServerPlayer player);
+    
+    default void addFoodPropertiesEffect(FoodProperties internal, MobEffectInstance effect, float probability) {
+        
+        internal.getEffects().add(Pair.of(effect, probability));
+    }
+    
+    default void removeFoodPropertiesEffect(FoodProperties internal, MobEffectInstance effect) {
+        
+        internal.getEffects().removeIf(pair -> pair.getFirst().equals(effect));
+    }
+    
+    default void removeFoodPropertiesEffect(FoodProperties internal, MobEffect effect) {
+        
+        internal.getEffects().removeIf(pair -> pair.getFirst().getEffect() == effect);
+    }
     
     boolean doesIngredientRequireTesting(Ingredient ingredient);
     
@@ -137,26 +152,15 @@ public interface IPlatformHelper {
         ingredients.clear();
     }
     
-    default IItemStack getRemainingItem(ItemStack stack) {
-        
-        return Optionull.mapOrDefault(stack.getItem()
-                .getCraftingRemainingItem(), IItemStack::of, IItemStack.empty());
-    }
-    
     Ingredient getIngredientAny();
     
     Ingredient getIngredientList(List<Ingredient> children);
     
-    Ingredient getCraftTweakerIngredient(IIngredient internal);
+    <T extends IIngredient> Ingredient getIngredientConditioned(IIngredientConditioned<T> conditioned);
     
-    Ingredient getIItemStackIngredient(IItemStack internal);
+    <T extends IIngredient> Ingredient getIngredientTransformed(IIngredientTransformed<T> transformed);
     
-    boolean isCustomIngredient(Ingredient ingredient);
-    
-    default Stream<ItemStack> getCustomIngredientItems(Ingredient ingredient) {
-        // Default for neoforge
-        return Arrays.stream(ingredient.getItems());
-    }
+    Ingredient getIngredientPartialTag(ItemStack stack);
     
     Stream<GameProfile> fakePlayers();
     
@@ -190,16 +194,6 @@ public interface IPlatformHelper {
     default float getBasicTradePriceMult(IBasicItemListing internal) {
         
         throw new UnsupportedOperationException("Unable to get priceMult for '%s'".formatted(internal));
-    }
-    
-    FoodProperties.PossibleEffect createPossibleEffect(MobEffectInstance effect, float probability);
-    
-    
-    default void setCompostable(IItemStack stack, Optional<Float> value, boolean undoing) {
-        
-        Item item = stack.getInternal().getItem();
-        value.ifPresentOrElse(val -> ComposterBlock.COMPOSTABLES.put(item, val.floatValue()), () -> ComposterBlock.COMPOSTABLES.removeFloat(item));
-        
     }
     
 }

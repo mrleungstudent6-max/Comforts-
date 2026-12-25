@@ -3,10 +3,8 @@ package com.blamejared.crafttweaker.api.bracket;
 import com.blamejared.crafttweaker.api.annotation.BracketValidator;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
-import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import org.openzen.zencode.java.ZenCodeType;
@@ -20,24 +18,7 @@ import java.util.function.Function;
 public class BracketValidators {
     
     private BracketValidators() {
-        
-    }
     
-    public static boolean validateBracket(String bracketName, String tokens, Function<String, ?> bracketMethod, boolean logError) {
-        
-        try {
-            return bracketMethod.apply(tokens) != null;
-        } catch(Exception e) {
-            if(logError) {
-                CommonLoggers.zenCode().error("Error validating BEP <{}:{}>", bracketName, tokens, e);
-            }
-            return false;
-        }
-    }
-    
-    public static boolean validateBracket(String bracketName, String tokens, Function<String, ?> bracketMethod) {
-        
-        return validateBracket(bracketName, tokens, bracketMethod, true);
     }
     
     @ZenCodeType.Method
@@ -47,7 +28,7 @@ public class BracketValidators {
         return validateBracket("block", tokens, BracketHandlers::getBlock);
     }
     
-    @ZenCodeType.Method
+    @ZenCodeType.StaticExpansionMethod
     @BracketValidator("fluid")
     public static boolean validateFluidStack(String tokens) {
         
@@ -84,7 +65,7 @@ public class BracketValidators {
         
         if(tokens.split(":").length != 2) {
             CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <effect:{}>! Syntax is <effect:modid:potionname>", tokens);
+                    .error("Invalid Bracket Syntax: <effect:" + tokens + ">! Syntax is <effect:modid:potionname>");
             return false;
         }
         
@@ -106,8 +87,8 @@ public class BracketValidators {
             return false;
         }
         
-        final ResourceLocation key = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
-        if(!Services.REGISTRY.registryOrThrow(Registries.ENCHANTMENT).containsKey(key)) {
+        final ResourceLocation key = new ResourceLocation(split[0], split[1]);
+        if(!BuiltInRegistries.ENCHANTMENT.containsKey(key)) {
             CommonLoggers.zenCode().error("Could not get enchantment '{}': the enchantment isn't registered", tokens);
             return false;
         }
@@ -121,7 +102,7 @@ public class BracketValidators {
         
         if(ResourceLocation.tryParse(tokens) == null) {
             CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <entitytype:{}>! Syntax is <entitytype:modid:entity_type_name>", tokens);
+                    .error("Invalid Bracket Syntax: <entitytype:" + tokens + ">! Syntax is <entitytype:modid:entity_type_name>");
             return false;
         }
         
@@ -139,13 +120,14 @@ public class BracketValidators {
         final String[] split = tokens.split(":");
         if(split.length != 2) {
             CommonLoggers.zenCode()
-                    .error("Could not get item with name: <item:{}>! Syntax is <item:modid:itemname>", tokens);
+                    .error("Could not get item with name: <item:" + tokens + ">! Syntax is <item:modid:itemname>");
             return false;
         }
-        ResourceLocation key = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
+        ResourceLocation key = new ResourceLocation(split[0], split[1]);
         
         if(!BuiltInRegistries.ITEM.containsKey(key)) {
-            CommonLoggers.zenCode().error("Could not get item with name: <item:{}>! Item does not exist!", tokens);
+            CommonLoggers.zenCode()
+                    .error("Could not get item with name: <item:" + tokens + ">! Item does not exist!");
             return false;
         }
         
@@ -158,7 +140,7 @@ public class BracketValidators {
         
         if(tokens.split(":").length != 2) {
             CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <profession:{}>! Syntax is <profession:modid:profession_name>", tokens);
+                    .error("Invalid Bracket Syntax: <profession:" + tokens + ">! Syntax is <profession:modid:profession_name>");
             return false;
         }
         
@@ -172,13 +154,30 @@ public class BracketValidators {
         return ResourceLocation.tryParse(tokens) != null;
     }
     
+    public static boolean validateBracket(String bracketName, String tokens, Function<String, ?> bracketMethod, boolean logError) {
+        
+        try {
+            return bracketMethod.apply(tokens) != null;
+        } catch(Exception e) {
+            if(logError) {
+                CommonLoggers.zenCode().error("Error validating BEP <{}:{}>", bracketName, tokens, e);
+            }
+            return false;
+        }
+    }
+    
+    public static boolean validateBracket(String bracketName, String tokens, Function<String, ?> bracketMethod) {
+        
+        return validateBracket(bracketName, tokens, bracketMethod, true);
+    }
+    
     @ZenCodeType.Method
     @BracketValidator("soundevent")
     public static boolean validateSoundEvent(String tokens) {
         
         if(tokens.split(":").length != 2) {
             CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <soundevent:{}>! Syntax is <soundevent:modid:name>", tokens);
+                    .error("Invalid Bracket Syntax: <soundevent:" + tokens + ">! Syntax is <soundevent:modid:name>");
             return false;
         }
         
@@ -191,88 +190,11 @@ public class BracketValidators {
         
         if(tokens.split(":").length != 2) {
             CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax <targetingstrategy:{}>! Syntax is <targetingstrategy:modid:name>", tokens);
+                    .error("Invalid Bracket Syntax <targetingstrategy:" + tokens + ">! Syntax is <targetingstrategy:modid:name>");
             return false;
         }
         
         return validateBracket("targetingstrategy", tokens, BracketHandlers::getTargetingStrategy);
     }
     
-    @ZenCodeType.Method
-    @BracketValidator("componenttype")
-    public static boolean validateComponentType(String tokens) {
-        
-        if(tokens.split(":").length != 2) {
-            CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <componenttype:{}>! Syntax is <componenttype:modid:name>", tokens);
-            return false;
-        }
-        
-        return validateBracket("componenttype", tokens, BracketHandlers::getComponentType);
-    }
-    
-    @ZenCodeType.Method
-    @BracketValidator("bannerpattern")
-    public static boolean validateBannerPattern(String tokens) {
-        
-        if(tokens.split(":").length != 2) {
-            CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <bannerpattern:{}>! Syntax is <bannerpattern:modid:name>", tokens);
-            return false;
-        }
-        
-        return validateBracket("bannerpattern", tokens, BracketHandlers::getBannerPattern);
-    }
-    
-    @ZenCodeType.Method
-    @BracketValidator("instrument")
-    public static boolean validateInstrument(String tokens) {
-        
-        if(tokens.split(":").length != 2) {
-            CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <instrument:{}>! Syntax is <instrument:modid:name>", tokens);
-            return false;
-        }
-        
-        return validateBracket("instrument", tokens, BracketHandlers::getInstrument);
-    }
-    
-    @ZenCodeType.Method
-    @BracketValidator("trimpattern")
-    public static boolean validateTrimPattern(String tokens) {
-        
-        if(tokens.split(":").length != 2) {
-            CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <trimpattern:{}>! Syntax is <trimpattern:modid:name>", tokens);
-            return false;
-        }
-        
-        return validateBracket("trimpattern", tokens, BracketHandlers::getTrimPattern);
-    }
-    
-    @ZenCodeType.Method
-    @BracketValidator("trimmaterial")
-    public static boolean validateTrimMaterial(String tokens) {
-        
-        if(tokens.split(":").length != 2) {
-            CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <trimmaterial:{}>! Syntax is <trimmaterial:modid:name>", tokens);
-            return false;
-        }
-        
-        return validateBracket("trimmaterial", tokens, BracketHandlers::getTrimMaterial);
-    }
-    
-    @ZenCodeType.Method
-    @BracketValidator("decoratedpotpattern")
-    public static boolean validateDecoratedPotPattern(String tokens) {
-        
-        if(tokens.split(":").length != 2) {
-            CommonLoggers.zenCode()
-                    .error("Invalid Bracket Syntax: <decoratedpotpattern:{}>! Syntax is <decoratedpotpattern:modid:name>", tokens);
-            return false;
-        }
-        
-        return validateBracket("decoratedpotpattern", tokens, BracketHandlers::getDecoratedPotPattern);
-    }
 }

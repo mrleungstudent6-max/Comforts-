@@ -2,20 +2,14 @@ package com.blamejared.crafttweaker.api.fluid;
 
 import com.blamejared.crafttweaker.api.data.IData;
 import com.blamejared.crafttweaker.api.data.LongData;
-import com.blamejared.crafttweaker.api.data.op.IDataOps;
+import com.blamejared.crafttweaker.api.data.MapData;
+import com.blamejared.crafttweaker.api.data.converter.tag.TagToDataConverter;
 import com.blamejared.crafttweaker.impl.fluid.SimpleFluidStack;
-import com.mojang.datafixers.util.Pair;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
-import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.PatchedDataComponentMap;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.material.Fluid;
 import org.openzen.zencode.java.ZenCodeType;
 
-import java.util.function.BiFunction;
-import java.util.function.UnaryOperator;
+import java.util.Objects;
 
 public class MCFluidStack implements IFluidStack {
     
@@ -59,6 +53,38 @@ public class MCFluidStack implements IFluidStack {
     }
     
     @Override
+    public IFluidStack withTag(@ZenCodeType.Nullable IData tag) {
+        
+        final SimpleFluidStack copy = getInternal().copy();
+        if(tag != null) {
+            MapData map = new MapData(tag.asMap());
+            copy.tag(map.getInternal());
+        } else {
+            copy.tag(null);
+        }
+        
+        return IFluidStack.of(copy);
+    }
+    
+    @Override
+    public boolean hasTag() {
+        
+        return getInternal().tag() != null;
+    }
+    
+    @Override
+    public IData getTag() {
+        
+        return TagToDataConverter.convert(getInternal().tag());
+    }
+    
+    @Override
+    public CompoundTag getInternalTag() {
+        
+        return getInternal().tag();
+    }
+    
+    @Override
     public SimpleFluidStack getInternal() {
         
         return stack;
@@ -79,90 +105,6 @@ public class MCFluidStack implements IFluidStack {
     }
     
     @Override
-    public Codec<IFluidStack> codec() {
-        
-        return SimpleFluidStack.CODEC.xmap(IFluidStack::of, IFluidStack::getInternal);
-    }
-    
-    @Override
-    public PatchedDataComponentMap getComponents() {
-        
-        return this.getInternal().getComponents();
-    }
-    
-    @Override
-    public <T> IFluidStack with(DataComponentType<T> type, @ZenCodeType.Nullable T value) {
-        
-        final SimpleFluidStack copy = getInternal().copy();
-        copy.set(type, value);
-        return IFluidStack.of(copy);
-    }
-    
-    @Override
-    public IFluidStack withJsonComponent(DataComponentType type, @ZenCodeType.Nullable IData value) {
-        
-        final SimpleFluidStack copy = getInternal().copy();
-        if(value == null) {
-            copy.remove(type);
-        } else {
-            Codec<?> codec = type.codecOrThrow();
-            DataResult<? extends Pair<?, IData>> decode = codec.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
-            copy.set(type, decode.getOrThrow().getFirst());
-        }
-        return IFluidStack.of(copy);
-    }
-    
-    @Override
-    public IFluidStack withJsonComponents(IData value) {
-        
-        final SimpleFluidStack copy = getInternal().copy();
-        DataResult<Pair<DataComponentPatch, IData>> decoded = DataComponentPatch.CODEC.decode(IDataOps.INSTANCE.withTagAddingRegistryAccess(), value);
-        Pair<DataComponentPatch, IData> pair = decoded.getOrThrow();
-        copy.applyComponents(pair.getFirst());
-        return IFluidStack.of(copy);
-    }
-    
-    @Override
-    public <T> IFluidStack remove(DataComponentType<T> type) {
-        
-        final SimpleFluidStack copy = getInternal().copy();
-        copy.remove(type);
-        return IFluidStack.of(copy);
-    }
-    
-    @Override
-    public <T, U> IFluidStack update(DataComponentType<T> type, T defaultValue, U data, BiFunction<T, U, T> operator) {
-        
-        final SimpleFluidStack copy = getInternal().copy();
-        copy.update(type, defaultValue, data, operator);
-        return IFluidStack.of(copy);
-    }
-    
-    @Override
-    public <T> IFluidStack update(DataComponentType<T> type, T defaultValue, UnaryOperator<T> operator) {
-        
-        final SimpleFluidStack copy = getInternal().copy();
-        copy.update(type, defaultValue, operator);
-        return IFluidStack.of(copy);
-    }
-    
-    @Override
-    public IFluidStack applyComponents(DataComponentMap map) {
-        
-        final SimpleFluidStack copy = getInternal().copy();
-        copy.applyComponents(map);
-        return IFluidStack.of(copy);
-    }
-    
-    @Override
-    public IFluidStack applyComponents(DataComponentPatch patch) {
-        
-        final SimpleFluidStack copy = getInternal().copy();
-        copy.applyComponents(patch);
-        return IFluidStack.of(copy);
-    }
-    
-    @Override
     @ZenCodeType.Operator(ZenCodeType.OperatorType.EQUALS)
     public boolean equals(Object o) {
         
@@ -175,13 +117,26 @@ public class MCFluidStack implements IFluidStack {
         
         final SimpleFluidStack thatStack = ((MCFluidStack) o).getInternal();
         final SimpleFluidStack thisStack = getInternal();
-        return SimpleFluidStack.matches(thisStack, thatStack);
+        
+        if(thisStack.isEmpty()) {
+            return thatStack.isEmpty();
+        }
+        
+        if(thisStack.amount() != thatStack.amount()) {
+            return false;
+        }
+        
+        if(!Objects.equals(thisStack.fluid(), thatStack.fluid())) {
+            return false;
+        }
+        
+        return Objects.equals(thisStack.tag(), thatStack.tag());
     }
     
     @Override
     public int hashCode() {
         
-        return Long.hashCode(getInternal().amount()) + SimpleFluidStack.hashFluidAndComponents(this.getInternal());
+        return Objects.hash(getInternal().amount(), getInternal().fluid(), getInternal().tag());
     }
     
 }

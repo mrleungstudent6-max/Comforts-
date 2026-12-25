@@ -14,14 +14,15 @@ import org.openzen.zencode.java.ZenCodeType;
 public class ExpandAttributeOperation {
     
     /**
-     * Gets the id of this operation.
+     * Gets the value of this operation.
      *
-     * @return The id of this operation.
+     * @return The value of this operation.
      */
-    @ZenCodeType.Getter("id")
-    public static int id(AttributeModifier.Operation internal) {
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("value")
+    public static int getValue(AttributeModifier.Operation internal) {
         
-        return internal.id();
+        return internal.toValue();
     }
     
 }
