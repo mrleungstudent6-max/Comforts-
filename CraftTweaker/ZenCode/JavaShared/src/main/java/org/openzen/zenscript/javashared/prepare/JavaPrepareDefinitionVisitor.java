@@ -20,7 +20,6 @@ import org.openzen.zenscript.javashared.*;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Set;
 
 /**
  * @author Hoofdgebruiker
@@ -34,24 +33,6 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 	private final JavaCompiledModule module;
 
 	{
-		{
-			JavaNativeClass cls = new JavaNativeClass(new JavaClass("java.util", "Set", JavaClass.Kind.INTERFACE));
-			cls.addInstanceMethod("add", "add", "(Ljava/lang/Object;)Z");
-			cls.addInstanceMethod("remove", "remove", "(Ljava/lang/Object;)Z");
-			cls.addInstanceMethod("contains", "contains", "(Ljava/lang/Object;)Z");
-			cls.addMethod("toArray", new JavaMethod((expression, translator) -> translator.setToArray((CastExpression) expression)));
-			cls.addInstanceMethod("length", "size", "()I");
-			cls.addInstanceMethod("isEmpty", "isEmpty", "()Z");
-			cls.addInstanceMethod("iterate", "iterator", "()Ljava/util/Iterator;");
-			nativeClasses.put("collections::Set", cls);
-		}
-
-		{
-			JavaNativeClass cls = new JavaNativeClass(new JavaClass("java.util", "HashSet", JavaClass.Kind.INTERFACE));
-			cls.addConstructor("constructor", "()V");
-			nativeClasses.put("collections::HashSet", cls);
-		}
-
 		{
 			JavaNativeClass cls = new JavaNativeClass(new JavaClass("java.lang", "StringBuilder", JavaClass.Kind.CLASS));
 			cls.addConstructor("constructor", "()V");
@@ -273,15 +254,6 @@ public class JavaPrepareDefinitionVisitor implements DefinitionVisitor<JavaClass
 
 			 nativeClasses.put("math::Functions", mathFunctions);
 		 }
-
-		{
-			final JavaClass uuid = new JavaClass("java.util", "UUID", JavaClass.Kind.CLASS);
-			JavaNativeClass cls = new JavaNativeClass(new JavaClass("java.util", "UUID", JavaClass.Kind.CLASS));
-			cls.addMethod("random", JavaMethod.getNativeStatic(uuid, "randomUUID", "()Ljava/util/UUID;"));
-			cls.addInstanceMethod("toString", "toString", "()Ljava/lang/String;");
-			cls.addMethod("parse", JavaMethod.getNativeStatic(uuid, "fromString", "(Ljava/lang/String;)Ljava/util/UUID;"));
-			nativeClasses.put("uuid::uuid", cls);
-		}
 	}
 
 	public JavaPrepareDefinitionVisitor(JavaContext context, JavaCompiledModule module, String filename, JavaClass outerClass) {

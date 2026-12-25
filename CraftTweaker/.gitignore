@@ -23,7 +23,6 @@ eclipse
 run
 run_server
 run_game_test
-runs
 
 docsOut
 
@@ -35,5 +34,3 @@ fabric-game-tests.html
 secrets.json
 changelog.md
 CraftTweaker-Annotation-Processors
-dev_scripts/private/*
-!dev_scripts/private/.gitkeep
