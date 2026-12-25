@@ -196,7 +196,7 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
     }
     
     @Override
-    public void setLootTableId(net.minecraft.world.level.storage.loot.LootTable table, Identifier id) {
+    public void setLootTableId(net.minecraft.world.level.storage.loot.LootTable table, ResourceLocation id) {
         
         table.setLootTableId(id);
     }
