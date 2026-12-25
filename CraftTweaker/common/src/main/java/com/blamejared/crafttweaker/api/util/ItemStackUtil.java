@@ -1,7 +1,6 @@
 package com.blamejared.crafttweaker.api.util;
 
 import com.blamejared.crafttweaker.api.data.op.IDataOps;
-import com.blamejared.crafttweaker.api.data.visitor.DataToStringVisitor;
 import com.blamejared.crafttweaker.api.ingredient.condition.IngredientConditions;
 import com.blamejared.crafttweaker.natives.component.ExpandDataComponentType;
 import net.minecraft.core.component.DataComponentPatch;
@@ -9,16 +8,10 @@ import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.ItemLike;
 
 import java.util.function.Predicate;
 
 public final class ItemStackUtil {
-    
-    public static String getCommandString(final ItemLike itemLike) {
-        
-        return getCommandString(itemLike.asItem().getDefaultInstance());
-    }
     
     public static String getCommandString(final ItemStack stack) {
         
@@ -35,7 +28,7 @@ public final class ItemStackUtil {
             sb.append(".withJsonComponent(")
                     .append(ExpandDataComponentType.getCommandString(typedDataComponent.type()))
                     .append(", ")
-                    .append(typedDataComponent.encodeValue(IDataOps.INSTANCE.withRegistryAccess()).getOrThrow().accept(DataToStringVisitor.ESCAPE))
+                    .append(typedDataComponent.encodeValue(IDataOps.INSTANCE).getOrThrow())
                     .append(")");
         });
         split.removed()

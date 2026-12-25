@@ -5,6 +5,9 @@ import com.blamejared.crafttweaker.api.action.item.ActionSetBurnTime;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.neoforged.neoforge.common.CommonHooks;
+import net.neoforged.neoforge.common.ToolAction;
 import org.openzen.zencode.java.ZenCodeType;
 
 @ZenRegister
@@ -20,17 +23,22 @@ public interface NeoForgeItemStack extends IItemStack {
      *
      * @docParam time 500
      */
-    @Deprecated(forRemoval = true)
     @ZenCodeType.Method
-    default void setBurnTime(int time, IRecipeManager<?> manager) {
+    default void setBurnTime(int time, IRecipeManager manager) {
         
         CraftTweakerAPI.apply(new ActionSetBurnTime(this, time, manager.getRecipeType()));
     }
-    @Deprecated(forRemoval = true)
-    @ZenCodeType.Method
-    default int getBurnTime(IRecipeManager<?> manager) {
+    
+    @Override
+    default int getBurnTime() {
         
-        return getInternal().getBurnTime(manager.getRecipeType());
+        return CommonHooks.getBurnTime(getInternal(), RecipeType.SMELTING);
+    }
+    
+    @ZenCodeType.Method
+    default int getBurnTime(IRecipeManager manager) {
+        
+        return CommonHooks.getBurnTime(getInternal(), manager.getRecipeType());
     }
     
 }

@@ -13,7 +13,6 @@ import com.blamejared.crafttweaker.mixin.common.access.tag.AccessTagNetworkSeria
 import com.blamejared.crafttweaker.platform.Services;
 import com.google.common.base.Suppliers;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagManager;
@@ -273,7 +272,7 @@ public final class CraftTweakerTagRegistry {
             
             bind(results, context);
         });
-        
+
     }
     
     /**
@@ -318,11 +317,11 @@ public final class CraftTweakerTagRegistry {
         }
     }
     
-    public String makeTagFolder(ResourceKey<? extends Registry<?>> key) {
+    public String makeTagFolder(ResourceKey<?> key) {
         
-        String tagDir = Registries.tagsDirPath(key);
+        String tagDir = TagManager.getTagDir(GenericUtil.uncheck(key));
         
-        // Modders would *really* need to go out of their way to use a different folder, if they do, that's on them
+        // Really not ideal, but I don't see a better way, lets just hope that other mods don't be dumb and add their tags to other folders.
         if(tagDir.startsWith("tags/")) {
             tagDir = tagDir.substring("tags/".length());
         }

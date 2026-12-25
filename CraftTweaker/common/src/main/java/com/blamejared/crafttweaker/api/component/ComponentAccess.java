@@ -59,21 +59,20 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import org.jetbrains.annotations.Nullable;
 import org.openzen.zencode.java.ZenCodeType;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 /**
  * An interface exposing methods to handle setting and removing DataComponents.
- *
+ * 
  * DataComponents are the new way of storing data in memory, instead of writing it to NBT data and to disk every time, which has a performance cost.
  * DataComponents now occupy the space that was previously occupied or known as a NBT tag.
- *
+ * 
  * DataComponents are immutable. Operations that set or remove a component return a new instance of the object implementing {@link ComponentAccess}
- *
- * DataComponents may optionally be persistent. They also may optionally be syncronised.
- *
+ * 
+ * DataComponents may optionally be persistent. They also may optionally be syncronised. 
+ * 
  * In most cases, ComponentAccesses are going to be ItemStacks, although in NeoForge FluidStacks are too.
  */
 @ZenRegister
@@ -83,7 +82,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:custom_data&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     // <editor-fold desc="CUSTOM_DATA">
@@ -95,7 +93,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in the &lt;componenttype:minecraft:custom_data&gt;
-     *
      * @return A {@link CustomData} that wraps around a {@link MapData} object containing the data.
      */
     @ZenCodeType.Getter("customData")
@@ -109,9 +106,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * @param customData The MapData to set the component to.
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam customData {custom_ammo_thing: 1, owner: "Benji"}
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withCustomData(MapData customData) {
@@ -143,11 +140,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:max_stack_size&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="MAX_STACK_SIZE">
+    
     @ZenCodeType.Getter("hasMaxStackSize")
     default boolean hasMaxStackSize() {
         
@@ -156,7 +153,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in the &lt;componenttype:minecraft:max_stack_size&gt;
-     *
      * @return An int with the max stack size of the ComponentAccess.
      */
     @ZenCodeType.Getter("maxStackSize")
@@ -172,9 +168,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * @param maxStackSize The new maxStackSize of the ComponentAccess.
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam maxStackSize 16
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withMaxStackSize(int maxStackSize) {
@@ -195,11 +191,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:max_damage&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="MAX_DAMAGE">
+    
     @ZenCodeType.Getter("hasMaxDamage")
     default boolean hasMaxDamage() {
         
@@ -208,7 +204,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in the &lt;componenttype:minecraft:max_damage&gt;
-     *
      * @return An int returning the maximum durability, damage or uses.
      */
     @ZenCodeType.Getter("maxDamage")
@@ -220,12 +215,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     /**
      * Sets the &lt;componenttype:minecraft:max_damage&gt; of the ComponentAccess to have the given value.
      *
-     * It is likely that you need to call withDamage(0) in order for some things to function properly.
-     *
      * @docParam maxDamage 1024
      * @return The new instance with the modified data.
-     *
-     * @docParam maxDamage 1024
      */
     @ZenCodeType.Method
     default T withMaxDamage(int maxDamage) {
@@ -246,11 +237,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:damage&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="DAMAGE">
+    
     @ZenCodeType.Getter("hasDamage")
     default boolean hasDamage() {
         
@@ -259,7 +250,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in the &lt;componenttype:minecraft:damage&gt;
-     *
      * @return An int returning the current durability, damage or uses.
      */
     @ZenCodeType.Getter("damage")
@@ -270,13 +260,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Sets the &lt;componenttype:minecraft:damage&gt; of the ComponentAccess to have the given value.
-     * Damage is related to durability. Using this on an item that has no maxDamage may have unforeseen issues.
+     * Damage is related to durability.
      *
      * @param damage The new damage of the ComponentAccess.
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam damage 16
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withDamage(int damage) {
@@ -297,11 +286,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:unbreakable&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="UNBREAKABLE">
+    
     @ZenCodeType.Getter("hasUnbreakable")
     default boolean hasUnbreakable() {
         
@@ -310,7 +299,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in the &lt;componenttype:minecraft:unbreakable&gt;
-     *
      * @return An {@link Unbreakable} containing the configuration of the Component.
      */
     @ZenCodeType.Getter("unbreakable")
@@ -318,7 +306,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
         
         return _get(DataComponents.UNBREAKABLE);
     }
-    
+
     /**
      * Sets the &lt;componenttype:minecraft:unbreakable&gt; of the ComponentAccess.
      * The existance of the component makes the ComponentAccess unbreakable.
@@ -332,7 +320,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
         
         return withUnbreakable(new Unbreakable(showInTooltip));
     }
-    
+
     /**
      * Sets the &lt;componenttype:minecraft:unbreakable&gt; of the ComponentAccess.
      * The existance of the component makes the ComponentAccess unbreakable.
@@ -360,11 +348,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:custom_name&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="CUSTOM_NAME">
+    
     @ZenCodeType.Getter("hasCustomName")
     default boolean hasCustomName() {
         
@@ -383,16 +371,16 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
         
         return _get(DataComponents.CUSTOM_NAME);
     }
-    
+
     /**
      * Sets the &lt;componenttype:minecraft:custom_name&gt; of the ComponentAccess.
      *
      * @param name The component to use.
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam name Component.literal("Fancy Water")
      * @docParam name Component.translatable("mypack.lore.fancy_water")
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withCustomName(Component name) {
@@ -413,11 +401,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:item_namegt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="ITEM_NAME">
+    
     @ZenCodeType.Getter("hasItemName")
     default boolean hasItemName() {
         
@@ -425,7 +413,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Gets the data in the &lt;componenttype:minecraft:item_name&gt;
+     * Gets the data in the &lt;componenttype:minecraft:custom_name&gt;
      *
      * In the case of items, an item name is set by the make to make a special instance of an item, such as with
      * ominous banners.
@@ -443,10 +431,10 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * @return The new instance with the modified data.
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam name Component.literal("Fancy Water")
      * @docParam name Component.translatable("mypack.lore.fancy_water")
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withItemName(Component name) {
@@ -467,11 +455,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:lore&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="LORE">
+    
     @ZenCodeType.Getter("hasLore")
     default boolean hasLore() {
         
@@ -480,7 +468,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in the &lt;componenttype:minecraft:lore&gt;
-     *
      * @return A {@link ItemLore} instance, which effectively behaves as a stdlib.List&lt;{@link Component}&gt;.
      */
     @ZenCodeType.Getter("lore")
@@ -497,17 +484,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * @return The new instance with the modified data.
      *
      * @docParam components [Component.literal("Found in a dark cave"), Component.translatable("Belonged to a Dragon")]
+     *
      */
     @ZenCodeType.Method
     default T withLore(List<Component> components) {
         
         return withLore(new ItemLore(components));
-    }
-    
-    @ZenCodeType.Method
-    default T withLore(Component components) {
-        
-        return withLore(new ItemLore(Collections.singletonList(components)));
     }
     
     /**
@@ -534,11 +516,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:rarity&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="RARITY">
+    
     @ZenCodeType.Getter("hasRarity")
     default boolean hasRarity() {
         
@@ -547,7 +529,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in the &lt;componenttype:minecraft:rarity&gt;
-     *
      * @return A {@link Rarity}
      */
     @ZenCodeType.Getter("rarity")
@@ -584,11 +565,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has the &lt;componenttype:minecraft:enchantments&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="ENCHANTMENTS">
+    
     @ZenCodeType.Getter("hasEnchantments")
     default boolean hasEnchantments() {
         
@@ -597,7 +578,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:enchantments&gt;
-     *
      * @return A {@link ItemEnchantments} instance
      */
     @ZenCodeType.Getter("enchantments")
@@ -622,7 +602,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      * Sets the &lt;componenttype:minecraft:enchantments&gt; of the ComponentAccess to have the given {@link Enchantment} and level.
      *
      * @param enchantment The enchantment to add
-     * @param level       The level of the enchantment to set
+     * @param level The level of the enchantment to set
      *
      * @return The new instance with the modified data.
      *
@@ -633,7 +613,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     default T withEnchantment(Enchantment enchantment, @ZenCodeType.OptionalInt(1) int level) {
         
         ItemEnchantments.Mutable mutable = new ItemEnchantments.Mutable(hasEnchantments() ? getEnchantments() : ItemEnchantments.EMPTY);
-        mutable.set(Services.REGISTRY.holderOrThrow(Registries.ENCHANTMENT, enchantment), level);
+        mutable.set(enchantment, level);
         return withEnchantments(mutable.toImmutable());
     }
     
@@ -667,7 +647,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:can_place_on&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
@@ -680,7 +659,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:can_place_on&gt;
-     *
      * @return An {@link AdventureModePredicate} instance that holds data on whether a Block is placeable in adventure mode.
      */
     @ZenCodeType.Getter("canPlaceOn")
@@ -694,12 +672,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * Any predicate that matches will allow the BlockItem within the ItemStack to be placed.
      *
-     * @param predicates    The collection of predicates to test for
+     * @param predicates The collection of predicates to test for
      * @param showInTooltip Whether to show the restriction in the tooltip or not.
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam predicates BlockPredicate.create().of(<block:minecraft:dirt>).build()
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withCanPlaceOn(List<BlockPredicate> predicates, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
@@ -725,7 +703,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * @return The new instance with the modified data.
      */
-    
+
     @ZenCodeType.Method
     default T withoutCanPlaceOn() {
         
@@ -734,11 +712,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:can_break&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
     // <editor-fold desc="CAN_BREAK">
+    
     @ZenCodeType.Getter("hasCanBreak")
     default boolean hasCanBreak() {
         
@@ -761,13 +739,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * Any predicate that matches will allow the Block to be broken by this ItemStack.
      *
-     * @param predicates    The collection of predicates to test for
+     * @param predicates The collection of predicates to test for
      * @param showInTooltip Whether to show the ability in the tooltip or not.
-     *
-     * @return The new instance with the modified data.
      *
      * @docParam predicates BlockPredicate.create().of(<block:minecraft:diamond_ore>).build()
      * @docParam showInTooltip true
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withCanBreak(List<BlockPredicate> predicates, @ZenCodeType.OptionalBoolean(true) boolean showInTooltip) {
@@ -801,7 +779,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:attribute_modifiers&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     //</editor-fold>
@@ -814,7 +791,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:attribute_modifiers&gt;
-     *
      * @return An {@link ItemAttributeModifiers}.
      */
     @ZenCodeType.Getter("attributeModifiers")
@@ -828,11 +804,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * @param modifiers The attributes to give to the item.
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam modifiers ItemAttributeModifiers.builder().add(<attribute:minecraft:player.block_break_speed>,
-     * AttributeModifier.create("test", 2.0, <constant:minecraft:attribute/operation:add_value>, "596e0826-7c66-42c6-b3da-45a6d667ccf7"),
-     * <constant:minecraft:equipmentslot/group:mainhand>).build();
+     *                      AttributeModifier.create("test", 2.0, <constant:minecraft:attribute/operation:add_value>, "596e0826-7c66-42c6-b3da-45a6d667ccf7"),
+     *                      <constant:minecraft:equipmentslot/group:mainhand>).build();
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withAttributeModifiers(ItemAttributeModifiers modifiers) {
@@ -868,10 +844,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="CUSTOM_MODEL_DATA">
-    
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:custom_model_data&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     @ZenCodeType.Getter("hasCustomModelData")
@@ -882,7 +856,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:custom_model_data&gt;
-     *
      * @return A {@link CustomModelData}
      */
     @ZenCodeType.Getter("customModelData")
@@ -892,13 +865,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:custom_model_data&gt; of the ComponentAccess to have the given value.
+     * Sets the &lt;componenttype:minecraft:custom_data&gt; of the ComponentAccess to have the given {@link CustomData}
      *
      * @param value The value to set the CustomModelData to
-     *
-     * @return The new instance with the modified data.
-     *
+     *              
      * @docParam value 2
+     * 
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withCustomModelData(int value) {
@@ -928,11 +901,11 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:hide_additional_tooltip&gt;
-     *
      * @return A boolean representing whether to hide the additional tooltip.
      */
     //</editor-fold>
     // <editor-fold desc="HIDE_ADDITIONAL_TOOLTIP">
+    
     @ZenCodeType.Getter("hideAdditionalTooltip")
     default boolean hideAdditionalTooltip() {
         
@@ -963,7 +936,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:hide_tooltip&gt;
-     *
      * @return A boolean representing whether to hide the tooltip.
      */
     //</editor-fold>
@@ -998,10 +970,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="REPAIR_COST">
-    
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:repair_cost&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     @ZenCodeType.Getter("hasRepairCost")
@@ -1012,7 +982,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:repair_cost&gt;
-     *
      * @return An int representing the repair cost of the item. Used for anvil and grindstone xp.
      */
     @ZenCodeType.Getter("repairCost")
@@ -1026,9 +995,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * @param cost The repair cost
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam cost 20
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withRepairCost(int cost) {
@@ -1049,10 +1018,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="CREATIVE_SLOT_LOCK">
-    
     /**
      * Gets the data in &lt;componenttype:minecraft:creative_slot_lock&gt;
-     *
      * @return A boolean representing whether to disallow picking up the item from the creative menu.
      */
     @ZenCodeType.Getter("creativeSlotLock")
@@ -1088,7 +1055,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:enchantment_glint_override&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     @ZenCodeType.Getter("hasEnchantmentGlintOverride")
@@ -1119,9 +1085,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
      *
      * @param value The value of the override, as described above
      *
-     * @return The new instance with the modified data.
-     *
      * @docParam value true
+     *
+     * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
     default T withEnchantmentGlintOverride(boolean value) {
@@ -1142,10 +1108,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="INTANGIBLE_PROJECTILE">
-    
     /**
      * Gets the data in &lt;componenttype:minecraft:intangible_projectile&gt;
-     *
      * @return A boolean representing whether the projectile is intangible.
      */
     @ZenCodeType.Getter("isIntangibleProjectile")
@@ -1155,7 +1119,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:intangible_projectile&gt; of the ComponentAccess to exist.
+     * Sets the &lt;componenttype:minecraft:intangible_projectile&gt; of the ComponentAccess to have exist.
      *
      * @return The new instance with the modified data.
      */
@@ -1178,10 +1142,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="FOOD">
-    
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:food&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     @ZenCodeType.Getter("hasFood")
@@ -1192,7 +1154,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:food&gt;
-     *
      * @return A {@link FoodProperties} instance.
      */
     @ZenCodeType.Getter("food")
@@ -1225,10 +1186,9 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="FIRE_RESISTANT">
-    
     /**
      * Gets the data in &lt;componenttype:minecraft:fire_resistant&gt;
-     * @return A boolean representing whether to resist fire.
+     * @return A boolean representing whether to disallow picking up the item from the creative menu.
      */
     @ZenCodeType.Getter("isFireResistant")
     default boolean isFireResistant() {
@@ -1260,10 +1220,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="TOOL">
-    
     /**
      * Checks whether the ComponentAccess has &lt;componenttype:minecraft:tool&gt;
-     *
      * @return Whether the componenttype is stored.
      */
     @ZenCodeType.Getter("hasTool")
@@ -1274,7 +1232,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * Gets the data in &lt;componenttype:minecraft:tool&gt;
-     *
      * @return A {@link Tool} instance.
      */
     @ZenCodeType.Getter("tool")
@@ -1284,17 +1241,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:tool&gt; of the ComponentAccess to have the given data.
-     * A {@link Tool} instance is constructed from the parameters.
-     *
-     * @param rules The list of rules the new Tool instance will have
-     * @param defaultMiningSpeed The default mining speed of the new tool
-     * @param damagePerBlock The damage or durability that is dealt to the Tool after use.
-     *
-     * @docParam rules [ToolRule.minesAndDrops(<tag:blocks:minecraft:planks>, 6.0f)]
-     * @docParam defaultMiningSpeed 0.25f
-     * @docParam damagePerBlock 1
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1327,24 +1273,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="STORED_ENCHANTMENTS">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:stored_enchantments&gt;
-     *
-     * The stored enchantments component is only present in enchanted books, since it just stores the enchantments
-     * under a lid for future use. The item is not enchanted.
-     *
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasStoredEnchantments")
     default boolean hasStoredEnchantments() {
         
         return _has(DataComponents.STORED_ENCHANTMENTS);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:stored_enchantments&gt;
-     * @return An {@link ItemEnchantments} instance.
-     */
     @ZenCodeType.Getter("storedEnchantments")
     default ItemEnchantments getStoredEnchantments() {
         
@@ -1352,8 +1286,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:stored_enchantments&gt; of the ComponentAccess to have the given {@link ItemEnchantments}
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1363,8 +1295,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:stored_enchantments&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1375,20 +1305,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="DYED_COLOR">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:dyed_color&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasDyedColor")
     default boolean hasDyedColor() {
         
         return _has(DataComponents.DYED_COLOR);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:dye_color&gt;
-     * @return A {@link DyedItemColor} instance.
-     */
     @ZenCodeType.Getter("dyedColor")
     default DyedItemColor getDyedColor() {
         
@@ -1396,14 +1318,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:dyed_color&gt; of the ComponentAccess.
-     *
-     * @param rgb The colour to dye this item with
-     * @param showInTooltip Whether to show this information in a tooltip
-     *
-     * @docParam rgb 0xFFFF00
-     * @docParam showInTooltip true
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1413,8 +1327,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:dyed_color&gt; of the ComponentAccess to have the given {@link DyedItemColor}
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1424,8 +1336,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:dyed_color&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1436,20 +1346,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="MAP_COLOR">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:map_color&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasMapColor")
     default boolean hasMapColor() {
         
         return _has(DataComponents.MAP_COLOR);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:map_color&gt;
-     * @return A {@link MapItemColor} that stores an RGB color..
-     */
     @ZenCodeType.Getter("mapColor")
     default MapItemColor getMapColor() {
         
@@ -1457,12 +1359,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:map_color&gt; of the ComponentAccess.
-     *
-     * @param rgb The new map colour
-     *
-     * @docParam rgb 0xFF0000
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1472,8 +1368,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:map_color&gt; of the ComponentAccess to have the given {@link MapItemColor}
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1483,8 +1377,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:map_color&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1495,20 +1387,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="MAP_ID">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:map_id&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasMapId")
     default boolean hasMapId() {
         
         return _has(DataComponents.MAP_ID);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:map_id&gt;
-     * @return A {@link MapId}
-     */
     @ZenCodeType.Getter("mapId")
     default MapId getMapId() {
         
@@ -1516,11 +1401,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:map_id&gt; of the ComponentAccess to have the given value.
-     *
-     * A map id is only useful after the game generates one to store data.
-     * Therefore, you should always pass in the parameter for an id you know is available.
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1530,8 +1410,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:map_id&gt; of the ComponentAccess to have the given {@link MapId}
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1541,8 +1419,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:map_id&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -1553,23 +1429,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="MAP_DECORATIONS">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:map_decorations&gt;
-     *
-     * MapDecorations are additional elements that render on a map, such as waypoints.
-     *
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasMapDecorations")
     default boolean hasMapDecorations() {
         
         return _has(DataComponents.MAP_DECORATIONS);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:map_decorations&gt;
-     * @return A {@link MapDecorations}.
-     */
     @ZenCodeType.Getter("mapDecorations")
     default MapDecorations getMapDecorations() {
         
@@ -1577,10 +1443,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:map_decorations&gt; of the ComponentAccess to have the given values.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withMapDecorations(Map<String, MapDecorations.Entry> decorations) {
         
@@ -1588,10 +1452,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:map_decorations&gt; of the ComponentAccess to have the given {@link MapDecorations}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withMapDecorations(MapDecorations decorations) {
         
@@ -1599,10 +1461,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:map_decorations&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutMapDecorations() {
         
@@ -1612,23 +1472,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     //</editor-fold>
     // <editor-fold desc="MAP_POST_PROCESSING">
     
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:map_post_processing&gt;
-     *
-     * This componenet stores additional info on the map, such as the scale or whether to lock it.
-     *
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasMapPostProcessing")
     default boolean hasMapPostProcessing() {
         
         return _has(DataComponents.MAP_POST_PROCESSING);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:map_post_processing&gt;
-     * @return A {@link MapPostProcessing}
-     */
     @ZenCodeType.Getter("mapPostProcessing")
     default MapPostProcessing getMapPostProcessing() {
         
@@ -1636,10 +1485,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:map_post_processing&gt; of the ComponentAccess to have the given {@link MapPostProcessing}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withMapPostProcessing(MapPostProcessing value) {
         
@@ -1647,10 +1494,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:map_post_processing&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutMapPostProcessing() {
         
@@ -1659,23 +1504,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="CHARGED_PROJECTILES">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:charged_projectiles&gt;
-     *
-     * This component is used for crossbows.
-     *
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasChargedProjectiles")
     default boolean hasChargedProjectiles() {
         
         return _has(DataComponents.CHARGED_PROJECTILES);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:charged_projectiles&gt;
-     * @return A {@link ChargedProjectiles}.
-     */
     @ZenCodeType.Getter("chargedProjectiles")
     default ChargedProjectiles getChargedProjectiles() {
         
@@ -1683,14 +1517,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:charged_projectiles&gt; of the ComponentAccess to have the given {@link IItemStack}
-     *
-     * @param item The item to store within.
-     *
-     * @docParam item <item:minecraft:arrow>
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withChargedProjectiles(IItemStack item) {
         
@@ -1698,14 +1526,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:charged_projectiles&gt; of the ComponentAccess to have the given items.
-     *
-     * @param items The items to store within.
-     *
-     * @docParam items [<item:minecraft:arrow>]
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withChargedProjectiles(List<IItemStack> items) {
         
@@ -1713,10 +1535,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:charged_projectiles&gt; of the ComponentAccess to have the given {@link ChargedProjectiles}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withChargedProjectiles(ChargedProjectiles chargedProjectiles) {
         
@@ -1724,10 +1544,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:charged_projectiles&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutChargedProjectiles() {
         
@@ -1736,20 +1554,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="BUNDLE_CONTENTS">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:bundle_contents&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasBundleContents")
     default boolean hasBundleContents() {
         
         return _has(DataComponents.BUNDLE_CONTENTS);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:bundle_contents&gt;
-     * @return A {@link BundleContents}.
-     */
     @ZenCodeType.Getter("bundleContents")
     default BundleContents getBundleContents() {
         
@@ -1757,14 +1567,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:bundle_contents&gt; of the ComponentAccess to have the given contents
-     *
-     * @param contents A list of items to store within.
-     *
-     * @docParam contents [<item:minecraft:diamond> * 64]
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBundleContents(List<IItemStack> contents) {
         
@@ -1772,10 +1576,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:bundle_contents&gt; of the ComponentAccess to have the given {@link BundleContents}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBundleContents(BundleContents contents) {
         
@@ -1783,10 +1585,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:bundle_contents&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutBundleContents() {
         
@@ -1795,23 +1595,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="POTION_CONTENTS">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:potion_contents&gt;
-     *
-     * Stores Potion Data on an item.
-     *
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasPotionContents")
     default boolean hasPotionContents() {
         
         return _has(DataComponents.POTION_CONTENTS);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:potion_contents&gt;
-     * @return A {@link PotionContents}.
-     */
     @ZenCodeType.Getter("potionContents")
     default PotionContents getPotionContents() {
         
@@ -1819,15 +1609,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:potion_contents&gt; of the ComponentAccess to have the given {@link Potion}
-     * and no custom effects
-     *
-     * @param potion The potion to store within
-     *
-     * @docParam potion <potion:minecraft:swiftness>
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withPotionContents(Potion potion) {
         
@@ -1836,17 +1619,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:potion_contents&gt; of the ComponentAccess to have the given {@link Potion}
-     * and the given {@link MobEffectInstance} effects.
-     *
-     * @param potion The potion to store within.
-     * @param customEffects The effects to grant upon consuming this potion.
-     *
-     * @docParam potion <potion:minecraft:swiftness>
-     * @docParam customEffects [MobEffectInstance.of(<mobeffect:minecraft:strength>, 20 * 20, 1, false, false, true)]
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withPotionContents(Potion potion, List<MobEffectInstance> customEffects) {
         
@@ -1854,19 +1628,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:potion_contents&gt; of the ComponentAccess to have the given {@link Potion}
-     * and the given {@link MobEffectInstance} effects.
-     *
-     * @param potion The potion to store within.
-     * @param customColor The ARGB color the potion will have.
-     * @param customEffects The effects to grant upon consuming this potion.
-     *
-     * @docParam potion <potion:minecraft:swiftness>
-     * @docParam customColor 0xFFFFFF00
-     * @docParam customEffects [MobEffectInstance.of(<mobeffect:minecraft:strength>, 20 * 20, 1, false, false, true)]
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withPotionContents(Potion potion, int customColor, List<MobEffectInstance> customEffects) {
         
@@ -1874,10 +1637,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:potion_contents&gt; of the ComponentAccess to have the given {@link PotionContents}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withPotionContents(PotionContents contents) {
         
@@ -1885,10 +1646,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:potion_contents&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutPotionContents() {
         
@@ -1897,20 +1656,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="SUSPICIOUS_STEW_EFFECTS">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:suspicious_stew_effects&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasSuspiciousStewEffects")
     default boolean hasSuspiciousStewEffects() {
         
         return _has(DataComponents.SUSPICIOUS_STEW_EFFECTS);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:suspicious_stew_effects&gt;
-     * @return A {@link SuspiciousStewEffects}.
-     */
     @ZenCodeType.Getter("suspiciousStewEffects")
     default SuspiciousStewEffects getSuspiciousStewEffects() {
         
@@ -1918,13 +1670,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:suspicious_stew_effects&gt; of the ComponentAccess to have the given {@link SuspiciousStewEffects}
-     * {@link SuspiciousStewEffects.Entry} is effectively a pair of Effect and duration.
-     *
-     * @param effects The list of effects to grant on consumption.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withSuspiciousStewEffects(List<SuspiciousStewEffects.Entry> effects) {
         
@@ -1932,10 +1679,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:suspicious_stew_effects&gt; of the ComponentAccess to have the given {@link SuspiciousStewEffects}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withSuspiciousStewEffects(SuspiciousStewEffects suspiciousStewEffects) {
         
@@ -1943,10 +1688,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:suspicious_stew_effects&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutSuspiciousStewEffects() {
         
@@ -1955,20 +1698,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="WRITABLE_BOOK_CONTENT">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:writable_book_content&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasWritableBookContent")
     default boolean hasWritableBookContent() {
         
         return _has(DataComponents.WRITABLE_BOOK_CONTENT);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:writable_book_content&gt;
-     * @return A {@link WritableBookContent}.
-     */
     @ZenCodeType.Getter("writableBookContent")
     default WritableBookContent getWritableBookContent() {
         
@@ -1977,7 +1712,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     /**
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withWritableBookContent(List<Filterable<String>> pages) {
         
@@ -1985,10 +1720,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:writable_book_content&gt; of the ComponentAccess to have the given {@link WritableBookContent}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withWritableBookContent(WritableBookContent content) {
         
@@ -1996,10 +1729,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:writable_book_content&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutWritableBookContent() {
         
@@ -2008,20 +1739,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="WRITTEN_BOOK_CONTENT">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:written_book_content&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasWrittenBookContent")
     default boolean hasWrittenBookContent() {
         
         return _has(DataComponents.WRITABLE_BOOK_CONTENT);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:written_book_content&gt;
-     * @return A {@link WrittenBookContent}.
-     */
     @ZenCodeType.Getter("writtenBookContent")
     default WrittenBookContent getWrittenBookContent() {
         
@@ -2029,10 +1752,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:written_book_content&gt; of the ComponentAccess to have the given {@link WrittenBookContent}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withWrittenBookContent(WrittenBookContent content) {
         
@@ -2040,10 +1761,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:written_book_content&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutWrittenBookContent() {
         
@@ -2052,20 +1771,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="TRIM">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:trim&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasTrim")
     default boolean hasTrim() {
         
         return _has(DataComponents.TRIM);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:trim&gt;
-     * @return A {@link ArmorTrim}.
-     */
     @ZenCodeType.Getter("trim")
     default ArmorTrim getTrim() {
         
@@ -2073,10 +1784,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:trim&gt; of the ComponentAccess to have the given {@link ArmorTrim}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withTrim(ArmorTrim trim) {
         
@@ -2084,10 +1793,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:trim&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutTrim() {
         
@@ -2096,19 +1803,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="DEBUG_STICK_STATE">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:debug_stick_state&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasDebugStickState")
     default boolean hasDebugStickState() {
         
         return _has(DataComponents.DEBUG_STICK_STATE);
     }
-    /**
-     * Gets the data in &lt;componenttype:minecraft:debug_stick_state&gt;
-     * @return A {@link DebugStickState}.
-     */
+    
     @ZenCodeType.Getter("debugStickState")
     default DebugStickState getDebugStickState() {
         
@@ -2116,10 +1817,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:debug_stick_state&gt; of the ComponentAccess to have the given {@link DebugStickState}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withDebugStickState(DebugStickState state) {
         
@@ -2127,10 +1826,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:debug_stick_state&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutDebugStickState() {
         
@@ -2139,20 +1836,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="ENTITY_DATA">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:entity_data&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasEntityData")
     default boolean hasEntityData() {
         
         return _has(DataComponents.ENTITY_DATA);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:entity_data&gt;
-     * @return A {@link CustomData}.
-     */
     @ZenCodeType.Getter("entityData")
     default CustomData getEntityData() {
         
@@ -2160,10 +1849,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:entity_data&gt; of the ComponentAccess to have the given {@link MapData}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withEntityData(MapData data) {
         
@@ -2171,10 +1858,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:entity_data&gt; of the ComponentAccess to have the given {@link CustomData}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withEntityData(CustomData data) {
         
@@ -2182,10 +1867,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:entity_data&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutEntityDate() {
         
@@ -2194,19 +1877,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="BUCKET_ENTITY_DATA">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:bucket_entity_data&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasBucketEntityData")
     default boolean hasBucketEntityData() {
         
         return _has(DataComponents.BUCKET_ENTITY_DATA);
     }
-    /**
-     * Gets the data in &lt;componenttype:minecraft:bucket_entity_data&gt;
-     * @return A {@link CustomData}.
-     */
+    
     @ZenCodeType.Getter("bucketEntityData")
     default CustomData getBucketEntityData() {
         
@@ -2214,10 +1891,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:bucket_entity_data&gt; of the ComponentAccess to have the given {@link MapData}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBucketEntityData(MapData data) {
         
@@ -2225,10 +1900,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:bucket_entity_data&gt; of the ComponentAccess to have the given {@link CustomData}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBucketEntityData(CustomData data) {
         
@@ -2236,10 +1909,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:bucket_entity_data&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutBucketEntityData() {
         
@@ -2248,20 +1919,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="BLOCK_ENTITY_DATA">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:block_entity_data&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasBlockEntityData")
     default boolean hasBlockEntityData() {
         
         return _has(DataComponents.BLOCK_ENTITY_DATA);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:block_entity_data&gt;
-     * @return A {@link CustomData}.
-     */
     @ZenCodeType.Getter("blockEntityData")
     default CustomData getBlockEntityData() {
         
@@ -2269,10 +1933,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:block_entity_data&gt; of the ComponentAccess to have the given {@link MapData}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBlockEntityData(MapData data) {
         
@@ -2280,10 +1942,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:block_entity_data&gt; of the ComponentAccess to have the given {@link CustomData}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBlockEntityData(CustomData data) {
         
@@ -2291,10 +1951,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:block_entity_data&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutBlockEntityData() {
         
@@ -2303,19 +1961,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="INSTRUMENT">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:instrument&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasInstrument")
     default boolean hasInstrument() {
         
         return _has(DataComponents.INSTRUMENT);
     }
-    /**
-     * Gets the data in &lt;componenttype:minecraft:instrument&gt;
-     * @return A {@link Instrument}.
-     */
+    
     @ZenCodeType.Getter("instrument")
     default Instrument getInstrument() {
         
@@ -2323,10 +1975,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:instrument&gt; of the ComponentAccess to have the given {@link Instrument}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withInstrument(Instrument instrument) {
         
@@ -2334,10 +1984,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:instrument&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutInstrument() {
         
@@ -2346,20 +1994,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="OMINOUS_BOTTLE_AMPLIFIER">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:ominous_bottle_amplifier&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasOminousBottleAmplifier")
     default boolean hasOminousBottleAmplifier() {
         
         return _has(DataComponents.OMINOUS_BOTTLE_AMPLIFIER);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:ominous_bottle_amplifier&gt;
-     * @return The amplifier number.
-     */
     @ZenCodeType.Getter("ominousBottleAmplifier")
     default int getOminousBottleAmplifier() {
         
@@ -2367,10 +2007,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:ominous_bottle_amplifier&gt; of the ComponentAccess to have the given amplifier.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withOminousBottleAmplifier(int amplifier) {
         
@@ -2378,10 +2016,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:ominous_bottle_amplifier&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutOminousBottleAmplifier() {
         
@@ -2390,23 +2026,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="RECIPES">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:recipes&gt;
-     *
-     * Used for Knowledge Books.
-     *
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasRecipes")
     default boolean hasRecipes() {
         
         return _has(DataComponents.RECIPES);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:recipes&gt;
-     * @return A {@link List<ResourceLocation>}.
-     */
     @ZenCodeType.Getter("recipes")
     default List<ResourceLocation> getRecipes() {
         
@@ -2414,10 +2039,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:recipes&gt; of the ComponentAccess to have the given {@link List<ResourceLocation>}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withRecipes(List<ResourceLocation> recipes) {
         
@@ -2425,10 +2048,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:recipes&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutRecipes() {
         
@@ -2437,20 +2058,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="LODESTONE_TRACKER">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:lodestone_tracker&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasLodestoneTracker")
     default boolean hasLodestoneTracker() {
         
         return _has(DataComponents.LODESTONE_TRACKER);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:lodestone_tracker&gt;
-     * @return A {@link LodestoneTracker}.
-     */
     @ZenCodeType.Getter("lodestoneTracker")
     default LodestoneTracker getLodestoneTracker() {
         
@@ -2458,10 +2071,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:lodestone_tracker&gt; of the ComponentAccess to have the given {@link LodestoneTracker}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withLodestoneTracker(LodestoneTracker tracker) {
         
@@ -2469,10 +2080,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:lodestone_tracker&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutLodestoneTracker() {
         
@@ -2481,20 +2090,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="FIREWORK_EXPLOSION">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:firework_explosion&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasFireworkExplosion")
     default boolean hasFireworkExplosion() {
         
         return _has(DataComponents.FIREWORK_EXPLOSION);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:firework_explosion&gt;
-     * @return A {@link FireworkExplosion}.
-     */
     @ZenCodeType.Getter("fireworkExplosion")
     default FireworkExplosion getFireworkExplosion() {
         
@@ -2502,10 +2104,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:firework_explosion&gt; of the ComponentAccess to have the given {@link FireworkExplosion}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withFireworkExplosion(FireworkExplosion explosion) {
         
@@ -2513,10 +2113,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:firework_explosion&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutFireworkExplosion() {
         
@@ -2525,20 +2123,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="FIREWORKS">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:fireworks&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasFireworks")
     default boolean hasFireworks() {
         
         return _has(DataComponents.FIREWORKS);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:fireworks&gt;
-     * @return A {@link Fireworks}.
-     */
     @ZenCodeType.Getter("fireworks")
     default Fireworks getFireworks() {
         
@@ -2546,10 +2136,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:fireworks&gt; of the ComponentAccess to have the given duration and explosions.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withFireworks(int flightDuration, List<FireworkExplosion> explosions) {
         
@@ -2557,10 +2145,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:fireworks&gt; of the ComponentAccess to have the given {@link Fireworks}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withFireworks(Fireworks fireworks) {
         
@@ -2569,8 +2155,6 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     
     /**
-     * Removes the &lt;componenttype:minecraft:fireworks&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
      */
     @ZenCodeType.Method
@@ -2581,31 +2165,19 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="PROFILE">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:profile&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasProfile")
     default boolean hasProfile() {
         
         return _has(DataComponents.PROFILE);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:profile&gt;
-     * @return A {@link ResolvableProfile}.
-     */
     @ZenCodeType.Getter("profile")
     default ResolvableProfile getProfile() {
         
         return _get(DataComponents.PROFILE);
     }
     
-    /**
-     * Sets the &lt;componenttype:minecraft:profile&gt; of the ComponentAccess to have the given {@link ResolvableProfile}
-     *
-     * @return The new instance with the modified data.
-     */
     @ZenCodeType.Method
     default T withProfile(ResolvableProfile profile) {
         
@@ -2613,10 +2185,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:profile&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutProfile() {
         
@@ -2625,20 +2195,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="NOTE_BLOCK_SOUND">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:note_block_sound&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasNoteBlockSound")
     default boolean hasNoteBlockSound() {
         
         return _has(DataComponents.NOTE_BLOCK_SOUND);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:note_block_sound&gt;
-     * @return A {@link ResourceLocation}.
-     */
     @ZenCodeType.Getter("noteBlockSound")
     default ResourceLocation getNoteBlockSound() {
         
@@ -2646,10 +2209,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:note_block_sound&gt; of the ComponentAccess to have the given {@link ResourceLocation}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withNoteBlockSound(ResourceLocation sound) {
         
@@ -2657,10 +2218,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:note_block_sound&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutNoteBlockSound() {
         
@@ -2669,20 +2228,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="BANNER_PATTERNS">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:banner_patterns&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasBannerPatterns")
     default boolean hasBannerPatterns() {
         
         return _has(DataComponents.BANNER_PATTERNS);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:banner_patterns&gt;
-     * @return A {@link BannerPatternLayers}.
-     */
     @ZenCodeType.Getter("bannerPatterns")
     default BannerPatternLayers getBannerPatterns() {
         
@@ -2690,10 +2242,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:banner_patterns&gt; of the ComponentAccess to have the given {@link List<BannerPatternLayers.Layer>}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBannerPatterns(List<BannerPatternLayers.Layer> layers) {
         
@@ -2701,10 +2251,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:banner_patterns&gt; of the ComponentAccess to have the given {@link BannerPatternLayers}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBannerPatterns(BannerPatternLayers layers) {
         
@@ -2712,10 +2260,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:banner_patterns&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutBannerPatterns() {
         
@@ -2724,35 +2270,22 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="BASE_COLOR">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:base_color&gt;
-     *
-     * Used for shield colouring.
-     *
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasBaseColor")
     default boolean hasBaseColor() {
         
         return _has(DataComponents.BASE_COLOR);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:base_color&gt;
-     * @return A {@link DyeColor}.
-     */
     @ZenCodeType.Getter("baseColor")
     default DyeColor getBaseColor() {
         
         return _get(DataComponents.BASE_COLOR);
     }
     
-    
     /**
-     * Sets the &lt;componenttype:minecraft:base_color&gt; of the ComponentAccess to have the given {@link DyeColor}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBaseColor(DyeColor color) {
         
@@ -2760,10 +2293,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:base_color&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutBaseColor() {
         
@@ -2772,20 +2303,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="POT_DECORATIONS">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:pot_decorations&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasPotDecorations")
     default boolean hasPotDecorations() {
         
         return _has(DataComponents.POT_DECORATIONS);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:pot_decorations&gt;
-     * @return A {@link PotDecorations}.
-     */
     @ZenCodeType.Getter("potDecorations")
     default PotDecorations getPotDecorations() {
         
@@ -2793,10 +2317,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:pot_decorations&gt; of the ComponentAccess to have the given items.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withPotDecorations(Item back, Item left, Item right, Item front) {
         
@@ -2804,10 +2326,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:pot_decorations&gt; of the ComponentAccess to have the given {@link PotDecorations}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withPotDecorations(PotDecorations decorations) {
         
@@ -2815,10 +2335,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:pot_decorations&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutPotDecorations() {
         
@@ -2827,20 +2345,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="CONTAINER">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:container&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasContainer")
     default boolean hasContainer() {
         
         return _has(DataComponents.CONTAINER);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:container&gt;
-     * @return A {@link ItemContainerContents}.
-     */
     @ZenCodeType.Getter("container")
     default ItemContainerContents getContainer() {
         
@@ -2848,10 +2359,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:container&gt; of the ComponentAccess to have the given values.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withContainer(List<IItemStack> contents) {
         
@@ -2859,10 +2368,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:container&gt; of the ComponentAccess to have the given {@link ItemContainerContents}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withContainer(ItemContainerContents contents) {
         
@@ -2870,10 +2377,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:container&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutContainer() {
         
@@ -2882,20 +2387,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="BLOCK_STATE">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:block_state&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasBlockState")
     default boolean hasBlockState() {
         
         return _has(DataComponents.BLOCK_STATE);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:block_state&gt;
-     * @return A {@link BlockItemStateProperties}.
-     */
     @ZenCodeType.Getter("blockState")
     default BlockItemStateProperties getBlockState() {
         
@@ -2903,10 +2401,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:block_state&gt; of the ComponentAccess to have the given {@link BlockItemStateProperties}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBlockState(BlockItemStateProperties properties) {
         
@@ -2914,10 +2410,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:block_state&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutBlockState() {
         
@@ -2926,20 +2420,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="BEES">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:bees&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasBees")
     default boolean hasBees() {
         
         return _has(DataComponents.BEES);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:bees&gt;
-     * @return A {@link List<BeehiveBlockEntity.Occupant>}.
-     */
     @ZenCodeType.Getter("bees")
     default List<BeehiveBlockEntity.Occupant> getBees() {
         
@@ -2947,10 +2433,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:bees&gt; of the ComponentAccess to have the given occupants
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withBees(List<BeehiveBlockEntity.Occupant> occupants) {
         
@@ -2958,10 +2442,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:bees&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutBees() {
         
@@ -2970,20 +2452,12 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="LOCK">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:lock&gt;
-     * @return Whether the componenttype is stored.
-     */
     @ZenCodeType.Getter("hasLock")
     default boolean hasLock() {
         
         return _has(DataComponents.LOCK);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:lock&gt;
-     * @return A {@link LockCode}.
-     */
     @ZenCodeType.Getter("lockComponent")
     default LockCode getLock() {
         
@@ -2991,10 +2465,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:lock&gt; of the ComponentAccess to have the given string.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withLock(String code) {
         
@@ -3002,10 +2474,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:lock&gt; of the ComponentAccess to have the given {@link LockCode}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withLock(LockCode lock) {
         
@@ -3013,10 +2483,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:lock&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutLock() {
         
@@ -3025,20 +2493,13 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     
     //</editor-fold>
     // <editor-fold desc="CONTAINER_LOOT">
-    /**
-     * Checks whether the ComponentAccess has &lt;componenttype:minecraft:container_loot&gt;
-     * @return Whether the componenttype is stored.
-     */
+    
     @ZenCodeType.Getter("hasContainerLoot")
     default boolean hasContainerLoot() {
         
         return _has(DataComponents.CONTAINER_LOOT);
     }
     
-    /**
-     * Gets the data in &lt;componenttype:minecraft:container_loot&gt;
-     * @return A {@link SeededContainerLoot}.
-     */
     @ZenCodeType.Getter("containerLoot")
     default SeededContainerLoot getContainerLoot() {
         
@@ -3046,10 +2507,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:container_loot&gt; of the ComponentAccess to have the given loot table and seed.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withContainerLoot(ResourceKey<LootTable> lootTable, long seed) {
         
@@ -3057,10 +2516,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Sets the &lt;componenttype:minecraft:container_loot&gt; of the ComponentAccess to have the given {@link SeededContainerLoot}
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withContainerLoot(SeededContainerLoot loot) {
         
@@ -3068,10 +2525,8 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     }
     
     /**
-     * Removes the &lt;componenttype:minecraft:container_loot&gt; from the ComponentAccess.
-     *
      * @return The new instance with the modified data.
-     */
+     */ 
     @ZenCodeType.Method
     default T withoutContainerLoot() {
         

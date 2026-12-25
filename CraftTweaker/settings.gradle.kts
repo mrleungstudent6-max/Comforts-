@@ -3,68 +3,24 @@ import java.io.FileFilter
 pluginManagement {
     repositories {
         gradlePluginPortal()
-        mavenCentral()
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.fabricmc.net") {
-                    name = "Fabric"
-                }
-            }
-            filter {
-                includeGroup("net.fabricmc")
-                includeGroup("fabric-loom")
-            }
-        }
         maven("https://maven.neoforged.net/releases") {
-            content {
-//                includeModule("net.neoforged.moddev", "net.neoforged.moddev.gradle.plugin")
-//                includeModule("net.neoforged.moddev.junit", "net.neoforged.moddev.junit.gradle.plugin")
-                includeGroupAndSubgroups("net.neoforged")
-            }
+            name = "NeoForge"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://repo.spongepowered.org/repository/maven-public") {
-                    name = "Sponge"
-                }
-            }
-            filter {
-                includeGroupAndSubgroups("org.spongepowered")
-            }
+        maven("https://maven.fabricmc.net/") {
+            name = "Fabric"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.minecraftforge.net") {
-                    name = "Forge"
-                }
-            }
-            filter {
-                includeGroup("net.minecraftforge")
-            }
+        maven("https://repo.spongepowered.org/repository/maven-public/") {
+            name = "Sponge Snapshots"
         }
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.parchmentmc.org") {
-                    name = "ParchmentMC"
-                }
-            }
-            filter {
-                includeGroup("org.parchmentmc.data")
-            }
+        maven("https://maven.minecraftforge.net") {
+            name = "Forge"
         }
-
-        exclusiveContent {
-            forRepository {
-                maven("https://maven.blamejared.com") {
-                    name = "BlameJared"
-                }
-            }
-            filter {
-                includeGroupAndSubgroups("com.blamejared")
-                includeGroupAndSubgroups("net.darkhax")
-            }
+        maven("https://maven.parchmentmc.org") {
+            name = "ParchmentMC"
         }
-
+        maven("https://maven.blamejared.com") {
+            name = "BlameJared"
+        }
     }
 }
 
@@ -74,7 +30,6 @@ plugins {
 
 rootProject.name = "CraftTweaker"
 val excludedProjects = setOf(
-        "buildSrc",
         "ModuleDeserializer",
         "ModuleSerializationShared",
         "ModuleSerializer",

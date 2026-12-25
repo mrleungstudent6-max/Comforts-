@@ -2,6 +2,7 @@ package com.blamejared.crafttweaker.platform.helper.inventory;
 
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import javax.annotation.Nonnull;
 
@@ -34,7 +35,7 @@ public class IItemHandlerWrapper implements IInventoryWrapper {
         if(item.isEmpty()) {
             return true;
         }
-        if(ItemStack.isSameItemSameComponents(item, stack)) {
+        if(ItemHandlerHelper.canItemStacksStack(item, stack)) {
             int maxStackSize = Math.min(handler.getSlotLimit(slot), item.getMaxStackSize());
             return item.getCount() + stack.getCount() < maxStackSize;
         }

@@ -16,7 +16,7 @@ import java.util.Arrays;
 /**
  * An IIngredient that wraps a vanilla Ingredient.
  *
- * @docParam this <tag:item:minecraft:wool>.asIIngredient();
+ * @docParam this <tag:items:minecraft:wool>.asIIngredient();
  */
 @ZenRegister
 @ZenCodeType.Name("crafttweaker.api.ingredient.type.WrappingIIngredient")
@@ -63,7 +63,7 @@ public class WrappingIIngredient implements IIngredient {
     public IItemStack[] getItems() {
         
         return Arrays.stream(ingredient.getItems())
-                .map(itemStack -> IItemStack.of(itemStack, this.conditions(), this.transformers()))
+                .map(IItemStack::of)
                 .toArray(IItemStack[]::new);
     }
     

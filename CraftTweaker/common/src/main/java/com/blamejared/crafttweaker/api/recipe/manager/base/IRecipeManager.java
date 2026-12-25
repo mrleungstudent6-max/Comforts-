@@ -22,8 +22,7 @@ import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.NameUtil;
 import com.blamejared.crafttweaker.api.zencode.util.PositionUtil;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import com.mojang.serialization.Codec;
-import com.mojang.serialization.DataResult;
+import com.google.common.collect.Lists;
 import net.minecraft.ResourceLocationException;
 import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,7 +32,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 import org.openzen.zencode.java.ZenCodeType;
 import org.openzen.zencode.shared.CodePosition;
 
@@ -45,6 +43,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
 
 /**
  * Default interface for Registry based handlers as they can all remove recipes by ResourceLocation.
@@ -79,7 +79,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
         final IData requestedSerializer = mapData.getAt("type");
         final ResourceLocation serializerKey = requestedSerializer == null ? recipeTypeKey : Util.make(() -> {
             try {
-                return ResourceLocation.parse(requestedSerializer.getAsString());
+                return new ResourceLocation(requestedSerializer.getAsString());
             } catch(final ClassCastException | IllegalStateException | ResourceLocationException ex) {
                 throw new IllegalArgumentException("Expected 'type' field to be a valid resource location", ex);
             }
@@ -101,7 +101,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
         final ResourceLocation recipeName = CraftTweakerConstants.rl(fixedName);
         final T recipe = serializer.codec()
                 .codec()
-                .parse(IDataOps.INSTANCE.withTagAddingRegistryAccess(), mapData)
+                .parse(IDataOps.INSTANCE, mapData)
                 .getOrThrow(IllegalStateException::new);
         
         final RecipeType<?> recipeType = recipe.getType();
@@ -119,19 +119,6 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
         final RecipeHolder<T> holder = new RecipeHolder<>(recipeName, recipe);
         CraftTweakerAPI.apply(new ActionAddRecipe<>(this, holder));
     }
-    
-    // ShapedRecipes received from the network cannot be serialized in a codec...
-//    @ZenCodeType.Method
-//    @ZenCodeType.Nullable
-//    default IData getRecipeAsJson(String name) {
-//
-//        if(getRecipeList().has(name)) {
-//            T recipe = getRecipeList().get(name).value();
-//            DataResult<IData> iDataDataResult = Recipe.CODEC.encodeStart(IDataOps.INSTANCE, recipe);
-//            return iDataDataResult.getOrThrow();
-//        }
-//        return null;
-//    }
     
     @ZenCodeType.Method
     @ZenCodeType.Nullable
@@ -175,7 +162,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
      *
      * @param output output of the recipe
      *
-     * @docParam output <tag:item:minecraft:wool>
+     * @docParam output <tag:items:minecraft:wool>
      */
     @ZenCodeType.Method
     default void remove(IIngredient output) {
@@ -209,7 +196,7 @@ public interface IRecipeManager<T extends Recipe<?>> extends CommandStringDispla
     default void removeByName(String... names) {
         
         CraftTweakerAPI.apply(new ActionRemoveRecipeByName<>(this, Arrays.stream(names)
-                .map(ResourceLocation::parse)
+                .map(ResourceLocation::new)
                 .toArray(ResourceLocation[]::new)));
     }
     

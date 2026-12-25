@@ -8,7 +8,6 @@ import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.loot.modifier.ILootModifier;
 import com.blamejared.crafttweaker.api.mod.Mod;
 import com.blamejared.crafttweaker.api.mod.PlatformMod;
-import com.blamejared.crafttweaker.api.recipe.handler.helper.CraftingTableRecipeConflictChecker;
 import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.villager.trade.type.IBasicItemListing;
 import com.blamejared.crafttweaker.mixin.common.access.item.AccessIngredient;
@@ -27,11 +26,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.material.Fluid;
 
 import java.lang.annotation.Annotation;
@@ -112,14 +109,7 @@ public interface IPlatformHelper {
     
     IInventoryWrapper getPlayerInventory(Player player);
     
-    /**
-     * @deprecated use CraftingTableRecipeConflictChecker.checkConflicts directly instead
-     */
-    @Deprecated(forRemoval = true)
-    default boolean doCraftingTableRecipesConflict(final IRecipeManager<?> manager, final Recipe<?> first, final Recipe<?> second) {
-        
-        return CraftingTableRecipeConflictChecker.checkConflicts(manager, first, second);
-    }
+    boolean doCraftingTableRecipesConflict(final IRecipeManager<?> manager, final Recipe<?> first, final Recipe<?> second);
     
     Set<MutableComponent> getFluidsForDump(ItemStack stack, Player player, InteractionHand hand);
     
@@ -193,13 +183,5 @@ public interface IPlatformHelper {
     }
     
     FoodProperties.PossibleEffect createPossibleEffect(MobEffectInstance effect, float probability);
-    
-    
-    default void setCompostable(IItemStack stack, Optional<Float> value, boolean undoing) {
-        
-        Item item = stack.getInternal().getItem();
-        value.ifPresentOrElse(val -> ComposterBlock.COMPOSTABLES.put(item, val.floatValue()), () -> ComposterBlock.COMPOSTABLES.removeFloat(item));
-        
-    }
     
 }

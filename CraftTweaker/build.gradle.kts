@@ -10,8 +10,7 @@ import java.util.*
 plugins {
     java
     idea
-    id("net.neoforged.moddev") version ("0.1.126") apply false
-    id("fabric-loom") version "1.7-SNAPSHOT" apply false
+    id("org.jetbrains.gradle.plugin.idea-ext") version "1.1.7"
 }
 
 version = GMUtils.updatingVersion(Versions.MOD)

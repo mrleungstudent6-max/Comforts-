@@ -44,18 +44,18 @@ public final class ExpandLootContext {
         return internal.getParamOrNull(LootContextParams.DAMAGE_SOURCE);
     }
     
-    @ZenCodeType.Getter("attackingEntity")
+    @ZenCodeType.Getter("killerEntity")
     @ZenCodeType.Nullable
-    public static Entity getAttackingEntity(final LootContext internal) {
+    public static Entity getKillerEntity(final LootContext internal) {
         
-        return internal.getParamOrNull(LootContextParams.ATTACKING_ENTITY);
+        return internal.getParamOrNull(LootContextParams.KILLER_ENTITY);
     }
     
-    @ZenCodeType.Getter("directAttackingEntity")
+    @ZenCodeType.Getter("directKillerEntity")
     @ZenCodeType.Nullable
-    public static Entity getDirectAttackingEntity(final LootContext internal) {
+    public static Entity getDirectKillerEntity(final LootContext internal) {
         
-        return internal.getParamOrNull(LootContextParams.DIRECT_ATTACKING_ENTITY);
+        return internal.getParamOrNull(LootContextParams.DIRECT_KILLER_ENTITY);
     }
     
     @ZenCodeType.Getter("origin")
