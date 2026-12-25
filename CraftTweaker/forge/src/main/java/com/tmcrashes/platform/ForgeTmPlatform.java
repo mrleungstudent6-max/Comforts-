@@ -32,7 +32,7 @@ public final class ForgeTmPlatform implements TmPlatform {
 
     @Override
     public List<ScannedMod> mods() {
-        return ModList.getModFiles().stream()
+        return ModList.get().getModFiles().stream()
                 .filter(info -> !info.getMods().isEmpty())
                 .map(info -> scanned(info.getFile()))
                 .sorted(Comparator.comparing(ScannedMod::id))

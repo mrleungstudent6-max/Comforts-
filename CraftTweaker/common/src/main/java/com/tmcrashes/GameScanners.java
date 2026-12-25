@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.ItemStack;
@@ -89,14 +89,14 @@ final class GameScanners {
    }
 
    private static RecipeData convert(RecipeHolder<?> holder, ContextMap ctx) {
-      String id = holder.id().identifier().toString();
+      String id = holder.id().location().toString();
       Recipe<?> recipe = holder.value();
       List<RecipeDisplay> displays = recipe.display();
       if (displays.isEmpty()) {
          return null;
       } else {
          RecipeDisplay display = displays.get(0);
-         Identifier typeKey = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
+         ResourceLocation typeKey = BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType());
          String type = typeKey == null ? "unknown" : typeKey.toString();
          if (type.startsWith("minecraft:")) {
             type = type.substring("minecraft:".length());
