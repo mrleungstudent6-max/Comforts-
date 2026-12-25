@@ -8,6 +8,7 @@ import com.google.gson.JsonObject;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.Arrays;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -17,6 +18,8 @@ import java.util.function.Supplier;
 @ZenCodeType.Name("mods.loottweaker.LootFunction")
 @Document("mods/loottweaker/LootFunction")
 public final class LootFunction {
+    
+    private static final Set<String> UNCONDITIONAL = Set.of("sequence", "minecraft:sequence", "crafttweaker:script");
     
     private final Supplier<JsonElement> json;
     
@@ -38,8 +41,9 @@ public final class LootFunction {
         
         return new LootFunction(() -> {
             JsonElement json = this.toJson();
-            if(!json.isJsonObject()) {
-                json = LootJson.with(LootJson.typed("minecraft:sequence"), "functions", LootJson.array(json.isJsonArray() ? json.getAsJsonArray().asList().stream() : java.util.stream.Stream.of(json)));
+            // These have no conditions of their own, so they are put into a filter that lets everything through
+            if(!json.isJsonObject() || !json.getAsJsonObject().has("function") || UNCONDITIONAL.contains(json.getAsJsonObject().get("function").getAsString())) {
+                json = LootJson.with(LootJson.with(LootJson.function("minecraft:filtered"), "item_filter", new JsonObject()), "modifier", json);
             }
             final JsonObject function = json.getAsJsonObject().deepCopy();
             LootJson.addConditions(function, Arrays.stream(conditions).map(LootCondition::toJson).toList());

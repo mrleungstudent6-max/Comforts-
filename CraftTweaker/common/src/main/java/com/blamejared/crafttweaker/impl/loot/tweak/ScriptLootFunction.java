@@ -8,11 +8,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 
 public final class ScriptLootFunction implements LootItemFunction {
     
     private static final ScriptObjects<ScriptLootFunction> OBJECTS = new ScriptObjects<>();
     public static final MapCodec<ScriptLootFunction> CODEC = OBJECTS.codec(it -> it.id);
+    public static final LootItemFunctionType<ScriptLootFunction> TYPE = new LootItemFunctionType<>(CODEC);
     
     private final int id = OBJECTS.nextId();
     private final CustomLootFunction function;
@@ -29,9 +31,9 @@ public final class ScriptLootFunction implements LootItemFunction {
     }
     
     @Override
-    public MapCodec<ScriptLootFunction> codec() {
+    public LootItemFunctionType<ScriptLootFunction> getType() {
         
-        return CODEC;
+        return TYPE;
     }
     
     @Override

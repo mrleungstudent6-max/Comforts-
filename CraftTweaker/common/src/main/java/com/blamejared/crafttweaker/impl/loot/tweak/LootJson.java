@@ -25,6 +25,16 @@ public final class LootJson {
         return object;
     }
     
+    public static JsonObject function(final String type) {
+        
+        return with(new JsonObject(), "function", type);
+    }
+    
+    public static JsonObject condition(final String type) {
+        
+        return with(new JsonObject(), "condition", type);
+    }
+    
     public static JsonObject with(final JsonObject object, final String key, final JsonElement value) {
         
         object.add(key, value);
@@ -70,37 +80,54 @@ public final class LootJson {
     }
     
     /**
-     * Adds conditions to the single {@code condition} that pools, entries, and functions have.
+     * Reads a function that is written as in a data pack. The kind may also be called {@code type}, as in newer versions of the game.
      */
-    public static void addConditions(final JsonObject owner, final List<JsonElement> conditions) {
+    public static JsonElement functionOf(final IData data) {
         
-        if(conditions.isEmpty()) {
-            return;
-        }
-        final JsonArray terms = new JsonArray();
-        final JsonElement existing = owner.get("condition");
-        if(existing != null) {
-            if(existing.isJsonObject() && existing.getAsJsonObject().get("type").getAsString().equals("minecraft:all_of")
-                    && existing.getAsJsonObject().get("terms").isJsonArray()) {
-                terms.addAll(existing.getAsJsonObject().getAsJsonArray("terms"));
-            } else {
-                terms.add(existing);
-            }
-        }
-        conditions.forEach(terms::add);
-        owner.add("condition", terms.size() == 1 ? terms.get(0) : with(typed("minecraft:all_of"), "terms", terms));
+        return named(of(data), "function");
     }
     
     /**
-     * Adds functions to the single {@code modifier} that pools and entries have.
+     * Reads a condition that is written as in a data pack. The kind may also be called {@code type}, as in newer versions of the game.
+     */
+    public static JsonElement conditionOf(final IData data) {
+        
+        return named(of(data), "condition");
+    }
+    
+    private static JsonElement named(final JsonElement element, final String key) {
+        
+        if(element.isJsonObject() && !element.getAsJsonObject().has(key) && element.getAsJsonObject().has("type")) {
+            element.getAsJsonObject().add(key, element.getAsJsonObject().remove("type"));
+        } else if(element.isJsonArray()) {
+            element.getAsJsonArray().forEach(it -> named(it, key));
+        }
+        return element;
+    }
+    
+    /**
+     * Adds to the {@code conditions} that pools, entries, and functions have.
+     */
+    public static void addConditions(final JsonObject owner, final List<JsonElement> conditions) {
+        
+        addAll(owner, "conditions", conditions);
+    }
+    
+    /**
+     * Adds to the {@code functions} that pools and entries have.
      */
     public static void addFunctions(final JsonObject owner, final List<JsonElement> functions) {
         
-        if(functions.isEmpty()) {
+        addAll(owner, "functions", functions);
+    }
+    
+    private static void addAll(final JsonObject owner, final String key, final List<JsonElement> added) {
+        
+        if(added.isEmpty()) {
             return;
         }
         final JsonArray all = new JsonArray();
-        final JsonElement existing = owner.get("modifier");
+        final JsonElement existing = owner.get(key);
         if(existing != null) {
             if(existing.isJsonArray()) {
                 all.addAll(existing.getAsJsonArray());
@@ -108,8 +135,8 @@ public final class LootJson {
                 all.add(existing);
             }
         }
-        functions.forEach(all::add);
-        owner.add("modifier", all.size() == 1 ? all.get(0) : all);
+        added.forEach(all::add);
+        owner.add(key, all);
     }
     
 }
