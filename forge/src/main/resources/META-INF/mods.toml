@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[1,)"
-license = "${license}"
+license = "${license} AND MIT"
 issueTrackerURL= "${issues_url}"
 [[mods]]
     modId = "${mod_id}"
@@ -11,6 +11,23 @@ issueTrackerURL= "${issues_url}"
     logoBlur = false
     authors = "${mod_author}"
     description = '''${description}'''
+[[mods]]
+    modId = "decorative_blocks"
+    version = "${decorative_blocks_version}"
+    displayName = "Decorative Blocks (bundled with ${mod_name})"
+    displayURL = "https://github.com/lilypuree/Decorative-Blocks"
+    logoFile="decorative_blocks_logo.png"
+    authors = "Lilypuree"
+    credits = "Thanks for stohun for the amazing models"
+    description = '''Adds several new decorative blocks'''
+[[mods]]
+    modId = "simplylight"
+    version = "${simplylight_version}"
+    displayName = "Simply Light (bundled with ${mod_name})"
+    displayURL = "https://github.com/Flanks255/simplylight"
+    logoFile="simplylight_logo.png"
+    authors = "Flanks255"
+    description = '''Simple light, for a complicated world.'''
 [[dependencies.${mod_id}]]
     modId = "forge"
     mandatory = true

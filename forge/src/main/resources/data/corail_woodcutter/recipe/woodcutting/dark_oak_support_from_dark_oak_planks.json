@@ -1,0 +1,14 @@
+{
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "corail_woodcutter"
+  },
+  "type": "corail_woodcutter:woodcutting",
+  "ingredient": {
+    "item": "minecraft:dark_oak_planks"
+  },
+  "result": {
+    "id": "decorative_blocks:dark_oak_support",
+    "count": 1
+  }
+}

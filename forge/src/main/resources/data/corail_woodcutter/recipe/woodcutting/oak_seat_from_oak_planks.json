@@ -1,0 +1,14 @@
+{
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "corail_woodcutter"
+  },
+  "type": "corail_woodcutter:woodcutting",
+  "ingredient": {
+    "item": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "decorative_blocks:oak_seat",
+    "count": 1
+  }
+}

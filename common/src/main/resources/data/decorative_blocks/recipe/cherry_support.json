@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_supports",
+  "key": {
+    "x": {
+      "item": "minecraft:cherry_planks"
+    }
+  },
+  "pattern": [
+    "xx ",
+    "x  "
+  ],
+  "result": {
+    "id": "decorative_blocks:cherry_support",
+    "count": 6
+  },
+  "show_notification": true
+}

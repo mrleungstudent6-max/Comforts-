@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_seats",
+  "key": {
+    "x": {
+      "item": "minecraft:jungle_slab"
+    },
+    "y": {
+      "item": "minecraft:jungle_fence"
+    }
+  },
+  "pattern": [
+    "x  ",
+    "y  "
+  ],
+  "result": {
+    "id": "decorative_blocks:jungle_seat",
+    "count": 6
+  },
+  "show_notification": true
+}

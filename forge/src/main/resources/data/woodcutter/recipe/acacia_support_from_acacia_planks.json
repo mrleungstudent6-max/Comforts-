@@ -1,0 +1,14 @@
+{
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "woodcutter"
+  },
+  "type": "woodcutter:woodcutter",
+  "ingredient": {
+    "item": "minecraft:acacia_planks"
+  },
+  "result": {
+    "id": "decorative_blocks:acacia_support",
+    "count": 1
+  }
+}

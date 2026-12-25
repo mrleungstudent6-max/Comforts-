@@ -1,0 +1,14 @@
+{
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "corail_woodcutter"
+  },
+  "type": "corail_woodcutter:woodcutting",
+  "ingredient": {
+    "tag": "minecraft:oak_logs"
+  },
+  "result": {
+    "id": "decorative_blocks:oak_palisade",
+    "count": 4
+  }
+}

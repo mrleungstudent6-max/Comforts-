@@ -1,0 +1,14 @@
+{
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "woodcutter"
+  },
+  "type": "woodcutter:woodcutter",
+  "ingredient": {
+    "tag": "minecraft:jungle_logs"
+  },
+  "result": {
+    "id": "decorative_blocks:jungle_beam",
+    "count": 1
+  }
+}

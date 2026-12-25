@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "woodcutter"
+    }
+  ],
+  "type": "woodcutter:woodcutter",
+  "ingredient": {
+    "tag": "minecraft:oak_logs"
+  },
+  "result": {
+    "id": "decorative_blocks:oak_beam",
+    "count": 1
+  }
+}

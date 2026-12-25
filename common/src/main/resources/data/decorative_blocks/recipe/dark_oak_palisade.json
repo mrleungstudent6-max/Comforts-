@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_palisades",
+  "key": {
+    "x": {
+      "item": "minecraft:dark_oak_log"
+    }
+  },
+  "pattern": [
+    "xx "
+  ],
+  "result": {
+    "id": "decorative_blocks:dark_oak_palisade",
+    "count": 6
+  },
+  "show_notification": true
+}

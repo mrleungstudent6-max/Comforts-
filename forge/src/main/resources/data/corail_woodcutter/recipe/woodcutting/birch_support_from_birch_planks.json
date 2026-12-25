@@ -1,0 +1,14 @@
+{
+  "forge:condition": {
+    "type": "forge:mod_loaded",
+    "modid": "corail_woodcutter"
+  },
+  "type": "corail_woodcutter:woodcutting",
+  "ingredient": {
+    "item": "minecraft:birch_planks"
+  },
+  "result": {
+    "id": "decorative_blocks:birch_support",
+    "count": 1
+  }
+}

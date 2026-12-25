@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_seats",
+  "key": {
+    "x": {
+      "item": "minecraft:crimson_slab"
+    },
+    "y": {
+      "item": "minecraft:crimson_fence"
+    }
+  },
+  "pattern": [
+    "x  ",
+    "y  "
+  ],
+  "result": {
+    "id": "decorative_blocks:crimson_seat",
+    "count": 6
+  },
+  "show_notification": true
+}

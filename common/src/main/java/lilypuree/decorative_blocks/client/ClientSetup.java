@@ -1,0 +1,49 @@
+package lilypuree.decorative_blocks.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import lilypuree.decorative_blocks.blocks.SeatBlock;
+import lilypuree.decorative_blocks.blocks.SupportBlock;
+import lilypuree.decorative_blocks.core.DBBlocks;
+import lilypuree.decorative_blocks.items.SeatItem;
+import lilypuree.decorative_blocks.items.SupportItem;
+import lilypuree.decorative_blocks.items.SwitchableBlockItem;
+import lilypuree.decorative_blocks.platform.Services;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+
+public class ClientSetup {
+
+    public static final KeyMapping switchItemState = new KeyMapping("key.decorative_blocks.switch_item_state", InputConstants.Type.KEYSYM, -1, "key.categories.inventory");
+
+    
+    public static void initRenderLayers() {
+        Services.PLATFORM.setRenderLayer(DBBlocks.BAR_PANEL.get(), RenderType.cutoutMipped());
+        Services.PLATFORM.setRenderLayer(DBBlocks.LATTICE.get(), RenderType.cutoutMipped());
+        Services.PLATFORM.setRenderLayer(DBBlocks.BONFIRE.get(), RenderType.cutout());
+        Services.PLATFORM.setRenderLayer(DBBlocks.SOUL_BONFIRE.get(), RenderType.cutout());
+        Services.PLATFORM.setRenderLayer(DBBlocks.BRAZIER.get(), RenderType.cutout());
+        Services.PLATFORM.setRenderLayer(DBBlocks.SOUL_BRAZIER.get(), RenderType.cutout());
+        Services.PLATFORM.setRenderLayer(DBBlocks.CHANDELIER.get(), RenderType.cutoutMipped());
+        Services.PLATFORM.setRenderLayer(DBBlocks.SOUL_CHANDELIER.get(), RenderType.cutoutMipped());
+        Services.PLATFORM.setRenderLayer(DBBlocks.THATCH.get(), RenderType.solid());
+        
+    }
+
+    public static void initItemPropertyFunctions() {
+        BuiltInRegistries.BLOCK.forEach(block -> {
+            if (block instanceof SupportBlock) {
+                Services.PLATFORM.registerItemFunc(block.asItem(), SupportItem.OVERRIDE_TAG, (stack, level, entity, i) -> {
+                    return SwitchableBlockItem.getValueTag(stack, SupportItem.OVERRIDE_TAG.getPath());
+                });
+            } else if (block instanceof SeatBlock) {
+                Services.PLATFORM.registerItemFunc(block.asItem(), SeatItem.OVERRIDE_TAG, (stack, level, entity, i) -> {
+                    return SwitchableBlockItem.getValueTag(stack, SeatItem.OVERRIDE_TAG.getPath());
+                });
+            }
+        });
+    }
+
+
+}
