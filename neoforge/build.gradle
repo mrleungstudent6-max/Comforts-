@@ -2,7 +2,7 @@ import net.darkhax.curseforgegradle.TaskPublishCurseForge
 
 plugins {
     id 'multiloader-loader'
-    id 'net.neoforged.gradle.userdev' version '7.0.184'
+    id 'net.neoforged.gradle.userdev' version '7.0.192'
     id 'com.modrinth.minotaur' version '2.8.7'
     id 'net.darkhax.curseforgegradle' version '1.1.26'
 }
@@ -56,6 +56,9 @@ sourceSets {
 tasks.jarJar.configure {
     archiveClassifier.set("")
     from(rootProject.file("LICENSE"))
+    from(rootProject.file("LICENSE-Decorative-Blocks.txt"))
+    from(rootProject.file("LICENSE-Simply-Light.txt"))
+    from(rootProject.file("THIRD-PARTY-NOTICES.md"))
     from(rootProject.file("COPYING"))
     from(rootProject.file("COPYING.LESSER"))
     from(rootProject.file("README.md"))

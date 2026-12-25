@@ -10,6 +10,7 @@ plugins {
 
 mixin {
     config("${mod_id}.mixins.json")
+    config("decorative_blocks.mixins.json")
 }
 
 minecraft {
@@ -92,7 +93,7 @@ sourceSets.each {
 jar {
     manifest {
         attributes([
-                "MixinConfigs": "${mod_id}.mixins.json"
+                "MixinConfigs": "${mod_id}.mixins.json,decorative_blocks.mixins.json"
         ])
     }
 }
@@ -100,6 +101,9 @@ jar {
 tasks.jarJar.configure {
     archiveClassifier.set("")
     from(rootProject.file("LICENSE"))
+    from(rootProject.file("LICENSE-Decorative-Blocks.txt"))
+    from(rootProject.file("LICENSE-Simply-Light.txt"))
+    from(rootProject.file("THIRD-PARTY-NOTICES.md"))
     from(rootProject.file("COPYING"))
     from(rootProject.file("COPYING.LESSER"))
     from(rootProject.file("README.md"))

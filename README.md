@@ -17,7 +17,12 @@ point at their home base. Just like beds, they also come in 16 different colors!
 that sleeping bags can be stacked and are more convenient to use on adventures and hammocks are like
 an inverse bed, turning day to night.
 
-[![BisectHosting](https://i.postimg.cc/prDcRzJ8/logo-final.png)](https://bisecthosting.com/illusive)
+## Unofficial three-in-one fork
+
+This branch combines [Comforts](https://github.com/illusivesoulworks/comforts),
+[Decorative Blocks](https://github.com/lilypuree/Decorative-Blocks) and
+[Simply Light](https://github.com/Flanks255/simplylight) in one mod. All blocks and items keep their original
+IDs, so existing worlds keep them. Remove the original mods first, and back up your worlds.
 
 ## Features
 
@@ -67,7 +72,11 @@ For non-technical support and questions, join the developer's [Discord](https://
 
 ## License
 
-All source code and assets are licensed under LGPL 3.0 or later.
+The combined mod is licensed under LGPL 3.0 or later, the license of Comforts.
+
+It contains code and assets of Decorative Blocks (Copyright (c) 2021 lilypuree) and Simply Light
+(Copyright (c) 2018 Flanks255), which are licensed under the MIT License. See
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for their full license texts.
 
 ## Donations
 

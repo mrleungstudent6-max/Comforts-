@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "decorative_chandeliers",
+  "key": {
+    "#": "minecraft:torch"
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "id": "decorative_blocks:chandelier"
+  },
+  "show_notification": true
+}

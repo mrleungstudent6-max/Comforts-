@@ -2,8 +2,12 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 This is a copy of the changelog for the most recent version. For the full version history, see [CHANGELOG.md](CHANGELOG.md).
 
-## [9.1.0+1.21.3] - 2026.12.24
-Unofficial port, not released or supported by Illusive Soulworks.
+## [9.2.0+1.21.3] - 2026.12.25
+Unofficial port, not released or supported by the original authors.
+### Added
+- Added all the blocks and features of Decorative Blocks 4.1.3 by Lilypuree and Stohun, ported to Minecraft 1.21.3
+- Added all the blocks and features of Simply Light 1.5.3 by Flanks255, ported to Minecraft 1.21.3
 ### Changed
-- Backported from 10.0.1 to Minecraft 1.21.2 / 1.21.3
-- Removed the NeoForge data generators
+- Remove the original Decorative Blocks and Simply Light before using this version. Blocks and items from them are kept
+### Removed
+- Removed the woodcutting recipes for other mods
