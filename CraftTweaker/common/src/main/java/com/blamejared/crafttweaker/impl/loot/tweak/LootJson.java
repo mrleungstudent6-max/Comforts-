@@ -7,8 +7,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
 import com.mojang.serialization.JsonOps;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
+import java.util.function.UnaryOperator;
 import java.util.stream.Stream;
 
 /**
@@ -69,47 +71,138 @@ public final class LootJson {
         return IDataOps.INSTANCE.convertTo(JsonOps.INSTANCE, data);
     }
     
-    /**
-     * Adds conditions to the single {@code condition} that pools, entries, and functions have.
-     */
-    public static void addConditions(final JsonObject owner, final List<JsonElement> conditions) {
+    public static JsonObject condition(final String type) {
         
-        if(conditions.isEmpty()) {
-            return;
-        }
-        final JsonArray terms = new JsonArray();
-        final JsonElement existing = owner.get("condition");
-        if(existing != null) {
-            if(existing.isJsonObject() && existing.getAsJsonObject().get("type").getAsString().equals("minecraft:all_of")
-                    && existing.getAsJsonObject().get("terms").isJsonArray()) {
-                terms.addAll(existing.getAsJsonObject().getAsJsonArray("terms"));
-            } else {
-                terms.add(existing);
-            }
-        }
-        conditions.forEach(terms::add);
-        owner.add("condition", terms.size() == 1 ? terms.get(0) : with(typed("minecraft:all_of"), "terms", terms));
+        return with(new JsonObject(), "condition", type);
+    }
+    
+    public static JsonObject function(final String type) {
+        
+        return with(new JsonObject(), "function", type);
+    }
+    
+    public static boolean isFunction(final JsonObject function, final String type) {
+        
+        final JsonElement actual = function.get("function");
+        return actual != null && actual.isJsonPrimitive() && ResourceLocation.parse(type).equals(ResourceLocation.tryParse(actual.getAsString()));
     }
     
     /**
-     * Adds functions to the single {@code modifier} that pools and entries have.
+     * Adds conditions to the {@code conditions} that pools, entries, and functions have.
+     */
+    public static void addConditions(final JsonObject owner, final List<JsonElement> conditions) {
+        
+        append(owner, "conditions", conditions);
+    }
+    
+    /**
+     * Adds functions to the {@code functions} that pools and entries have.
      */
     public static void addFunctions(final JsonObject owner, final List<JsonElement> functions) {
         
-        if(functions.isEmpty()) {
+        append(owner, "functions", functions);
+    }
+    
+    private static void append(final JsonObject owner, final String key, final List<JsonElement> added) {
+        
+        if(added.isEmpty()) {
             return;
         }
         final JsonArray all = new JsonArray();
-        final JsonElement existing = owner.get("modifier");
-        if(existing != null) {
-            if(existing.isJsonArray()) {
-                all.addAll(existing.getAsJsonArray());
-            } else {
-                all.add(existing);
-            }
+        flat(owner.get(key)).forEach(all::add);
+        added.stream().flatMap(LootJson::flat).forEach(all::add);
+        owner.add(key, all);
+    }
+    
+    private static Stream<JsonElement> flat(final JsonElement element) {
+        
+        if(element == null) {
+            return Stream.empty();
         }
-        functions.forEach(all::add);
-        owner.add("modifier", all.size() == 1 ? all.get(0) : all);
+        return element.isJsonArray() ? element.getAsJsonArray().asList().stream() : Stream.of(element);
+    }
+    
+    /**
+     * Reads a condition of a script, which can also use the names of newer game versions.
+     */
+    public static JsonElement readCondition(final JsonElement data) {
+        
+        if(!data.isJsonObject()) {
+            return data;
+        }
+        final JsonObject condition = data.getAsJsonObject().deepCopy();
+        rename(condition, "type", "condition");
+        replace(condition, "term", LootJson::readCondition);
+        replaceAll(condition, "terms", LootJson::readCondition);
+        return condition;
+    }
+    
+    /**
+     * Reads a function of a script, which can also use the names of newer game versions.
+     */
+    public static JsonElement readFunction(final JsonElement data) {
+        
+        if(data.isJsonArray()) {
+            return array(flat(data).map(LootJson::readFunction));
+        }
+        if(!data.isJsonObject()) {
+            return data;
+        }
+        final JsonObject function = data.getAsJsonObject().deepCopy();
+        rename(function, "type", "function");
+        replace(function, "modifier", LootJson::readFunction);
+        replaceAll(function, "functions", LootJson::readFunction);
+        readConditions(function);
+        return function;
+    }
+    
+    /**
+     * Reads an entry of a script, which can also use the names of newer game versions.
+     */
+    public static JsonObject readEntry(final JsonObject data) {
+        
+        final JsonObject entry = data.deepCopy();
+        replaceAll(entry, "functions", LootJson::readFunction);
+        final JsonElement modifier = entry.remove("modifier");
+        if(modifier != null) {
+            addFunctions(entry, List.of(readFunction(modifier)));
+        }
+        readConditions(entry);
+        replaceAll(entry, "children", it -> it.isJsonObject() ? readEntry(it.getAsJsonObject()) : it);
+        final JsonElement items = entry.get("items");
+        if(!entry.has("name") && items != null && items.isJsonPrimitive() && items.getAsString().startsWith("#")) {
+            entry.remove("items");
+            entry.addProperty("name", items.getAsString().substring(1));
+        }
+        return entry;
+    }
+    
+    private static void readConditions(final JsonObject owner) {
+        
+        replaceAll(owner, "conditions", LootJson::readCondition);
+        final JsonElement condition = owner.remove("condition");
+        if(condition != null) {
+            addConditions(owner, List.of(readCondition(condition)));
+        }
+    }
+    
+    private static void rename(final JsonObject object, final String from, final String to) {
+        
+        if(!object.has(to) && object.has(from)) {
+            object.add(to, object.remove(from));
+        }
+    }
+    
+    private static void replace(final JsonObject object, final String key, final UnaryOperator<JsonElement> change) {
+        
+        if(object.has(key)) {
+            object.add(key, change.apply(object.get(key)));
+        }
+    }
+    
+    private static void replaceAll(final JsonObject object, final String key, final UnaryOperator<JsonElement> change) {
+        
+        replace(object, key, it -> it.isJsonArray() ? array(flat(it).map(change)) : it);
     }
     
 }

@@ -91,7 +91,7 @@ public final class TmCrashes {
       String header = "Generated "
          + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
          + " | Minecraft "
-         + SharedConstants.getCurrentVersion().name()
+         + SharedConstants.getCurrentVersion().getName()
          + " "
          + TmPlatform.INSTANCE.loaderName()
          + " | "
