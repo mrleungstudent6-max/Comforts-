@@ -6,6 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import net.minecraft.resources.ResourceLocation;
 
@@ -17,6 +18,21 @@ import java.util.stream.Stream;
  * Small helpers to write the parts of loot tables in their data pack format.
  */
 public final class LootJson {
+    
+    /**
+     * Maps of scripts are stored as NBT, which turns {@code true} into the number 1, so 0 and 1 are read as booleans too.
+     */
+    public static final JsonOps OPS = new JsonOps(false) {
+        
+        @Override
+        public DataResult<Boolean> getBooleanValue(final JsonElement input) {
+            
+            if(input instanceof final JsonPrimitive primitive && primitive.isNumber() && (primitive.getAsDouble() == 0 || primitive.getAsDouble() == 1)) {
+                return DataResult.success(primitive.getAsDouble() == 1);
+            }
+            return super.getBooleanValue(input);
+        }
+    };
     
     private LootJson() {}
     
