@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.platform;
 
+import net.minecraft.world.level.storage.loot.LootTable;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.fluid.IFluidStack;
 import com.blamejared.crafttweaker.api.fluid.MCFluidStack;
@@ -462,6 +463,14 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
             return abt.crafttweaker$getPriceMult();
         }
         return IPlatformHelper.super.getBasicTradePriceMult(internal);
+    }
+    
+    @Override
+    public void setLootTableId(final LootTable table, final ResourceLocation id) {
+        
+        if(table.getLootTableId() == null) {
+            table.setLootTableId(id);
+        }
     }
     
 }

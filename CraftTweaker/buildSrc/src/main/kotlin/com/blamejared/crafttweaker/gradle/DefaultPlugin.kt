@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.gradle
 
-import com.blamejared.gradle.mod.utils.GMUtils
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -49,8 +48,8 @@ class DefaultPlugin : Plugin<Project> {
         project.plugins.apply(BasePlugin::class.java)
         val base = project.extensions.getByType(BasePluginExtension::class.java)
 
-        base.archivesName.set("${Properties.MOD_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
-        project.version = GMUtils.updatingVersion(Versions.MOD)
+        base.archivesName.set("${Properties.FILE_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
+        project.version = Versions.MOD
         project.group = Properties.GROUP
 
         project.tasks.withType<GenerateModuleMetadata>().all {
@@ -242,6 +241,10 @@ class DefaultPlugin : Plugin<Project> {
 
             withType<Jar>().matching { notNeoTask(it) }.configureEach {
                 from(project.rootProject.file("LICENSE"))
+                from(project.rootProject.file("NOTICE.md"))
+                from(project.rootProject.file("licenses")) {
+                    into("licenses")
+                }
                 manifest {
                     attributes["Specification-Title"] = Properties.MOD_NAME
                     attributes["Specification-Vendor"] = Properties.SIMPLE_AUTHOR

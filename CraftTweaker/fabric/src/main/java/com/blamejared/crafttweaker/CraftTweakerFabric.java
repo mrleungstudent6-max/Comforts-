@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker;
 
+import com.tmcrashes.TmCrashes;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceManager;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceType;
@@ -50,7 +51,7 @@ public class CraftTweakerFabric implements ModInitializer {
             // Code copied from common's MixinLootDataManager because Fabric API decided to just fuck up this part of
             // the code
             // Any changes made here should be made there too
-            ((AccessLootDataManager) loot).crafttweaker$elements()
+            ((AccessLootDataManager) loot).crafttweaker$getElements()
                     .entrySet()
                     .stream()
                     .filter(it -> LootDataType.TABLE.equals(it.getKey().type()))
@@ -61,6 +62,7 @@ public class CraftTweakerFabric implements ModInitializer {
         CraftTweakerCommon.getPluginManager().broadcastSetupEnd(); // TODO("Another place?")
         
         CraftTweakerCommon.loadInitScripts();
+        TmCrashes.init();
         
     }
     

@@ -2,15 +2,17 @@
   "schemaVersion": 1,
   "id": "${MOD_ID}",
   "version": "${version}",
-  "name": "${NAME}",
-  "description": "${DESCRIPTION}",
-  "authors": ["${AUTHOR}"],
+  "name": "Modpack Change & Resolve 4-in-1",
+  "description": "CraftTweaker scripts, LootTweaker loot tables, the TmCrashes conflict report and Custom Main Menu in one mod. Unofficial fork, not supported by the CraftTweaker team.",
+  "authors": [
+    "mrleungstudent6-max (fork, TmCrashes), Jaredlll08, Kindlich, StanHebben and TheSilkMiner (CraftTweaker), Daomephsta (LootTweaker design), lumien231 (Custom Main Menu)"
+  ],
   "contact": {
-    "homepage": "${CURSE_HOMEPAGE_LINK}",
-    "sources": "${GIT_REPO}",
-    "issues": "${GIT_REPO}/issues"
+    "homepage": "https://github.com/mrleungstudent6-max/Comforts-",
+    "sources": "https://github.com/mrleungstudent6-max/Comforts-",
+    "issues": "https://github.com/mrleungstudent6-max/Comforts-/issues"
   },
-  "license": "MIT",
+  "license": "MIT; TmCrashes part: All Rights Reserved, allowed in modpacks",
   "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
@@ -18,22 +20,28 @@
       "com.blamejared.crafttweaker.CraftTweakerFabric"
     ],
     "client": [
-      "com.blamejared.crafttweaker.CraftTweakerFabricClient"
+      "com.blamejared.crafttweaker.CraftTweakerFabricClient",
+      "lumien.custommainmenu.loader.FabricEntry"
     ],
-    "fabric-gametest": [
-      "com.blamejared.crafttweaker.gametest.CraftTweakerGameTests"
+    "modmenu": [
+      "lumien.custommainmenu.loader.ModMenuEntry"
     ]
   },
   "mixins": [
     "crafttweaker.mixins.json",
-    "crafttweaker.fabric.mixins.json"
+    "crafttweaker.fabric.mixins.json",
+    "tmcrashes.mixins.json",
+    "custommainmenu.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${FABRIC_LOADER}",
     "fabric": ">=${FABRIC}",
-    "minecraft": "${MINECRAFT}",
+    "minecraft": "1.20.3",
     "java": ">=${JAVA}"
   },
-  "accessWidener": "crafttweaker.accesswidener"
+  "accessWidener": "crafttweaker.accesswidener",
+  "breaks": {
+    "tmcrashes": "*",
+    "custommainmenu": "*"
+  }
 }
-  
