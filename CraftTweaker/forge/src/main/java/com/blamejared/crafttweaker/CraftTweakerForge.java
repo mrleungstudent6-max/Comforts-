@@ -7,7 +7,9 @@ import com.blamejared.crafttweaker.impl.event.CTCommonEventHandler;
 import com.blamejared.crafttweaker.impl.event.CTModEventHandler;
 import com.blamejared.crafttweaker.platform.ForgeRegistryHelper;
 import com.blamejared.crafttweaker.platform.network.ForgeNetworkHelper;
+import lumien.custommainmenu.loader.ForgeEntry;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -30,6 +32,7 @@ public class CraftTweakerForge {
         CTCommonEventHandler.init();
         if(FMLEnvironment.dist.isClient()) {
             CTClientEventHandler.init();
+            ForgeEntry.init(ModLoadingContext.get());
         }
         
         CraftTweakerCommon.getPluginManager().broadcastSetupEnd(); // TODO("Another place?")

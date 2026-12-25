@@ -1,16 +1,17 @@
 # TripleTweaker（CraftTweaker fork）：來源、移植紀錄同 roadmap
 
-由 2.0.0 開始,一個模組包三個功能。非官方;版權睇 [NOTICE.md](NOTICE.md),請保留 `licenses/` 入面嘅檔案。
+由 2.1.0 開始,一個模組包四個功能(2.0.0 係三個)。非官方;版權睇 [NOTICE.md](NOTICE.md),請保留 `licenses/` 入面嘅檔案。
 模組 id 仍然係 `crafttweaker`,等現有 script 同附加模組用得返。因為版本號由 26.4.1.0 改做 2.0.0,
 要求「crafttweaker 版本 ≥ 26」嘅附加模組可能會唔肯載入。
 
-## 三個功能
+## 四個功能
 
 | 功能 | 喺邊 | 點用 |
 |---|---|---|
 | CraftTweaker | `com.blamejared.crafttweaker` | `scripts/*.zs`、`/ct` |
 | LootTweaker | `api/loot/tweak`、`impl/loot/tweak` | `import mods.loottweaker.LootTweaker;`、`/ct loot_table <id>` 睇 pool 同 entry 名 |
 | TmCrashes | `com.tmcrashes`,各 loader 嘅部分喺 `com.tmcrashes.platform` | `/tmcrashes scan`、標題同暫停畫面左上角嘅掣、`tmcrashes/report.txt` |
+| Custom Main Menu | `lumien.custommainmenu`,各 loader 嘅部分喺各自嘅 `lumien.custommainmenu.loader` | 標題畫面右上角嘅掣;`config/custommainmenu.json`、`config/CustomMainMenu/*.json` |
 
 ### 改戰利品表
 
@@ -31,6 +32,14 @@ LootTweaker.newTable("mypack:reward", "minecraft:chest").addPool("main", 1, 1).a
 - 寫錯嘅改動會喺 log 報錯(連行數),嗰個 pool 會保持原樣;`/reload` 會由原本嘅表重新開始。
 - 原版 LootTweaker 嘅 `setMetadata` 冇咗(新版冇 metadata),用 `setComponents`;`setNBT` 寫入 `custom_data`。
 - 測試:`dev_scripts/verify/loot.zs` 同 `loot.txt`。
+
+### Custom Main Menu 同獨立版 2.2.0 嘅分別
+
+- 來源:<https://github.com/mrleungstudent6-max/MC> 嘅 `custom-main-menu`;嗰邊用 `//#if` 出各版本,呢度放已處理好嘅 code。
+- 冇自己嘅 mod id,設定畫面掛喺 `crafttweaker`(Mod Menu、Forge 同 NeoForge 嘅模組列表都開到)。
+- 自訂標題畫面預設關閉;`config/CustomMainMenu` 已經存在(舊用戶、modpack)就會自動開。
+- 唔可以同獨立版 Custom Main Menu 一齊裝(Fabric 同 NeoForge 會提示)。
+- `MenuScreen` 靠文字「TmCrashes」搵標題畫面嘅掣,改字要兩邊一齊改。
 
 ### TmCrashes 同獨立版 0.3.2 嘅分別
 
