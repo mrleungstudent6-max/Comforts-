@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "decorative_blocks:switched",
+    "tag": "post",
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "decorative_blocks:block/jungle_seat_post_inventory"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "decorative_blocks:item/jungle_seat"
+    }
+  }
+}

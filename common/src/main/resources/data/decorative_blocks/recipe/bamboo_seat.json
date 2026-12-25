@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_seats",
+  "key": {
+    "x": "minecraft:bamboo_slab",
+    "y": "minecraft:bamboo_fence"
+  },
+  "pattern": [
+    "x  ",
+    "y  "
+  ],
+  "result": {
+    "id": "decorative_blocks:bamboo_seat",
+    "count": 6
+  },
+  "show_notification": true
+}

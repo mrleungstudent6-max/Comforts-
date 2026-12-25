@@ -30,8 +30,9 @@ repositories {
         url = 'https://maven.theillusivec4.top'
     }
     maven {
-        name = 'ParchmentMC'
-        url = 'https://maven.parchmentmc.org'
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+        content { includeGroup 'mezz.jei' }
     }
 }
 
@@ -53,6 +54,9 @@ dependencies {
 
 sourcesJar {
     from(rootProject.file("LICENSE"))
+    from(rootProject.file("LICENSE-Decorative-Blocks.txt"))
+    from(rootProject.file("LICENSE-Simply-Light.txt"))
+    from(rootProject.file("THIRD-PARTY-NOTICES.md"))
     from(rootProject.file("COPYING"))
     from(rootProject.file("COPYING.LESSER"))
     from(rootProject.file("README.md"))
@@ -62,6 +66,9 @@ sourcesJar {
 jar {
     archiveClassifier.set("slim")
     from(rootProject.file("LICENSE"))
+    from(rootProject.file("LICENSE-Decorative-Blocks.txt"))
+    from(rootProject.file("LICENSE-Simply-Light.txt"))
+    from(rootProject.file("THIRD-PARTY-NOTICES.md"))
     from(rootProject.file("COPYING"))
     from(rootProject.file("COPYING.LESSER"))
     from(rootProject.file("README.md"))
@@ -100,7 +107,9 @@ processResources {
             "description"                : project.description,
             "neoforge_version"           : neoforge_version,
             "neoforge_version_range"     : neoforge_version_range,
-            "java_version"               : java_version
+            "java_version"               : java_version,
+            "decorative_blocks_version"  : decorative_blocks_version,
+            "simplylight_version"        : simplylight_version
     ]
 
     filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {
