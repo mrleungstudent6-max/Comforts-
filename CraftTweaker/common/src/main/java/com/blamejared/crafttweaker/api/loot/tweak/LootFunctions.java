@@ -179,7 +179,7 @@ public final class LootFunctions {
      *
      * @param data The function.
      *
-     * @docParam data {function: "minecraft:set_potion", id: "minecraft:swiftness"}
+     * @docParam data {"function": "minecraft:set_potion", id: "minecraft:swiftness"}
      */
     @ZenCodeType.Method
     public static LootFunction of(final IData data) {
