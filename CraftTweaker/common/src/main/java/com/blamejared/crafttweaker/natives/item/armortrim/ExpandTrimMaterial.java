@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.natives.item.armortrim;
 
-import java.util.stream.Collectors;
 import net.minecraft.resources.ResourceLocation;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.platform.Services;
@@ -44,6 +43,17 @@ public class ExpandTrimMaterial {
     }
     
     /**
+     * Gets the item model index of the trim material.
+     *
+     * @return The item model index of the trim material.
+     */
+    @ZenCodeType.Getter("itemModelIndex")
+    public static float itemModelIndex(TrimMaterial internal) {
+        
+        return internal.itemModelIndex();
+    }
+    
+    /**
      * Gets the ingredient of the trim material.
      *
      * @return The ingredient of the trim material.
@@ -62,7 +72,7 @@ public class ExpandTrimMaterial {
     @ZenCodeType.Getter("overrideArmorAssets")
     public static Map<ResourceLocation, String> overrideArmorAssets(TrimMaterial internal) {
         
-        return internal.overrideArmorAssets().entrySet().stream().collect(Collectors.toMap(it -> it.getKey().location(), Map.Entry::getValue));
+        return internal.overrideArmorMaterials();
     }
     
     /**

@@ -47,7 +47,7 @@ public class ExpandArmorMaterial {
     @ZenCodeType.Getter("registryName")
     public static ResourceLocation getName(ArmorMaterial internal) {
         
-        return internal.assetId().location();
+        return internal.modelId();
     }
     
     @ZenCodeType.Method

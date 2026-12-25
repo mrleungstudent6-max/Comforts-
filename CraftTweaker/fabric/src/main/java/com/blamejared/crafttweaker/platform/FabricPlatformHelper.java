@@ -348,7 +348,7 @@ public class FabricPlatformHelper implements IPlatformHelper {
         if(ingredient.getCustomIngredient() instanceof DelegatingCustomIngredient<?> delegating) {
             return delegating.internal().getMatchingStacks().stream();
         }
-        return ingredient.items().map(ItemStack::new);
+        return ingredient.items().stream().map(ItemStack::new);
     }
     
     @Override

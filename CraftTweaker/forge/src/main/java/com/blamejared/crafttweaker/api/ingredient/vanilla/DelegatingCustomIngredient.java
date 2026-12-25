@@ -11,7 +11,7 @@ import net.minecraftforge.common.crafting.ingredients.AbstractIngredient;
 import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
 import com.mojang.serialization.MapCodec;
 
-import java.util.stream.Stream;
+import java.util.List;
 
 /**
  * Makes an ingredient of CraftTweaker usable in Forge.
@@ -37,9 +37,9 @@ public final class DelegatingCustomIngredient<T extends CraftTweakerVanillaIngre
     }
     
     @Override
-    public Stream<Holder<Item>> items() {
+    public List<Holder<Item>> items() {
         
-        return this.internal().items();
+        return this.internal().items().toList();
     }
     
     @Override

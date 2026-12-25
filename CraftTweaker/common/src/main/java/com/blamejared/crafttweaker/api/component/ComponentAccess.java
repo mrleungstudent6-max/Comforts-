@@ -919,7 +919,7 @@ public interface ComponentAccess<T extends ComponentAccess<T>> {
     @ZenCodeType.Method
     default T withCustomModelData(int value) {
         
-        return withCustomModelData(new CustomModelData(List.of((float) value), List.of(), List.of(), List.of()));
+        return withCustomModelData(new CustomModelData(value));
     }
     
     /**

@@ -1,6 +1,5 @@
 package com.blamejared.crafttweaker.natives.item.component;
 
-import java.util.List;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
@@ -21,8 +20,8 @@ public class ExpandCustomModelData {
      */
     @ZenCodeType.StaticExpansionMethod
     public static CustomModelData of(int value) {
-
-        return new CustomModelData(List.of((float) value), List.of(), List.of(), List.of());
+        
+        return new CustomModelData(value);
     }
     
     /**
@@ -32,47 +31,8 @@ public class ExpandCustomModelData {
      */
     @ZenCodeType.Getter("value")
     public static int value(CustomModelData internal) {
-
-        final Float value = internal.getFloat(0);
-        return value == null ? 0 : value.intValue();
-    }
-    
-    /**
-     * Creates custom model data out of the lists that item model definitions can select on.
-     *
-     * @docParam floats [1.0 as float]
-     * @docParam flags [true]
-     * @docParam strings ["example"]
-     * @docParam colors [0xFF0000]
-     */
-    @ZenCodeType.StaticExpansionMethod
-    public static CustomModelData of(List<Float> floats, List<Boolean> flags, List<String> strings, List<Integer> colors) {
         
-        return new CustomModelData(floats, flags, strings, colors);
-    }
-    
-    @ZenCodeType.Getter("floats")
-    public static List<Float> floats(CustomModelData internal) {
-        
-        return internal.floats();
-    }
-    
-    @ZenCodeType.Getter("flags")
-    public static List<Boolean> flags(CustomModelData internal) {
-        
-        return internal.flags();
-    }
-    
-    @ZenCodeType.Getter("strings")
-    public static List<String> strings(CustomModelData internal) {
-        
-        return internal.strings();
-    }
-    
-    @ZenCodeType.Getter("colors")
-    public static List<Integer> colors(CustomModelData internal) {
-        
-        return internal.colors();
+        return internal.value();
     }
     
 }

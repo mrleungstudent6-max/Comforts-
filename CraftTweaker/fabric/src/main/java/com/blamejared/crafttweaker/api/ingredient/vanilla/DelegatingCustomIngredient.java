@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.stream.Stream;
+import java.util.List;
 
 public record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient>(T internal) implements CustomIngredient {
     
@@ -18,9 +18,9 @@ public record DelegatingCustomIngredient<T extends CraftTweakerVanillaIngredient
     }
     
     @Override
-    public Stream<Holder<Item>> getMatchingItems() {
+    public List<Holder<Item>> getMatchingItems() {
         
-        return internal.items();
+        return internal.items().toList();
     }
     
     @Override

@@ -378,11 +378,7 @@ public class ExpandMob {
     @ZenCodeType.Method
     public static void dropLeash(Mob internal, @ZenCodeType.OptionalBoolean(true) boolean dropLeash) {
         
-        if(dropLeash) {
-            internal.dropLeash();
-        } else {
-            internal.removeLeash();
-        }
+        internal.dropLeash(true, dropLeash);
     }
     
     /**

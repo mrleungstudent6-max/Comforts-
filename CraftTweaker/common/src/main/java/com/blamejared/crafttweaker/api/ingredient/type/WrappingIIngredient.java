@@ -38,7 +38,7 @@ public class WrappingIIngredient implements IIngredient {
     @Override
     public boolean isEmpty() {
         
-        return ingredient.isEmpty();
+        return IngredientUtil.isEmpty(ingredient);
     }
     
     @Override

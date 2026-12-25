@@ -58,7 +58,7 @@ public class IngredientList implements CraftTweakerVanillaIngredient {
     @Override
     public boolean isEmpty() {
         
-        return getChildren().stream().allMatch(Ingredient::isEmpty);
+        return getChildren().stream().allMatch(IngredientUtil::isEmpty);
     }
     
     public List<Ingredient> getChildren() {

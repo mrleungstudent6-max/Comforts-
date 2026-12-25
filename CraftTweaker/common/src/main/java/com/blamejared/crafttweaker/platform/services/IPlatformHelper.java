@@ -148,7 +148,7 @@ public interface IPlatformHelper {
     
     default Stream<ItemStack> getCustomIngredientItems(Ingredient ingredient) {
         // Default for neoforge
-        return ingredient.items().map(ItemStack::new);
+        return ingredient.items().stream().map(ItemStack::new);
     }
     
     Stream<GameProfile> fakePlayers();

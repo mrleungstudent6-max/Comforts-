@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.api.ingredient;
 
+import com.blamejared.crafttweaker.api.util.IngredientUtil;
 import net.minecraft.util.ExtraCodecs;
 import java.util.Optional;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
@@ -89,7 +90,7 @@ public interface IIngredient extends CommandStringDisplayable {
     @ZenCodeType.Getter("empty")
     default boolean isEmpty() {
         
-        return asVanillaIngredient().isEmpty();
+        return IngredientUtil.isEmpty(asVanillaIngredient());
     }
     
     /**

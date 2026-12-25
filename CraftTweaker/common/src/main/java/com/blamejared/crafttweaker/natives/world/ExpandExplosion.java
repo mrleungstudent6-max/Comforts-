@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.natives.world;
 
+import com.blamejared.crafttweaker.mixin.common.access.level.AccessServerExplosion;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ServerExplosion;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
@@ -71,7 +72,7 @@ public class ExpandExplosion {
     @ZenCodeType.Getter("damageSource")
     public static DamageSource getDamageSource(Explosion internal) {
         
-        return internal instanceof ServerExplosion explosion ? explosion.getDamageSource() : internal.level().damageSources().explosion(internal);
+        return internal instanceof ServerExplosion explosion ? ((AccessServerExplosion) explosion).crafttweaker$getDamageSource() : internal.level().damageSources().explosion(internal);
     }
     
     /**

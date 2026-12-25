@@ -36,7 +36,7 @@ public class CTModEventHandler {
      * Creates a fake tag registry for mods using CraftTweaker in their own DataGen.
      */
     @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void gatherData(GatherDataEvent.Server event) {
+    public static void gatherData(GatherDataEvent event) {
         
         final List<TagLoadResult<?>> loadResults = new ArrayList<>();
         for(RegistryDataLoader.RegistryData<?> data : RegistryDataLoader.WORLDGEN_REGISTRIES) {

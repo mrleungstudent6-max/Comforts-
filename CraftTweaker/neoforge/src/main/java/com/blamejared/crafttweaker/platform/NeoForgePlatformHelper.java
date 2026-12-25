@@ -6,7 +6,6 @@ import com.blamejared.crafttweaker.api.villager.trade.type.IBasicItemListing;
 import java.util.IdentityHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
-import net.neoforged.neoforge.resource.NeoForgeReloadListeners;
 import com.blamejared.crafttweaker.impl.loot.ScriptedLootModifierManager;
 import com.blamejared.crafttweaker.mixin.common.access.neoforge.AccessBaseMappedRegistry;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;

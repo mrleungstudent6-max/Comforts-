@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker.impl.script;
 
+import com.blamejared.crafttweaker.api.ingredient.IngredientItemsCache;
 import com.blamejared.crafttweaker.CraftTweakerCommon;
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
@@ -131,7 +132,10 @@ public final class ScriptReloader {
         final RunPreparation preparation = prepareRun();
         CraftTweakerTagRegistry.INSTANCE.changeListener(key -> tracked.stream()
                 .filter(it -> it.registry().key().equals(key))
-                .forEach(it -> it.prepare().apply()));
+                .forEach(it -> {
+                    it.prepare().apply();
+                    IngredientItemsCache.invalidate();
+                }));
         try {
             preparation.run().execute();
         } catch(final Throwable e) {
@@ -143,6 +147,7 @@ public final class ScriptReloader {
                     .filter(TrackedTags::changed)
                     .map(TrackedTags::prepare)
                     .forEach(Registry.PendingTags::apply);
+            IngredientItemsCache.invalidate();
         }
         ScriptSynchronizer.scripts(preparation.scripts().stream().map(it -> read(it, preparation.root())).toList());
         Services.PLATFORM.sendReloadFeedback(Component.translatable("crafttweaker.reload.complete"));

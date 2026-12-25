@@ -85,7 +85,7 @@ public class ExpandInventory {
     @ZenCodeType.Method
     public static int findSlotMatchingUnusedItem(Inventory internal, ItemStack stack) {
         
-        return internal.findSlotMatchingCraftingIngredient(stack.getItemHolder(), stack);
+        return internal.findSlotMatchingCraftingIngredient(stack.getItemHolder());
     }
     
     /**
