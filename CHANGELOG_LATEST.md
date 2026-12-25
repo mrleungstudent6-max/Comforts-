@@ -2,7 +2,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 This is a copy of the changelog for the most recent version. For the full version history, see [CHANGELOG.md](CHANGELOG.md).
 
-## [16.1.0+26.2] - 2026.12.24
+## [16.1.1+26.2] - 2026.12.25
 Unofficial port, not released or supported by Illusive Soulworks.
-### Added
-- Added Forge support for Minecraft 26.2, use the official release for Fabric and NeoForge
+### Fixed
+- Forge: Fixed sleeping bags not being slept in when used from the hand, and other players floating above sleeping
+  bags and hammocks while sleeping
