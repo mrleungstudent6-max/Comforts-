@@ -1,0 +1,18 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:component",
+    "predicate": "minecraft:custom_data",
+    "value": {
+      "post": 1
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "decorative_blocks:block/spruce_seat_post_inventory"
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "decorative_blocks:item/spruce_seat"
+    }
+  }
+}

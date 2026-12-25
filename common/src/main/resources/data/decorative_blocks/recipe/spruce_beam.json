@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_beams",
+  "key": {
+    "x": "minecraft:stripped_spruce_log"
+  },
+  "pattern": [
+    " x ",
+    " x "
+  ],
+  "result": {
+    "id": "decorative_blocks:spruce_beam",
+    "count": 2
+  },
+  "show_notification": true
+}

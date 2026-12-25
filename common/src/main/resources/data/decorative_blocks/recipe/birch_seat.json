@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_seats",
+  "key": {
+    "x": "minecraft:birch_slab",
+    "y": "minecraft:birch_fence"
+  },
+  "pattern": [
+    "x  ",
+    "y  "
+  ],
+  "result": {
+    "id": "decorative_blocks:birch_seat",
+    "count": 6
+  },
+  "show_notification": true
+}
