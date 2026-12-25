@@ -24,11 +24,12 @@ public final class MiscCommands {
     
     // The short version of NOTICE.md
     private static final List<String> CREDITS = List.of(
-            "TripleTweaker, an unofficial fork that is not supported by the CraftTweaker team",
+            "Modpack Change & Resolve 4-in-1, an unofficial fork that is not supported by the CraftTweaker team",
             "CraftTweaker - Copyright (c) 2024 CraftTweaker - MIT",
             "ZenCode - Copyright (c) 2022 ZenCode language team - MIT",
             "ZenCode StdLibs - Copyright (c) 2018 Stan Hebben - MIT",
             "LootTweaker (design) - Copyright (c) 2019 Daomephsta - MIT",
+            "Custom Main Menu - Copyright 2019 lumien - MIT",
             "TmCrashes (Too Many Crashes) - Copyright (c) 2026 mrleungstudent6-max - All Rights Reserved, allowed in modpacks",
             "The full texts are in NOTICE.md and the licenses folder of the mod file"
     );
