@@ -8,7 +8,7 @@ import com.blamejared.crafttweaker.impl.loot.tweak.LootTableEditor;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootTable;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -25,9 +25,9 @@ import java.util.function.BiConsumer;
 @Document("mods/loottweaker/LootTable")
 public final class TweakedLootTable {
     
-    private final Identifier id;
+    private final ResourceLocation id;
     
-    TweakedLootTable(final Identifier id) {
+    TweakedLootTable(final ResourceLocation id) {
         
         this.id = id;
     }

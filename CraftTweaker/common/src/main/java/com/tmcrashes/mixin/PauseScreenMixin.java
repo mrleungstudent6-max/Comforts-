@@ -23,6 +23,6 @@ public abstract class PauseScreenMixin extends Screen {
       TmCrashes.Summary s = TmCrashes.last;
       int bad = s == null ? 0 : s.bySeverity().get(Finding.Severity.CONFIRMED).size() + s.bySeverity().get(Finding.Severity.HIGH_RISK).size();
       Component label = Component.literal("TmCrashes" + (bad > 0 ? " (" + bad + ")" : "")).withStyle(st -> st.withColor(bad > 0 ? -22016 : -1));
-      this.addRenderableWidget(Button.builder(label, b -> this.minecraft.gui.setScreen(new ReportScreen(this))).bounds(4, 4, 90, 20).build());
+      this.addRenderableWidget(Button.builder(label, b -> this.minecraft.setScreen(new ReportScreen(this))).bounds(4, 4, 90, 20).build());
    }
 }

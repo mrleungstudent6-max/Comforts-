@@ -20,9 +20,45 @@ public final class LootJson {
     
     public static JsonObject typed(final String type) {
         
-        final JsonObject object = new JsonObject();
-        object.addProperty("type", type);
-        return object;
+        return with(new JsonObject(), "type", type);
+    }
+    
+    public static JsonObject condition(final String type) {
+        
+        return with(new JsonObject(), "condition", type);
+    }
+    
+    public static JsonObject function(final String type) {
+        
+        return with(new JsonObject(), "function", type);
+    }
+    
+    /**
+     * Reads a condition or function of a script, which can also name its type {@code type} like newer versions of the game do.
+     */
+    public static JsonElement of(final IData data, final String typeKey) {
+        
+        final JsonElement json = of(data);
+        renameType(json, typeKey);
+        return json;
+    }
+    
+    private static void renameType(final JsonElement json, final String typeKey) {
+        
+        if(json.isJsonArray()) {
+            json.getAsJsonArray().forEach(it -> renameType(it, typeKey));
+        } else if(json.isJsonObject()) {
+            final JsonObject object = json.getAsJsonObject();
+            if(!object.has(typeKey) && object.has("type")) {
+                object.add(typeKey, object.remove("type"));
+            }
+            // The conditions that are inside of any_of, all_of, and inverted
+            for(final String key : List.of("terms", "term")) {
+                if(object.has(key)) {
+                    renameType(object.get(key), typeKey);
+                }
+            }
+        }
     }
     
     public static JsonObject with(final JsonObject object, final String key, final JsonElement value) {
@@ -70,37 +106,28 @@ public final class LootJson {
     }
     
     /**
-     * Adds conditions to the single {@code condition} that pools, entries, and functions have.
+     * Adds conditions to the {@code conditions} that pools, entries, and functions have.
      */
     public static void addConditions(final JsonObject owner, final List<JsonElement> conditions) {
         
-        if(conditions.isEmpty()) {
-            return;
-        }
-        final JsonArray terms = new JsonArray();
-        final JsonElement existing = owner.get("condition");
-        if(existing != null) {
-            if(existing.isJsonObject() && existing.getAsJsonObject().get("type").getAsString().equals("minecraft:all_of")
-                    && existing.getAsJsonObject().get("terms").isJsonArray()) {
-                terms.addAll(existing.getAsJsonObject().getAsJsonArray("terms"));
-            } else {
-                terms.add(existing);
-            }
-        }
-        conditions.forEach(terms::add);
-        owner.add("condition", terms.size() == 1 ? terms.get(0) : with(typed("minecraft:all_of"), "terms", terms));
+        addAll(owner, "conditions", conditions);
     }
     
     /**
-     * Adds functions to the single {@code modifier} that pools and entries have.
+     * Adds functions to the {@code functions} that pools and entries have.
      */
     public static void addFunctions(final JsonObject owner, final List<JsonElement> functions) {
         
-        if(functions.isEmpty()) {
+        addAll(owner, "functions", functions);
+    }
+    
+    private static void addAll(final JsonObject owner, final String key, final List<JsonElement> added) {
+        
+        if(added.isEmpty()) {
             return;
         }
         final JsonArray all = new JsonArray();
-        final JsonElement existing = owner.get("modifier");
+        final JsonElement existing = owner.get(key);
         if(existing != null) {
             if(existing.isJsonArray()) {
                 all.addAll(existing.getAsJsonArray());
@@ -108,8 +135,8 @@ public final class LootJson {
                 all.add(existing);
             }
         }
-        functions.forEach(all::add);
-        owner.add("modifier", all.size() == 1 ? all.get(0) : all);
+        added.forEach(all::add);
+        owner.add(key, all);
     }
     
 }
