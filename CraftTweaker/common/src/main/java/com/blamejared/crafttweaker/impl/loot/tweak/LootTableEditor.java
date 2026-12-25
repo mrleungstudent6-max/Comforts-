@@ -372,7 +372,7 @@ public final class LootTableEditor {
             nameEntries(json);
             
             final ProblemReporter.Collector problems = new ProblemReporter.Collector();
-            decoded.validate(new ValidationContext(problems, table.getParamSet()));
+            decoded.validate(new ValidationContext(problems, table.getParamSet(), registryAccess()));
             problems.getReport().ifPresent(report -> CraftTweakerAPI.getLogger("LootTweaker").warn("The pool '{}' may not work as intended: {}", this.name, report));
             this.pool = decoded;
             this.model = json;
