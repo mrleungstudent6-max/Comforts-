@@ -1,5 +1,6 @@
 package com.blamejared.crafttweaker;
 
+import com.tmcrashes.TmCrashes;
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.impl.event.CTClientEventHandler;
 import com.blamejared.crafttweaker.impl.event.CTCommonEventHandler;
@@ -32,6 +33,7 @@ public class CraftTweakerForge {
         }
         
         CraftTweakerCommon.getPluginManager().broadcastSetupEnd(); // TODO("Another place?")
+        TmCrashes.init();
     }
     
     private void setup(final FMLCommonSetupEvent event) {

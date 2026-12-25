@@ -1,7 +1,43 @@
-# CraftTweaker fork：來源、移植紀錄同 roadmap
+# TripleTweaker（CraftTweaker fork）：來源、移植紀錄同 roadmap
 
-非官方 fork，原作者係 CraftTweaker team（MIT）。請保留各個 `LICENSE`；問題唔好報去 upstream。
-正式發佈前要改名、改 mod id 顯示名同 logo，避免令人以為係官方版。
+由 2.0.0 開始,一個模組包三個功能。非官方;版權睇 [NOTICE.md](NOTICE.md),請保留 `licenses/` 入面嘅檔案。
+模組 id 仍然係 `crafttweaker`,等現有 script 同附加模組用得返。因為版本號由 26.4.1.0 改做 2.0.0,
+要求「crafttweaker 版本 ≥ 26」嘅附加模組可能會唔肯載入。
+
+## 三個功能
+
+| 功能 | 喺邊 | 點用 |
+|---|---|---|
+| CraftTweaker | `com.blamejared.crafttweaker` | `scripts/*.zs`、`/ct` |
+| LootTweaker | `api/loot/tweak`、`impl/loot/tweak` | `import mods.loottweaker.LootTweaker;`、`/ct loot_table <id>` 睇 pool 同 entry 名 |
+| TmCrashes | `com.tmcrashes`,各 loader 嘅部分喺 `com.tmcrashes.platform` | `/tmcrashes scan`、標題同暫停畫面左上角嘅掣、`tmcrashes/report.txt` |
+
+### 改戰利品表
+
+```zenscript
+import mods.loottweaker.LootTweaker;
+import mods.loottweaker.Functions;
+import mods.loottweaker.Conditions;
+
+val dungeon = LootTweaker.getTable("minecraft:chests/simple_dungeon");
+dungeon.removePool("pool2");
+dungeon.getPool("pool0").removeEntry("minecraft:golden_apple").setEntryWeight("minecraft:name_tag", 50).setRolls(2, 4);
+dungeon.addPool("extra", 1, 2).addItemEntry(<item:minecraft:diamond> * 3, 5, 0, [Functions.enchantRandomly()], [Conditions.randomChance(0.5)]);
+
+LootTweaker.newTable("mypack:reward", "minecraft:chest").addPool("main", 1, 1).addItemEntry(<item:minecraft:apple>, 1);
+```
+
+- 冇名嘅 pool 叫 `pool0`、`pool1`……;entry 名係物品、表或者 `#tag` 嘅 id,重複就加 `#2`。
+- 寫錯嘅改動會喺 log 報錯(連行數),嗰個 pool 會保持原樣;`/reload` 會由原本嘅表重新開始。
+- 原版 LootTweaker 嘅 `setMetadata` 冇咗(新版冇 metadata),用 `setComponents`;`setNBT` 寫入 `custom_data`。
+- 測試:`dev_scripts/verify/loot.zs` 同 `loot.txt`。
+
+### TmCrashes 同獨立版 0.3.2 嘅分別
+
+- 多咗 NeoForge 同 Forge;檔案擁有者、mixin 設定都由各 loader 自己嘅方法讀。Forge 唔會講 jar 入面嘅 jar 屬於邊個 mod。
+- 指令擁有者由自己嘅 `CommandDispatcher` 子類記錄,因為 NeoForge 同 Forge 唔准改 Brigadier。
+- 本模組嘅 CraftTweaker 部分會同其他 mod 一樣俾佢檢查。
+- 唔可以同獨立版 TmCrashes 一齊裝(Fabric 會提示)。
 
 ## 來源
 
