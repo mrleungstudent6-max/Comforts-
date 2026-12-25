@@ -11,7 +11,7 @@ plugins {
     `maven-publish`
 }
 
-base.archivesName.set("${Properties.MOD_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
+base.archivesName.set("${Properties.FILE_NAME}-${project.name.lowercase()}-${Versions.MINECRAFT}")
 version = Versions.MOD
 group = Properties.GROUP
 
