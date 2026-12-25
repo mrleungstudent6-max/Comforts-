@@ -17,6 +17,8 @@ config = "${MOD_ID}.mixins.json"
 config = "${MOD_ID}.neoforge.mixins.json"
 [[mixins]]
 config = "tmcrashes.mixins.json"
+[[mixins]]
+config = "custommainmenu.mixins.json"
 [[dependencies.${MOD_ID}]]
 modId = "neoforge"
 type = "required"
@@ -27,5 +29,12 @@ side = "BOTH"
 modId = "minecraft"
 type = "required"
 versionRange = "[${MINECRAFT}]"
+ordering = "NONE"
+side = "BOTH"
+[[dependencies.${MOD_ID}]]
+modId = "custommainmenu"
+type = "incompatible"
+reason = "Custom Main Menu is already part of this mod"
+versionRange = "[0,)"
 ordering = "NONE"
 side = "BOTH"
