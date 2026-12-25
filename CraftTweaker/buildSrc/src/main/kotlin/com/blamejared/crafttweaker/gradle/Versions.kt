@@ -3,7 +3,7 @@ package com.blamejared.crafttweaker.gradle
 object Versions {
 
     const val MINECRAFT = "1.21"
-    const val MOD = "20.0"
+    const val MOD = "2.1.0"
     const val ZENCODE = "0.3.8"
 
     const val MOD_JAVA = "21"
@@ -11,12 +11,13 @@ object Versions {
 
     const val FABRIC = "0.100.1+1.21"
     const val FABRIC_LOADER = "0.15.11"
+    const val MOD_MENU = "11.0.3"
 
     const val FORGE = "49.0.19"  // 1.20.4
     const val FORGE_LOADER = "49"  // 1.20.4
 
     const val NEO_FORM = "1.21-20240613.152323" // https://projects.neoforged.net/neoforged/neoform
-    const val NEO_FORGE = "21.0.76-beta"
+    const val NEO_FORGE = "21.0.167"
     const val NEO_FORGE_LOADER = "4"
 
     const val MIXIN = "0.8.5"

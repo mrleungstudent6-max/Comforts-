@@ -18,6 +18,8 @@
   "crafttweaker.command.description.dump" : "Dumps available sub commands for the dump command",
   "crafttweaker.command.description.dump.brackets" : "Dumps available Bracket Expressions into the /ct_dumps folder",
   "crafttweaker.command.description.dump.info" : "Outputs a list of all known '%s' Brackets",
+  "crafttweaker.command.description.license" : "Shows the copyright notices of the parts of this mod",
+  "crafttweaker.command.description.loot_table" : "Shows the pools and entries of a loot table, for LootTweaker scripts",
   "crafttweaker.command.description.dump.loot_modifiers" : "Outputs the names of all registered loot modifiers",
   "crafttweaker.command.description.dump.loot_tables" : "Outputs the names of all registered loot tables",
   "crafttweaker.command.description.dump.biomes" : "Outputs the names of all registered biomes",
