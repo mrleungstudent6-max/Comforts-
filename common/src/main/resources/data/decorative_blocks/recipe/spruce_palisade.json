@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "decorative_palisades",
+  "key": {
+    "x": "minecraft:spruce_log"
+  },
+  "pattern": [
+    "xx "
+  ],
+  "result": {
+    "id": "decorative_blocks:spruce_palisade",
+    "count": 6
+  },
+  "show_notification": true
+}

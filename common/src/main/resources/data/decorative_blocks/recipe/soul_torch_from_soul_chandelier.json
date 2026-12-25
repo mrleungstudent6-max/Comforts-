@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "torches_from_chandeliers",
+  "ingredients": [
+    "decorative_blocks:soul_chandelier"
+  ],
+  "result": {
+    "id": "minecraft:soul_torch",
+    "count": 4
+  }
+}
