@@ -10,7 +10,7 @@
     "sources": "${GIT_REPO}",
     "issues": "${GIT_REPO}/issues"
   },
-  "license": "MIT",
+  "license": "${LICENSE}",
   "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
@@ -18,7 +18,11 @@
       "com.blamejared.crafttweaker.CraftTweakerFabric"
     ],
     "client": [
-      "com.blamejared.crafttweaker.CraftTweakerFabricClient"
+      "com.blamejared.crafttweaker.CraftTweakerFabricClient",
+      "lumien.custommainmenu.loader.FabricEntry"
+    ],
+    "modmenu": [
+      "lumien.custommainmenu.loader.ModMenuEntry"
     ],
     "fabric-gametest": [
       "com.blamejared.crafttweaker.gametest.CraftTweakerGameTests"
@@ -26,13 +30,19 @@
   },
   "mixins": [
     "crafttweaker.mixins.json",
-    "crafttweaker.fabric.mixins.json"
+    "crafttweaker.fabric.mixins.json",
+    "tmcrashes.mixins.json",
+    "custommainmenu.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${FABRIC_LOADER}",
     "fabric": ">=${FABRIC}",
     "minecraft": "${MINECRAFT}",
     "java": ">=${JAVA}"
+  },
+  "breaks": {
+    "tmcrashes": "*",
+    "custommainmenu": "*"
   },
   "accessWidener": "crafttweaker.accesswidener"
 }

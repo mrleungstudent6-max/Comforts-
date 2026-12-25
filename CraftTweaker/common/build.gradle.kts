@@ -8,10 +8,6 @@ plugins {
 neoForge {
     neoFormVersion = Versions.NEO_FORM
     accessTransformers.add(project.file("src/main/resources/META-INF/accesstransformer.cfg").absolutePath)
-    parchment {
-        minecraftVersion = Versions.PARCHMENT_MINECRAFT
-        mappingsVersion = Versions.PARCHMENT
-    }
 }
 
 dependencies {

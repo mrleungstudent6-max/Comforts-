@@ -5,8 +5,6 @@ import org.gradle.jvm.tasks.Jar
 plugins {
     id("crafttweaker.java-conventions")
     id("com.blamejared.gradle-mod-utils")
-    id("com.modrinth.minotaur")
-    id("net.darkhax.curseforgegradle")
 }
 
 configurations {
