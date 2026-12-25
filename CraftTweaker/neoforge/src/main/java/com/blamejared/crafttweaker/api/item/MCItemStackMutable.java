@@ -1,12 +1,11 @@
 package com.blamejared.crafttweaker.api.item;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
-import com.blamejared.crafttweaker.api.ingredient.condition.IngredientConditions;
-import com.blamejared.crafttweaker.api.ingredient.transformer.IngredientTransformers;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.world.item.ItemStack;
 import org.openzen.zencode.java.ZenCodeType;
 
+import java.util.Objects;
 import java.util.function.Consumer;
 
 @ZenRegister
@@ -15,21 +14,10 @@ import java.util.function.Consumer;
 public class MCItemStackMutable implements NeoForgeItemStack {
     
     private final ItemStack internal;
-    private final IngredientConditions conditions;
-    private final IngredientTransformers transformers;
     
     public MCItemStackMutable(ItemStack internal) {
         
         this.internal = internal;
-        this.conditions = new IngredientConditions();
-        this.transformers = new IngredientTransformers();
-    }
-    
-    public MCItemStackMutable(ItemStack internal, IngredientConditions conditions, IngredientTransformers transformers) {
-        
-        this.internal = internal;
-        this.conditions = conditions;
-        this.transformers = transformers;
     }
     
     @Override
@@ -39,21 +27,9 @@ public class MCItemStackMutable implements NeoForgeItemStack {
     }
     
     @Override
-    public IngredientTransformers transformers() {
-        
-        return transformers;
-    }
-    
-    @Override
-    public IngredientConditions conditions() {
-        
-        return conditions;
-    }
-    
-    @Override
     public IItemStack copy() {
         
-        return new MCItemStackMutable(getImmutableInternal(), conditions.copy(), transformers.copy());
+        return new MCItemStackMutable(getInternal().copy());
     }
     
     @Override
@@ -65,7 +41,7 @@ public class MCItemStackMutable implements NeoForgeItemStack {
     @Override
     public IItemStack asImmutable() {
         
-        return new MCItemStack(getInternal().copy(), conditions.copy(), transformers.copy());
+        return new MCItemStack(getInternal().copy());
     }
     
     @Override
@@ -88,13 +64,6 @@ public class MCItemStackMutable implements NeoForgeItemStack {
     }
     
     @Override
-    public IItemStack modifyThis(Consumer<IItemStack> modifier) {
-        
-        modifier.accept(this);
-        return this;
-    }
-    
-    @Override
     @ZenCodeType.Operator(ZenCodeType.OperatorType.EQUALS)
     public boolean equals(Object o) {
         
@@ -105,16 +74,34 @@ public class MCItemStackMutable implements NeoForgeItemStack {
             return false;
         }
         
-        final ItemStack thatStack = ((MCItemStackMutable) o).getInternal();
+        //Implemented manually instead of using ItemStack.areItemStacksEqual to ensure it
+        // stays the same as hashCode even if MC's impl would change
+        final ItemStack thatStack = ((MCItemStack) o).getInternal();
         final ItemStack thisStack = getInternal();
         
-        return ItemStack.matches(thisStack, thatStack);
+        if(thisStack.isEmpty()) {
+            return thatStack.isEmpty();
+        }
+        
+        if(thisStack.getCount() != thatStack.getCount()) {
+            return false;
+        }
+        
+        if(!Objects.equals(thisStack.getItem(), thatStack.getItem())) {
+            return false;
+        }
+        
+        if(!Objects.equals(thisStack.getTag(), thatStack.getTag())) {
+            return false;
+        }
+        
+        return thisStack.areCapsCompatible(thatStack);
     }
     
     @Override
     public int hashCode() {
         
-        return ItemStack.hashItemAndComponents(getInternal());
+        return Objects.hash(getInternal().getCount(), getInternal().getItem(), getInternal().getTag());
     }
     
     @Override

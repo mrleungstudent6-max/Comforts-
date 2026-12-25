@@ -8,6 +8,7 @@ import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.item.attribute.ItemAttributeModifierBase;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
+import com.blamejared.crafttweaker.api.util.AttributeUtil;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.natives.block.ExpandBlock;
 import com.blamejared.crafttweaker.natives.block.ExpandBlockState;
@@ -15,15 +16,19 @@ import com.blamejared.crafttweaker.natives.entity.ExpandEntity;
 import com.blamejared.crafttweaker.natives.entity.ExpandEntityType;
 import com.blamejared.crafttweaker.natives.entity.type.player.ExpandPlayer;
 import com.blamejared.crafttweaker.natives.world.ExpandBlockGetter;
+import com.blamejared.crafttweaker.natives.world.ExpandLevel;
+import com.blamejared.crafttweaker.platform.Services;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -63,6 +68,39 @@ public interface IEventHelper {
         return ATTRIBUTE_MODIFIERS;
     }
     
+    default void applyAttributeModifiers(ItemAttributeModifierBase modifierBase) {
+        
+        ItemStack stack = modifierBase.getItemStack();
+        if(stack.hasTag()) {
+            CompoundTag crtData = stack.getTagElement(IItemStack.CRAFTTWEAKER_DATA_KEY);
+            if(crtData != null) {
+                AttributeUtil.getAttributeModifiers(stack, modifierBase.getSlotType())
+                        .forEach((attribute, modifiers) -> modifiers.forEach(modifier -> {
+                            // Multimaps are possibly one of the dumbest things I've come across.
+                            // So we have to remove the value before we add the value.
+                            // Override existing attributes
+                            if(modifierBase.getModifiers().containsEntry(attribute, modifier)) {
+                                modifierBase.removeModifier(attribute, modifier);
+                            }
+                            modifierBase.addModifier(attribute, modifier);
+                        }));
+                
+            }
+        }
+        
+        IItemStack keyStack = IItemStack.of(stack);
+        for(Map.Entry<IIngredient, List<Consumer<ItemAttributeModifierBase>>> entry : Services.EVENT.getAttributeModifiers()
+                .entrySet()) {
+            
+            if(entry.getKey().matches(keyStack)) {
+                for(Consumer<ItemAttributeModifierBase> modifiers : entry.getValue()) {
+                    modifiers.accept(modifierBase);
+                }
+            }
+        }
+    }
+    
+    
     default boolean onBlockInteract(Player player, InteractionHand hand, BlockHitResult hitResult) {
         
         Level world = player.level();
@@ -71,15 +109,15 @@ public interface IEventHelper {
         if(BLOCK_INFO_PLAYERS.contains(player)) {
             if(!world.isClientSide() && hand == InteractionHand.MAIN_HAND) {
                 BlockState state = world.getBlockState(pos);
-                sendAndLog(player, Component.translatable("crafttweaker.command.info.block.name", BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString()));
+                sendAndLog(player, Component.translatable("crafttweaker.command.info.block.name", BuiltInRegistries.BLOCK.getKey(state.getBlock())));
                 String blockCS = ExpandBlock.getCommandString(state.getBlock());
                 String blockStateCS = ExpandBlockState.getCommandString(state);
-                CommandUtilities.sendCopying(player.createCommandSourceStack(), Component.translatable("crafttweaker.command.misc.block")
+                CommandUtilities.sendCopying(Component.translatable("crafttweaker.command.misc.block")
                         .append(": ")
-                        .append(Component.literal(blockCS).withStyle(ChatFormatting.GREEN)), blockCS);
-                CommandUtilities.sendCopying(player.createCommandSourceStack(), Component.translatable("crafttweaker.command.misc.blockstate")
+                        .append(Component.literal(blockCS).withStyle(ChatFormatting.GREEN)), blockCS, player);
+                CommandUtilities.sendCopying(Component.translatable("crafttweaker.command.misc.blockstate")
                         .append(": ")
-                        .append(Component.literal(blockStateCS).withStyle(ChatFormatting.GREEN)), blockStateCS);
+                        .append(Component.literal(blockStateCS).withStyle(ChatFormatting.GREEN)), blockStateCS, player);
                 if(!state.getProperties().isEmpty()) {
                     
                     sendAndLog(player, Component.translatable("crafttweaker.command.info.block.properties"));

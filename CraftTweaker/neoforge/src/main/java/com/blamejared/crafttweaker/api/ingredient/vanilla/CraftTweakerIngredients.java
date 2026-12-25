@@ -1,51 +1,60 @@
 package com.blamejared.crafttweaker.api.ingredient.vanilla;
 
+
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
+import com.blamejared.crafttweaker.api.ingredient.type.IIngredientConditioned;
+import com.blamejared.crafttweaker.api.ingredient.type.IIngredientTransformed;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.CraftTweakerVanillaIngredientSerializer;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.IngredientAnySerializer;
-import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.IngredientCraftTweakerSerializer;
-import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.IngredientIItemStackSerializer;
+import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.IngredientConditionedSerializer;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.IngredientListSerializer;
+import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.IngredientPartialTagSerializer;
+import com.blamejared.crafttweaker.api.ingredient.vanilla.serializer.IngredientTransformedSerializer;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.CraftTweakerVanillaIngredient;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientAny;
-import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientCraftTweaker;
-import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientIItemStack;
+import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientConditioned;
 import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientList;
-import com.blamejared.crafttweaker.api.item.IItemStack;
+import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientPartialTag;
+import com.blamejared.crafttweaker.api.ingredient.vanilla.type.IngredientTransformed;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
 
 import java.util.List;
 
 public class CraftTweakerIngredients {
     
-    private static final BiMap<CraftTweakerVanillaIngredientSerializer<?>, IngredientType<? extends ICustomIngredient>> SERIALIZER_CACHE = HashBiMap.create();
+    private static final BiMap<CraftTweakerVanillaIngredientSerializer<?>, IngredientType<? extends Ingredient>> SERIALIZER_CACHE = HashBiMap.create();
     private static final BiMap<CraftTweakerVanillaIngredient, DelegatingCustomIngredient<?>> SINGLETON_CACHE = HashBiMap.create();
     
     public static class Ingredients {
         
-        public static ICustomIngredient any() {
+        public static Ingredient any() {
             
             return SINGLETON_CACHE.computeIfAbsent(IngredientAny.of(), DelegatingCustomIngredient::new);
         }
         
-        public static <T extends IIngredient> ICustomIngredient crafttweaker(T internal) {
+        public static <I extends IIngredient, T extends IIngredientConditioned<I>> Ingredient conditioned(T condition) {
             
-            return new DelegatingCustomIngredient<>(IngredientCraftTweaker.of(internal));
+            return new DelegatingCustomIngredient<>(IngredientConditioned.of(condition));
         }
         
-        public static ICustomIngredient iitemstack(IItemStack internal) {
+        public static <I extends IIngredient, T extends IIngredientTransformed<I>> Ingredient transformed(T transformed) {
             
-            return new DelegatingCustomIngredient<>(IngredientIItemStack.of(internal));
+            return new DelegatingCustomIngredient<>(IngredientTransformed.of(transformed));
         }
         
-        public static ICustomIngredient list(List<Ingredient> children) {
+        public static Ingredient list(List<Ingredient> children) {
             
             return new DelegatingCustomIngredient<>(IngredientList.of(children));
+        }
+        
+        public static Ingredient partialTag(ItemStack stack) {
+            
+            return new DelegatingCustomIngredient<>(new IngredientPartialTag(stack));
         }
         
         static <T extends CraftTweakerVanillaIngredient> DelegatingCustomIngredient<T> of(T ingredient) {
@@ -55,15 +64,16 @@ public class CraftTweakerIngredients {
             }
             return new DelegatingCustomIngredient<>(ingredient);
         }
-        
+    
     }
     
     public static class Types {
         
         public static final IngredientType<?> ANY = of(IngredientAnySerializer.INSTANCE);
+        public static final IngredientType<?> CONDITIONED = of(IngredientConditionedSerializer.INSTANCE);
+        public static final IngredientType<?> TRANSFORMED = of(IngredientTransformedSerializer.INSTANCE);
         public static final IngredientType<?> LIST = of(IngredientListSerializer.INSTANCE);
-        public static final IngredientType<?> CRAFTTWEAKER = of(IngredientCraftTweakerSerializer.INSTANCE);
-        public static final IngredientType<?> IITEMSTACK = of(IngredientIItemStackSerializer.INSTANCE);
+        public static final IngredientType<?> PARTIAL_TAG = of(IngredientPartialTagSerializer.INSTANCE);
         
         static <T extends CraftTweakerVanillaIngredient> IngredientType<DelegatingCustomIngredient<T>> of(CraftTweakerVanillaIngredientSerializer<T> ingredient) {
             

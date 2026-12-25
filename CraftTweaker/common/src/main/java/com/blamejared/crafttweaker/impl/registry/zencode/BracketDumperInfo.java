@@ -11,6 +11,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Locale;
 import java.util.Optional;
@@ -74,12 +75,12 @@ final class BracketDumperInfo implements IBracketDumperInfo {
     @Override
     public int run(final CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         
-        CommandSourceStack source = context.getSource();
+        final ServerPlayer player = context.getSource().getPlayerOrException();
         this.values().forEach(bepCall -> CommandUtilities.COMMAND_LOGGER.info("- " + bepCall));
-        CommandUtilities.send(source, Component.translatable("crafttweaker.command.dump.generated", CommandUtilities.makeNoticeable(this.bepHandlerName))
-                .withStyle(ChatFormatting.GREEN));
-        CommandUtilities.openLogFile(source, Component.translatable("crafttweaker.command.check.log", CommandUtilities.getFormattedLogFile())
-                .withStyle(ChatFormatting.GREEN));
+        CommandUtilities.send(Component.translatable("crafttweaker.command.dump.generated", CommandUtilities.makeNoticeable(this.bepHandlerName))
+                .withStyle(ChatFormatting.GREEN), player);
+        CommandUtilities.send(CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.check.log", CommandUtilities.getFormattedLogFile())
+                .withStyle(ChatFormatting.GREEN)), player);
         return Command.SINGLE_SUCCESS;
     }
     

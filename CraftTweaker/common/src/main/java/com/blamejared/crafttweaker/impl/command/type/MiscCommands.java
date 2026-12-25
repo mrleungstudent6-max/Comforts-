@@ -8,7 +8,6 @@ import com.blamejared.crafttweaker.natives.entity.type.player.ExpandPlayer;
 import com.blamejared.crafttweaker.platform.services.IEventHelper;
 import com.mojang.brigadier.Command;
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -43,13 +42,14 @@ public final class MiscCommands {
                 "reload",
                 Component.translatable("crafttweaker.command.description.reload"),
                 builder -> builder.executes(context -> {
+                    final ServerPlayer player = context.getSource().getPlayerOrException();
                     CommandUtilities.send(
-                            context.getSource(),
                             CommandUtilities.run(
                                     Component.translatable("crafttweaker.command.misc.reload.info")
                                             .withStyle(ChatFormatting.AQUA),
                                     "/reload"
-                            )
+                            ),
+                            player
                     );
                     return Command.SINGLE_SUCCESS;
                 })
@@ -59,8 +59,9 @@ public final class MiscCommands {
                 "discord",
                 Component.translatable("crafttweaker.command.description.discord"),
                 builder -> builder.executes(context -> {
-                    CommandUtilities.send(context.getSource(), CommandUtilities.openingUrl(Component.translatable("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(DISCORD))
-                            .withStyle(ChatFormatting.GREEN), DISCORD));
+                    final ServerPlayer player = context.getSource().getPlayerOrException();
+                    CommandUtilities.send(CommandUtilities.openingUrl(Component.translatable("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(DISCORD))
+                            .withStyle(ChatFormatting.GREEN), DISCORD), player);
                     return Command.SINGLE_SUCCESS;
                 })
         );
@@ -69,8 +70,9 @@ public final class MiscCommands {
                 "issues",
                 Component.translatable("crafttweaker.command.description.issues"),
                 builder -> builder.executes(context -> {
-                    CommandUtilities.send(context.getSource(), CommandUtilities.openingUrl(Component.translatable("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(ISSUES))
-                            .withStyle(ChatFormatting.GREEN), ISSUES));
+                    final ServerPlayer player = context.getSource().getPlayerOrException();
+                    CommandUtilities.send(CommandUtilities.openingUrl(Component.translatable("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(ISSUES))
+                            .withStyle(ChatFormatting.GREEN), ISSUES), player);
                     return Command.SINGLE_SUCCESS;
                 })
         );
@@ -79,8 +81,9 @@ public final class MiscCommands {
                 "patreon",
                 Component.translatable("crafttweaker.command.description.patreon"),
                 builder -> builder.executes(context -> {
-                    CommandUtilities.send(context.getSource(), CommandUtilities.openingUrl(Component.translatable("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(PATREON))
-                            .withStyle(ChatFormatting.GREEN), PATREON));
+                    final ServerPlayer player = context.getSource().getPlayerOrException();
+                    CommandUtilities.send(CommandUtilities.openingUrl(Component.translatable("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(PATREON))
+                            .withStyle(ChatFormatting.GREEN), PATREON), player);
                     return Command.SINGLE_SUCCESS;
                 })
         );
@@ -89,8 +92,9 @@ public final class MiscCommands {
                 id,
                 Component.translatable("crafttweaker.command.description.docs"),
                 builder -> builder.executes(context -> {
-                    CommandUtilities.send(context.getSource(), CommandUtilities.openingUrl(Component.translatable("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(DOCS))
-                            .withStyle(ChatFormatting.GREEN), DOCS));
+                    final ServerPlayer player = context.getSource().getPlayerOrException();
+                    CommandUtilities.send(CommandUtilities.openingUrl(Component.translatable("crafttweaker.command.misc.link", CommandUtilities.makeNoticeable(DOCS))
+                            .withStyle(ChatFormatting.GREEN), DOCS), player);
                     return Command.SINGLE_SUCCESS;
                 })
         ));
@@ -99,7 +103,8 @@ public final class MiscCommands {
                 "ctgui",
                 Component.translatable("crafttweaker.command.description.docs"),
                 builder -> builder.executes(context -> {
-                    CommandUtilities.send(context.getSource(), Component.translatable("crafttweaker.command.misc.ctgui"));
+                    final ServerPlayer player = context.getSource().getPlayerOrException();
+                    CommandUtilities.send(Component.translatable("crafttweaker.command.misc.ctgui"), player);
                     return Command.SINGLE_SUCCESS;
                 })
         );
@@ -108,15 +113,14 @@ public final class MiscCommands {
                 "block_info",
                 Component.translatable("crafttweaker.command.description.info.block"),
                 builder -> builder.executes(context -> {
-                    CommandSourceStack source = context.getSource();
-                    final ServerPlayer player = source.getPlayerOrException();
+                    final ServerPlayer player = context.getSource().getPlayerOrException();
                     
                     if(IEventHelper.BLOCK_INFO_PLAYERS.contains(player)) {
                         IEventHelper.BLOCK_INFO_PLAYERS.remove(player);
-                        CommandUtilities.send(source, Component.translatable("crafttweaker.command.info.block.deactivated"));
+                        CommandUtilities.send(Component.translatable("crafttweaker.command.info.block.deactivated"), player);
                     } else {
                         IEventHelper.BLOCK_INFO_PLAYERS.add(player);
-                        CommandUtilities.send(source, Component.translatable("crafttweaker.command.info.block.activated"));
+                        CommandUtilities.send(Component.translatable("crafttweaker.command.info.block.activated"), player);
                     }
                     
                     return Command.SINGLE_SUCCESS;
@@ -127,14 +131,14 @@ public final class MiscCommands {
                 "entity_info",
                 Component.translatable("crafttweaker.command.description.info.entity"),
                 builder -> builder.executes(context -> {
-                    CommandSourceStack source = context.getSource();
-                    final ServerPlayer player = source.getPlayerOrException();
+                    final ServerPlayer player = context.getSource().getPlayerOrException();
+                    
                     if(IEventHelper.ENTITY_INFO_PLAYERS.contains(player)) {
                         IEventHelper.ENTITY_INFO_PLAYERS.remove(player);
-                        CommandUtilities.send(source, Component.translatable("crafttweaker.command.info.entity.deactivated"));
+                        CommandUtilities.send(Component.translatable("crafttweaker.command.info.entity.deactivated"), player);
                     } else {
                         IEventHelper.ENTITY_INFO_PLAYERS.add(player);
-                        CommandUtilities.send(source, Component.translatable("crafttweaker.command.info.entity.activated"));
+                        CommandUtilities.send(Component.translatable("crafttweaker.command.info.entity.activated"), player);
                     }
                     
                     return Command.SINGLE_SUCCESS;

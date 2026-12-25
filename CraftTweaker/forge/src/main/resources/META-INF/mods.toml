@@ -1,26 +1,26 @@
 modLoader = "javafml"
-loaderVersion = "[${FORGE_LOADER},)"
+loaderVersion = "[39,)"
 license = "MIT"
-issueTrackerURL = "${GIT_REPO}/issues"
+issueTrackerURL = "https://github.com/CraftTweaker/CraftTweaker/issues"
 [[mods]]
-modId = "${MOD_ID}"
-version = "${version}"
-displayName = "${NAME}"
-displayURL = "${CURSE_HOMEPAGE_LINK}"
-updateJSONURL = "https://updates.blamejared.com/get?n=${MOD_ID}&gv=${MINECRAFT}&ml=forge"
+modId = "crafttweaker"
+version = "${file.jarVersion}"
+displayName = "CraftTweaker"
+displayURL = "https://minecraft.curseforge.com/projects/crafttweaker"
+updateJSONURL = "https://updates.blamejared.com/get?n=crafttweaker&gv=1.20.2"
 logoFile = "logo.png"
-authors = "${AUTHOR}"
-description = "${DESCRIPTION}"
-itemIcon = "${ITEM_ICON}"
-[[dependencies.${MOD_ID}]]
+authors = "Jaredlll08, Kindlich, StanHebben and TheSilkMiner"
+description = "Customize your minecraft experience!"
+itemIcon = "minecraft:crafting_table"
+[[dependencies.crafttweaker]]
 modId = "forge"
 mandatory = true
-versionRange = "[${FORGE_LOADER},)"
+versionRange = "[39,)"
 ordering = "NONE"
 side = "BOTH"
-[[dependencies.${MOD_ID}]]
+[[dependencies.crafttweaker]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[${MINECRAFT}]"
+versionRange = "[1.20,1.21)"
 ordering = "NONE"
 side = "BOTH"

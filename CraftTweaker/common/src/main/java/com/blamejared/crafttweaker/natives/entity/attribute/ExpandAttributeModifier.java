@@ -3,9 +3,10 @@ package com.blamejared.crafttweaker.natives.entity.attribute;
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import org.openzen.zencode.java.ZenCodeType;
+
+import java.util.UUID;
 
 @ZenRegister
 @Document("vanilla/api/entity/attribute/AttributeModifier")
@@ -15,20 +16,26 @@ public class ExpandAttributeModifier {
     /**
      * Creates a new AttributeModifier
      *
-     * @param id        the id of this attribute modifier
+     * @param name      the name of this attribute modifier
      * @param amount    the amount of this attribute modifier
      * @param operation the operation of this attribute modifier.
+     * @param uuid      the uuid of this attribute modifier, if omitted, it will use a random one.
      *
      * @return the new attribute modifier
      *
-     * @docParam id <resource:crafttweaker:generic.scripting>
+     * @docParam name "My New Attribute Modifier"
      * @docParam amount 11.4
      * @docParam operation AttributeOperation.ADDITION
+     * @docParam uuid "6d79f9c1-a4ab-4e72-a0ab-71870b89b4c6"
      */
     @ZenCodeType.StaticExpansionMethod
-    public static AttributeModifier create(ResourceLocation id, double amount, AttributeModifier.Operation operation) {
+    public static AttributeModifier create(String name, double amount, AttributeModifier.Operation operation, @ZenCodeType.OptionalString String uuid) {
         
-        return new AttributeModifier(id, amount, operation);
+        if(uuid.isEmpty()) {
+            return new AttributeModifier(name, amount, operation);
+        } else {
+            return new AttributeModifier(UUID.fromString(uuid), name, amount, operation);
+        }
     }
     
     /**
@@ -36,10 +43,23 @@ public class ExpandAttributeModifier {
      *
      * @return The ID of this AttributeModifier
      */
+    @ZenCodeType.Method
     @ZenCodeType.Getter("id")
-    public static ResourceLocation id(AttributeModifier internal) {
+    public static String getId(AttributeModifier internal) {
         
-        return internal.id();
+        return internal.getId().toString();
+    }
+    
+    /**
+     * Gets the name of this AttributeModifier.
+     *
+     * @return The name of this AttributeModifier.
+     */
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("name")
+    public static String getName(AttributeModifier internal) {
+        
+        return internal.getName();
     }
     
     /**
@@ -47,10 +67,11 @@ public class ExpandAttributeModifier {
      *
      * @return The amount of this AttributeModifier.
      */
+    @ZenCodeType.Method
     @ZenCodeType.Getter("amount")
-    public static double amount(AttributeModifier internal) {
+    public static double getAmount(AttributeModifier internal) {
         
-        return internal.amount();
+        return internal.getAmount();
     }
     
     /**
@@ -58,10 +79,11 @@ public class ExpandAttributeModifier {
      *
      * @return The operation of this AttributeModifier.
      */
+    @ZenCodeType.Method
     @ZenCodeType.Getter("operation")
-    public static AttributeModifier.Operation operation(AttributeModifier internal) {
+    public static AttributeModifier.Operation getOperation(AttributeModifier internal) {
         
-        return internal.operation();
+        return internal.getOperation();
     }
     
 }

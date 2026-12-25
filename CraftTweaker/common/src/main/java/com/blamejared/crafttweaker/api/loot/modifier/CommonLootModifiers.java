@@ -7,9 +7,7 @@ import com.blamejared.crafttweaker.api.ingredient.IIngredientWithAmount;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker.api.util.random.Percentaged;
 import com.blamejared.crafttweaker.natives.loot.ExpandLootContext;
-import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -151,11 +149,11 @@ public final class CommonLootModifiers {
             if(tool == null || tool.getInternal() == null || tool.isEmpty()) {
                 loot.add(stack.copy());
             } else {
-                final int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(Services.REGISTRY.holderOrThrow(Registries.ENCHANTMENT,enchantment), tool.getInternal());
-                final int oldAmount = stack.amount();
+                final int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool.getInternal());
+                final int oldAmount = stack.getAmount();
                 final int newAmount = enchantmentLevel <= 0 ? oldAmount : oldAmount * Math.max(0, context.getRandom()
                         .nextInt(enchantmentLevel + 2) - 1) + 1;
-                loot.add(stack.copy().withAmount(newAmount));
+                loot.add(stack.copy().setAmount(newAmount));
             }
             
             return loot;
@@ -199,13 +197,13 @@ public final class CommonLootModifiers {
             if(tool == null || tool.getInternal() == null || tool.isEmpty()) {
                 loot.add(stack.copy());
             } else {
-                final int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(Services.REGISTRY.holderOrThrow(Registries.ENCHANTMENT, enchantment), tool.getInternal());
+                final int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool.getInternal());
                 
                 if(enchantmentLevel <= 0) {
                     loot.add(stack.copy());
                 } else {
                     final RandomSource source = context.getRandom();
-                    final int oldAmount = stack.amount();
+                    final int oldAmount = stack.getAmount();
                     
                     int additional = 0;
                     for(int i = 0, s = enchantmentLevel + extra; i < s; ++i) {
@@ -215,7 +213,7 @@ public final class CommonLootModifiers {
                     }
                     
                     final int newAmount = oldAmount + additional;
-                    loot.add(stack.copy().withAmount(newAmount));
+                    loot.add(stack.copy().setAmount(newAmount));
                 }
             }
             
@@ -258,14 +256,14 @@ public final class CommonLootModifiers {
             if(tool == null || tool.getInternal() == null || tool.isEmpty()) {
                 loot.add(stack.copy());
             } else {
-                final int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(Services.REGISTRY.holderOrThrow(Registries.ENCHANTMENT,enchantment), tool.getInternal());
+                final int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool.getInternal());
                 
                 if(enchantmentLevel <= 0) {
                     loot.add(stack.copy());
                 } else {
-                    final int oldAmount = stack.amount();
+                    final int oldAmount = stack.getAmount();
                     final int newAmount = oldAmount + context.getRandom().nextInt(multiplier * enchantmentLevel + 1);
-                    loot.add(stack.copy().withAmount(newAmount));
+                    loot.add(stack.copy().setAmount(newAmount));
                 }
             }
             
@@ -387,7 +385,7 @@ public final class CommonLootModifiers {
         
         return (loot, context) -> {
             final int amount = context.getRandom().nextInt(min, max);
-            loot.add(stack.copy().withAmount(amount));
+            loot.add(stack.copy().setAmount(amount));
             return loot;
         };
     }
@@ -407,7 +405,7 @@ public final class CommonLootModifiers {
      *
      * @return An {@link ILootModifier} that carries out the operation.
      *
-     * @docParam target <tag:item:forge:ingots/iron>
+     * @docParam target <tag:items:forge:ingots/iron>
      * @docParam replacement <item:minecraft:iron_ingot>
      */
     @ZenCodeType.Method
@@ -464,7 +462,7 @@ public final class CommonLootModifiers {
      *
      * @return An {@link ILootModifier} that carries out the operation.
      *
-     * @docParam replacementMap { <tag:item:forge:gems/emerald> : <item:minecraft:emerald> }
+     * @docParam replacementMap { <tag:items:forge:gems/emerald> : <item:minecraft:emerald> }
      */
     @ZenCodeType.Method
     public static ILootModifier replaceAllWith(final Map<IIngredient, IItemStack> replacementMap) {
@@ -494,8 +492,8 @@ public final class CommonLootModifiers {
     @ZenCodeType.Method
     public static ILootModifier replaceStackWith(final IIngredientWithAmount target, final IItemStack replacement) {
         
-        final IIngredient ingredient = target.ingredient();
-        final int amount = target.amount();
+        final IIngredient ingredient = target.getIngredient();
+        final int amount = target.getAmount();
         
         if(ingredient.isEmpty()) {
             return ILootModifier.DEFAULT;
@@ -506,7 +504,7 @@ public final class CommonLootModifiers {
         }
         
         if(replacement.isEmpty()) { // TODO("Unless we want some form of 'remove carrots but only if they're a multiple of 2'")
-            return remove(target.ingredient());
+            return remove(target.getIngredient());
         }
         
         return (loot, context) -> {
@@ -516,20 +514,20 @@ public final class CommonLootModifiers {
             for(final IItemStack stack : loot) {
                 if(hasFound) {
                     final int stackAmount;
-                    if(ingredient.matches(stack) && (stackAmount = stack.amount()) >= amount) {
+                    if(ingredient.matches(stack) && (stackAmount = stack.getAmount()) >= amount) {
                         final int newAmount = stackAmount / amount;
                         final int oldAmount = stackAmount % amount;
                         
-                        newList.add(replacement.copy().withAmount(newAmount));
+                        newList.add(replacement.copy().setAmount(newAmount));
                         if(oldAmount > 0) {
-                            newList.add(stack.withAmount(oldAmount));
+                            newList.add(stack.setAmount(oldAmount));
                         }
                     } else {
                         newList.add(stack);
                     }
                 } else {
                     final int stackAmount;
-                    if(ingredient.matches(stack) && (stackAmount = stack.amount()) >= amount) {
+                    if(ingredient.matches(stack) && (stackAmount = stack.getAmount()) >= amount) {
                         hasFound = true;
                         newList = new ArrayList<>();
                         
@@ -543,9 +541,9 @@ public final class CommonLootModifiers {
                         final int newAmount = stackAmount / amount;
                         final int oldAmount = stackAmount % amount;
                         
-                        newList.add(replacement.copy().withAmount(newAmount));
+                        newList.add(replacement.copy().setAmount(newAmount));
                         if(oldAmount > 0) {
-                            newList.add(stack.withAmount(oldAmount));
+                            newList.add(stack.setAmount(oldAmount));
                         }
                     }
                 }
@@ -587,7 +585,7 @@ public final class CommonLootModifiers {
      *
      * @return An {@link ILootModifier} that carries out the operation.
      *
-     * @docParam target <tag:item:minecraft:creeper_drop_music_discs>
+     * @docParam target <tag:items:minecraft:creeper_drop_music_discs>
      */
     @ZenCodeType.Method
     public static ILootModifier remove(final IIngredient target) {
@@ -613,13 +611,13 @@ public final class CommonLootModifiers {
      * @param target The {@link IIngredient} to remove along with its quantity.
      * @return An {@link ILootModifier} that carries out the operation.
      *
-     * @docParam target <tag:item:minecraft:wooden_planks> * 2
+     * @docParam target <tag:items:minecraft:wooden_planks> * 2
      */
     @ZenCodeType.Method
     public static ILootModifier removeExactly(final IIngredientWithAmount target) {
         
-        final IIngredient ingredient = target.ingredient();
-        final int amount = target.amount();
+        final IIngredient ingredient = target.getIngredient();
+        final int amount = target.getAmount();
         
         if (ingredient.isEmpty() || amount <= 0) {
             return ILootModifier.DEFAULT;
@@ -638,7 +636,7 @@ public final class CommonLootModifiers {
                 
                 // We have to remove this item, so there can only be two options: either the entire stack needs to
                 // be removed or only part of it
-                final int stackQuantity = stack.amount();
+                final int stackQuantity = stack.getAmount();
                 rollingAmount -= stackQuantity;
                 
                 // We have three possibilities:
@@ -656,7 +654,7 @@ public final class CommonLootModifiers {
                     // Due to how Math works, we know that the current negative quantity is the amount of items that
                     // should be kept in the drop list. This means we can simply change the original stack's quantity
                     // to -rollingAmount, and we have completed our job.
-                    stack.asMutable().withAmount(-rollingAmount);
+                    stack.asMutable().setAmount(-rollingAmount);
                 }
                 
                 if (rollingAmount <= 0) {
@@ -675,7 +673,7 @@ public final class CommonLootModifiers {
      *
      * @return An {@link ILootModifier} that carries out the operation.
      *
-     * @docParam targets <item:minecraft:bell>, <tag:item:minecraft:rails>
+     * @docParam targets <item:minecraft:bell>, <tag:items:minecraft:rails>
      */
     @ZenCodeType.Method
     public static ILootModifier removeAll(final IIngredient... targets) {
@@ -694,7 +692,7 @@ public final class CommonLootModifiers {
      * @param targets The {@link IIngredient}s to remove along with their quantity.
      * @return An {@link ILootModifier} that carries out the operation.
      *
-     * @docParam target <tag:item:minecraft:wooden_planks> * 2, <item:minecraft:dried_kelp>
+     * @docParam target <tag:items:minecraft:wooden_planks> * 2, <item:minecraft:dried_kelp>
      */
     @ZenCodeType.Method
     public static ILootModifier removeExactlyAll(final IIngredientWithAmount... targets) {

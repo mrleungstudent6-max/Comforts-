@@ -3,8 +3,7 @@ package com.blamejared.crafttweaker.api.command;
 
 import com.blamejared.crafttweaker.api.CraftTweakerConstants;
 import com.blamejared.crafttweaker.api.logging.CommonLoggers;
-import com.blamejared.crafttweaker.impl.network.packet.ClientBoundCopyPacket;
-import com.blamejared.crafttweaker.impl.network.packet.ClientBoundSendOpenFileMessagePacket;
+import com.blamejared.crafttweaker.impl.network.message.MessageCopy;
 import com.blamejared.crafttweaker.platform.Services;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -13,7 +12,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import org.apache.logging.log4j.Logger;
+
+import java.nio.file.Path;
 
 public final class CommandUtilities {
     
@@ -21,18 +24,18 @@ public final class CommandUtilities {
     
     private CommandUtilities() {}
     
-    public static void sendCopyingAndCopy(final CommandSourceStack source, final MutableComponent component, final String toCopy) {
+    public static void sendCopyingAndCopy(final MutableComponent component, final String toCopy, final Player player) {
         
-        sendCopying(source, component, toCopy);
-        copy(source, toCopy);
+        sendCopying(component, toCopy, player);
+        copy(player, toCopy);
     }
     
-    public static void sendCopying(final CommandSourceStack source, final MutableComponent component, final String toCopy) {
+    public static void sendCopying(final MutableComponent component, final String toCopy, final Player player) {
         
-        CommandUtilities.send(source, CommandUtilities.copy(component, toCopy));
+        CommandUtilities.send(CommandUtilities.copy(component, toCopy), player);
     }
     
-    public static void send(final CommandSourceStack source, final Component component) {
+    public static void send(Component component, CommandSourceStack source) {
         
         source.sendSuccess(() -> component, true);
         if(!component.getString().isBlank()) {
@@ -40,46 +43,38 @@ public final class CommandUtilities {
         }
     }
     
-    public static void copy(final CommandSourceStack source, final String toCopy) {
+    public static void send(Component component, Player player) {
         
-        if(source.isPlayer()) {
-            Services.NETWORK.sendPacket(source.getPlayer(), new ClientBoundCopyPacket(toCopy));
+        player.sendSystemMessage(component);
+        if(!component.getString().isBlank()) {
+            COMMAND_LOGGER.info(component.getString());
         }
     }
     
-    public static void open(final CommandSourceStack source, final String path) {
+    public static void copy(final Player player, final String toCopy) {
         
-        MutableComponent component = Component.translatable("crafttweaker.command.click.open", Component.literal(path)
-                .withStyle(ChatFormatting.GOLD));
-        open(source, component, component, path);
-    }
-    
-    public static void openLogFile(final CommandSourceStack source, final Component chat, final Component hover) {
-        
-        open(source, chat, hover, CraftTweakerConstants.LOG_PATH);
-    }
-    
-    public static void openLogFile(final CommandSourceStack source, final Component chat) {
-        
-        MutableComponent hover = Component.translatable("crafttweaker.command.click.open", Component.literal(CraftTweakerConstants.LOG_PATH)
-                .withStyle(ChatFormatting.GOLD));
-        open(source, chat, hover, CraftTweakerConstants.LOG_PATH);
-    }
-    
-    public static void openLogfile(final CommandSourceStack source) {
-        
-        open(source, CraftTweakerConstants.LOG_PATH);
-    }
-    
-    public static void open(final CommandSourceStack source, final Component chat, final Component hover, String path) {
-        
-        if(source.isPlayer()) {
-            Services.NETWORK.sendPacket(source.getPlayer(), new ClientBoundSendOpenFileMessagePacket(chat, hover, path));
-        } else {
-            send(source, chat);
+        if(player instanceof ServerPlayer) {
+            Services.NETWORK.sendCopyMessage((ServerPlayer) player, new MessageCopy(toCopy));
         }
     }
     
+    public static void open(final Player player, final Path path) {
+        
+        MutableComponent component = Component.translatable("crafttweaker.command.click.open", Component.literal(path.toString())
+                .withStyle(ChatFormatting.GOLD));
+        send(component.withStyle(style -> style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, component.copy()))
+                .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_FILE, path.toString()))), player);
+    }
+    
+    public static String stripNewLine(String string) {
+        
+        return string.substring(0, string.lastIndexOf("\n"));
+    }
+    
+    public static String stripNewLine(StringBuilder string) {
+        
+        return string.substring(0, string.lastIndexOf("\n"));
+    }
     
     public static Component copy(MutableComponent base, String toCopy) {
         
@@ -87,6 +82,15 @@ public final class CommandUtilities {
         style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("crafttweaker.command.click.copy", Component.literal(toCopy)
                 .withStyle(ChatFormatting.GOLD))));
         style = style.withClickEvent(new ClickEvent(ClickEvent.Action.COPY_TO_CLIPBOARD, toCopy));
+        return base.setStyle(style);
+    }
+    
+    public static Component open(MutableComponent base, String path) {
+        
+        Style style = base.getStyle();
+        style = style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.translatable("crafttweaker.command.click.open", Component.literal(path)
+                .withStyle(ChatFormatting.GOLD))));
+        style = style.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_FILE, path));
         return base.setStyle(style);
     }
     
@@ -107,6 +111,19 @@ public final class CommandUtilities {
                 .withStyle(ChatFormatting.GOLD));
         return base.withStyle(style -> style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, component))
                 .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, url)));
+    }
+    
+    public static Component openingFile(MutableComponent base, String path) {
+        
+        MutableComponent component = Component.translatable("crafttweaker.command.click.open", Component.literal(path)
+                .withStyle(ChatFormatting.GOLD));
+        return base.withStyle(style -> style.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, component))
+                .withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_FILE, path)));
+    }
+    
+    public static Component openingLogFile(MutableComponent base) {
+        
+        return openingFile(base, CraftTweakerConstants.LOG_PATH);
     }
     
     public static MutableComponent getFormattedLogFile() {

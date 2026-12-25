@@ -1,9 +1,7 @@
 package com.blamejared.crafttweaker.api.action.tag.known;
 
 import com.blamejared.crafttweaker.api.tag.type.KnownTag;
-import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.platform.Services;
-import com.google.common.collect.Lists;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +22,8 @@ public abstract class ActionKnownTagModify<T> extends ActionKnownTag<T> {
     }
     
     protected List<Holder<T>> holderValues() {
-        return Lists.transform(values(), input -> makeHolder(Either.left(input)));
+        
+        return values().stream().map(t -> makeHolder(Either.left(t))).collect(Collectors.toList());
     }
     
     public List<T> values() {
@@ -47,7 +46,8 @@ public abstract class ActionKnownTagModify<T> extends ActionKnownTag<T> {
     }
     
     public String describeValues() {
-        return values().stream().map(it -> Services.REGISTRY.key(GenericUtil.uncheck(this.manager().resourceKey()),it).map(ResourceLocation::toString).orElseGet(() -> Objects.toString(it))).collect(Collectors.joining(", ", "[", "]"));
+        
+        return values().stream().map(it -> Services.REGISTRY.maybeGetRegistryKey(it).map(ResourceLocation::toString).orElseGet(() -> Objects.toString(it))).collect(Collectors.joining(", ", "[", "]"));
     }
     
 }

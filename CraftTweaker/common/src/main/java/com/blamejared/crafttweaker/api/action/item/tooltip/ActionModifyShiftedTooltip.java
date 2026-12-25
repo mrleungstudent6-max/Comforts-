@@ -2,7 +2,9 @@ package com.blamejared.crafttweaker.api.action.item.tooltip;
 
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.item.tooltip.ITooltipFunction;
-import net.minecraft.client.gui.screens.Screen;
+import com.blamejared.crafttweaker.platform.Services;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
 
 public class ActionModifyShiftedTooltip extends ActionTooltipBase {
     
@@ -11,15 +13,19 @@ public class ActionModifyShiftedTooltip extends ActionTooltipBase {
     public ActionModifyShiftedTooltip(IIngredient stack, ITooltipFunction shiftedFunction, ITooltipFunction unshiftedFunction) {
         
         super(stack);
-        this.function = (stack1, tooltip, context, flag) -> {
+        this.function = (stack1, tooltip, context) -> {
             
-            if(Screen.hasShiftDown()) {
-                shiftedFunction.apply(stack1, tooltip, context, flag);
+            final KeyMapping keyBindSneak = Minecraft.getInstance().options.keyShift;
+            
+            if(Services.CLIENT.isKeyDownExtra(keyBindSneak)) {
+                shiftedFunction.apply(stack1, tooltip, context);
             } else {
                 if(unshiftedFunction != null) {
-                    unshiftedFunction.apply(stack1, tooltip, context, flag);
+                    unshiftedFunction.apply(stack1, tooltip, context);
                 }
             }
+            
+            
         };
     }
     

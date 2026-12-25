@@ -5,14 +5,16 @@ import com.blamejared.crafttweaker.api.action.internal.CraftTweakerAction;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.world.item.Item;
 
+import java.util.Map;
+
 public class ActionSetCauldronInteraction extends CraftTweakerAction implements IUndoableAction {
     
-    private final CauldronInteraction.InteractionMap map;
+    private final Map<Item, CauldronInteraction> map;
     private final Item key;
     private final CauldronInteraction interaction;
     private CauldronInteraction previous;
     
-    public ActionSetCauldronInteraction(CauldronInteraction.InteractionMap map, Item key, CauldronInteraction interaction) {
+    public ActionSetCauldronInteraction(Map<Item, CauldronInteraction> map, Item key, CauldronInteraction interaction) {
         
         this.map = map;
         this.key = key;
@@ -23,9 +25,9 @@ public class ActionSetCauldronInteraction extends CraftTweakerAction implements 
     public void apply() {
         
         if(interaction == null) {
-            previous = map.map().remove(key);
+            previous = map.remove(key);
         } else {
-            previous = map.map().put(key, interaction);
+            previous = map.put(key, interaction);
         }
     }
     
@@ -39,9 +41,9 @@ public class ActionSetCauldronInteraction extends CraftTweakerAction implements 
     public void undo() {
         
         if(previous == null) {
-            map.map().remove(key);
+            map.remove(key);
         } else {
-            map.map().put(key, previous);
+            map.put(key, previous);
         }
     }
     

@@ -10,7 +10,6 @@ import com.google.gson.JsonElement;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.DataResult;
 import net.minecraft.gametest.framework.GameTest;
-import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.Items;
 
@@ -24,23 +23,17 @@ public class IItemStackTest  implements CraftTweakerGameTest {
     public void testCodecEncode(GameTestHelper helper) {
         
         DataResult<JsonElement> encodeResult = encode(IItemStack.CODEC, IItemStack.of(Items.APPLE));
-        JsonElement jsonResult = encodeResult.getOrThrow(GameTestAssertException::new);
+        JsonElement jsonResult = encodeResult.getOrThrow(false, this::fail);
         assertThat(jsonResult.isJsonObject(), is(true));
         assertThat(jsonResult.getAsJsonObject(), is(parseJson("""
-  {
-    "item": {
-      "id": "minecraft:apple",
-      "Count": 1
-    },
-    "mutable": false,
-    "conditions": {
-      "conditions": []
-    },
-    "transformers": {
-      "transformers": []
-    }
-  }
-  """)));
+                {
+                  "item": {
+                    "id": "minecraft:apple",
+                    "Count": 1
+                  },
+                  "mutable": false
+                }
+                """)));
     }
     
     @GameTest(template = "crafttweaker:empty")
@@ -49,20 +42,14 @@ public class IItemStackTest  implements CraftTweakerGameTest {
         
         DataResult<Pair<IItemStack, JsonElement>> decode = decode(IItemStack.CODEC, parseJson("""
                 {
-                      "item": {
-                        "id": "minecraft:apple",
-                        "Count": 1
-                      },
-                      "mutable": false,
-                      "conditions": {
-                        "conditions": []
-                      },
-                      "transformers": {
-                        "transformers": []
-                      }
-                    }
-"""));
-        Pair<IItemStack, JsonElement> decodeResult = decode.getOrThrow(GameTestAssertException::new);
+                  "item": {
+                    "id": "minecraft:apple",
+                    "Count": 1
+                  },
+                  "mutable": false
+                }
+                """));
+        Pair<IItemStack, JsonElement> decodeResult = decode.getOrThrow(false, this::fail);
         assertThat(decodeResult.getFirst(), is(IItemStack.of(Items.APPLE)));
     }
     

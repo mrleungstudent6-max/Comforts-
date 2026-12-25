@@ -2,11 +2,9 @@ package com.blamejared.crafttweaker.api.mod;
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.item.IItemStack;
-import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import net.minecraft.core.Registry;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -19,7 +17,6 @@ import net.minecraft.world.level.material.Fluid;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.Collection;
-import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -46,13 +43,13 @@ public final class Mod {
     }
     
     
-    private <T> Collection<T> getRegistryObjects(ResourceKey<Registry<T>> registry) {
+    private <T> Collection<T> getRegistryObjects(Registry<T> registry) {
         
-        return Services.REGISTRY.registryOrThrow(registry)
-                .entrySet()
+        return registry.keySet()
                 .stream()
-                .filter(resourceKeyTEntry -> resourceKeyTEntry.getKey().location().getNamespace().equals(id()))
-                .map(Map.Entry::getValue)
+                .filter(resourceLocation -> resourceLocation.getNamespace().equals(id()))
+                .map(resourceLocation -> registry.getOptional(resourceLocation)
+                        .orElseThrow(() -> new IllegalArgumentException("Cannot get registry object from name: '" + resourceLocation + "'! This should never happen!")))
                 .toList();
     }
     
@@ -65,7 +62,7 @@ public final class Mod {
     @ZenCodeType.Getter("items")
     public Collection<Item> getItems() {
         
-        return getRegistryObjects(Registries.ITEM);
+        return getRegistryObjects(BuiltInRegistries.ITEM);
     }
     
     
@@ -94,7 +91,7 @@ public final class Mod {
     @ZenCodeType.Getter("potions")
     public Collection<Potion> getPotions() {
         
-        return getRegistryObjects(Registries.POTION);
+        return getRegistryObjects(BuiltInRegistries.POTION);
     }
     
     /**
@@ -106,7 +103,7 @@ public final class Mod {
     @ZenCodeType.Getter("attributes")
     public Collection<Attribute> getAttributes() {
         
-        return getRegistryObjects(Registries.ATTRIBUTE);
+        return getRegistryObjects(BuiltInRegistries.ATTRIBUTE);
     }
     
     /**
@@ -118,7 +115,7 @@ public final class Mod {
     @ZenCodeType.Getter("fluids")
     public Collection<Fluid> getFluids() {
         
-        return getRegistryObjects(Registries.FLUID);
+        return getRegistryObjects(BuiltInRegistries.FLUID);
     }
     
     /**
@@ -130,7 +127,7 @@ public final class Mod {
     @ZenCodeType.Getter("enchantments")
     public Collection<Enchantment> getEnchantments() {
         
-        return getRegistryObjects(Registries.ENCHANTMENT);
+        return getRegistryObjects(BuiltInRegistries.ENCHANTMENT);
     }
     
     /**
@@ -142,7 +139,7 @@ public final class Mod {
     @ZenCodeType.Getter("blocks")
     public Collection<Block> getBlocks() {
         
-        return getRegistryObjects(Registries.BLOCK);
+        return getRegistryObjects(BuiltInRegistries.BLOCK);
     }
     
     /**
@@ -154,7 +151,7 @@ public final class Mod {
     @ZenCodeType.Getter("mobEffects")
     public Collection<MobEffect> getMobEffects() {
         
-        return getRegistryObjects(Registries.MOB_EFFECT);
+        return getRegistryObjects(BuiltInRegistries.MOB_EFFECT);
     }
     
     /**
@@ -166,7 +163,7 @@ public final class Mod {
     @ZenCodeType.Getter("villagerProfessions")
     public Collection<VillagerProfession> getVillagerProfessions() {
         
-        return getRegistryObjects(Registries.VILLAGER_PROFESSION);
+        return getRegistryObjects(BuiltInRegistries.VILLAGER_PROFESSION);
     }
     
     /**
@@ -178,7 +175,7 @@ public final class Mod {
     @ZenCodeType.Getter("soundEvents")
     public Collection<SoundEvent> getSoundEvents() {
         
-        return getRegistryObjects(Registries.SOUND_EVENT);
+        return getRegistryObjects(BuiltInRegistries.SOUND_EVENT);
     }
     
     /**

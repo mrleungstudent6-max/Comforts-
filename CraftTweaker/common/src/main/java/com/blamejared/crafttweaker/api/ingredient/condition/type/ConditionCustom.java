@@ -2,9 +2,10 @@ package com.blamejared.crafttweaker.api.ingredient.condition.type;
 
 
 import com.blamejared.crafttweaker.api.annotation.ZenRegister;
+import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker.api.ingredient.condition.IIngredientCondition;
-import com.blamejared.crafttweaker.api.ingredient.condition.IIngredientConditionSerializer;
 import com.blamejared.crafttweaker.api.ingredient.condition.serializer.ConditionCustomSerializer;
+import com.blamejared.crafttweaker.api.ingredient.condition.serializer.IIngredientConditionSerializer;
 import com.blamejared.crafttweaker.api.item.IItemStack;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import org.openzen.zencode.java.ZenCodeType;
@@ -17,9 +18,9 @@ import java.util.function.Predicate;
 @ZenRegister
 @ZenCodeType.Name("crafttweaker.api.ingredient.condition.type.ConditionCustom")
 @Document("vanilla/api/ingredient/condition/type/ConditionCustom")
-public class ConditionCustom implements IIngredientCondition {
+public class ConditionCustom<T extends IIngredient> implements IIngredientCondition<T> {
     
-    private static final Map<String, Predicate<IItemStack>> KNOWN_CONDITIONS = new HashMap<>();
+    public static final Map<String, Predicate<IItemStack>> knownConditions = new HashMap<>();
     
     private final String uid;
     private Predicate<IItemStack> function;
@@ -35,7 +36,7 @@ public class ConditionCustom implements IIngredientCondition {
         this.function = function;
         
         if(function != null) {
-            KNOWN_CONDITIONS.put(uid, function);
+            knownConditions.put(uid, function);
         }
     }
     
@@ -43,7 +44,7 @@ public class ConditionCustom implements IIngredientCondition {
     public boolean matches(IItemStack stack) {
         
         if(function == null) {
-            function = KNOWN_CONDITIONS.get(uid);
+            function = knownConditions.get(uid);
         }
         
         if(function == null) {
@@ -54,9 +55,15 @@ public class ConditionCustom implements IIngredientCondition {
     }
     
     @Override
-    public String getCommandString(String base) {
+    public String getCommandString(T ingredient) {
         
-        return "%s.onlyIf('%s')".formatted(base, uid);
+        return String.format("%s.onlyIf('%s')", ingredient.getCommandString(), uid);
+    }
+    
+    @Override
+    public boolean ignoresDamage() {
+        // Give people a clean slate, mojang really made damage annoying to deal with in 1.14+, so this way if someone wants to ignore the damage they can
+        return true;
     }
     
     public String getUid() {
@@ -65,7 +72,8 @@ public class ConditionCustom implements IIngredientCondition {
     }
     
     @Override
-    public ConditionCustomSerializer getSerializer() {
+    @SuppressWarnings("rawtypes")
+    public IIngredientConditionSerializer getSerializer() {
         
         return ConditionCustomSerializer.INSTANCE;
     }
@@ -80,7 +88,7 @@ public class ConditionCustom implements IIngredientCondition {
             return false;
         }
         
-        ConditionCustom that = (ConditionCustom) o;
+        ConditionCustom<?> that = (ConditionCustom<?>) o;
         
         return Objects.equals(uid, that.uid);
     }

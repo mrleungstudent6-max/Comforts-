@@ -23,7 +23,7 @@ public class ExpandArmorItem {
     @ZenCodeType.Getter("material")
     public static ArmorMaterial getMaterial(ArmorItem internal) {
         
-        return internal.getMaterial().value();
+        return internal.getMaterial();
     }
     
     @ZenCodeType.Getter("defense")
@@ -42,7 +42,7 @@ public class ExpandArmorItem {
     @ZenCodeType.Getter("equipSound")
     public static SoundEvent getEquipSound(ArmorItem internal) {
         
-        return internal.getEquipSound().value();
+        return internal.getEquipSound();
     }
     
 }

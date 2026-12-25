@@ -30,8 +30,9 @@ public class ForgeCraftTweakerPlugin implements ICraftTweakerPlugin {
                     CraftTweakerCommon.logger().info("{}", toLog);
                 });
                 
-                CommandUtilities.send(context.getSource(),CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.tool_tiers")), CommandUtilities.getFormattedLogFile())
-                        .withStyle(ChatFormatting.GREEN)));
+                CommandUtilities.send(CommandUtilities.openingLogFile(Component.translatable("crafttweaker.command.list.check.log", CommandUtilities.makeNoticeable(Component.translatable("crafttweaker.command.misc.tool_tiers")), CommandUtilities.getFormattedLogFile())
+                        .withStyle(ChatFormatting.GREEN)), context.getSource()
+                        .getPlayerOrException());
                 
                 return Command.SINGLE_SUCCESS;
             });

@@ -7,6 +7,7 @@ import com.blamejared.crafttweaker.api.zencode.scriptrun.ScriptRunConfiguration;
 import com.blamejared.crafttweaker.impl.CraftTweakerEarlyInit;
 import com.blamejared.crafttweaker.impl.command.CtCommands;
 import com.blamejared.crafttweaker.impl.plugin.core.PluginManager;
+import com.blamejared.crafttweaker.platform.Services;
 import com.google.common.base.Suppliers;
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.SharedConstants;
@@ -40,6 +41,8 @@ public class CraftTweakerCommon {
             throw new IllegalStateException("Could not create Directory " + path);
         }
         CraftTweakerEarlyInit.run();
+        
+        Services.REGISTRY.init();
         
         final Thread patronThread = new Thread(() -> {
             try {

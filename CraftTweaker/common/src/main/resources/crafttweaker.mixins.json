@@ -9,12 +9,11 @@
     "common.access.block.AccessAbstractCauldronBlock",
     "common.access.block.AccessBlockBehaviour",
     "common.access.block.AccessBlockStateBase",
-    "common.access.brewing.AccessPotionBrewing",
     "common.access.entity.AccessFallingBlockEntity",
     "common.access.entity.AccessLightningBolt",
+    "common.access.food.AccessFoodProperties",
     "common.access.item.AccessIngredient",
     "common.access.item.AccessItem",
-    "common.access.level.AccessExplosion",
     "common.access.level.damage.AccessDamageSources",
     "common.access.loot.AccessLootContext",
     "common.access.loot.AccessLootContextBuilder",
@@ -28,7 +27,6 @@
     "common.access.server.AccessMinecraftServer",
     "common.access.server.AccessReloadableServerResources",
     "common.access.tag.AccessTagManager",
-    "common.access.tag.AccessTagNetworkSerialization",
     "common.access.villager.AccessDyedArmorForEmeralds",
     "common.access.villager.AccessEmeraldForItems",
     "common.access.villager.AccessEnchantedItemForEmeralds",
@@ -38,12 +36,12 @@
     "common.transform.item.MixinIngredient",
     "common.transform.item.MixinIngredientTagValue",
     "common.transform.loot.MixinLootContext",
+    "common.transform.loot.MixinLootDataManager",
     "common.transform.loot.MixinLootTable",
     "common.transform.tags.MixinTagManager",
     "common.transform.world.level.MixinServerLevel"
   ],
   "client": [
-    "client.transform.multiplayer.MixinClientConfigurationPacketListenerImpl",
     "client.transform.multiplayer.MixinClientPacketListener"
   ],
   "server": [

@@ -4,8 +4,6 @@ import com.blamejared.crafttweaker.api.annotation.ZenRegister;
 import com.blamejared.crafttweaker.api.ingredient.IIngredient;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.blamejared.crafttweaker_annotations.annotations.NativeTypeRegistration;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -17,50 +15,57 @@ import org.openzen.zencode.java.ZenCodeType;
 public class ExpandArmorMaterial {
     
     @ZenCodeType.Method
-    public static int getDefense(ArmorMaterial internal, ArmorItem.Type type) {
+    public static int getDurabilityForType(ArmorMaterial internal, ArmorItem.Type type) {
         
-        return internal.getDefense(type);
+        return internal.getDurabilityForType(type);
+    }
+    
+    @ZenCodeType.Method
+    public static int getDefenseForType(ArmorMaterial internal, ArmorItem.Type type) {
+        
+        return internal.getDefenseForType(type);
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("enchantmentValue")
-    public static int enchantmentValue(ArmorMaterial internal) {
+    public static int getEnchantmentValue(ArmorMaterial internal) {
         
-        return internal.enchantmentValue();
+        return internal.getEnchantmentValue();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("equipSound")
-    public static SoundEvent equipSound(ArmorMaterial internal) {
+    public static SoundEvent getEquipSound(ArmorMaterial internal) {
         
-        return internal.equipSound().value();
+        return internal.getEquipSound();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("repairIngredient")
-    public static IIngredient repairIngredient(ArmorMaterial internal) {
+    public static IIngredient getRepairIngredient(ArmorMaterial internal) {
         
-        return IIngredient.fromIngredient(internal.repairIngredient().get());
+        return IIngredient.fromIngredient(internal.getRepairIngredient());
     }
     
-    @ZenCodeType.Getter("registryName")
-    public static ResourceLocation getName(ArmorMaterial internal) {
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("name")
+    public static String getName(ArmorMaterial internal) {
         
-        return BuiltInRegistries.ARMOR_MATERIAL.getKey(internal);
+        return internal.getName();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("toughness")
-    public static float toughness(ArmorMaterial internal) {
+    public static float getToughness(ArmorMaterial internal) {
         
-        return internal.toughness();
+        return internal.getToughness();
     }
     
     @ZenCodeType.Method
     @ZenCodeType.Getter("knockbackResistance")
-    public static float knockbackResistance(ArmorMaterial internal) {
+    public static float getKnockbackResistance(ArmorMaterial internal) {
         
-        return internal.knockbackResistance();
+        return internal.getKnockbackResistance();
     }
     
 }

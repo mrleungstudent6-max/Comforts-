@@ -53,6 +53,8 @@ public class CTVillagerTrades {
      * Use {@link com.blamejared.crafttweaker.api.plugin.ICraftTweakerPlugin#registerVillagerTradeConverters(IVillagerTradeRegistrationHandler)} to register custom trades to this list
      */
     public static final Map<Class<VillagerTrades.ItemListing>, Function<VillagerTrades.ItemListing, CTTradeObject>> TRADE_CONVERTER = new HashMap<>();
+    // The event only fires once, so we use this to make sure we don't constantly add to the above lists
+    public static boolean RAN_EVENTS = false;
     
     /**
      * Adds a new custom trade with the selling and buying items determined by the custom MerchantOffer generator.
@@ -222,8 +224,7 @@ public class CTVillagerTrades {
         
         removeTradeInternal(profession, villagerLevel, trade -> {
             if(trade instanceof VillagerTrades.EmeraldForItems) {
-                return tradeFor.matches(IItemStack.of(((AccessEmeraldForItems) trade).crafttweaker$getItemStack()
-                        .itemStack()));
+                return tradeFor.matches(IItemStack.of(((AccessEmeraldForItems)trade).crafttweaker$getItemStack()));
             } else if(trade instanceof IBasicItemListing basicTrade) {
                 return tradeFor.matches(IItemStack.of(basicTrade.getForSale()));
             }
@@ -274,8 +275,7 @@ public class CTVillagerTrades {
         removeTradeInternal(profession, villagerLevel, trade -> {
             if(trade instanceof VillagerTrades.ItemsAndEmeraldsToItems) {
                 if(sellingItem.matches(IItemStack.ofMutable(((AccessItemsAndEmeraldsToItems) trade).crafttweaker$getToItem()))) {
-                    return buyingItem.matches(IItemStack.ofMutable(((AccessItemsAndEmeraldsToItems) trade).crafttweaker$getFromItem()
-                            .itemStack()));
+                    return buyingItem.matches(IItemStack.ofMutable(((AccessItemsAndEmeraldsToItems) trade).crafttweaker$getFromItem()));
                 }
             } else if(trade instanceof IBasicItemListing basicTrade) {
                 if(sellingItem.matches(IItemStack.ofMutable(basicTrade.getPrice()))) {
@@ -595,6 +595,22 @@ public class CTVillagerTrades {
      *
      * @docParam rarity 2
      * @docParam tradeFor <item:minecraft:arrow>
+     * @deprecated Use {@link #removeWanderingTrade(int, IIngredient)}
+     */
+    @Deprecated(forRemoval = true)
+    public void removeWanderingTrade(int rarity, IItemStack tradeFor) {
+        
+        removeWanderingTrade(rarity, (IIngredient) tradeFor);
+    }
+    
+    /**
+     * Removes a Wandering Trader trade for Emeralds for Items. An example being, giving a Wandering Trader 2 Emeralds for an Arrow.
+     *
+     * @param rarity   The rarity of the Trade. Valid options are `1` or `2`. A Wandering Trader can only spawn with a single trade of rarity `2`.
+     * @param tradeFor What ItemStack is being sold (by the Villager).
+     *
+     * @docParam rarity 2
+     * @docParam tradeFor <item:minecraft:arrow>
      */
     @ZenCodeType.Method
     public void removeWanderingTrade(int rarity, IIngredient tradeFor) {
@@ -642,18 +658,15 @@ public class CTVillagerTrades {
     
     private void apply(ActionTradeBase action, boolean wandering) {
         
-        if(wandering) {
-            CTVillagerTrades.ACTION_WANDERING_TRADES.add(action);
-        } else {
-            CTVillagerTrades.ACTIONS_VILLAGER_TRADES.add(action);
+        if(!CTVillagerTrades.RAN_EVENTS) {
+            if(wandering) {
+                CTVillagerTrades.ACTION_WANDERING_TRADES.add(action);
+            } else {
+                CTVillagerTrades.ACTIONS_VILLAGER_TRADES.add(action);
+            }
         }
         CraftTweakerAPI.apply(action);
     }
     
-    public static void clear() {
-        
-        CTVillagerTrades.ACTIONS_VILLAGER_TRADES.clear();
-        CTVillagerTrades.ACTION_WANDERING_TRADES.clear();
-    }
     
 }

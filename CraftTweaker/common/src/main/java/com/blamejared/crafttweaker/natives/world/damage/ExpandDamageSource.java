@@ -24,13 +24,13 @@ public class ExpandDamageSource {
     @ZenCodeType.StaticExpansionMethod
     public static DamageSource create(DamageType type, @ZenCodeType.Optional Entity directEntity, @ZenCodeType.Optional Entity causingEntity) {
         
-        return new DamageSource(Services.REGISTRY.holderOrThrow(Registries.DAMAGE_TYPE, type), directEntity, causingEntity);
+        return new DamageSource(Services.REGISTRY.makeHolder(Registries.DAMAGE_TYPE, type), directEntity, causingEntity);
     }
     
     @ZenCodeType.StaticExpansionMethod
     public static DamageSource create(DamageType type, Vec3 damageSourcePosition) {
         
-        return new DamageSource(Services.REGISTRY.holderOrThrow(Registries.DAMAGE_TYPE, type), damageSourcePosition);
+        return new DamageSource(Services.REGISTRY.makeHolder(Registries.DAMAGE_TYPE, type), damageSourcePosition);
     }
     
     @ZenCodeType.Getter("foodExhaustion")
@@ -39,10 +39,10 @@ public class ExpandDamageSource {
         return internal.getFoodExhaustion();
     }
     
-    @ZenCodeType.Getter("isDirect")
-    public static boolean isDirect(DamageSource internal) {
+    @ZenCodeType.Getter("indirect")
+    public static boolean isIndirect(DamageSource internal) {
         
-        return internal.isDirect();
+        return internal.isIndirect();
     }
     
     @ZenCodeType.Nullable

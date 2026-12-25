@@ -10,31 +10,20 @@ import com.blamejared.crafttweaker.api.recipe.manager.base.IRecipeManager;
 import com.blamejared.crafttweaker.api.recipe.replacement.ITargetingStrategy;
 import com.blamejared.crafttweaker.api.util.GenericUtil;
 import com.blamejared.crafttweaker.natives.block.ExpandBlockState;
-import com.blamejared.crafttweaker.platform.Services;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
-import net.minecraft.core.Registry;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.util.valueproviders.FloatProviderType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerType;
-import net.minecraft.world.item.Instrument;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.alchemy.Potion;
-import net.minecraft.world.item.armortrim.TrimMaterial;
-import net.minecraft.world.item.armortrim.TrimPattern;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BannerPattern;
-import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 import net.minecraft.world.level.block.state.BlockState;
 import org.openzen.zencode.java.ZenCodeType;
 
@@ -51,32 +40,22 @@ import java.util.Optional;
 @Document("vanilla/api/BracketHandlers")
 public class BracketHandlers {
     
-    public static <T> T getRegistry(String tokens, ResourceKey<Registry<T>> registry) {
-        
-        return getRegistry(tokens, registry, false);
-    }
-    
-    public static <T> T getRegistry(String tokens, ResourceKey<Registry<T>> registry, boolean includeTypeNamespace) {
-        
-        String type = includeTypeNamespace ? registry.location().toString() : registry.location().getPath();
-        if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
-            CommonLoggers.zenCode().warn("{} bracket <{}:{}> is not lowercase!", type, type, tokens);
-        }
-        
-        final String[] split = tokens.split(":");
-        if(split.length != 2) {
-            throw new IllegalArgumentException("Could not get " + type + " with name: <" + type + ":" + tokens + ">! Syntax is <" + type + ":modid:name>");
-        }
-        ResourceLocation key = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
-        return Services.REGISTRY.registryOrThrow(registry).getOptional(key)
-                .orElseThrow(() -> new IllegalArgumentException("Could not get " + type + " with name: <" + type + ":" + tokens + ">! " + type + " does not exist!"));
-    }
-    
     @ZenCodeType.Method
     @BracketResolver("attribute")
     public static Attribute getAttribute(String tokens) {
         
-        return getRegistry(tokens, Registries.ATTRIBUTE);
+        if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
+            CommonLoggers.zenCode().warn("Attribute BEP <attribute:{}> does not seem to be lower-cased!", tokens);
+        }
+        
+        final String[] split = tokens.split(":");
+        if(split.length != 2) {
+            throw new IllegalArgumentException("Could not get attribute with name: <attribute:" + tokens + ">! Syntax is <attribute:modid:name>");
+        }
+        ResourceLocation key = new ResourceLocation(split[0], split[1]);
+        
+        return BuiltInRegistries.ATTRIBUTE.getOptional(key)
+                .orElseThrow(() -> new IllegalArgumentException("Could not get attribute with name: <attribute:" + tokens + ">! Attribute does not appear to exist!"));
     }
     
     /**
@@ -92,7 +71,17 @@ public class BracketHandlers {
     @BracketResolver("block")
     public static Block getBlock(String tokens) {
         
-        return getRegistry(tokens, Registries.BLOCK);
+        if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
+            CommonLoggers.zenCode().warn("Block BEP <block:{}> does not seem to be lower-cased!", tokens);
+        }
+        
+        final String[] split = tokens.split(":");
+        if(split.length != 2) {
+            throw new IllegalArgumentException("Could not get block with name: <block:" + tokens + ">! Syntax is <block:modid:itemname>");
+        }
+        ResourceLocation key = new ResourceLocation(split[0], split[1]);
+        return BuiltInRegistries.BLOCK.getOptional(key)
+                .orElseThrow(() -> new IllegalArgumentException("Could not get block with name: <block:" + tokens + ">! Block does not appear to exist!"));
     }
     
     
@@ -109,7 +98,16 @@ public class BracketHandlers {
     @BracketResolver("fluid")
     public static IFluidStack getFluidStack(String tokens) {
         
-        return IFluidStack.of(getRegistry(tokens, Registries.FLUID), 1);
+        final ResourceLocation resourceLocation = ResourceLocation.tryParse(tokens);
+        if(resourceLocation == null) {
+            throw new IllegalArgumentException("Could not get fluid for <fluid:" + tokens + ">. Syntax is <fluid:modid:fluidname>");
+        }
+        
+        if(!BuiltInRegistries.FLUID.containsKey(resourceLocation)) {
+            throw new IllegalArgumentException("Could not get fluid for <fluid:" + tokens + ">. Fluid does not appear to exist!");
+        }
+        
+        return IFluidStack.of(BuiltInRegistries.FLUID.get(resourceLocation), 1);
     }
     
     /**
@@ -128,7 +126,7 @@ public class BracketHandlers {
     public static BlockState getBlockState(String tokens) {
         
         if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
-            CommonLoggers.zenCode().warn("BlockState bracket <blockstate:{}> is not lower-cased!", tokens);
+            CommonLoggers.zenCode().warn("BlockState BEP <blockstate:{}> does not seem to be lower-cased!", tokens);
         }
         String[] split = tokens.split(":", 4);
         
@@ -136,12 +134,12 @@ public class BracketHandlers {
             String blockName = split[0] + ":" + split[1];
             String properties = split.length > 2 ? split[2] : "";
             
-            Optional<Block> found = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(blockName));
+            Optional<Block> found = BuiltInRegistries.BLOCK.getOptional(new ResourceLocation(blockName));
             if(found.isEmpty()) {
-                final Throwable t = new IllegalArgumentException("Could not get BlockState from: <blockstate:" + tokens + ">! The block does not exist!");
+                final Throwable t = new IllegalArgumentException("Could not get BlockState from: <blockstate:" + tokens + ">! The block does not appear to exist!");
                 CommonLoggers.zenCode().error("Error creating BlockState!", t);
             } else {
-                return getBlockState(found.get(), properties);
+                return getBlockState(found.get(), blockName, properties);
             }
         }
         CommonLoggers.zenCode()
@@ -151,10 +149,10 @@ public class BracketHandlers {
     
     public static BlockState getBlockState(String name, String properties) {
         
-        return getBlockState(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(name)), properties);
+        return getBlockState(BuiltInRegistries.BLOCK.get(new ResourceLocation(name)), name, properties);
     }
     
-    public static BlockState getBlockState(Block block, String properties) {
+    public static BlockState getBlockState(Block block, String name, String properties) {
         
         BlockState blockState = block.defaultBlockState();
         if(properties != null && !properties.isEmpty()) {
@@ -185,7 +183,16 @@ public class BracketHandlers {
     @ZenCodeType.Method
     public static MobEffect getMobEffect(String tokens) {
         
-        return getRegistry(tokens, Registries.MOB_EFFECT);
+        if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
+            CommonLoggers.zenCode().warn("MobEffect BEP <mobeffect:{}> does not seem to be lower-cased!", tokens);
+        }
+        
+        final String[] split = tokens.split(":");
+        if(split.length != 2) {
+            throw new IllegalArgumentException("Could not get effect with name: <mobeffect:" + tokens + ">! Syntax is <effect:modid:mobeffect>");
+        }
+        return BuiltInRegistries.MOB_EFFECT.getOptional(new ResourceLocation(split[0], split[1]))
+                .orElseThrow(() -> new IllegalArgumentException("Could not get effect with name: <mobeffect:" + tokens + ">! Effect does not appear to exist!"));
     }
     
     /**
@@ -201,7 +208,22 @@ public class BracketHandlers {
     @BracketResolver("enchantment")
     public static Enchantment getEnchantment(String tokens) {
         
-        return getRegistry(tokens, Registries.ENCHANTMENT);
+        if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
+            CommonLoggers.zenCode().warn("Enchantment BEP <enchantment:{}> does not seem to be lower-case!", tokens);
+        }
+        
+        final String[] split = tokens.split(":");
+        if(split.length != 2) {
+            throw new IllegalArgumentException("Could not get enchantment '" + tokens + "': not a valid bracket handler, syntax is <enchantment:modid:name>");
+        }
+        
+        final ResourceLocation key = new ResourceLocation(split[0], split[1]);
+        Optional<Enchantment> found = BuiltInRegistries.ENCHANTMENT.getOptional(key);
+        if(found.isEmpty()) {
+            throw new IllegalArgumentException("Could not get enchantment '" + tokens + "': the enchantment does not appear to exist");
+        }
+        
+        return found.get();
     }
     
     /**
@@ -217,7 +239,14 @@ public class BracketHandlers {
     @BracketResolver("entitytype")
     public static EntityType<Entity> getEntityType(String tokens) {
         
-        return GenericUtil.uncheck(getRegistry(tokens, Registries.ENTITY_TYPE));
+        final int length = tokens.split(":").length;
+        if(length == 0 || length > 2) {
+            throw new IllegalArgumentException("Could not get entitytype <entitytype:" + tokens + ">");
+        }
+        final ResourceLocation resourceLocation = new ResourceLocation(tokens);
+        
+        return GenericUtil.uncheck(BuiltInRegistries.ENTITY_TYPE.getOptional(resourceLocation)
+                .orElseThrow(() -> new IllegalArgumentException("Could not get entitytype <entitytype:" + tokens + ">")));
     }
     
     
@@ -234,7 +263,20 @@ public class BracketHandlers {
     @ZenCodeType.Method
     public static IItemStack getItem(String tokens) {
         
-        return IItemStack.of(new ItemStack(getRegistry(tokens, Registries.ITEM)));
+        if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
+            CommonLoggers.zenCode().warn("Item BEP <item:{}> does not seem to be lower-cased!", tokens);
+        }
+        
+        final String[] split = tokens.split(":");
+        if(split.length != 2) {
+            throw new IllegalArgumentException("Could not get item with name: <item:" + tokens + ">! Syntax is <item:modid:itemname>");
+        }
+        ResourceLocation key = new ResourceLocation(split[0], split[1]);
+        
+        ItemStack stack = BuiltInRegistries.ITEM.getOptional(key)
+                .map(ItemStack::new)
+                .orElseThrow(() -> new IllegalArgumentException("Could not get item with name: <item:" + tokens + ">! Item does not appear to exist!"));
+        return IItemStack.of(stack);
     }
     
     
@@ -242,7 +284,17 @@ public class BracketHandlers {
     @ZenCodeType.Method
     public static Potion getPotion(String tokens) {
         
-        return getRegistry(tokens, Registries.POTION);
+        if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
+            CommonLoggers.zenCode().warn("Potion BEP <potion:{}> does not seem to be lower-cased!", tokens);
+        }
+        
+        final String[] split = tokens.split(":");
+        if(split.length != 2) {
+            throw new IllegalArgumentException("Could not get potion with name: <potion:" + tokens + ">! Syntax is <potion:modid:potionname>");
+        }
+        ResourceLocation key = new ResourceLocation(split[0], split[1]);
+        return BuiltInRegistries.POTION.getOptional(key)
+                .orElseThrow(() -> new IllegalArgumentException("Could not get potion with name: <potion:" + tokens + ">! Potion does not appear to exist!"));
     }
     
     
@@ -264,21 +316,39 @@ public class BracketHandlers {
     public static IRecipeManager<?> getRecipeManager(String tokens) {
         
         if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
-            CommonLoggers.zenCode().warn("RecipeType bracket <recipetype:{}> is not lower-cased!", tokens);
+            CommonLoggers.zenCode().warn("RecipeType BEP <recipetype:{}> does not seem to be lower-cased!", tokens);
         }
         if(tokens.equalsIgnoreCase("crafttweaker:scripts")) {
             // This is bound to cause issues, like: <recipetype:crafttweaker:scripts>.removeAll(); Best to just fix it now
             throw new IllegalArgumentException("Nice try, but there's no reason you need to access the <recipetype:crafttweaker:scripts> recipe manager!");
         }
-        final ResourceLocation key = ResourceLocation.parse(tokens);
+        final ResourceLocation key = new ResourceLocation(tokens);
         
         final IRecipeManager<?> result = RecipeTypeBracketHandler.getOrDefault(key);
         
         if(result != null) {
             return result;
         } else {
-            throw new IllegalArgumentException("Could not get RecipeType with name: <recipetype:" + tokens + ">! RecipeType does not exist!");
+            throw new IllegalArgumentException("Could not get RecipeType with name: <recipetype:" + tokens + ">! RecipeType does not appear to exist!");
         }
+    }
+    
+    /**
+     * Creates a Resource location based on the tokens.
+     * Throws an error if the tokens are not a valid location.
+     *
+     * @param tokens The resource location
+     *
+     * @return The location
+     *
+     * @docParam tokens "minecraft:dirt"
+     * @deprecated Use {@link ResourceLocationBracketHandler#getResourceLocation(String)} instead.
+     */
+    @Deprecated(forRemoval = true)
+    @ZenCodeType.Method
+    public static ResourceLocation getResourceLocation(String tokens) {
+        
+        return ResourceLocationBracketHandler.getResourceLocation(tokens);
     }
     
     /**
@@ -294,7 +364,14 @@ public class BracketHandlers {
     @BracketResolver("profession")
     public static VillagerProfession getProfession(String tokens) {
         
-        return getRegistry(tokens, Registries.VILLAGER_PROFESSION);
+        final int length = tokens.split(":").length;
+        if(length == 0 || length > 2) {
+            throw new IllegalArgumentException("Could not get profession <profession:" + tokens + ">");
+        }
+        final ResourceLocation resourceLocation = new ResourceLocation(tokens);
+        
+        return BuiltInRegistries.VILLAGER_PROFESSION.getOptional(resourceLocation)
+                .orElseThrow(() -> new IllegalArgumentException("Could not get profession with name: <profession:" + tokens + ">! Profession does not appear to exist!"));
     }
     
     /**
@@ -310,7 +387,14 @@ public class BracketHandlers {
     @BracketResolver("soundevent")
     public static SoundEvent getSoundEvent(String tokens) {
         
-        return getRegistry(tokens, Registries.SOUND_EVENT);
+        final int length = tokens.split(":").length;
+        if(length == 0 || length > 2) {
+            throw new IllegalArgumentException("Could not get sound event <soundevent:" + tokens + ">");
+        }
+        final ResourceLocation resourceLocation = new ResourceLocation(tokens);
+        
+        return BuiltInRegistries.SOUND_EVENT.getOptional(resourceLocation)
+                .orElseThrow(() -> new IllegalArgumentException("Could not get sound event with name: <soundevent:" + tokens + ">! Sound event does not appear to exist!"));
     }
     
     /**
@@ -331,7 +415,7 @@ public class BracketHandlers {
         
         if(!tokens.toLowerCase(Locale.ENGLISH).equals(tokens)) {
             CommonLoggers.zenCode()
-                    .warn("Targeting strategy bracket <targetingstrategy:{}> is not lower-cased!", tokens);
+                    .warn("Targeting strategy BEP <targetingstrategy:{}> does not seem to be lower-cased!", tokens);
         }
         
         final String[] split = tokens.split(":");
@@ -339,7 +423,7 @@ public class BracketHandlers {
             throw new IllegalArgumentException("Could not get targeting strategy with <targetingstrategy:" + tokens + ">: syntax is <targetingstrategy:modid:name>");
         }
         
-        final ResourceLocation key = ResourceLocation.fromNamespaceAndPath(split[0], split[1]);
+        final ResourceLocation key = new ResourceLocation(split[0], split[1]);
         return ITargetingStrategy.find(key);
     }
     
@@ -356,102 +440,14 @@ public class BracketHandlers {
     @BracketResolver("villagertype")
     public static VillagerType getVillagerType(String tokens) {
         
-        return getRegistry(tokens, Registries.VILLAGER_TYPE);
-    }
-    
-    /**
-     * Gets a data component type based on registry name. Throws an exception if it can't find the data component type.
-     *
-     * @param tokens The data component type's resource location
-     *
-     * @return The found data component type
-     *
-     * @docParam tokens "minecraft:max_stack_size"
-     */
-    @ZenCodeType.Method
-    @BracketResolver("componenttype")
-    public static DataComponentType getComponentType(String tokens) {
+        final int length = tokens.split(":").length;
+        if(length == 0 || length > 2) {
+            throw new IllegalArgumentException("Could not get profession <villagertype:" + tokens + ">");
+        }
+        final ResourceLocation resourceLocation = new ResourceLocation(tokens);
         
-        return getRegistry(tokens, Registries.DATA_COMPONENT_TYPE);
-    }
-    
-    /**
-     * Gets a banner pattern based on registry name. Throws an exception if it can't find the banner pattern.
-     *
-     * @param tokens The banner pattern's resource location
-     *
-     * @return The found banner pattern
-     *
-     * @docParam tokens "minecraft:square_bottom_left"
-     */
-    @ZenCodeType.Method
-    @BracketResolver("bannerpattern")
-    public static BannerPattern getBannerPattern(String tokens) {
-        
-        return getRegistry(tokens, Registries.BANNER_PATTERN);
-    }
-    
-    /**
-     * Gets an instrument based on registry name. Throws an exception if it can't find the instrument.
-     *
-     * @param tokens The instrument's resource location
-     *
-     * @return The found instrument
-     *
-     * @docParam tokens "minecraft:ponder_goat_horn"
-     */
-    @ZenCodeType.Method
-    @BracketResolver("instrument")
-    public static Instrument getInstrument(String tokens) {
-        
-        return getRegistry(tokens, Registries.INSTRUMENT);
-    }
-    
-    /**
-     * Gets a trim pattern based on registry name. Throws an exception if it can't find the trim pattern.
-     *
-     * @param tokens The trim pattern's resource location
-     *
-     * @return The found trim pattern
-     *
-     * @docParam tokens "minecraft:sentry"
-     */
-    @ZenCodeType.Method
-    @BracketResolver("trimpattern")
-    public static TrimPattern getTrimPattern(String tokens) {
-        
-        return getRegistry(tokens, Registries.TRIM_PATTERN);
-    }
-    
-    /**
-     * Gets a trim material based on registry name. Throws an exception if it can't find the trim material.
-     *
-     * @param tokens The trim material's resource location
-     *
-     * @return The found trim material
-     *
-     * @docParam tokens "minecraft:quartz"
-     */
-    @ZenCodeType.Method
-    @BracketResolver("trimmaterial")
-    public static TrimMaterial getTrimMaterial(String tokens) {
-        
-        FloatProviderType<?> registry = getRegistry(tokens, Registries.FLOAT_PROVIDER_TYPE);
-        return getRegistry(tokens, Registries.TRIM_MATERIAL);
-    }
-    
-    /**
-     * Gets a decorated pot pattern based on registry name. Throws an exception if it can't find the pattern.
-     *
-     * @param tokens The decorated pot pattern's resource location.
-     *
-     * @return The found decorated pot pattern.
-     */
-    @ZenCodeType.Method
-    @BracketResolver("decoratedpotpattern")
-    public static DecoratedPotPattern getDecoratedPotPattern(String tokens) {
-        
-        return getRegistry(tokens, Registries.DECORATED_POT_PATTERN);
+        return BuiltInRegistries.VILLAGER_TYPE.getOptional(resourceLocation)
+                .orElseThrow(() -> new IllegalArgumentException("Could not get villagertype with name: <villagertype:" + tokens + ">! Villager Type does not appear to exist!"));
     }
     
 }

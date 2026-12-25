@@ -8,29 +8,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import org.openzen.zencode.java.ZenCodeType;
 
-import java.util.List;
-
 @ZenRegister
 @Document("vanilla/api/advancement/AdvancementRewards")
 @NativeTypeRegistration(value = AdvancementRewards.class, zenCodeName = "crafttweaker.api.advancement.AdvancementRewards")
 public class ExpandAdvancementRewards {
     
-    /**
-     * Gets the recipes that are unlocked when the advancement is completed.
-     *
-     * @return The recipes that are unlocked when the advancement is completed.
-     */
     @ZenCodeType.Getter("recipes")
-    public static List<ResourceLocation> getRecipes(AdvancementRewards internal) {
+    public static ResourceLocation[] getRecipes(AdvancementRewards internal) {
         
-        return internal.recipes();
+        return internal.getRecipes();
     }
     
-    /**
-     * Grants the advancement rewards to the player.
-     *
-     * @param player The player to grant the advancement rewards to.
-     */
     @ZenCodeType.Method
     public static void grant(AdvancementRewards internal, ServerPlayer player) {
         

@@ -3,17 +3,22 @@ import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
 import com.blamejared.gradle.mod.utils.GMUtils
 import net.darkhax.curseforgegradle.TaskPublishCurseForge
+import org.gradle.kotlin.dsl.publishing
 import net.darkhax.curseforgegradle.Constants as CFG_Constants
 
 plugins {
-    id("crafttweaker.modloader-conventions")
+    id("com.blamejared.crafttweaker.default")
+    id("com.blamejared.crafttweaker.loader")
     id("net.minecraftforge.gradle") version ("[6.0,6.2)")
     id("org.parchmentmc.librarian.forgegradle") version ("1.+")
     id("org.spongepowered.mixin") version ("0.7-SNAPSHOT")
+    id("net.darkhax.curseforgegradle")
+    id("com.modrinth.minotaur")
 }
 
 mixin {
     add(sourceSets.main.get(), "${Properties.MOD_ID}.refmap.json")
+
     config("${Properties.MOD_ID}.mixins.json")
     config("${Properties.MOD_ID}.forge.mixins.json")
 }
@@ -27,15 +32,10 @@ dependencies {
 
     annotationProcessor("org.spongepowered:mixin:${Versions.MIXIN}-SNAPSHOT:processor")
 
-    library("org.hamcrest:hamcrest:${Versions.HAMCREST}")
-    library("org.junit.jupiter:junit-jupiter-engine:${Versions.JUPITER_ENGINE}")
-    library("org.junit.jupiter:junit-jupiter-params:${Versions.JUPITER_ENGINE}")
-    library("org.junit.platform:junit-platform-launcher:${Versions.JUNIT_PLATFORM_LAUNCHER}")
 }
 
 minecraft {
     mappings("parchment", "${Versions.PARCHMENT_MINECRAFT}-${Versions.PARCHMENT}-${Versions.MINECRAFT}")
-
     accessTransformer(file("src/main/resources/META-INF/accesstransformer.cfg"))
 
     runs {
@@ -81,6 +81,31 @@ minecraft {
             }
         }
 
+        create("data") {
+            taskName("Data")
+            workingDirectory(project.file("run_game_test"))
+            ideaModule("${rootProject.name}.${project.name}.main")
+            args(
+                    "--mod",
+                    Properties.MOD_ID,
+                    "--all",
+                    "--output",
+                    file("src/generated/resources/"),
+                    "--existing",
+                    file("src/main/resources/")
+            )
+            args("-mixin.config=${Properties.MOD_ID}.mixins.json", "-mixin.config=${Properties.MOD_ID}.forge.mixins.json")
+            mods {
+                create(Properties.MOD_ID) {
+                    source(sourceSets.main.get())
+                    source(project(":common").sourceSets.main.get())
+                    Dependencies.ZENCODE.forEach {
+                        source(project(it).sourceSets.main.get())
+                    }
+                }
+            }
+        }
+
         create("gameTestServer") {
             taskName("GameTest")
             workingDirectory(project.file("run_game_test"))
@@ -105,12 +130,6 @@ minecraft {
             }
         }
     }
-}
-
-sourceSets.configureEach {
-    val dir = layout.buildDirectory.dir("sourcesSets/${this.name}")
-    this.output.setResourcesDir(dir)
-    this.java.destinationDirectory.set(dir)
 }
 
 publishing {

@@ -111,9 +111,9 @@ public class ExpandServerLevelData {
     }
     
     @ZenCodeType.Getter("allowCommands")
-    public static boolean isAllowCommands(ServerLevelData internal) {
+    public static boolean getAllowCommands(ServerLevelData internal) {
         
-        return internal.isAllowCommands();
+        return internal.getAllowCommands();
     }
     
     @ZenCodeType.Setter("gameType")

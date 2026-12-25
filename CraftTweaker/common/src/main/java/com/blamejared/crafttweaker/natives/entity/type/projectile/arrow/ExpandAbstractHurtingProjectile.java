@@ -12,28 +12,81 @@ import org.openzen.zencode.java.ZenCodeType;
 public class ExpandAbstractHurtingProjectile {
     
     /**
-     * Gets the accelerationPower of this projectile.
+     * Gets the x power of this projectile.
      *
-     * @return The accelerationPower of this projectile.
+     * @return The x power of this projectile.
      */
-    @ZenCodeType.Getter("accelerationPower")
-    public static double getAccelerationPower(AbstractHurtingProjectile internal) {
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("xPower")
+    public static double getXPower(AbstractHurtingProjectile internal) {
         
-        return internal.accelerationPower;
+        return internal.xPower;
     }
     
     /**
-     * Sets the accelerationPower of this projectile.
+     * Sets the x power of this projectile.
      *
-     * @param accelerationPower The accelerationPower of this projectile.
+     * @param xPower The x power of this projectile.
      *
      * @docParam xPower 4
      */
     @ZenCodeType.Method
-    @ZenCodeType.Setter("accelerationPower")
-    public static void setAccelerationPower(AbstractHurtingProjectile internal, double accelerationPower) {
+    @ZenCodeType.Setter("xPower")
+    public static void setXPower(AbstractHurtingProjectile internal, double xPower) {
         
-        internal.accelerationPower = accelerationPower;
+        internal.xPower = xPower;
+    }
+    
+    /**
+     * Gets the y power of this projectile.
+     *
+     * @return The y power of this projectile.
+     */
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("yPower")
+    public static double getYPower(AbstractHurtingProjectile internal) {
+        
+        return internal.yPower;
+    }
+    
+    /**
+     * Sets the y power of this projectile.
+     *
+     * @param yPower The y power of this projectile.
+     *
+     * @docParam yPower 4
+     */
+    @ZenCodeType.Method
+    @ZenCodeType.Setter("yPower")
+    public static void setYPower(AbstractHurtingProjectile internal, double yPower) {
+        
+        internal.yPower = yPower;
+    }
+    
+    /**
+     * Gets the z power of this projectile.
+     *
+     * @return The z power of this projectile.
+     */
+    @ZenCodeType.Method
+    @ZenCodeType.Getter("zPower")
+    public static double getZPower(AbstractHurtingProjectile internal) {
+        
+        return internal.zPower;
+    }
+    
+    /**
+     * Sets the z power of this projectile.
+     *
+     * @param zPower The z power of this projectile.
+     *
+     * @docParam zPower 4
+     */
+    @ZenCodeType.Method
+    @ZenCodeType.Setter("zPower")
+    public static void setZPower(AbstractHurtingProjectile internal, double zPower) {
+        
+        internal.zPower = zPower;
     }
     
 }
