@@ -6,11 +6,21 @@ plugins {
     id("net.fabricmc.fabric-loom")
 }
 
+repositories {
+    maven("https://maven.terraformersmc.com/releases/") {
+        name = "TerraformersMC"
+        content {
+            includeGroup("com.terraformersmc")
+        }
+    }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:${Versions.MINECRAFT}")
     implementation("org.jetbrains:annotations:23.0.0")
     implementation("net.fabricmc:fabric-loader:${Versions.FABRIC_LOADER}")
     implementation("net.fabricmc.fabric-api:fabric-api:${Versions.FABRIC}")
+    compileOnly("com.terraformersmc:modmenu:${Versions.MOD_MENU}") { isTransitive = false }
 
 
     implementation("org.reflections:reflections:${Versions.REFLECTIONS}")?.let { include(it) }
