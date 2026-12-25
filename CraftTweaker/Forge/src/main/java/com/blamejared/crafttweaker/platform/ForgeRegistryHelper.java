@@ -31,6 +31,8 @@ import com.blamejared.crafttweaker.impl.script.ScriptSerializer;
 import com.blamejared.crafttweaker.platform.registry.ForgeRegistryWrapper;
 import com.blamejared.crafttweaker.platform.registry.RegistryWrapper;
 import com.blamejared.crafttweaker.platform.services.IRegistryHelper;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -85,11 +87,15 @@ public class ForgeRegistryHelper implements IRegistryHelper {
         // No registry type for loot conditions, so we gotta use block.
         FMLJavaModLoadingContext.get()
                 .getModEventBus()
-                .addGenericListener(Block.class, (Consumer<RegistryEvent.Register<Block>>) blockRegister -> Registry.register(
+                .addGenericListener(Block.class, (Consumer<RegistryEvent.Register<Block>>) blockRegister -> {
+                Registry.register(
                         Registry.LOOT_CONDITION_TYPE,
                         new ResourceLocation(CraftTweakerConstants.MOD_ID, "loot_table_id_regex"),
                         LootTableIdRegexCondition.LOOT_TABLE_ID_REGEX
-                ));
+                );
+                Registry.register(Registry.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootCondition.TYPE);
+                Registry.register(Registry.LOOT_FUNCTION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootFunction.TYPE);
+                });
         
         FMLJavaModLoadingContext.get()
                 .getModEventBus()

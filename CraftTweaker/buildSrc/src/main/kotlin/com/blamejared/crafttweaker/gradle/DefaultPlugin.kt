@@ -47,7 +47,7 @@ class DefaultPlugin : Plugin<Project> {
         project.plugins.apply(BasePlugin::class.java)
         val base = project.extensions.getByType(BasePluginExtension::class.java)
 
-        base.archivesName.set("${Properties.MOD_NAME}-${project.name.toLowerCase()}-${Versions.MINECRAFT}")
+        base.archivesName.set("${Properties.FILE_NAME}-${project.name.toLowerCase()}-${Versions.MINECRAFT}")
         project.version = Utils.updatingVersion(Versions.MOD)
         project.group = Properties.GROUP
 
@@ -169,6 +169,11 @@ class DefaultPlugin : Plugin<Project> {
             }
 
             withType<Jar>().configureEach {
+                from(project.rootProject.file("LICENSE"))
+                from(project.rootProject.file("NOTICE.md"))
+                from(project.rootProject.file("licenses")) {
+                    into("licenses")
+                }
                 manifest {
                     attributes["Specification-Title"] = Properties.MOD_NAME
                     attributes["Specification-Vendor"] = Properties.MOD_AUTHOR

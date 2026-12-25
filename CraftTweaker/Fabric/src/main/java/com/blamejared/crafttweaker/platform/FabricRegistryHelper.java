@@ -29,6 +29,8 @@ import com.blamejared.crafttweaker.api.recipe.serializer.ICTShapelessRecipeBaseS
 import com.blamejared.crafttweaker.impl.script.ScriptSerializer;
 import com.blamejared.crafttweaker.platform.services.IRegistryHelper;
 import com.faux.ingredientextension.api.ingredient.IngredientHelper;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -60,6 +62,8 @@ public class FabricRegistryHelper implements IRegistryHelper {
         registerSerializer(CraftTweakerRegistries.REGISTRY_CONDITIONER_SERIALIZER, ConditionAnyDamagedSerializer.INSTANCE);
         registerSerializer(CraftTweakerRegistries.REGISTRY_CONDITIONER_SERIALIZER, ConditionCustomSerializer.INSTANCE);
         
+        Registry.register(Registry.LOOT_CONDITION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootCondition.TYPE);
+        Registry.register(Registry.LOOT_FUNCTION_TYPE, CraftTweakerConstants.rl("script"), ScriptLootFunction.TYPE);
         Registry.register(Registry.RECIPE_SERIALIZER, CraftTweakerConstants.rl("shapeless"), CTShapelessRecipeSerializer.INSTANCE);
         Registry.register(Registry.RECIPE_SERIALIZER, CraftTweakerConstants.rl("shaped"), CTShapedRecipeSerializer.INSTANCE);
         Registry.register(Registry.RECIPE_SERIALIZER, CraftTweakerConstants.rl("script"), ScriptSerializer.INSTANCE);

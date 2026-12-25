@@ -2,31 +2,33 @@ import com.blamejared.crafttweaker.gradle.Dependencies
 import com.blamejared.crafttweaker.gradle.Properties
 import com.blamejared.crafttweaker.gradle.Versions
 import com.blamejared.modtemplate.Utils
-import net.darkhax.curseforgegradle.TaskPublishCurseForge
-import net.darkhax.curseforgegradle.Constants as CFG_Contants
 
 plugins {
     id("fabric-loom") version "0.12-SNAPSHOT"
     id("com.blamejared.crafttweaker.default")
     id("com.blamejared.crafttweaker.loader")
-    id("net.darkhax.curseforgegradle")
+}
+
+repositories {
+    maven("https://maven.terraformersmc.com/releases/") {
+        name = "TerraformersMC"
+        content {
+            includeGroup("com.terraformersmc")
+        }
+    }
 }
 
 dependencies {
     minecraft("com.mojang:minecraft:${Versions.MINECRAFT}")
-    mappings(loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${Versions.MINECRAFT}:${Versions.PARCHMENT}@zip")
-    })
+    mappings(loom.officialMojangMappings())
     modImplementation("net.fabricmc:fabric-loader:${Versions.FABRIC_LOADER}")
     modImplementation("net.fabricmc.fabric-api:fabric-api:${Versions.FABRIC}")
     implementation(project(":Common"))
+    modCompileOnly("com.terraformersmc:modmenu:${Versions.MOD_MENU}") { isTransitive = false }
 
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-api-fabric:${Versions.REI}")
-    modLocalRuntime("me.shedaniel:RoughlyEnoughItems-fabric:${Versions.REI}")
     modCompileOnly("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${Versions.REI}")
 
-    modImplementation("com.faux.fauxcustomentitydata:FauxCustomEntityData-fabric-${Versions.MINECRAFT}:${Versions.FAUX_CUSTOM_ENTITY_DATA}")
 
     implementation("org.reflections:reflections:${Versions.REFLECTIONS}")?.let { include(it) }
     implementation("org.javassist:javassist:${Versions.JAVA_ASSIST}")?.let { include(it) } // required for reflections
@@ -80,19 +82,3 @@ loom {
     }
 }
 
-tasks.create<TaskPublishCurseForge>("publishCurseForge") {
-    apiToken = System.getenv("curseforgeApiToken") ?: 0
-
-    val mainFile = upload(Properties.CURSE_PROJECT_ID, file("${project.buildDir}/libs/${base.archivesName.get()}-$version.jar"))
-    mainFile.changelogType = "markdown"
-    mainFile.changelog = Utils.getFullChangelog(project)
-    mainFile.releaseType = CFG_Contants.RELEASE_TYPE_RELEASE
-    mainFile.addJavaVersion("Java ${Versions.MOD_JAVA}")
-    mainFile.addRequirement("ingredient-extension-api")
-    mainFile.addRequirement("faux-custom-entity-data")
-    mainFile.addRequirement("fabric-api")
-
-    doLast {
-        project.ext.set("curse_file_url", "${Properties.CURSE_HOMEPAGE_LINK}/files/${mainFile.curseFileId}")
-    }
-}

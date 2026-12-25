@@ -5,6 +5,7 @@ import com.blamejared.crafttweaker.api.recipe.replacement.rule.DefaultExclusionR
 import com.blamejared.crafttweaker.api.util.sequence.SequenceManager;
 import com.blamejared.crafttweaker.api.util.sequence.SequenceType;
 import com.blamejared.crafttweaker.platform.Services;
+import com.tmcrashes.TmCrashes;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v1.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -48,6 +49,7 @@ public class CraftTweakerFabric implements ModInitializer {
         CraftTweakerCommon.getPluginManager().broadcastSetupEnd(); // TODO("Another place?")
         
         CraftTweakerCommon.loadInitScripts();
+        TmCrashes.init();
     }
     
 }
