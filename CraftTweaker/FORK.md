@@ -74,6 +74,7 @@ Minecraft 本身改咗好多嘢，以下係冇辦法保留舊寫法嘅。
 
 **NeoForge**
 - `DetonateExplosionEvent.affectedBlocks` 冇咗：NeoForge 21.2.1-beta 自己未移植呢個功能。1.21.3 有返。
+- NeoForge 21.2.1-beta 會無視改名事件嘅文字，本 fork 用 mixin 補返，所以 `setNameTag` 用得。
 
 Game test 冇移植。
 

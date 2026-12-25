@@ -12,7 +12,9 @@
     "common.transform.loot.MixinLootModifierManager",
     "common.transform.villager.MixinBasicTrade"
   ],
-  "client": [],
+  "client": [
+    "client.MixinEntityRenderer"
+  ],
   "server": [],
   "injectors": {
     "defaultRequire": 1
