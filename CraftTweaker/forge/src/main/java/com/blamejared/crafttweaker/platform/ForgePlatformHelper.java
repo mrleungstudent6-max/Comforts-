@@ -187,6 +187,12 @@ public class ForgePlatformHelper implements IPlatformHelper {
     }
     
     @Override
+    public void setLootTableId(net.minecraft.world.level.storage.loot.LootTable table, Identifier id) {
+        
+        table.setLootTableId(id);
+    }
+    
+    @Override
     public <T extends Annotation> Stream<? extends Class<?>> findClassesWithAnnotation(
             final Class<T> annotationClass,
             final Consumer<PlatformMod> classProviderConsumer,
