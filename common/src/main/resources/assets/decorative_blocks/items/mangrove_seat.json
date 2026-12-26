@@ -3,9 +3,7 @@
     "type": "minecraft:condition",
     "property": "minecraft:component",
     "predicate": "minecraft:custom_data",
-    "value": {
-      "post": 1
-    },
+    "value": "{post:1}",
     "on_true": {
       "type": "minecraft:model",
       "model": "decorative_blocks:block/mangrove_seat_post_inventory"

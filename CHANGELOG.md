@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 Prior to version 6.0.0, this project used MCVERSION-MAJORMOD.MAJORAPI.MINOR.PATCH.
 
+## [14.1.1+1.21.11] - 2026.12.26
+Unofficial port, not released or supported by the original authors.
+### Fixed
+- Fixed the item icons of seats and supports not changing when they are switched to their other form
+
 ## [14.1.0+1.21.11] - 2026.12.25
 Unofficial port, not released or supported by the original authors.
 ### Added

@@ -3,9 +3,7 @@
     "type": "minecraft:condition",
     "property": "minecraft:component",
     "predicate": "minecraft:custom_data",
-    "value": {
-      "up": 1
-    },
+    "value": "{up:1}",
     "on_true": {
       "type": "minecraft:model",
       "model": "decorative_blocks:block/jungle_upside_down_support_inventory"
