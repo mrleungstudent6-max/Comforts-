@@ -78,14 +78,15 @@ public final class LootConditionFactory {
     @ZenCodeType.Method
     public static LootCondition anyOf(final LootCondition... conditions) {
         
-        return new LootCondition(() -> LootJson.with(LootJson.condition("minecraft:any_of"), "terms", LootJson.array(Arrays.stream(conditions).map(LootCondition::toJson))));
+        return new LootCondition(() -> LootJson.with(LootJson.condition("minecraft:alternative"), "terms", LootJson.array(Arrays.stream(conditions).map(LootCondition::toJson))));
     }
     
     /** Met when all the conditions are. */
     @ZenCodeType.Method
     public static LootCondition allOf(final LootCondition... conditions) {
         
-        return new LootCondition(() -> LootJson.with(LootJson.condition("minecraft:all_of"), "terms", LootJson.array(Arrays.stream(conditions).map(LootCondition::toJson))));
+        // This Minecraft version only knows "any of"
+        return not(anyOf(Arrays.stream(conditions).map(LootConditionFactory::not).toArray(LootCondition[]::new)));
     }
     
     /** Met when the function of the script says so. */
