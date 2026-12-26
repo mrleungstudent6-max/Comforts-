@@ -2,6 +2,8 @@ package com.blamejared.crafttweaker.impl.loot.tweak;
 
 import com.blamejared.crafttweaker.api.CraftTweakerAPI;
 import com.blamejared.crafttweaker.mixin.common.access.loot.AccessLootDataManager;
+import com.blamejared.crafttweaker.api.util.GenericUtil;
+import com.blamejared.crafttweaker.impl.loot.ILootTableIdHolder;
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
 import com.google.gson.JsonElement;
@@ -69,6 +71,8 @@ public final class LoadedLootTables {
     
     static void add(final ResourceLocation id, final LootTable table) {
         
+        // Rolling a table without its ID fails, tables of data packs get theirs while they load
+        GenericUtil.<ILootTableIdHolder.Mutable> uncheck(table).crafttweaker$tableId(id);
         final AccessLootDataManager access = (AccessLootDataManager) manager();
         final Map<LootDataId<?>, Object> elements = new HashMap<>(access.crafttweaker$getElements());
         elements.put(new LootDataId<>(LootDataType.TABLE, id), table);
