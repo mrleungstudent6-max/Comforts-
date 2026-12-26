@@ -7,7 +7,9 @@ import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
 import com.blamejared.crafttweaker_annotations.annotations.Document;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonPrimitive;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import org.openzen.zencode.java.ZenCodeType;
 
 import java.util.Arrays;
@@ -147,7 +149,9 @@ public final class LootFunctions {
     @ZenCodeType.Method
     public static LootFunction setPotion(final String potion) {
         
-        return new LootFunction(() -> LootJson.with(LootJson.function("minecraft:set_potion"), "id", potion));
+        // This Minecraft version has no function for it
+        return new LootFunction(() -> LootJson.with(LootJson.function("minecraft:set_nbt"), "tag",
+                "{Potion:" + StringTag.quoteAndEscape(new ResourceLocation(potion).toString()) + "}"));
     }
     
     /** Lets a function of the script change the stack. */
