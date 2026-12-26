@@ -1,0 +1,6 @@
+forceload add 0 0 20 4
+wait 2
+setblock 0 90 0 minecraft:chest
+loot insert 0 90 0 loot cttest:all
+data get block 0 90 0 Items
+wait 1

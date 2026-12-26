@@ -40,6 +40,17 @@ public final class CTLootManager {
         return CTLootModifierManager.LOOT_MODIFIER_MANAGER;
     }
     
+    /**
+     * Gets the loot table manager.
+     *
+     * @return The loot table manager.
+     */
+    @ZenCodeType.Getter("tables")
+    public CTLootTableManager getTableManager() {
+        
+        return CTLootTableManager.LOOT_TABLE_MANAGER;
+    }
+    
     // TODO("Expose additional loot stuff? Like being able to query loot tables manually?")
     // TODO("Maybe other mods may want to @ZenExpand this")
 }

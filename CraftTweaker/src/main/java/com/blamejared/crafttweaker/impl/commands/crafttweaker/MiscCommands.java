@@ -19,7 +19,22 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.apache.logging.log4j.util.TriConsumer;
 
+import java.util.Arrays;
+import java.util.List;
+
 public final class MiscCommands {
+    
+    // The short version of NOTICE.md
+    private static final List<String> CREDITS = Arrays.asList(
+            "Modpack Change & Resolve 4-in-1, an unofficial fork that is not supported by the CraftTweaker team",
+            "CraftTweaker - Copyright (c) 2024 CraftTweaker - MIT",
+            "ZenCode - Copyright (c) 2022 ZenCode language team - MIT",
+            "ZenCode StdLibs - Copyright (c) 2018 Stan Hebben - MIT",
+            "LootTweaker (design) - Copyright (c) 2019 Daomephsta - MIT",
+            "Custom Main Menu - Copyright 2019 lumien - MIT",
+            "TmCrashes (Too Many Crashes) - Copyright (c) 2026 mrleungstudent6-max - All Rights Reserved, allowed in modpacks",
+            "The full texts are in NOTICE.md and the licenses folder of the mod file"
+    );
     
     private MiscCommands() {}
     
@@ -64,15 +79,13 @@ public final class MiscCommands {
             return 0;
         }));
     
-        CTCommands.registerCommand(CTCommands.playerCommand("discord", "Opens a link to discord", (player, stack) -> {
-    
-            String link = "https://discord.blamejared.com";
-            CommandUtilities.send(CommandUtilities.openingUrl(new TranslationTextComponent("Link: %s", CommandUtilities.makeNoticeable(link)).mergeStyle(TextFormatting.GREEN), link), player);
+        CTCommands.registerCommand(CTCommands.command("license", "Shows the copyright notices of the parts of this mod", context -> {
+            CREDITS.forEach(line -> context.getSource().sendFeedback(new StringTextComponent(line), false));
             return 0;
         }));
         
         CTCommands.registerCommand(CTCommands.playerCommand("issues", "Opens a link to the issue tracker", (player, stack) -> {
-            String link = "https://github.com/CraftTweaker/CraftTweaker/issues";
+            String link = "https://github.com/mrleungstudent6-max/Comforts-/issues";
             CommandUtilities.send(CommandUtilities.openingUrl(new TranslationTextComponent("Link: %s", CommandUtilities.makeNoticeable(link)).mergeStyle(TextFormatting.GREEN), link), player);
             return 0;
         }));
@@ -90,7 +103,7 @@ public final class MiscCommands {
         }));
         
         CTCommands.registerCommand(CTCommands.playerCommand("ctgui", "Provides info on the state of CTGUI", (player, stack) -> {
-            CommandUtilities.send("CT GUI was limiting and very buggy and has since been removed. It is now recommended to learn ZenScript instead - you can browse the wiki for reference (/ct wiki) or ask for help on the Discord server (/ct discord).", player);
+            CommandUtilities.send("CT GUI was limiting and very buggy and has since been removed. It is now recommended to learn ZenScript instead - you can browse the wiki for reference (/ct wiki).", player);
             return 0;
         }));
         

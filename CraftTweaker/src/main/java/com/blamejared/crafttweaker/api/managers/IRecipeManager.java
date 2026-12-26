@@ -141,6 +141,18 @@ public interface IRecipeManager extends CommandStringDisplayable {
     }
     
     /**
+     * Removes a recipe based on its output, the name that {@link #removeRecipe(IIngredient)} has in newer Minecraft versions.
+     *
+     * @param output output of the recipe
+     * @docParam output <tag:items:minecraft:wool>
+     */
+    @ZenCodeType.Method
+    default void remove(IIngredient output) {
+        
+        removeRecipe(output);
+    }
+    
+    /**
      * Remove a recipe based on it's output.
      *
      * @param output output of the recipe

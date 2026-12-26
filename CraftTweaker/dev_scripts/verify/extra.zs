@@ -1,0 +1,24 @@
+// Every function and condition that loot.zs does not use
+import crafttweaker.api.data.IData;
+import mods.loottweaker.LootTweaker;
+import mods.loottweaker.Functions;
+import mods.loottweaker.Conditions;
+val all = LootTweaker.newTable("cttest:all", "minecraft:chest");
+all.addPool("rand", 1, 1).addItemEntry(<item:minecraft:diamond_sword>, 1, 0, [Functions.enchantRandomly()]);
+all.addPool("sharp", 1, 1).addItemEntry(<item:minecraft:iron_axe>, 1, 0, [Functions.enchantRandomly(["minecraft:sharpness"])]);
+all.addPool("treasure", 1, 1).addItemEntry(<item:minecraft:golden_sword>, 1, 0, [Functions.enchantWithLevels(20, 30, true)]);
+all.addPool("looting", 1, 1).addItemEntry(<item:minecraft:bone>, 1, 0, [Functions.lootingEnchantBonus(0.0, 1.0, 3)]);
+all.addPool("limit", 1, 1).addItemEntry(<item:minecraft:coal>, 1, 0, [Functions.setCount(20, 30), Functions.limitCount(1, 2)]);
+all.addPool("decay", 1, 1).addItemEntry(<item:minecraft:string>, 1, 0, [Functions.explosionDecay()]);
+all.addPool("potion", 1, 1).addItemEntry(<item:minecraft:potion>, 1, 0, [Functions.setPotion("minecraft:swiftness")]);
+all.addPool("anyyes", 1, 1).addItemEntry(<item:minecraft:emerald>, 1, 0, null, [Conditions.anyOf(Conditions.randomChance(0.0), Conditions.randomChance(1.0))]);
+all.addPool("anyno", 1, 1).addItemEntry(<item:minecraft:barrier>, 1, 0, null, [Conditions.anyOf(Conditions.randomChance(0.0), Conditions.randomChance(0.0))]);
+all.addPool("allyes", 1, 1).addItemEntry(<item:minecraft:lapis_lazuli>, 1, 0, null, [Conditions.allOf(Conditions.randomChance(1.0), Conditions.survivesExplosion())]);
+all.addPool("allno", 1, 1).addItemEntry(<item:minecraft:bedrock>, 1, 0, null, [Conditions.allOf(Conditions.randomChance(0.0), Conditions.randomChance(1.0))]);
+all.addPool("lootchance", 1, 1).addItemEntry(<item:minecraft:clay>, 1, 0, null, [Conditions.randomChanceWithLooting(1.0, 0.1)]);
+all.addPool("player", 1, 1).addItemEntry(<item:minecraft:bricks>, 1, 0, null, [Conditions.killedByNonPlayer()]);
+all.addPool("raw", 1, 1).addItemEntry(<item:minecraft:gravel>, 1, 0, null, [Conditions.of({condition: "minecraft:random_chance", chance: 1.0} as IData)]);
+val p = all.addPool("edit", 1, 1).addItemEntry(<item:minecraft:sand>, 1, "one").addItemEntry(<item:minecraft:sand>, 1, "two");
+p.addEntryFunctions("one", Functions.setCount(9, 9)).clearEntryFunctions("one").addEntryConditions("one", Conditions.randomChance(0.0)).clearEntryConditions("one").setEntryQuality("one", 1);
+p.addConditions(Conditions.randomChance(0.0)).clearConditions().addFunctions(Functions.setCount(9, 9)).clearFunctions();
+println("CTTEST end " + all.pools.length + " " + p.entries.length);

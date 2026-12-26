@@ -15,10 +15,13 @@ import com.blamejared.crafttweaker.impl.events.CTClientEventHandler;
 import com.blamejared.crafttweaker.impl.events.CTEventHandler;
 import com.blamejared.crafttweaker.impl.logger.GroupLogger;
 import com.blamejared.crafttweaker.impl.loot.conditions.LootConditionManager;
+import com.blamejared.crafttweaker.impl.loot.tweak.LoadedLootTables;
 import com.blamejared.crafttweaker.impl.managers.CTCraftingTableManager;
 import com.blamejared.crafttweaker.impl.network.PacketHandler;
 import com.blamejared.crafttweaker.impl.script.ScriptRecipe;
 import com.blamejared.crafttweaker.impl.tag.registry.CrTTagRegistryData;
+import com.tmcrashes.TmCrashes;
+import lumien.custommainmenu.loader.ForgeEntry;
 import net.minecraft.block.Block;
 import net.minecraft.client.resources.ReloadListener;
 import net.minecraft.item.crafting.IRecipe;
@@ -40,10 +43,12 @@ import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.server.ServerLifecycleHooks;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -102,6 +107,10 @@ public class CraftTweaker {
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(new CTEventHandler());
         PacketHandler.init();
+        if(FMLEnvironment.dist.isClient()) {
+            ForgeEntry.init(ModLoadingContext.get());
+        }
+        TmCrashes.init();
         
         RECIPE_TYPE_SCRIPTS = IRecipeType.register(MODID + ":scripts");
         
@@ -196,6 +205,7 @@ public class CraftTweaker {
     @SubscribeEvent(priority = EventPriority.LOW)
     public void resourceReload(AddReloadListenerEvent event) {
         
+        LoadedLootTables.setResources(event.getDataPackRegistries());
         event.addListener(new ReloadListener<Void>() {
             @Override
             @Nonnull

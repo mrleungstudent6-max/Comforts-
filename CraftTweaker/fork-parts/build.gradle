@@ -1,0 +1,48 @@
+// TmCrashes and Custom Main Menu. They need mixins, which the build of CraftTweaker for this Minecraft version does not
+// have, so they are built here with newer tools and the main build adds the finished classes to its jar.
+// Run with JDK 17: ./gradlew build
+plugins {
+	id 'net.minecraftforge.gradle' version '6.0.54'
+}
+
+// Mojang names for methods and fields; Forge 1.16.5 always uses the MCP names of classes
+minecraft {
+	mappings channel: 'official', version: '1.16.5'
+	accessTransformer = file('../src/main/resources/META-INF/accesstransformer.cfg')
+}
+
+dependencies {
+	minecraft 'net.minecraftforge:forge:1.16.5-36.2.42'
+	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+compileJava {
+	options.encoding = 'UTF-8'
+	options.release = 8
+}
+
+// Lets @Inject, @Shadow etc. find their targets under the SRG names used outside the dev environment
+def configs = ['tmcrashes', 'custommainmenu']
+def refmap = layout.buildDirectory.file('mixin/refmap.json').get().asFile
+def shadows = layout.buildDirectory.file('mixin/shadows.tsrg').get().asFile
+afterEvaluate {
+	compileJava {
+		dependsOn 'createMcpToSrg'
+		def names = createMcpToSrg.output.get().asFile
+		inputs.file names
+		outputs.files refmap, shadows
+		options.compilerArgs += ["-AreobfTsrgFile=$names", "-AoutTsrgFile=$shadows", "-AoutRefMapFile=$refmap", '-AmappingTypes=tsrg', '-AdefaultObfuscationEnv=searge']
+	}
+	reobfJar {
+		dependsOn compileJava
+		extraMappings.from shadows
+	}
+}
+
+jar {
+	archiveFileName = 'fork-parts.jar'
+	dependsOn compileJava
+	configs.each { name -> from(refmap) { rename { "${name}.refmap.json" } } }
+	finalizedBy 'reobfJar'
+}

@@ -14,6 +14,8 @@ import com.blamejared.crafttweaker.impl.ingredients.transform.serializer.Transfo
 import com.blamejared.crafttweaker.impl.ingredients.transform.serializer.TransformerReuseSerializer;
 import com.blamejared.crafttweaker.impl.item.conditions.IngredientConditionedSerializer;
 import com.blamejared.crafttweaker.impl.item.transformed.IngredientTransformedSerializer;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootCondition;
+import com.blamejared.crafttweaker.impl.loot.tweak.ScriptLootFunction;
 import com.blamejared.crafttweaker.impl.recipes.SerializerShaped;
 import com.blamejared.crafttweaker.impl.recipes.SerializerShapeless;
 import com.blamejared.crafttweaker.impl.script.SerializerScript;
@@ -36,6 +38,9 @@ public class CraftTweakerRegistries {
         ForgeRegistries.RECIPE_SERIALIZERS.register(SerializerShapeless.INSTANCE);
         ForgeRegistries.RECIPE_SERIALIZERS.register(SerializerShaped.INSTANCE);
         ForgeRegistries.RECIPE_SERIALIZERS.register(SerializerScript.INSTANCE);
+        
+        Registry.register(Registry.LOOT_CONDITION_TYPE, new ResourceLocation(CraftTweaker.MODID, "script"), ScriptLootCondition.TYPE);
+        Registry.register(Registry.LOOT_FUNCTION_TYPE, new ResourceLocation(CraftTweaker.MODID, "script"), ScriptLootFunction.TYPE);
         
         ResourceLocation transformerSerializerRL = new ResourceLocation(CraftTweaker.MODID, "transformer_serializer");
         ResourceLocation conditionSerializerRL = new ResourceLocation(CraftTweaker.MODID, "condition_serializer");

@@ -4,30 +4,18 @@ buildscript {
             url = 'https://maven.minecraftforge.net'
         }
         maven {
-            url = 'https://maven.blamejared.com'
-        }
-        maven {
-            url = 'https://repo.spongepowered.org/repository/maven-public'
-        }
-        maven {
             url "https://plugins.gradle.org/m2/"
         }
         mavenCentral()
     }
     dependencies {
         classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
-        classpath "gradle.plugin.com.matthewprenger:CurseGradle:1.4.0"
-        classpath group: 'com.blamejared', name: 'ModTemplate', version: '2.+', changing: true
     }
 }
-apply plugin: 'com.blamejared.modtemplate'
 apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'eclipse'
 apply plugin: 'idea'
-apply plugin: 'maven-publish'
-apply plugin: "com.matthewprenger.cursegradle"
 
-import com.blamejared.modtemplate.Utils
 
 //apply from: rootProject.file('common.gradle')
 
@@ -35,10 +23,10 @@ subprojects {
     apply from: rootProject.file('common.gradle')
 }
 
-version = Utils.updatingVersion('7.1.2')
+version = '2.1.0'
 
 group = 'com.blamejared.crafttweaker'
-archivesBaseName = 'CraftTweaker-1.16.5'
+archivesBaseName = 'ModpackChangeResolve-forge-1.16.5'
 
 sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8' // Need this here so eclipse task generates correctly.
 
@@ -48,6 +36,7 @@ if (JavaVersion.current().isJava8Compatible()) {
     allprojects {
 
         tasks.withType(Javadoc) {
+            options.encoding = 'UTF-8'
             options.tags += "docParam"
             options.tags += "docEvent"
             options.tags += "docShortDescription"
@@ -56,21 +45,6 @@ if (JavaVersion.current().isJava8Compatible()) {
     }
 }
 
-
-repositories {
-    maven {
-        url "https://dvs1.progwml6.com/files/maven"
-    }
-    maven {
-        url 'https://dogforce-games.com/maven'
-    }
-    maven {
-        url 'https://repo.spongepowered.org/repository/maven-public'
-    }
-    maven {
-        url "https://www.cursemaven.com"
-    }
-}
 
 minecraft {
     mappings channel: 'snapshot', version: '20201028-1.16.3'
@@ -125,26 +99,14 @@ minecraft {
 }
 
 
-modTemplate {
-    mcVersion "1.16.5"
-    curseHomepage "https://www.curseforge.com/minecraft/mc-mods/crafttweaker"
-    displayName "CraftTweaker"
-
-    changelog {
-        enabled true
-        firstCommit "04c6fe182f7e88bdf0cbfbe1739d86ff3c0212f5"
-        repo "https://github.com/CraftTweaker/CraftTweaker"
-    }
-    versionTracker {
-        enabled true
-        author "Jared"
-        projectName "crafttweaker"
-    }
-    webhook {
-        enabled true
-        curseId "239197"
-        avatarUrl "https://media.forgecdn.net/avatars/142/108/636546700830987709.png"
-    }
+// TmCrashes and Custom Main Menu, see fork-parts/build.gradle. It needs JDK 17, set JAVA17_HOME if it is somewhere else
+def forkPartsJar = file('fork-parts/build/libs/fork-parts.jar')
+task forkParts(type: Exec) {
+    workingDir 'fork-parts'
+    environment 'JAVA_HOME', System.getenv('JAVA17_HOME') ?: '/usr/lib/jvm/java-17-openjdk-amd64'
+    commandLine 'sh', 'gradlew', 'build', '--console=plain'
+    inputs.files fileTree('fork-parts') { exclude 'build', '.gradle' }
+    outputs.file forkPartsJar
 }
 
 def zenCodeDeps = [':CodeFormatter', ':CodeFormatterShared', ':JavaIntegration', ':JavaAnnotations', ':JavaBytecodeCompiler', ':JavaShared', ':Validator', ':Parser', ':CodeModel', ':Shared']
@@ -167,7 +129,7 @@ dependencies {
     zenCodeDeps.collect { implementation project(it) }
 
     minecraft 'net.minecraftforge:forge:1.16.5-36.2.26'
-    implementation fg.deobf("mezz.jei:jei-1.16.4:7.6.1.65")
+    implementation files(forkPartsJar) { builtBy 'forkParts' }
 
     testImplementation group: "org.junit.jupiter", name: "junit-jupiter", version: "5.6.2"
     testImplementation group: "org.junit.jupiter", name: "junit-jupiter", version: "5.6.2"
@@ -195,14 +157,22 @@ jar {
     dependsOn ":Crafttweaker_Annotation_Processors:compileJava"
     from project(":Crafttweaker_Annotations").sourceSets.main.output
 
+    // Already has the names that are used outside of the dev environment
+    dependsOn 'forkParts'
+    from(zipTree(forkPartsJar)) { exclude 'META-INF/**' }
+
+    from('LICENSE', 'NOTICE.md')
+    from('licenses') { into 'licenses' }
+
     manifest {
         attributes([
+                "MixinConfigs"            : "tmcrashes.mixins.json,custommainmenu.mixins.json",
                 "Specification-Title"     : "crafttweaker",
-                "Specification-Vendor"    : "CraftTweaker",
+                "Specification-Vendor"    : "mrleungstudent6-max",
                 "Specification-Version"   : "1",
                 "Implementation-Title"    : project.name,
-                "Implementation-Version"  : "${archiveVersion}",
-                "Implementation-Vendor"   : "CraftTweaker",
+                "Implementation-Version"  : project.version,
+                "Implementation-Vendor"   : "mrleungstudent6-max",
                 "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }
@@ -216,86 +186,12 @@ task sourcesJar(type: Jar, dependsOn: classes) {
     archiveClassifier.set("sources")
 }
 
-task javadocJar(type: Jar, dependsOn: javadoc) {
-    description = 'Creates a JAR containing the JavaDocs.'
-    from javadoc.destinationDir
-    from project(":Crafttweaker_Annotations").javadoc.destinationDir
-    from files(zenCodeDeps.collect { project(it).javadoc.destinationDir })
-    archiveClassifier.set("javadoc")
-}
-
 artifacts {
     archives sourcesJar
-    archives javadocJar
 }
 
-publish.dependsOn(project.tasks.getByName("assemble"))
-publish.mustRunAfter(project.tasks.getByName("build"))
-
-publishing {
-
-    publications {
-
-        mavenJava(MavenPublication) {
-
-            groupId project.group
-            artifactId project.archivesBaseName
-            version project.version
-            from components.java
-
-            // Allows the maven pom file to be modified.
-            pom.withXml {
-
-                // Go through all the dependencies.
-                asNode().dependencies.dependency.each { dep ->
-
-                    println 'Surpressing artifact ' + dep.artifactId.last().value().last() + ' from maven dependencies.'
-                    assert dep.parent().remove(dep)
-                }
-            }
-
-            artifact sourcesJar {
-                classifier 'sources'
-            }
-
-            artifact javadocJar {
-                classifier 'javadoc'
-            }
-
-        }
-    }
-
-    repositories {
-        maven {
-            url "file://" + System.getenv("local_maven")
-        }
-    }
-}
-
-// Disables Gradle's custom module metadata from being published to maven. The
-// metadata includes mapped dependencies which are not reasonably consumable by
-// other mod developers.
-tasks.withType(GenerateModuleMetadata) {
-
-    enabled = false
-}
-
-curseforge {
-
-    apiKey = findProperty('curseforge_api_token') ?: 0
-    project {
-        id = "239197"
-        releaseType = 'release'
-        changelog = file("changelog.md")
-        changelogType = 'markdown'
-        addGameVersion '1.16.4'
-
-        mainArtifact(jar) {
-            relations {
-                requiredDependency "jeitweaker"
-            }
-        }
-    }
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
 }
 
 compileJava {

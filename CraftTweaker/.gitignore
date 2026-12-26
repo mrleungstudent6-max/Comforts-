@@ -42,3 +42,7 @@ src/main/resources/__StdLibs__/
 CrafttweakerDocumentation/
 lsp
 docsRepo
+
+# fork parts
+/fork-parts/.gradle
+/fork-parts/build

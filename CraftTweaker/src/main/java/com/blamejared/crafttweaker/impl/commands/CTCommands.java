@@ -7,6 +7,7 @@ import com.blamejared.crafttweaker.impl.commands.crafttweaker.DumpCommands;
 import com.blamejared.crafttweaker.impl.commands.crafttweaker.HandCommands;
 import com.blamejared.crafttweaker.impl.commands.crafttweaker.HelpCommand;
 import com.blamejared.crafttweaker.impl.commands.crafttweaker.InventoryCommands;
+import com.blamejared.crafttweaker.impl.commands.crafttweaker.LootTableCommands;
 import com.blamejared.crafttweaker.impl.commands.crafttweaker.MiscCommands;
 import com.blamejared.crafttweaker.impl.commands.crafttweaker.RecipeCommands;
 import com.blamejared.crafttweaker.impl.commands.crafttweaker.ScriptCommands;
@@ -48,6 +49,7 @@ public class CTCommands {
         ExamplesCommand.register();
         HandCommands.registerHandCommands();
         InventoryCommands.registerInventoryCommands();
+        LootTableCommands.registerLootTableCommands(CTCommands::registerCustomCommand);
         MiscCommands.registerMiscCommands(CTCommands::registerCustomCommand);
         RecipeCommands.registerRecipeCommands();
         ScriptCommands.registerScriptCommands();

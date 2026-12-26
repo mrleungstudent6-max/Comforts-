@@ -1,0 +1,56 @@
+package lumien.custommainmenu.compat;
+
+import net.minecraft.client.gui.widget.button.AbstractButton;
+import net.minecraft.client.audio.SoundHandler;
+import com.mojang.blaze3d.matrix.MatrixStack;
+
+/** Button that draws itself. */
+public abstract class BaseButton extends AbstractButton {
+	private boolean hover;
+
+	protected BaseButton(int x, int y, int width, int height, String narration) {
+		super(x, y, width, height, Compat.literal(narration));
+	}
+
+	protected abstract void press();
+
+	protected abstract void draw(Gfx gfx, int x, int y, boolean hovered);
+
+	protected void hoverStarted() {}
+
+	/** Replacement for the click sound, or null for the normal one. */
+	protected String pressSound() {
+		return null;
+	}
+
+	/** Under the mouse or selected with the keyboard. */
+	public boolean hovered() {
+		return hover && visible;
+	}
+
+	private void drawAt(Gfx gfx, int mouseX, int mouseY) {
+		int left = x, top = y;
+		boolean now = mouseX >= left && mouseY >= top && mouseX < left + width && mouseY < top + height || isFocused();
+		if (now && !hover) hoverStarted();
+		hover = now;
+		draw(gfx, left, top, now);
+	}
+
+	@Override
+	public void playDownSound(SoundHandler sounds) {
+		String sound = pressSound();
+		if (sound != null) Compat.playSound(sound);
+		else super.playDownSound(sounds);
+	}
+
+	@Override
+	public void onPress() {
+		press();
+	}
+
+	@Override
+	public void renderButton(MatrixStack pose, int mouseX, int mouseY, float partialTick) {
+		drawAt(new Gfx(pose), mouseX, mouseY);
+	}
+
+}

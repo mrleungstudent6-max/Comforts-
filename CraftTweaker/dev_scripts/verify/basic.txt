@@ -1,0 +1,10 @@
+setblock 12 90 0 minecraft:furnace
+replaceitem block 12 90 0 container.0 minecraft:ghast_tear
+replaceitem block 12 90 0 container.1 minecraft:coal
+setblock 14 90 0 minecraft:sponge
+execute if block 14 90 0 #minecraft:logs run say vok tag
+wait 4
+data get block 12 90 0 Items
+summon minecraft:pig 16 91 0 {NoAI:1b,"crafttweaker:custom_data":{kept:5}}
+wait 1
+data get entity @e[type=minecraft:pig,limit=1] "crafttweaker:custom_data"

@@ -1,0 +1,37 @@
+package com.tmcrashes.mixin;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.tmcrashes.CommandsAccess;
+import com.tmcrashes.ScanCommand;
+import com.tmcrashes.TrackedDispatcher;
+import net.minecraft.command.CommandSource;
+import net.minecraft.command.Commands;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Commands.class)
+public abstract class CommandsMixin implements CommandsAccess {
+   @Shadow
+   @Final
+   private CommandDispatcher<CommandSource> dispatcher;
+
+   @Redirect(method = "<init>", at = @At(value = "NEW", target = "()Lcom/mojang/brigadier/CommandDispatcher;"), require = 0)
+   private CommandDispatcher<CommandSource> tmcrashes$trackRegistrations() {
+      return new TrackedDispatcher<>();
+   }
+
+   @Inject(method = "<init>", at = @At("TAIL"))
+   private void tmcrashes$register(CallbackInfo ci) {
+      ScanCommand.register(this.dispatcher);
+   }
+
+   @Override
+   public CommandDispatcher<CommandSource> tmcrashes$dispatcher() {
+      return this.dispatcher;
+   }
+}
