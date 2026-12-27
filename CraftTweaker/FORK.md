@@ -1,10 +1,10 @@
-# Modpack Change & Resolve 4-in-1（CraftTweaker fork）：來源、移植紀錄同 roadmap
+# Modpack Change & Resolve 5-in-1（CraftTweaker fork）：來源、移植紀錄同 roadmap
 
-由 2.1.0 開始,一個模組包四個功能(2.0.0 係三個)。非官方;版權睇 [NOTICE.md](NOTICE.md),請保留 `licenses/` 入面嘅檔案。
+由 2.2.0 開始,一個模組包五個功能(2.1.0 係四個,2.0.0 係三個)。非官方;版權睇 [NOTICE.md](NOTICE.md),請保留 `licenses/` 入面嘅檔案。
 模組 id 仍然係 `crafttweaker`,等現有 script 同附加模組用得返。因為版本號由 26.4.1.0 改做 2.0.0,
 要求「crafttweaker 版本 ≥ 26」嘅附加模組可能會唔肯載入。
 
-## 四個功能
+## 五個功能
 
 | 功能 | 喺邊 | 點用 |
 |---|---|---|
@@ -47,6 +47,15 @@ LootTweaker.newTable("mypack:reward", "minecraft:chest").addPool("main", 1, 1).a
 - 指令擁有者由自己嘅 `CommandDispatcher` 子類記錄,因為 NeoForge 同 Forge 唔准改 Brigadier。
 - 本模組嘅 CraftTweaker 部分會同其他 mod 一樣俾佢檢查。
 - 唔可以同獨立版 TmCrashes 一齊裝(Fabric 會提示)。
+
+## BMC Pale Garden Patcher（舊 ID 轉換）
+
+程式喺 `com.modpackresolve.oldids`。模組更新改咗方塊、物品、生物或者生態域嘅 ID，舊世界讀取嗰陣會換成新 ID，唔使設定。
+
+- Biomes We've Gone 2.5／3.2／4.1 或以上：`skyrise_vale` → `skyris_vale`
+- Wetland Whimsy 2.0 或以上：`limestone` → `lemonstone` 等
+
+裝咗獨立版（`bmcpalegardenpatcher`）就會自動停用內置版。冇相關模組就完全唔會改動遊戲。
 
 ## 來源
 
