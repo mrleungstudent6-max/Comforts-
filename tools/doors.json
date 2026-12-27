@@ -1,0 +1,13 @@
+{
+  "commit": "c48f51108fe740c411896faa8d57787e6a7be7bd",
+  "jars": {
+    "fabric": {
+      "file": "Fabric1.20.1-UltimateDoors-1.1.0_projectid-1896395.jar",
+      "sha256": "1988cd1326cbae96ae01b927b186f2d6ba4514b54d8ea089d29afe87d444b488"
+    },
+    "forge": {
+      "file": "Forge1.20.1-UltimateDoors-1.1.0_projectid-1896395.jar",
+      "sha256": "7316a90b2b4a0b1e662480be74641d7e741a7aa5932958e3335cc80deb847387"
+    }
+  }
+}
