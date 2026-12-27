@@ -25,7 +25,7 @@ public class PalisadeBlock extends CrossCollisionBlock implements IWoodenBlock {
     private IWoodType woodType;
 
     public PalisadeBlock(Properties properties, IWoodType woodType) {
-        super(6.0F, 16.0F, 6.0F, 16.0F, 24.0F, properties);
+        super(3.0F, 3.0F, 16.0F, 16.0F, 24.0F, properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(NORTH, Boolean.FALSE).setValue(EAST, Boolean.FALSE).setValue(SOUTH, Boolean.FALSE).setValue(WEST, Boolean.FALSE).setValue(WATERLOGGED, Boolean.FALSE));
         this.woodType = woodType;
     }
