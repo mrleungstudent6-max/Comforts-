@@ -19,6 +19,8 @@ config = "${MOD_ID}.neoforge.mixins.json"
 config = "tmcrashes.mixins.json"
 [[mixins]]
 config = "custommainmenu.mixins.json"
+[[mixins]]
+config = "oldids.mixins.json"
 [[dependencies.${MOD_ID}]]
 modId = "neoforge"
 type = "required"
