@@ -16,6 +16,7 @@ mixin {
     config("${Properties.MOD_ID}.forge.mixins.json")
     config("tmcrashes.mixins.json")
     config("custommainmenu.mixins.json")
+    config("oldids.mixins.json")
 }
 
 dependencies {
