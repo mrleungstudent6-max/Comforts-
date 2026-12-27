@@ -5,11 +5,11 @@ issueTrackerURL = "https://github.com/mrleungstudent6-max/Comforts-/issues"
 [[mods]]
 modId = "crafttweaker"
 version = "${file.jarVersion}"
-displayName = "Modpack Change & Resolve 4-in-1"
+displayName = "Modpack Change & Resolve 5-in-1"
 displayURL = "https://github.com/mrleungstudent6-max/Comforts-"
 logoFile = "logo.png"
-authors = "mrleungstudent6-max (fork, TmCrashes), Jaredlll08, Kindlich, StanHebben and TheSilkMiner (CraftTweaker), Daomephsta (LootTweaker design), lumien231 (Custom Main Menu)"
-description = "CraftTweaker scripts, LootTweaker loot tables, the TmCrashes conflict report and Custom Main Menu in one mod. Unofficial fork, not supported by the CraftTweaker team."
+authors = "mrleungstudent6-max (fork, TmCrashes), Jaredlll08, Kindlich, StanHebben and TheSilkMiner (CraftTweaker), Daomephsta (LootTweaker design), lumien231 (Custom Main Menu), MuonR (BMC Pale Garden Patcher)"
+description = "CraftTweaker scripts, LootTweaker loot tables, the TmCrashes conflict report, Custom Main Menu and BMC Pale Garden Patcher in one mod. Unofficial fork, not supported by the CraftTweaker team."
 itemIcon = "minecraft:crafting_table"
 [[mixins]]
 config = "crafttweaker.mixins.json"
@@ -19,6 +19,8 @@ config = "crafttweaker.neoforge.mixins.json"
 config = "tmcrashes.mixins.json"
 [[mixins]]
 config = "custommainmenu.mixins.json"
+[[mixins]]
+config = "oldids.mixins.json"
 [[dependencies.crafttweaker]]
 modId = "neoforge"
 mandatory = true
