@@ -1,12 +1,13 @@
-# Modpack Change & Resolve 4-in-1 2.1.0 — Copyright notices / 版權頁
+# Modpack Change & Resolve 5-in-1 2.2.0 — Copyright notices / 版權頁
 
-Modpack Change & Resolve 4-in-1 puts four features in one mod: CraftTweaker (scripts), LootTweaker (loot table changes), TmCrashes
-(the mod conflict report), and Custom Main Menu (your own title screen).
-將四個功能放入一個模組：CraftTweaker（script）、LootTweaker（改戰利品表）、TmCrashes（模組衝突報告）、
-Custom Main Menu（自訂標題畫面）。
+Modpack Change & Resolve 5-in-1 puts five features in one mod: CraftTweaker (scripts), LootTweaker (loot table changes), TmCrashes
+(the mod conflict report), Custom Main Menu (your own title screen), and BMC Pale Garden Patcher (keeps blocks of old
+worlds when a mod renamed them).
+將五個功能放入一個模組：CraftTweaker（script）、LootTweaker（改戰利品表）、TmCrashes（模組衝突報告）、
+Custom Main Menu（自訂標題畫面）、BMC Pale Garden Patcher（模組改名後，保留舊世界的方塊）。
 
 **This is an unofficial fork.** It is not made, endorsed, or supported by the authors of CraftTweaker, ZenCode,
-LootTweaker, or Custom Main Menu. Please report problems at <https://github.com/mrleungstudent6-max/Comforts-/issues>, not to them.
+LootTweaker, Custom Main Menu, or BMC Pale Garden Patcher. Please report problems at <https://github.com/mrleungstudent6-max/Comforts-/issues>, not to them.
 **非官方版本。** 與原作者無關，問題請到以上網址回報，不要報給原作者。
 
 | Part 部分 | Copyright 版權 | License 授權 | Text 全文 |
@@ -16,6 +17,7 @@ LootTweaker, or Custom Main Menu. Please report problems at <https://github.com/
 | ZenCode StdLibs | Copyright (c) 2018 Stan Hebben | MIT | `licenses/ZenCode-StdLibs.txt` |
 | LootTweaker | Copyright (c) 2019 Daomephsta | MIT | `licenses/LootTweaker.txt` |
 | Custom Main Menu | Copyright 2019 lumien | MIT | `licenses/CustomMainMenu.txt` |
+| BMC Pale Garden Patcher | Copyright (c) MuonR | MIT, as declared in its metadata 按其 metadata 聲明 | `licenses/BMC-Pale-Garden-Patcher.txt` |
 | TmCrashes (Too Many Crashes) | Copyright (c) 2026 mrleungstudent6-max | All Rights Reserved, allowed in modpacks 准許放入 modpack | `licenses/TmCrashes.txt` |
 | Changes of this fork 本 fork 的改動 | Copyright (c) 2026 mrleungstudent6-max | MIT | `LICENSE` |
 
@@ -28,6 +30,9 @@ LootTweaker, or Custom Main Menu. Please report problems at <https://github.com/
   功能和名稱跟原版設計，程式碼重新編寫。
 - **Custom Main Menu**: a port of the mod by lumien231, in the package `lumien.custommainmenu`.
   移植自 lumien231 的模組，程式在 `lumien.custommainmenu`。
+- **BMC Pale Garden Patcher**: the tables of renamed IDs are by MuonR, with corrections; the code around them was written
+  anew, in the package `com.modpackresolve.oldids`.
+  改名對照表來自 MuonR，並作修正；其餘程式重新編寫，在 `com.modpackresolve.oldids`。
 - **TmCrashes**: an original mod, added by its own author. It is the package `com.tmcrashes` and
   `tmcrashes.mixins.json`. The MIT license does not cover this part.
   原創模組，由原作者放入；MIT 不適用於這部分。

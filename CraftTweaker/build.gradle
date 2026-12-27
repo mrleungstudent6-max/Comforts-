@@ -23,7 +23,7 @@ subprojects {
     apply from: rootProject.file('common.gradle')
 }
 
-version = '2.1.0'
+version = '2.2.0'
 
 group = 'com.blamejared.crafttweaker'
 archivesBaseName = 'ModpackChangeResolve-forge-1.16.5'
@@ -166,7 +166,7 @@ jar {
 
     manifest {
         attributes([
-                "MixinConfigs"            : "tmcrashes.mixins.json,custommainmenu.mixins.json",
+                "MixinConfigs"            : "tmcrashes.mixins.json,custommainmenu.mixins.json,oldids.mixins.json",
                 "Specification-Title"     : "crafttweaker",
                 "Specification-Vendor"    : "mrleungstudent6-max",
                 "Specification-Version"   : "1",
