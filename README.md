@@ -17,12 +17,34 @@ point at their home base. Just like beds, they also come in 16 different colors!
 that sleeping bags can be stacked and are more convenient to use on adventures and hammocks are like
 an inverse bed, turning day to night.
 
-## Unofficial three-in-one fork
+## Unofficial eight-in-one fork
 
-This branch combines [Comforts](https://github.com/illusivesoulworks/comforts),
-[Decorative Blocks](https://github.com/lilypuree/Decorative-Blocks) and
-[Simply Light](https://github.com/Flanks255/simplylight) in one mod. All blocks and items keep their original
-IDs, so existing worlds keep them. Remove the original mods first, and back up your worlds.
+This branch combines eight mods in one file:
+
+| Mod | Authors |
+|---|---|
+| [Comforts](https://github.com/illusivesoulworks/comforts) | Illusive Soulworks |
+| [Decorative Blocks](https://github.com/lilypuree/Decorative-Blocks) | Lilypuree, Stohun |
+| [Simply Light](https://github.com/Flanks255/simplylight) | Flanks255 |
+| [Macaw's Doors](https://github.com/sketchmacaw/MacawsDoors) | Sketch Macaw, Sketch Peachy |
+| [Malisis Doors Revived](https://github.com/NadienDevMC/Malisis-Doors-Revived) | Ordinastie, NadienDev, Modern Mods |
+| [Dramatic Doors](https://github.com/Kitteh6660/DramaticDoors) | FizzWare, Kitteh6660, WenXin2 |
+| [Extra Doors](https://github.com/ExtraCrafTX/ExtraDoors) | ExtraCrafTX |
+| [Door Knocking](https://github.com/Dragon-Seeker/door-knocking) | Blodhgarm, froyo4u |
+
+All blocks and items keep their original IDs, so existing worlds keep them. Remove the original mods and Ultimate Doors
+first, and back up your worlds.
+
+The five door mods come from [Ultimate Doors](https://github.com/mrleungstudent6-max/Door), where their source code is.
+To build the combined jars, build this branch and then add the doors. The result is in `build/merged`:
+
+```bash
+./gradlew build
+```
+
+```bash
+python3 tools/merge_doors.py
+```
 
 ## Features
 
