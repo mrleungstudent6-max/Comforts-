@@ -29,7 +29,8 @@
     "crafttweaker.mixins.json",
     "crafttweaker.fabric.mixins.json",
     "tmcrashes.mixins.json",
-    "custommainmenu.mixins.json"
+    "custommainmenu.mixins.json",
+    "oldids.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${FABRIC_LOADER}",
