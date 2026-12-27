@@ -2,7 +2,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 This is a copy of the changelog for the most recent version. For the full version history, see [CHANGELOG.md](CHANGELOG.md).
 
-## [16.2.1+26.2] - 2026.12.26
-Unofficial port, not released or supported by the original authors.
-### Fixed
-- Fixed the item icons of seats and supports not changing when they are switched to their other form
+## [16.3.0+26.2] - 2026.12.27
+### Added
+- Added all the doors of Ultimate Doors 1.1.0: Macaw's Doors, Malisis Doors (with its library Malisis Core), Dramatic Doors, Extra Doors and Door Knocking
+### Changed
+- Remove Ultimate Doors, or the original door mods, before using this version. Blocks and items from them are kept
+- Fabric needs Fabric Loader 0.20.1 or newer and the version of Fabric API that Ultimate Doors needs
