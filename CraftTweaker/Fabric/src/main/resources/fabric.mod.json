@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "crafttweaker",
   "version": "${version}",
-  "name": "Modpack Change & Resolve 4-in-1",
-  "description": "CraftTweaker scripts, LootTweaker loot tables, the TmCrashes conflict report and Custom Main Menu in one mod. Unofficial fork, not supported by the CraftTweaker team.",
+  "name": "Modpack Change & Resolve 5-in-1",
+  "description": "CraftTweaker scripts, LootTweaker loot tables, the TmCrashes conflict report, Custom Main Menu and BMC Pale Garden Patcher in one mod. Unofficial fork, not supported by the CraftTweaker team.",
   "authors": [
-    "mrleungstudent6-max (fork, TmCrashes), Jaredlll08, Kindlich, StanHebben and TheSilkMiner (CraftTweaker), Daomephsta (LootTweaker design), lumien231 (Custom Main Menu)"
+    "mrleungstudent6-max (fork, TmCrashes), Jaredlll08, Kindlich, StanHebben and TheSilkMiner (CraftTweaker), Daomephsta (LootTweaker design), lumien231 (Custom Main Menu), MuonR (BMC Pale Garden Patcher)"
   ],
   "contact": {
     "homepage": "https://github.com/mrleungstudent6-max/Comforts-",
@@ -34,7 +34,8 @@
     "crafttweaker.mixins.json",
     "crafttweaker.fabric.mixins.json",
     "tmcrashes.mixins.json",
-    "custommainmenu.mixins.json"
+    "custommainmenu.mixins.json",
+    "oldids.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.14.8",
