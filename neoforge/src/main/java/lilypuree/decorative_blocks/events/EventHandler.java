@@ -19,6 +19,7 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
@@ -69,7 +70,8 @@ public class EventHandler {
     public static void onProjectileCollisionEvent(ProjectileImpactEvent event) {
         Projectile potion = event.getProjectile();
         Level world = potion.getCommandSenderWorld();
-        BlockPos pos = potion.blockPosition();
+        // the projectile has not been moved to the point of impact yet
+        BlockPos pos = event.getRayTraceResult() instanceof BlockHitResult hit ? hit.getBlockPos() : BlockPos.containing(event.getRayTraceResult().getLocation());
         BlockState state = world.getBlockState(pos);
         if (world.isClientSide) return;
         if (potion instanceof ThrownPotion thrown && thrown.getItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).is(Potions.WATER)) {

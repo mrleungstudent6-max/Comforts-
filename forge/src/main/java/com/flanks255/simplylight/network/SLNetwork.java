@@ -11,8 +11,8 @@ public class SLNetwork {
     public static SimpleChannel register() {
         final SimpleChannel network = ChannelBuilder.named(name).networkProtocolVersion(1).simpleChannel();
 
-        network.messageBuilder(OpenEdgeEditorPacket.class).codec(OpenEdgeEditorPacket.STREAM_CODEC).consumer((packet, ctx) -> ctx.enqueueWork(() -> ClientPacketStuff.OpenEdgeEditorPacket(packet))).add();
-        network.messageBuilder(UpdateEdgeLightPacket.class).codec(UpdateEdgeLightPacket.STREAM_CODEC).consumer((packet, ctx) -> ctx.enqueueWork(() -> EdgeLight.updateShape(ctx.getSender(), packet.pos(), packet.state()))).add();
+        network.messageBuilder(OpenEdgeEditorPacket.class).codec(OpenEdgeEditorPacket.STREAM_CODEC).consumerNetworkThread((packet, ctx) -> { ctx.enqueueWork(() -> ClientPacketStuff.OpenEdgeEditorPacket(packet)); ctx.setPacketHandled(true); }).add();
+        network.messageBuilder(UpdateEdgeLightPacket.class).codec(UpdateEdgeLightPacket.STREAM_CODEC).consumerNetworkThread((packet, ctx) -> { ctx.enqueueWork(() -> EdgeLight.updateShape(ctx.getSender(), packet.pos(), packet.state())); ctx.setPacketHandled(true); }).add();
         network.build();
 
         return network;

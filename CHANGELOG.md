@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 Prior to version 6.0.0, this project used MCVERSION-MAJORMOD.MAJORAPI.MINOR.PATCH.
 
+## [9.1.1+1.21.1] - 2026.12.27
+### Fixed
+- [Forge/NeoForge] Fixed splash water bottles not putting out braziers
+- [Forge] Fixed an error in the log when opening the edge light editor
+
 ## [9.1.0+1.21.1] - 2026.12.25
 ### Added
 - Added all the blocks and features of Decorative Blocks 4.1.3 by Lilypuree and Stohun, ported to 1.21.1
