@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 Prior to version 6.0.0, this project used MCVERSION-MAJORMOD.MAJORAPI.MINOR.PATCH.
 
+## [17.3.0+26.3] - 2026.12.27
+### Added
+- Added all the doors of Ultimate Doors 1.1.0: Macaw's Doors, Malisis Doors (with its library Malisis Core), Dramatic Doors, Extra Doors and Door Knocking
+### Changed
+- Remove Ultimate Doors, or the original door mods, before using this version. Blocks and items from them are kept
+- Fabric needs Fabric Loader 0.20.1 or newer and the version of Fabric API that Ultimate Doors needs
+
 ## [17.2.1+26.3] - 2026.12.26
 Unofficial port, not released or supported by the original authors.
 ### Fixed

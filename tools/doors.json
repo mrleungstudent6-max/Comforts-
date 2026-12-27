@@ -1,0 +1,17 @@
+{
+  "commit": "c48f51108fe740c411896faa8d57787e6a7be7bd",
+  "jars": {
+    "fabric": {
+      "file": "Fabric26.3-UltimateDoors-1.1.0_projectid-1896395.jar",
+      "sha256": "337e868b41ddbd1d011c4a2e8d4367dc9bad1abe2a13ea96fe0ccbf4171eed99"
+    },
+    "forge": {
+      "file": "Forge26.3-UltimateDoors-1.1.0_projectid-1896395.jar",
+      "sha256": "20eb0c10658612f6296fda517bc4e6dd0461be0871f7df58d310ecf231de60a8"
+    },
+    "neoforge": {
+      "file": "NeoForge26.3-UltimateDoors-1.1.0_projectid-1896395.jar",
+      "sha256": "31ffe23f2dbf7b3249fd2f9125105790342ed5efb0b93f1265ee40626e46b8c7"
+    }
+  }
+}
