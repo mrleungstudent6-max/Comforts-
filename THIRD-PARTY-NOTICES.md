@@ -1,6 +1,6 @@
 # Third-party notices
 
-This is an unofficial fork that combines eight mods in one file. It is not made, endorsed or
+Cozy Home 8-in-1 is an unofficial fork of Comforts that combines eight mods in one file. It is not made, endorsed or
 supported by the authors of the original mods. Please report problems to
 https://github.com/mrleungstudent6-max/Comforts-/issues and not to them.
 
