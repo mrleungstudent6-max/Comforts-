@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 Prior to version 6.0.0, this project used MCVERSION-MAJORMOD.MAJORAPI.MINOR.PATCH.
 
+## [17.3.1+26.3] - 2026.12.28
+### Changed
+- The combined mod is now called Cozy Home 8-in-1. Only the shown name, the descriptions and the file name are new. The mod id is still `comforts`, and worlds and settings are kept
+- Remove the old file, whose name starts with `comforts-`, before using this version
+
 ## [17.3.0+26.3] - 2026.12.27
 ### Added
 - Added all the doors of Ultimate Doors 1.1.0: Macaw's Doors, Malisis Doors (with its library Malisis Core), Dramatic Doors, Extra Doors and Door Knocking
