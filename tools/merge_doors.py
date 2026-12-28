@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Adds Ultimate Doors to the built jars of this branch: 8 mods in one file.
+"""Makes Cozy Home 8-in-1: adds Ultimate Doors to the built jars of this branch.
 
   python3 tools/merge_doors.py [output folder]          (after "gradlew build")
 
@@ -12,6 +12,9 @@ import hashlib, io, json, os, re, sys, urllib.request, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = ('CHANGELOG.md', 'README.md', 'THIRD-PARTY-NOTICES.md')
 TOMLS = ('META-INF/mods.toml', 'META-INF/neoforge.mods.toml')
+NAME = 'Cozy Home 8-in-1'  # only what people see; the mod id stays comforts, so worlds and add-ons keep working
+FILE = 'cozy-home-8in1'
+ABOUT = 'Comforts, Decorative Blocks, Simply Light and five door mods in one file. Unofficial, not made by the original authors.'
 SUMMARY = 'Includes the blocks of the Decorative Blocks and Simply Light mods.'
 SUMMARY_8 = ('Includes the blocks of the Decorative Blocks and Simply Light mods, and the doors of Ultimate Doors: '
              "Macaw's Doors, Malisis Doors, Dramatic Doors, Extra Doors and Door Knocking.")
@@ -53,21 +56,24 @@ def merge_toml(ours, doors, version):
     """The doors keep their own mods and dependencies; the lines before the first table are ours."""
     ours, doors = text(ours), text(doors)
     ours = re.sub(r'(modId\s*=\s*"comforts"\s*version\s*=\s*")[^"]*', lambda m: m[1] + version, ours, count=1)
-    if SUMMARY not in ours:
-        raise SystemExit('The description of Comforts was not found')
-    ours = ours.replace(SUMMARY, SUMMARY_8)
+    ours, names = re.subn(r'(displayName\s*=\s*)"Comforts"', lambda m: f'{m[1]}"{NAME}"', ours)
+    ours, texts = re.subn(r"(description\s*=\s*'''\n?)(?=Adds sleeping bags)", lambda m: f'{m[1]}{ABOUT}\n', ours)
+    if SUMMARY not in ours or names != 1 or texts != 1:
+        raise SystemExit('The name or description of Comforts was not found')
+    ours = ours.replace(SUMMARY, SUMMARY_8).replace('(bundled with Comforts)', f'(bundled with {NAME})')
     doors = doors[re.search(r'^\[\[', doors, re.M).start():]
-    doors = doors.replace('displayName = "Ultimate Doors"', 'displayName = "Ultimate Doors (bundled with Comforts)"')
+    doors = doors.replace('displayName = "Ultimate Doors"', f'displayName = "Ultimate Doors (bundled with {NAME})"')
     return ours.rstrip() + '\n\n' + doors
 
 
 def merge_fabric(ours, doors, version):
     a, b = json.loads(ours), json.loads(doors)
     a['version'] = version
+    a['name'] = NAME
     a['provides'] += [b['id']] + b['provides']
     if SUMMARY not in a['description']:
         raise SystemExit('The description of Comforts was not found')
-    a['description'] = a['description'].replace(SUMMARY, SUMMARY_8)
+    a['description'] = ABOUT + '\n' + a['description'].replace(SUMMARY, SUMMARY_8)
     a['authors'] += [f'{x} (Ultimate Doors)' for x in b['authors'] + b.get('contributors', [])]
     for key, value in b['entrypoints'].items():
         a['entrypoints'].setdefault(key, []).extend(value)
@@ -92,6 +98,7 @@ def manifest(data):
 
 def merge_manifest(ours, doors, version):
     a, b = manifest(ours), manifest(doors)
+    a['Specification-Title'] = NAME
     for key in ('Specification-Version', 'Implementation-Version'):
         a[key] = version
     configs = [m['MixinConfigs'] for m in (a, b) if 'MixinConfigs' in m]
@@ -155,4 +162,4 @@ if __name__ == '__main__':
         # COMFORTS_JARS: where the jars without the doors are, if not in the build folders
         source = os.environ.get('COMFORTS_JARS', '').replace('{loader}', loader) \
             or os.path.join(ROOT, loader, 'build', 'libs', f'comforts-{loader}-{version}.jar')
-        merge(loader, version, source, os.path.join(output, f'comforts-{loader}-{version}.jar'))
+        merge(loader, version, source, os.path.join(output, f'{FILE}-{loader}-{version}.jar'))
