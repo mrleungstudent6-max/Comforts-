@@ -1,4 +1,4 @@
-# Comforts [![License: LGPL v3](https://img.shields.io/badge/License-LGPL%20v3-blue.svg?&style=flat-square)](https://www.gnu.org/licenses/lgpl-3.0) [![ko-fi](https://img.shields.io/badge/Support%20Me-Ko--fi-%23FF5E5B?style=flat-square)](https://ko-fi.com/C0C1NL4O)
+# Cozy Home 8-in-1 安樂窩八合一 [![License: LGPL v3](https://img.shields.io/badge/License-LGPL%20v3-blue.svg?&style=flat-square)](https://www.gnu.org/licenses/lgpl-3.0) [![ko-fi](https://img.shields.io/badge/Support%20Me-Ko--fi-%23FF5E5B?style=flat-square)](https://ko-fi.com/C0C1NL4O)
 
 Comforts is a mod that adds sleeping bags and hammocks to Minecraft. These items can be used just
 like beds except they do not set a player's spawn point on use, safely preserving a player's spawn
@@ -8,7 +8,7 @@ an inverse bed, turning day to night.
 
 ## Unofficial eight-in-one fork
 
-This branch combines eight mods in one file:
+Cozy Home 8-in-1 is an unofficial fork of Comforts. It combines eight mods in one file. The mod id is still `comforts`:
 
 | Mod | Authors |
 |---|---|
