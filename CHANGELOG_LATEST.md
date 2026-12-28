@@ -2,9 +2,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 This is a copy of the changelog for the most recent version. For the full version history, go [here](https://github.com/illusivesoulworks/comforts/blob/1.21.x/CHANGELOG.md).
 
-## [12.2.0+1.21.8] - 2026.12.27
-### Added
-- Added all the doors of Ultimate Doors 1.1.0: Macaw's Doors, Malisis Doors (with its library Malisis Core), Dramatic Doors, Extra Doors and Door Knocking
+## [12.2.1+1.21.8] - 2026.12.28
 ### Changed
-- Remove Ultimate Doors, or the original door mods, before using this version. Blocks and items from them are kept
-- Fabric needs Fabric Loader 0.20.1 or newer and the version of Fabric API that Ultimate Doors needs
+- The combined mod is now called Cozy Home 8-in-1. Only the shown name, the descriptions and the file name are new. The mod id is still `comforts`, and worlds and settings are kept
+- Remove the old file, whose name starts with `comforts-`, before using this version
