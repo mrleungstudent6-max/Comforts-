@@ -10,7 +10,7 @@
 |---|---|---|
 | CraftTweaker | `com.blamejared.crafttweaker` | `scripts/*.zs`、`/ct` |
 | LootTweaker | `api/loot/tweak`、`impl/loot/tweak` | `import mods.loottweaker.LootTweaker;`、`/ct loot_table <id>` 睇 pool 同 entry 名 |
-| TmCrashes | `com.tmcrashes`,各 loader 嘅部分喺 `com.tmcrashes.platform` | `/tmcrashes scan`、標題同暫停畫面左上角嘅掣、`tmcrashes/report.txt` |
+| TmCrashes | `com.tmcrashes`,各 loader 嘅部分喺 `com.tmcrashes.platform` | `/tmcrashes scan`、工作坊同暫停畫面左上角嘅掣、標題畫面嘅掣(3.0.0 起預設關)、`tmcrashes/report.txt` |
 | Custom Main Menu | `lumien.custommainmenu`,各 loader 嘅部分喺各自嘅 `lumien.custommainmenu.loader` | 標題畫面右上角嘅掣;`config/custommainmenu.json`、`config/CustomMainMenu/*.json` |
 
 ### 改戰利品表

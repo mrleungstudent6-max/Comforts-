@@ -15,6 +15,8 @@
   "changefix.conflicts.tooltip": "找出不同模組互相衝突的配方，並修正",
   "changefix.menu": "標題畫面",
   "changefix.menu.tooltip": "移動、新增和刪除標題畫面上的東西",
+  "changefix.tmcrashes": "TmCrashes",
+  "changefix.tmcrashes.tooltip": "完整報告：哪些模組可能衝突或崩潰，以及原因",
   "changefix.old_worlds": "舊世界",
   "changefix.old_worlds.tooltip": "查看哪些改了名的方塊和物品會保留",
   "changefix.changes": "我的改動",

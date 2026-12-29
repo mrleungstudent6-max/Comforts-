@@ -15,6 +15,8 @@
   "changefix.conflicts.tooltip": "Find recipes of different mods that block each other, and fix them",
   "changefix.menu": "Title screen",
   "changefix.menu.tooltip": "Move, add and delete everything on the title screen",
+  "changefix.tmcrashes": "TmCrashes",
+  "changefix.tmcrashes.tooltip": "The full report: which mods may clash or crash, and why",
   "changefix.old_worlds": "Old worlds",
   "changefix.old_worlds.tooltip": "See which renamed blocks and items are kept",
   "changefix.changes": "My changes",

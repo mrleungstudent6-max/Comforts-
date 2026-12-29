@@ -22,7 +22,7 @@ public abstract class TitleScreenMixin extends Screen {
     @Inject(method = "init", at = @At("TAIL"))
     private void changefix$addButton(CallbackInfo info) {
         if (Options.WORKSHOP_BUTTON.get()) {
-            addRenderableWidget(Button.builder(Component.literal(Workshop.NAME), button -> Workshop.enter(this)).bounds(98, 4, 120, 20).build());
+            addRenderableWidget(Button.builder(Component.literal(Workshop.NAME), button -> Workshop.enter(this)).bounds(Options.TMCRASHES_BUTTON.get() ? 98 : 4, 4, 120, 20).build());
         }
     }
 }

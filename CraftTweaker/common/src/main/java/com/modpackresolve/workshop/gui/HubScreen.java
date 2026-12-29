@@ -3,6 +3,7 @@ package com.modpackresolve.workshop.gui;
 import com.modpackresolve.workshop.Changes;
 import com.modpackresolve.workshop.WorkCompat;
 import com.modpackresolve.workshop.Workshop;
+import com.tmcrashes.client.ReportScreen;
 import java.util.function.Function;
 import lumien.custommainmenu.compat.Compat;
 import lumien.custommainmenu.compat.Gfx;
@@ -27,7 +28,8 @@ public final class HubScreen extends WorkScreen {
         feature(left, y + step, w, "conflicts", "minecraft:spyglass", ConflictScreen::new);
         feature(right, y + step, w, "menu", "minecraft:painting", MenuEditScreen::new);
         feature(left, y + 2 * step, w, "old_worlds", "minecraft:mossy_cobblestone", OldWorldsScreen::new);
-        button(right, y + 2 * step, w, () -> t("changefix.changes") + " (" + Changes.all().size() + ")", "changefix.changes.tooltip", () -> Compat.setScreen(new ChangesScreen(this)))
+        feature(right, y + 2 * step, w, "tmcrashes", "minecraft:tnt", ReportScreen::new);
+        button(left, y + 3 * step, w * 2 + 8, () -> t("changefix.changes") + " (" + Changes.all().size() + ")", "changefix.changes.tooltip", () -> Compat.setScreen(new ChangesScreen(this)))
                 .icon("minecraft:writable_book", 26);
         int bottom = height - 50;
         button(left, bottom, w * 2 + 8, () -> Changes.unapplied() ? "\u00a7a" + t("changefix.apply") : t("changefix.apply_none"), "changefix.apply.tooltip",
