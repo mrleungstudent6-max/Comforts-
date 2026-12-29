@@ -3,9 +3,9 @@
 > **非官方移植版 / Unofficial port**
 >
 > 呢個 branch 係 [Comforts](https://github.com/illusivesoulworks/comforts)（作者 Illusive Soulworks）嘅
-> Minecraft **26.4 / 26.4.1** 移植版，支援 Fabric, Forge 同 NeoForge。有問題請喺呢個 repo 報告，唔好搵原作者。
+> Minecraft **26.4.1** 移植版，支援 Fabric, Forge 同 NeoForge（NeoForge 亦可以用喺 26.4）。有問題請喺呢個 repo 報告，唔好搵原作者。
 >
-> This branch is an unofficial port of Comforts by Illusive Soulworks to Minecraft **26.4 / 26.4.1** (Fabric, Forge and NeoForge).
+> This branch is an unofficial port of Comforts by Illusive Soulworks to Minecraft **26.4.1** (Fabric, Forge and NeoForge; the NeoForge file also runs on 26.4).
 > Please report problems with it here, not to the original author. The download and support links below are for the
 > official releases. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 >
