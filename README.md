@@ -40,7 +40,8 @@ up your worlds first, and remove the original mods and Ultimate Doors.
 Nine doors have a new name, because another mod had the same: the `*_glass_door` doors of Extra Doors are now
 `extra_*_glass_door`, and the `jail_door` of Malisis Doors is now `malisis_jail_door`.
 
-The old IDs still work in commands, data packs and resource packs. `common/src/main/java/cozyhome/CozyIds.java` has the
+The old IDs still work in commands, data packs and resource packs. Only `/gamerule` needs the new ID:
+`cozyhome:disable_thatch`. `common/src/main/java/cozyhome/CozyIds.java` has the
 rules. The idea is from BMC Pale Garden Patcher by MuonR.
 
 The five door mods come from [Ultimate Doors](https://github.com/mrleungstudent6-max/Door), where their source code is.
