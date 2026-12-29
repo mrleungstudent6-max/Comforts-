@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "lift_pillars",
+  "key": {
+    "x": {
+      "item": "minecraft:stripped_dark_oak_log"
+    },
+    "w": {
+      "item": "minecraft:red_sandstone_wall"
+    }
+  },
+  "pattern": [
+    "x",
+    "w",
+    "x"
+  ],
+  "result": {
+    "count": 2,
+    "item": "upper:dark_oak_lift_pillar"
+  },
+  "show_notification": true
+}

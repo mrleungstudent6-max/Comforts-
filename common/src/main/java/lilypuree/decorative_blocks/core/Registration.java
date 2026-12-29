@@ -6,6 +6,7 @@ import lilypuree.decorative_blocks.fluid.ThatchFluid;
 import lilypuree.decorative_blocks.platform.Services;
 import com.illusivesoulworks.comforts.common.registry.RegistryProvider;
 import com.illusivesoulworks.comforts.common.registry.RegistryObject;
+import net.mcreator.upper.LiftPillars;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -64,6 +65,7 @@ public class Registration {
             output.accept(DBItems.STONE_PILLAR::get);
             output.accept(DBItems.ROCKY_DIRT::get);
             DBItems.BEAM_ITEMBLOCKS.values().forEach(regObject -> output.accept(regObject::get));
+            LiftPillars.ALL.forEach(regObject -> output.accept(regObject::get));
             DBItems.SEAT_ITEMBLOCKS.values().forEach(regObject -> output.accept(regObject::get));
             DBItems.SUPPORT_ITEMBLOCKS.values().forEach(regObject -> output.accept(regObject::get));
             DBItems.PALISADE_ITEMBLOCKS.values().forEach(regObject -> output.accept(regObject::get));

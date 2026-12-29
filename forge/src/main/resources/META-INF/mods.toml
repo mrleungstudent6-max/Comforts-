@@ -5,6 +5,13 @@ logoBlur=false
 issueTrackerURL="${issue_tracker}"
 logoFile="${mod_id}_icon.png"
 [[mods]]
+    modId = "cozyhome"
+    version = "${version}"
+    displayName = "Cozy Home"
+    logoFile = "cozyhome_icon.png"
+    authors = "mrleungstudent6-max"
+    description = '''The mod which the others are bundled with.'''
+[[mods]]
 modId="${mod_id}"
 version="${version}"
 displayName="${mod_name}"
@@ -31,6 +38,13 @@ logoFile="simplylight_logo.png"
 description='''
 Simple light, for a complicated world.
 '''
+[[mods]]
+modId="upper"
+version="1.2.0"
+displayName="Red Sandstone Upper (bundled with ${mod_name})"
+displayURL="https://github.com/mrleungstudent6-max/Comforts-"
+authors="mrleungstudent6-max"
+description='''Lift pillars and red sandstone walls that lift items to the container above.'''
 [[dependencies.comforts]]
     modId="forge"
     mandatory=true

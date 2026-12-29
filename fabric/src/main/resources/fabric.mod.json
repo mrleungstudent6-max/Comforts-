@@ -4,14 +4,16 @@
   "version": "${version}",
   "provides": [
     "decorative_blocks",
-    "simplylight"
+    "simplylight",
+    "upper"
   ],
   "name": "${mod_name}",
   "description": "${mod_description}",
   "authors": [
     "${mod_author}",
     "Lilypuree, Stohun (Decorative Blocks)",
-    "Flanks255 (Simply Light)"
+    "Flanks255 (Simply Light)",
+    "mrleungstudent6-max (Red Sandstone Upper)"
   ],
   "contact": {
     "issues": "${issue_tracker}"
@@ -26,7 +28,8 @@
     "main": [
       "com.illusivesoulworks.comforts.ComfortsFabricMod",
       "lilypuree.decorative_blocks.DecorativeBlocks",
-      "com.flanks255.simplylight.SimplyLight"
+      "com.flanks255.simplylight.SimplyLight",
+      "net.mcreator.upper.UpperMod"
     ],
     "client": [
       "com.illusivesoulworks.comforts.ComfortsFabricClientMod",
