@@ -8,7 +8,7 @@ This is a copy of the changelog for the most recent version. For the full versio
 - Added lift pillars in 11 kinds of wood. They lift items without Fast Trade. Pillars on top of each other work as one
 ### Changed
 - The combined mod is now called Cozy Home 9-in-1
-- The mod id is now `cozyhome`, and all blocks and items have an ID that starts with `cozyhome:`. The old IDs still work in commands and data packs
+- The mod id is now `cozyhome`, and all blocks and items have an ID that starts with `cozyhome:`. The old IDs still work in commands and data packs. Only `/gamerule` needs the new ID: `cozyhome:disable_thatch`
 - Worlds with the old IDs are converted when you open them. This cannot be undone, so back up your world first
 - The `*_glass_door` doors of Extra Doors are now `cozyhome:extra_*_glass_door`, and the `jail_door` of Malisis Doors is now `cozyhome:malisis_jail_door`, because other doors had the same names
 - Remove the old file, whose name starts with `cozy-home-8in1-` or `comforts-`, and Red Sandstone Upper before using this version. Worlds, settings and bought abilities are kept
