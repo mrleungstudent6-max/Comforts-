@@ -1,0 +1,14 @@
+{
+  "block.upper.oak_lift_pillar": "Oak Lift Pillar",
+  "block.upper.birch_lift_pillar": "Birch Lift Pillar",
+  "block.upper.spruce_lift_pillar": "Spruce Lift Pillar",
+  "block.upper.acacia_lift_pillar": "Acacia Lift Pillar",
+  "block.upper.jungle_lift_pillar": "Jungle Lift Pillar",
+  "block.upper.dark_oak_lift_pillar": "Dark Oak Lift Pillar",
+  "block.upper.mangrove_lift_pillar": "Mangrove Lift Pillar",
+  "block.upper.cherry_lift_pillar": "Cherry Lift Pillar",
+  "block.upper.bamboo_lift_pillar": "Bamboo Lift Pillar",
+  "block.upper.crimson_lift_pillar": "Crimson Lift Pillar",
+  "block.upper.warped_lift_pillar": "Warped Lift Pillar",
+  "message.upper.locked": "Red sandstone walls only lift items after buying the ability with the Fast Trade mod. Lift pillars always work."
+}

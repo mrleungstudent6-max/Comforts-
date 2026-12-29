@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "lift_pillars",
+  "key": {
+    "x": {
+      "item": "minecraft:stripped_crimson_stem"
+    },
+    "w": {
+      "item": "minecraft:red_sandstone_wall"
+    }
+  },
+  "pattern": [
+    "x",
+    "w",
+    "x"
+  ],
+  "result": {
+    "id": "upper:crimson_lift_pillar",
+    "count": 2
+  },
+  "show_notification": true
+}

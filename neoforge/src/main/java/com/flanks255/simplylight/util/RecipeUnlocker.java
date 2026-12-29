@@ -1,5 +1,6 @@
 package com.flanks255.simplylight.util;
 
+import cozyhome.CozyNamespaces;
 import com.flanks255.simplylight.SimplyLightCommon;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
@@ -33,7 +34,7 @@ public class RecipeUnlocker {
             MinecraftServer server = player.getServer();
             if (server != null) {
                 var recipes = new ArrayList<>(server.getRecipeManager().getRecipes());
-                recipes.removeIf((recipe -> !recipe.id().getNamespace().contains(SimplyLightCommon.MODID)));
+                recipes.removeIf((recipe -> !CozyNamespaces.of(recipe.id()).equals(SimplyLightCommon.MODID)));
                 player.awardRecipes(recipes);
                 tag.putInt(modTag, version);
             }
