@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "lift_pillars",
+  "key": {
+    "x": "minecraft:stripped_spruce_log",
+    "w": "minecraft:red_sandstone_wall"
+  },
+  "pattern": [
+    "x",
+    "w",
+    "x"
+  ],
+  "result": {
+    "id": "upper:spruce_lift_pillar",
+    "count": 2
+  },
+  "show_notification": true
+}

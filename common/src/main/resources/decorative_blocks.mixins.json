@@ -8,7 +8,10 @@
     "GameRuleRegistryFixMixin",
     "ItemEntityMixin",
     "WalkNodeEvaluatorMixin",
-    "ItemAccessor"
+    "ItemAccessor",
+    "UpperBlockMixin",
+    "UpperLevelChunkMixin",
+    "UpperServerLevelMixin"
   ],
   "server": [],
   "injectors": {
