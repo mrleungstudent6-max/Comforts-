@@ -64,6 +64,7 @@ final class ConflictScreen extends WorkScreen {
         if (shown == null) return;
         for (Map.Entry<Finding.Severity, List<Finding>> group : shown.bySeverity().entrySet()) {
             for (Finding finding : group.getValue()) {
+                if (group.getKey() == Finding.Severity.INFORMATION) continue; // these never block each other
                 String[] pair = finding.subject().split("  <->  ");
                 if (!finding.category().startsWith("Recipe") || pair.length != 2) {
                     if (group.getKey() == Finding.Severity.CONFIRMED || group.getKey() == Finding.Severity.HIGH_RISK) others++;

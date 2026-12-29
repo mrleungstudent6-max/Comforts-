@@ -51,6 +51,10 @@ public final class MenuScreen extends BaseScreen {
 		for (GuiEventListener widget : children()) {
 			if (!(widget instanceof AbstractButton) || widget instanceof MenuButton || !Compat.isVisible((AbstractButton) widget)) continue;
 			AbstractButton button = (AbstractButton) widget;
+			if (button instanceof ConfigButton) {
+				((ConfigButton) button).draw(gfx, button.getX(), button.getY(), false);
+				continue;
+			}
 			String text = button.getWidth() < 40 ? "" : button.getMessage().getString();
 			gfx.button(button.getX(), button.getY(), button.getWidth(), button.getHeight(), true, false);
 			gfx.centeredText(text, button.getX() + button.getWidth() / 2, button.getY() + (button.getHeight() - 8) / 2, 0xFFFFFF, true);

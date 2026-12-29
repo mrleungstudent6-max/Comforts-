@@ -282,6 +282,18 @@ public final class MenuEditScreen extends WorkScreen {
         }
     }
 
+    /** Width and height with the proportions of the picture, the longer side is as long as given. */
+    private static int[] pictureSize(String picture, int longest) {
+        try {
+            java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(MenuConfigs.folder().resolve("pictures").resolve(picture.substring(6)).toFile());
+            int w = image.getWidth(), h = image.getHeight(), most = Math.max(w, h);
+            return new int[] {Math.max(4, longest * w / most), Math.max(4, longest * h / most)};
+        } catch (java.io.IOException | RuntimeException e) {
+            Workshop.LOG.error("Cannot read the picture {}", picture, e);
+            return new int[] {longest, longest};
+        }
+    }
+
     private void addPicture() {
         List<String> pictures = pictures();
         if (pictures.isEmpty()) {
@@ -293,18 +305,16 @@ public final class MenuEditScreen extends WorkScreen {
         JsonObject selected = "images".equals(category) ? selected() : null;
         int now = selected == null || !selected.has("image") || !selected.get("image").isJsonPrimitive() ? -1 : pictures.indexOf(selected.get("image").getAsString());
         if (now >= 0 && pictures.size() > 1) { // again: the next picture
-            selected.addProperty("image", pictures.get((now + 1) % pictures.size()));
+            String next = pictures.get((now + 1) % pictures.size());
+            int[] size = pictureSize(next, Math.max(selected.get("width").getAsInt(), selected.get("height").getAsInt()));
+            selected.addProperty("image", next);
+            selected.addProperty("width", size[0]);
+            selected.addProperty("height", size[1]);
             refresh();
             return;
         }
-        int w = 128, h = 128;
-        try {
-            java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(MenuConfigs.folder().resolve("pictures").resolve(pictures.get(0).substring(6)).toFile());
-            if (image.getWidth() > image.getHeight()) h = Math.max(4, w * image.getHeight() / image.getWidth());
-            else w = Math.max(4, h * image.getWidth() / image.getHeight());
-        } catch (java.io.IOException | RuntimeException e) {
-            Workshop.LOG.error("Cannot read the picture {}", pictures.get(0), e);
-        }
+        int[] size = pictureSize(pictures.get(0), 128);
+        int w = size[0], h = size[1];
         JsonObject element = element(-w / 2, -h / 2);
         element.addProperty("image", pictures.get(0));
         element.addProperty("width", w);

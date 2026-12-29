@@ -72,6 +72,11 @@ final class RecipesScreen extends WorkScreen {
             if (removal != null || replacement != null) {
                 row.color = removal != null ? RED : GREEN;
                 row.detail = t(removal != null ? "changefix.will_remove" : "changefix.will_change");
+                if (replacement != null && removal == null) { // what it makes after Apply
+                    row.icon = Changes.string(replacement, "output");
+                    int count = Changes.integer(replacement, "count", 1);
+                    row.title = (count > 1 ? count + "x " : "") + WorkCompat.name(row.icon);
+                }
                 if (replacement != null) row.act("changefix.edit", WHITE, () -> Compat.setScreen(new RecipeEditScreen(this, replacement)));
                 row.act("changefix.undo", GREEN, () -> {
                     if (removal != null) Changes.delete(removal);
