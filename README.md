@@ -1,4 +1,4 @@
-# Cozy Home 8-in-1 安樂窩八合一 [![License: LGPL v3](https://img.shields.io/badge/License-LGPL%20v3-blue.svg?&style=flat-square)](https://www.gnu.org/licenses/lgpl-3.0) [![ko-fi](https://img.shields.io/badge/Support%20Me-Ko--fi-%23FF5E5B?style=flat-square)](https://ko-fi.com/C0C1NL4O)
+# Cozy Home 9-in-1 安樂窩九合一 [![License: LGPL v3](https://img.shields.io/badge/License-LGPL%20v3-blue.svg?&style=flat-square)](https://www.gnu.org/licenses/lgpl-3.0) [![ko-fi](https://img.shields.io/badge/Support%20Me-Ko--fi-%23FF5E5B?style=flat-square)](https://ko-fi.com/C0C1NL4O)
 
 Comforts is a mod that adds sleeping bags and hammocks to Minecraft. These items can be used just
 like beds except they do not set a player's spawn point on use, safely preserving a player's spawn
@@ -6,23 +6,31 @@ point at their home base. Just like beds, they also come in 16 different colors!
 that sleeping bags can be stacked and are more convenient to use on adventures and hammocks are like
 an inverse bed, turning day to night.
 
-## Unofficial eight-in-one fork
+## Unofficial nine-in-one fork
 
-Cozy Home 8-in-1 is an unofficial fork of Comforts. It combines eight mods in one file. The mod id is still `comforts`:
+Cozy Home 9-in-1 is an unofficial fork of Comforts. It combines nine mods in one file, with one id: `cozyhome`.
 
 | Mod | Authors |
 |---|---|
 | [Comforts](https://github.com/illusivesoulworks/comforts) | Illusive Soulworks |
 | [Decorative Blocks](https://github.com/lilypuree/Decorative-Blocks) | Lilypuree, Stohun |
 | [Simply Light](https://github.com/Flanks255/simplylight) | Flanks255 |
+| Red Sandstone Upper | mrleungstudent6-max |
 | [Macaw's Doors](https://github.com/sketchmacaw/MacawsDoors) | Sketch Macaw, Sketch Peachy |
 | [Malisis Doors Revived](https://github.com/NadienDevMC/Malisis-Doors-Revived) | Ordinastie, NadienDev, Modern Mods |
 | [Dramatic Doors](https://github.com/Kitteh6660/DramaticDoors) | FizzWare, Kitteh6660, WenXin2 |
 | [Extra Doors](https://github.com/ExtraCrafTX/ExtraDoors) | ExtraCrafTX |
 | [Door Knocking](https://github.com/Dragon-Seeker/door-knocking) | Blodhgarm, froyo4u |
 
-All blocks and items keep their original IDs, so existing worlds keep them. Remove the original mods and Ultimate Doors
-first, and back up your worlds.
+All blocks and items have an ID that starts with `cozyhome:`. Worlds made with the original mods, or with an older file of
+this fork, are converted when you open them. This cannot be undone: the original mods cannot read a converted world. Back
+up your worlds first, and remove the original mods and Ultimate Doors.
+
+Nine doors have a new name, because another mod had the same: the `*_glass_door` doors of Extra Doors are now
+`extra_*_glass_door`, and the `jail_door` of Malisis Doors is now `malisis_jail_door`.
+
+The old IDs still work in commands, data packs and resource packs. `common/src/main/java/cozyhome/CozyIds.java` has the
+rules. The idea is from BMC Pale Garden Patcher by MuonR.
 
 The five door mods come from [Ultimate Doors](https://github.com/mrleungstudent6-max/Door), where their source code is.
 To build the combined jars, build this branch and then add the doors. The result is in `build/merged`:
@@ -36,6 +44,13 @@ python3 tools/merge_doors.py
 ```
 
 ## Features
+
+### Lift Pillar
+Put a lift pillar between two containers. It moves items from the container below to the container above, one item
+every 8 ticks like a hopper. Pillars on top of each other work as one. The recipe is a red sandstone wall between two
+stripped logs, from top to bottom, and gives two pillars.
+
+Red sandstone walls do the same, but in survival mode you have to buy this ability first with the Fast Trade mod.
 
 ### Sleeping Bag
 The recipe for the sleeping bag is simply three pieces of matching color wool in a straight line.

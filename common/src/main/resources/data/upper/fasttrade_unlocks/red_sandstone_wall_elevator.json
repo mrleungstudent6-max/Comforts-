@@ -1,0 +1,11 @@
+{
+  "profession": "minecraft:toolsmith",
+  "cost": [
+    {
+      "item": "minecraft:lapis_block",
+      "count": 1
+    }
+  ],
+  "unlock": "red_sandstone_wall_elevator",
+  "priority": 0
+}
