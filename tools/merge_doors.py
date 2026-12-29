@@ -233,7 +233,7 @@ def unify(files):
                     raise SystemExit(f'{path} is in {mod} and {origins[path]}')
             elif folder == 'lang':  # the old keys stay too, for texts in the code
                 for key, value in json.loads(data.decode('utf-8-sig')).items():
-                    k = re.fullmatch(r'(block|item|entity|fluid)\.%s\.([^.]+)(\..*)?' % mod, key)
+                    k = re.fullmatch(r'(block|item|entity|fluid|fluid_type|gamerule|tag\.item|tag\.block|tag\.fluid)\.%s\.([^.]+)(\..*)?' % mod, key)
                     if k and lang.setdefault(file, {}).setdefault(f'{k[1]}.{ID}.{rename(mod, k[2])}{k[3] or ""}', value) != value:
                         raise SystemExit(f'Two texts: {file} {key}')
             elif folder is None and file == 'sounds.json':
