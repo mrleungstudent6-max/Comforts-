@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "upper:oak_lift_pillar",
+    "upper:birch_lift_pillar",
+    "upper:spruce_lift_pillar",
+    "upper:acacia_lift_pillar",
+    "upper:jungle_lift_pillar",
+    "upper:dark_oak_lift_pillar",
+    "upper:mangrove_lift_pillar",
+    "upper:cherry_lift_pillar",
+    "upper:bamboo_lift_pillar",
+    "upper:crimson_lift_pillar",
+    "upper:warped_lift_pillar"
+  ]
+}
