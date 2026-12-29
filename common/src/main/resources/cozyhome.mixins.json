@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cozyhome.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "IdentifierMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
