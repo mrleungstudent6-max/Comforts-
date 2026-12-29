@@ -33,6 +33,17 @@ LootTweaker.newTable("mypack:reward", "minecraft:chest").addPool("main", 1, 1).a
 - 原版 LootTweaker 嘅 `setMetadata` 冇咗(新版冇 metadata),用 `setComponents`;`setNBT` 寫入 `custom_data`。
 - 測試:`dev_scripts/verify/loot.zs` 同 `loot.txt`。
 
+### Change & Fix 5-in-1（工作坊,3.0.0 起,暫時只有 26.4.1）
+
+- 程式喺 `com.modpackresolve.workshop`,mixin 喺 `changefix.mixins.json`,文字喺 `assets/changefix/lang`。
+- 三個入口:標題畫面嘅掣(`custommainmenu.json` 嘅 `workshop_button`,可以熄)、Custom Main Menu 設定頁嘅「工作坊」、
+  「建立世界」嘅遊戲模式。世界資料夾有 `change_and_fix.txt` 就係工作坊世界。
+- 改動儲存喺 `config/change_and_fix/changes.json`,再產生 `scripts/change_and_fix/recipes.zs` 同 `loot.zs`
+  (`#priority -100`,喺玩家自己嘅 script 之後行)。冇 `changes.json` 就唔會掂嗰兩個檔案。
+- 模組冇裝:用 `#onlyif modloaded` 略過;物品已經唔存在:開遊戲時重新產生 script 並略過,唔會令其他 script 失效。
+- 伺服器:要將 `scripts/change_and_fix` 抄去伺服器同每個玩家。
+- 順手修正咗原版嘅問題:1.21.2 起 `recipes.removeByName` 同 `recipes.removeByRegex` 比較錯咗 id,前者乜都刪唔到。
+
 ### Custom Main Menu 同獨立版 2.2.0 嘅分別
 
 - 來源:<https://github.com/mrleungstudent6-max/MC> 嘅 `custom-main-menu`;嗰邊用 `//#if` 出各版本,呢度放已處理好嘅 code。
