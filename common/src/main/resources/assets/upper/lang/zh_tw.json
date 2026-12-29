@@ -1,0 +1,14 @@
+{
+  "block.upper.oak_lift_pillar": "橡木升降柱",
+  "block.upper.birch_lift_pillar": "樺木升降柱",
+  "block.upper.spruce_lift_pillar": "杉木升降柱",
+  "block.upper.acacia_lift_pillar": "相思木升降柱",
+  "block.upper.jungle_lift_pillar": "叢林木升降柱",
+  "block.upper.dark_oak_lift_pillar": "黑橡木升降柱",
+  "block.upper.mangrove_lift_pillar": "紅樹木升降柱",
+  "block.upper.cherry_lift_pillar": "櫻花木升降柱",
+  "block.upper.bamboo_lift_pillar": "竹升降柱",
+  "block.upper.crimson_lift_pillar": "緋紅蕈木升降柱",
+  "block.upper.warped_lift_pillar": "扭曲蕈木升降柱",
+  "message.upper.locked": "紅砂岩牆要先用 Fast Trade 模組購買能力才會向上送物品；升降柱不用購買。"
+}
