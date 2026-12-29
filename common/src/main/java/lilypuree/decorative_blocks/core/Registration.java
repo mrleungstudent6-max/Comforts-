@@ -1,5 +1,6 @@
 package lilypuree.decorative_blocks.core;
 
+import net.mcreator.upper.LiftPillars;
 import net.minecraft.resources.ResourceKey;
 import lilypuree.decorative_blocks.Constants;
 import lilypuree.decorative_blocks.entity.DummyEntityForSitting;
@@ -64,6 +65,7 @@ public class Registration {
             output.accept(DBItems.STONE_PILLAR::get);
             output.accept(DBItems.ROCKY_DIRT::get);
             DBItems.BEAM_ITEMBLOCKS.values().forEach(regObject -> output.accept(regObject::get));
+            LiftPillars.ALL.forEach(regObject -> output.accept(regObject::get));
             DBItems.SEAT_ITEMBLOCKS.values().forEach(regObject -> output.accept(regObject::get));
             DBItems.SUPPORT_ITEMBLOCKS.values().forEach(regObject -> output.accept(regObject::get));
             DBItems.PALISADE_ITEMBLOCKS.values().forEach(regObject -> output.accept(regObject::get));
