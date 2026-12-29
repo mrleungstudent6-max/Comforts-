@@ -1,6 +1,6 @@
 # Third-party notices
 
-Cozy Home 8-in-1 is an unofficial fork of Comforts that combines eight mods in one file. It is not made, endorsed or
+Cozy Home 9-in-1 is an unofficial fork of Comforts that combines nine mods in one file. It is not made, endorsed or
 supported by the authors of the original mods. Please report problems to
 https://github.com/mrleungstudent6-max/Comforts-/issues and not to them.
 
@@ -9,6 +9,7 @@ https://github.com/mrleungstudent6-max/Comforts-/issues and not to them.
 | Comforts | Copyright (C) 2017-2022 Illusive Soulworks | LGPL-3.0-or-later | https://github.com/illusivesoulworks/comforts | `com.illusivesoulworks.comforts`, `comforts` namespace |
 | Decorative Blocks | Copyright (c) 2021 lilypuree (models by Stohun) | MIT | https://github.com/lilypuree/Decorative-Blocks | `lilypuree.decorative_blocks`, `decorative_blocks` namespace |
 | Simply Light | Copyright (c) 2018 Flanks255 | MIT | https://github.com/Flanks255/simplylight | `com.flanks255.simplylight`, `simplylight` namespace |
+| Red Sandstone Upper | Copyright (c) 2026 mrleungstudent6-max | MIT | https://github.com/mrleungstudent6-max/Comforts- | `net.mcreator.upper`, `upper` namespace; license in `META-INF/licenses` |
 | Ultimate Doors (the bundle and its integrations) | Copyright (c) 2026 Ultimate Doors contributors | MIT | https://github.com/mrleungstudent6-max/Door | `ultimatedoors` |
 | Macaw's Doors | Copyright (c) 2023 Sketch Macaw | MIT | https://github.com/sketchmacaw/MacawsDoors | `com.mcwdoors`, `mcwdoors` namespace |
 | Malisis Doors Revived | Copyright (c) 2026 Modern Mods, Copyright (c) 2014 Ordinastie | MIT | https://github.com/NadienDevMC/Malisis-Doors-Revived | `nadiendev.malisisdoorsrevived`, `malisisdoors` namespace |
@@ -40,8 +41,11 @@ Changed in December 2026:
 - Simply Light: joined to the Comforts project, data generators removed, code and data ported from Minecraft
   1.21.1 to 26.3, the server checks the reach of the
   player before it changes an edge light.
-- Ultimate Doors: its published jar is added without changes to its code or assets. Only the metadata, access
-  transformers and tags that both jars have are combined, by `tools/merge_doors.py`.
+- Ultimate Doors: its published jar is added by `tools/merge_doors.py`. The metadata, access transformers and tags that
+  both jars have are combined. Up to four of its classes ask `cozyhome.CozyNamespaces` which mod a block is from.
+- All mods: blocks, items, recipes, tags and sounds have the namespace `cozyhome`, their files are moved to it, and nine
+  doors are renamed. The idea to rewrite ids when they are read is from BMC Pale Garden Patcher by MuonR (MIT License).
+  The code is new.
 - Comforts: build files, metadata and documentation changed to include the two mods.
 
 ## Decorative Blocks: MIT License
