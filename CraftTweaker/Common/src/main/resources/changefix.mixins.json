@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.modpackresolve.workshop.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "CreateWorldScreenMixin",
+    "GameTabMixin",
+    "MinecraftMixin",
+    "PauseScreenMixin",
+    "SelectedGameModeAccessor",
+    "TitleScreenMixin",
+    "WorldCreationUiStateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "crafttweaker.refmap.json"
+}

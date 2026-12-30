@@ -28,7 +28,7 @@
   "custommainmenu.option.reload_hotkey": "Ctrl+R Reload",
   "custommainmenu.option.reload_hotkey.tooltip": "Reload the menu files with Ctrl+R in the menu,\nwith Shift also the resource packs",
   "custommainmenu.option.tmcrashes_button": "TmCrashes button",
-  "custommainmenu.option.tmcrashes_button.tooltip": "Shows the button of TmCrashes in the menu, if that mod is installed",
+  "custommainmenu.option.tmcrashes_button.tooltip": "Shows the button TmCrashes on the title screen too. You can always open it in the workshop",
   "custommainmenu.config.title": "Custom Main Menu Settings",
   "custommainmenu.config.reload": "Reload Menus",
   "custommainmenu.config.folder": "Menu Folder",
