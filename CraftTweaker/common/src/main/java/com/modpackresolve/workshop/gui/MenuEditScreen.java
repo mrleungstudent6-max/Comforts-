@@ -424,8 +424,7 @@ public final class MenuEditScreen extends WorkScreen {
     protected void drawContent(Gfx gfx, int mouseX, int mouseY) {
         if (preview != null) preview.drawPreview(gfx);
         else gfx.fill(0, 0, width, height, 0xFF000000);
-        gfx.push();
-        gfx.toFront();
+        gfx.graphics.flush();
         for (String section : new String[] {"images", "buttons", "labels"}) {
             if (!json.has(section)) continue;
             for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject(section).entrySet()) {
@@ -450,7 +449,6 @@ public final class MenuEditScreen extends WorkScreen {
             gfx.fill(width / 2 - w / 2 - 4, y, w + 8, 12, 0xE0101828);
             gfx.centeredText(text, width / 2, y + 2, WHITE, true);
         }
-        gfx.pop();
     }
 
     @Override
