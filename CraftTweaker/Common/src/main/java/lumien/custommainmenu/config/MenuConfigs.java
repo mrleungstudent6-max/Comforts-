@@ -60,6 +60,18 @@ public final class MenuConfigs {
 		}
 	}
 
+	/** The text of the file for the title screen, or of the built-in one. */
+	public static String readMain() throws IOException {
+		Path file = folder().resolve(MAIN + ".json");
+		if (Files.exists(file)) return decode(Files.readAllBytes(file));
+		try (InputStream input = MenuConfigs.class.getResourceAsStream(DEFAULT_FILE)) {
+			java.io.ByteArrayOutputStream bytes = new java.io.ByteArrayOutputStream();
+			byte[] buffer = new byte[4096];
+			for (int read; (read = input.read(buffer)) > 0; ) bytes.write(buffer, 0, read);
+			return decode(bytes.toByteArray());
+		}
+	}
+
 	/** Used when the files are unusable on the first start. */
 	public void loadBuiltIn() {
 		try (InputStream input = MenuConfigs.class.getResourceAsStream(DEFAULT_FILE)) {

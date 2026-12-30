@@ -26,6 +26,7 @@ mixin {
     config("${modId}.forge.mixins.json")
     config("tmcrashes.mixins.json")
     config("custommainmenu.mixins.json")
+    config("changefix.mixins.json")
     config("oldids.mixins.json")
 }
 

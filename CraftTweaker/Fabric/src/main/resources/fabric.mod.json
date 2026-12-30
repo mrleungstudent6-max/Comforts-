@@ -35,6 +35,7 @@
     "crafttweaker.fabric.mixins.json",
     "tmcrashes.mixins.json",
     "custommainmenu.mixins.json",
+    "changefix.mixins.json",
     "oldids.mixins.json"
   ],
   "depends": {

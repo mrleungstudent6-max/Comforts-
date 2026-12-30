@@ -1,5 +1,6 @@
 package com.tmcrashes;
 
+import com.blamejared.crafttweaker.api.recipe.type.CTShapedRecipeBase;
 import com.blamejared.crafttweaker.mixin.common.access.recipe.AccessUpgradeRecipe;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.ArgumentCommandNode;
@@ -101,6 +102,10 @@ final class GameScanners {
       if (recipe instanceof ShapedRecipe r) {
          w = r.getWidth();
          h = r.getHeight();
+      } else if (recipe instanceof CTShapedRecipeBase r) {
+         // CraftTweaker's own shaped recipes are not a ShapedRecipe here
+         w = r.getRecipeWidth();
+         h = r.getRecipeHeight();
       } else if (recipe instanceof CraftingRecipe) {
          shaped = false;
          w = inputs.size();
