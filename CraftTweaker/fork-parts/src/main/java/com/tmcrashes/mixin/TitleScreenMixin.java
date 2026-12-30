@@ -2,6 +2,7 @@ package com.tmcrashes.mixin;
 
 import net.minecraft.util.text.StringTextComponent;
 import com.tmcrashes.client.ReportScreen;
+import lumien.custommainmenu.config.Options;
 import net.minecraft.client.gui.widget.button.Button;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.MainMenuScreen;
@@ -19,6 +20,7 @@ public abstract class TitleScreenMixin extends Screen {
 
    @Inject(method = "init", at = @At("TAIL"))
    private void tmcrashes$addButton(CallbackInfo ci) {
+      if (!Options.TMCRASHES_BUTTON.get()) return;
       this.addButton(
          new Button(4, 4, 90, 20, new StringTextComponent("TmCrashes"), b -> this.minecraft.setScreen(new ReportScreen(this)))
       );

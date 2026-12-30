@@ -171,6 +171,14 @@ public final class LootTableEditor {
         }
     }
     
+    /**
+     * The JSON of a pool, with the names of the entries as {@code crafttweaker:name}.
+     */
+    public JsonObject describe(final String pool) {
+        
+        return new com.google.gson.JsonParser().parse(this.pool(pool).model().toString()).getAsJsonObject();
+    }
+    
     public void addPool(final LootTable table, final String name, final JsonObject json) {
         
         if(this.pools.stream().anyMatch(it -> it.name.equals(name))) {

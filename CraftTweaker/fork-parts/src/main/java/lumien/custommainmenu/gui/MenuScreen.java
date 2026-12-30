@@ -1,5 +1,6 @@
 package lumien.custommainmenu.gui;
 
+import com.modpackresolve.workshop.Workshop;
 import java.util.ArrayList;
 import java.util.List;
 import lumien.custommainmenu.CustomMainMenu;
@@ -24,6 +25,7 @@ public final class MenuScreen extends BaseScreen {
 	private static final int BLACK = 0xFF000000;
 
 	private final String name;
+	private final MenuConfig fixed;
 	private MenuConfig config;
 	private final List<MenuLabel> labels = new ArrayList<>();
 	private final List<MenuButton> buttons = new ArrayList<>();
@@ -31,15 +33,42 @@ public final class MenuScreen extends BaseScreen {
 	public MenuScreen(String name) {
 		super(name);
 		this.name = name;
+		this.fixed = null;
+	}
+
+	/** A preview of a title screen that is being edited. */
+	public MenuScreen(MenuConfig config) {
+		super(MenuConfigs.MAIN);
+		this.name = MenuConfigs.MAIN;
+		this.fixed = config;
+	}
+
+	/** Draws everything without reacting to the mouse. */
+	public void drawPreview(Gfx gfx) {
+		drawBehind(gfx, -1, -1);
+		for (MenuButton button : buttons) if (Compat.isVisible(button)) button.draw(gfx, button.x, button.y, false);
+		// Buttons that are added to every menu
+		for (IGuiEventListener widget : children()) {
+			if (!(widget instanceof AbstractButton) || widget instanceof MenuButton || !Compat.isVisible((AbstractButton) widget)) continue;
+			AbstractButton button = (AbstractButton) widget;
+			if (button instanceof ConfigButton) {
+				((ConfigButton) button).draw(gfx, button.x, button.y, false);
+				continue;
+			}
+			String text = button.getWidth() < 40 ? "" : button.getMessage().getString();
+			gfx.button(button.x, button.y, button.getWidth(), button.getHeight(), true, false);
+			gfx.centeredText(text, button.x + button.getWidth() / 2, button.y + (button.getHeight() - 8) / 2, 0xFFFFFF, true);
+		}
 	}
 
 	@Override
 	protected void init() {
-		config = CustomMainMenu.menu(name);
+		config = fixed != null ? fixed : CustomMainMenu.menu(name);
 		if (config == null) config = CustomMainMenu.menu(MenuConfigs.MAIN);
 		labels.clear();
 		buttons.clear();
 		MainMenuScreen title = null;
+		boolean workshop = name.equals(MenuConfigs.MAIN) && Options.WORKSHOP_BUTTON.get();
 		boolean tmCrashes = name.equals(MenuConfigs.MAIN) && Options.TMCRASHES_BUTTON.get();
 		for (MenuConfig.Button button : config.buttons) {
 			AbstractButton wrapped = null;
@@ -47,6 +76,10 @@ public final class MenuScreen extends BaseScreen {
 				if (button.wrapped.equals(TMCRASHES)) {
 					if (!Options.TMCRASHES_BUTTON.get()) continue;
 					tmCrashes = false; // the menu file places it
+				}
+				if (button.wrapped.equals(Workshop.NAME)) {
+					if (!Options.WORKSHOP_BUTTON.get()) continue;
+					workshop = false;
 				}
 				if (title == null) title = createTitle();
 				wrapped = findButton(title, button.wrapped);
@@ -61,6 +94,10 @@ public final class MenuScreen extends BaseScreen {
 		}
 		if (tmCrashes) {
 			AbstractButton button = findButton(title != null ? title : createTitle(), TMCRASHES);
+			if (button != null) addButton(button);
+		}
+		if (workshop) {
+			AbstractButton button = findButton(title != null ? title : createTitle(), Workshop.NAME);
 			if (button != null) addButton(button);
 		}
 		for (MenuConfig.Label label : config.labels) labels.add(new MenuLabel(this, label, label.x(width), label.y(height)));

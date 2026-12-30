@@ -21,6 +21,11 @@ import com.blamejared.crafttweaker.impl.network.PacketHandler;
 import com.blamejared.crafttweaker.impl.script.ScriptRecipe;
 import com.blamejared.crafttweaker.impl.tag.registry.CrTTagRegistryData;
 import com.tmcrashes.TmCrashes;
+import com.blamejared.crafttweaker.impl.loot.tweak.LootTableEditor;
+import com.google.gson.JsonObject;
+import com.modpackresolve.workshop.WorkCompat;
+import com.modpackresolve.workshop.Workshop;
+import java.util.LinkedHashMap;
 import lumien.custommainmenu.loader.ForgeEntry;
 import net.minecraft.block.Block;
 import net.minecraft.client.resources.ReloadListener;
@@ -109,6 +114,19 @@ public class CraftTweaker {
         PacketHandler.init();
         if(FMLEnvironment.dist.isClient()) {
             ForgeEntry.init(ModLoadingContext.get());
+            WorkCompat.scripts = CraftTweakerAPI.SCRIPT_DIR.toPath();
+            WorkCompat.lootPools = id -> {
+                LootTableEditor editor = LootTableEditor.of(LootTableEditor.get(new ResourceLocation(id)));
+                Map<String, JsonObject> pools = new LinkedHashMap<>();
+                for(String pool : editor.poolNames()) {
+                    try {
+                        pools.put(pool, editor.describe(pool));
+                    } catch(RuntimeException e) {
+                        Workshop.LOG.warn("Cannot show the pool {} of {}", pool, id, e);
+                    }
+                }
+                return pools;
+            };
         }
         TmCrashes.init();
         

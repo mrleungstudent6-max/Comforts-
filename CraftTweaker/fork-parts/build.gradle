@@ -23,7 +23,7 @@ compileJava {
 }
 
 // Lets @Inject, @Shadow etc. find their targets under the SRG names used outside the dev environment
-def configs = ['tmcrashes', 'custommainmenu']
+def configs = ['tmcrashes', 'custommainmenu', 'changefix']
 def refmap = layout.buildDirectory.file('mixin/refmap.json').get().asFile
 def shadows = layout.buildDirectory.file('mixin/shadows.tsrg').get().asFile
 afterEvaluate {

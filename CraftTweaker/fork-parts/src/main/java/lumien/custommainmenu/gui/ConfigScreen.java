@@ -1,5 +1,6 @@
 package lumien.custommainmenu.gui;
 
+import com.modpackresolve.workshop.Workshop;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
@@ -42,12 +43,13 @@ public final class ConfigScreen extends BaseScreen {
 					() -> TextSource.format(key) + ": " + (option.get() ? "\u00a7a" + TextSource.format("options.on") : "\u00a7c" + TextSource.format("options.off")),
 					option::toggle));
 		}
-		int thirdWidth = (2 * buttonWidth + GAP - 2 * GAP) / 3;
+		int smallWidth = (2 * buttonWidth + GAP - 3 * GAP) / 4;
 		int bottom = height - 25;
-		add(new TextButton(left, bottom, thirdWidth, "custommainmenu.config.reload", null, CustomMainMenu::reload));
-		add(new TextButton(left + thirdWidth + GAP, bottom, thirdWidth, "custommainmenu.config.folder", null,
+		add(new TextButton(left, bottom, smallWidth, "custommainmenu.config.reload", null, CustomMainMenu::reload));
+		add(new TextButton(left + smallWidth + GAP, bottom, smallWidth, "custommainmenu.config.folder", null,
 				() -> Compat.openFolder(MenuConfigs.folder().toFile())));
-		add(new TextButton(left + 2 * (thirdWidth + GAP), bottom, thirdWidth, "gui.done", null, this::onClose));
+		add(new TextButton(left + 2 * (smallWidth + GAP), bottom, smallWidth, "custommainmenu.config.workshop", null, () -> Workshop.enter(this)));
+		add(new TextButton(left + 3 * (smallWidth + GAP), bottom, smallWidth, "gui.done", null, this::onClose));
 	}
 
 	private void add(TextButton button) {

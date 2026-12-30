@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.modpackresolve.workshop.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "CreateWorldScreenMixin",
+    "GameModeButtonMixin",
+    "MinecraftMixin",
+    "PauseScreenMixin",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "changefix.refmap.json"
+}

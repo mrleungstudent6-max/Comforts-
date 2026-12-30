@@ -21,9 +21,9 @@ import net.minecraft.item.crafting.AbstractCookingRecipe;
 import net.minecraft.item.crafting.ICraftingRecipe;
 import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.item.crafting.IRecipe;
-import net.minecraft.item.crafting.ShapedRecipe;
 import net.minecraft.item.crafting.SmithingRecipe;
 import net.minecraft.item.crafting.StonecuttingRecipe;
+import net.minecraftforge.common.crafting.IShapedRecipe;
 
 final class GameScanners {
    private GameScanners() {
@@ -98,10 +98,11 @@ final class GameScanners {
       boolean shaped = true;
       int w = 1;
       int h = 1;
-      if (recipe instanceof ShapedRecipe) {
-         ShapedRecipe r = (ShapedRecipe) recipe;
-         w = r.getWidth();
-         h = r.getHeight();
+      if (recipe instanceof IShapedRecipe) {
+         // Also CraftTweaker's own shaped recipes
+         IShapedRecipe<?> r = (IShapedRecipe<?>) recipe;
+         w = r.getRecipeWidth();
+         h = r.getRecipeHeight();
       } else if (recipe instanceof ICraftingRecipe) {
          shaped = false;
          w = inputs.size();
