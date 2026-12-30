@@ -156,6 +156,14 @@ public final class OldIds {
         return !RULES.isEmpty();
     }
 
+    /** Old namespace to the number of IDs that are replaced. */
+    public static Map<String, Integer> summary() {
+
+        final Map<String, Integer> result = new java.util.TreeMap<>();
+        RULES.forEach((namespace, paths) -> result.put(namespace, paths.size()));
+        return result;
+    }
+
     /** Called from the constructor of the ID class. */
     public static String[] replace(final String[] id) {
 
