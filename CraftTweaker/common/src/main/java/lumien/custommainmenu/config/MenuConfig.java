@@ -78,7 +78,7 @@ public final class MenuConfig {
 	}
 
 	/** Frees the textures that were uploaded for this menu. */
-	void close() {
+	public void close() {
 		textures.forEach(Texture::close);
 	}
 
