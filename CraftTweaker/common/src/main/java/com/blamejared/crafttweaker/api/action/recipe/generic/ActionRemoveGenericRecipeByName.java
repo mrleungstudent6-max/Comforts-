@@ -32,7 +32,7 @@ public class ActionRemoveGenericRecipeByName extends ActionRemoveGenericRecipeBa
     @Override
     protected boolean shouldRemove(RecipeHolder<?> holder) {
         
-        return this.names.contains(holder.id());
+        return this.names.contains(holder.id().location());
     }
     
 }
