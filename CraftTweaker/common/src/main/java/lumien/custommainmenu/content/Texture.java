@@ -36,6 +36,7 @@ public abstract class Texture {
 
 	public static Texture of(String name) {
 		if (name.startsWith("web:")) return new Web(name.substring(4));
+		if (name.startsWith("local:")) return new Local(name.substring(6));
 		Identifier id = Identifier.tryParse(name);
 		if (id == null) {
 			CustomMainMenu.LOG.error("Invalid texture name {}: only lower case letters, digits and _ - . / are allowed", name);
@@ -97,6 +98,43 @@ public abstract class Texture {
 			} catch (IOException e) {
 				CustomMainMenu.LOG.debug("Texture {} is not available", id);
 			}
+		}
+	}
+
+	/** A picture in config/CustomMainMenu/pictures. */
+	private static final class Local extends Texture {
+		private final String file;
+		private boolean loaded;
+		private Identifier id;
+
+		Local(String file) {
+			this.file = file;
+		}
+
+		@Override
+		public Identifier id() {
+			if (loaded) return id;
+			loaded = true;
+			java.nio.file.Path folder = lumien.custommainmenu.config.MenuConfigs.folder().resolve("pictures").toAbsolutePath().normalize();
+			try {
+				java.nio.file.Path path = folder.resolve(file).normalize();
+				if (!path.startsWith(folder)) throw new IOException("Not in the folder pictures");
+				BufferedImage image = ImageIO.read(path.toFile());
+				if (image == null) throw new IOException("Not a supported picture");
+				id = Compat.uploadTexture(toPng(image));
+				width = image.getWidth();
+				height = image.getHeight();
+			} catch (IOException | RuntimeException e) {
+				CustomMainMenu.LOG.error("Could not use the picture {}", file, e);
+			}
+			return id;
+		}
+
+		@Override
+		public void close() {
+			loaded = true;
+			if (id != null) Compat.releaseTexture(id);
+			id = null;
 		}
 	}
 
