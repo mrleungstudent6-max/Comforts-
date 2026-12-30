@@ -24,3 +24,23 @@
 ## 測試
 
 `dev_scripts/verify/loot.zs` 同 `basic.zs` 放入 `scripts/`，再喺平坦世界嘅專用伺服器逐行打 `loot.txt` 同 `basic.txt` 嘅指令。
+
+## Change & Fix 5-in-1（工作坊,3.0.0 起）
+
+- 程式喺 `com.modpackresolve.workshop`,mixin 喺 `changefix.mixins.json`,文字喺 `assets/changefix/lang`。
+- 三個入口:標題畫面嘅掣(`custommainmenu.json` 嘅 `workshop_button`,可以熄)、Custom Main Menu 設定頁嘅「工作坊」、
+  「建立世界」嘅遊戲模式。世界資料夾有 `change_and_fix.txt` 就係工作坊世界。
+- 改動儲存喺 `config/change_and_fix/changes.json`,再產生 `scripts/change_and_fix/recipes.zs` 同 `loot.zs`
+  (`#priority -100`,喺玩家自己嘅 script 之後行)。冇 `changes.json` 就唔會掂嗰兩個檔案。
+- 模組冇裝:用 `#onlyif modloaded` 略過;物品已經唔存在:開遊戲時重新產生 script 並略過,唔會令其他 script 失效。
+- 伺服器:要將 `scripts/change_and_fix` 抄去伺服器同每個玩家。
+
+## Change & Fix 5-in-1（工作坊,3.0.0 起）
+
+- 程式喺 `com.modpackresolve.workshop`,mixin 喺 `changefix.mixins.json`,文字喺 `assets/changefix/lang`。
+- 三個入口:標題畫面嘅掣(`custommainmenu.json` 嘅 `workshop_button`,可以熄)、Custom Main Menu 設定頁嘅「工作坊」、
+  「建立世界」嘅遊戲模式。世界資料夾有 `change_and_fix.txt` 就係工作坊世界。
+- 改動儲存喺 `config/change_and_fix/changes.json`,再產生 `scripts/change_and_fix/recipes.zs` 同 `loot.zs`
+  (`#priority -100`,喺玩家自己嘅 script 之後行)。冇 `changes.json` 就唔會掂嗰兩個檔案。
+- 模組冇裝:用 `#onlyif modloaded` 略過;物品已經唔存在:開遊戲時重新產生 script 並略過,唔會令其他 script 失效。
+- 伺服器:要將 `scripts/change_and_fix` 抄去伺服器同每個玩家。
