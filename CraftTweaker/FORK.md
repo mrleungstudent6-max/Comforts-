@@ -33,7 +33,7 @@ LootTweaker.newTable("mypack:reward", "minecraft:chest").addPool("main", 1, 1).a
 - 原版 LootTweaker 嘅 `setMetadata` 冇咗(新版冇 metadata),用 `setComponents`;`setNBT` 寫入 `custom_data`。
 - 測試:`dev_scripts/verify/loot.zs` 同 `loot.txt`。
 
-### Change & Fix 5-in-1（工作坊,3.0.0 起,暫時只有 26.4.1）
+### Change & Fix 5-in-1（工作坊,3.0.0 起）
 
 - 程式喺 `com.modpackresolve.workshop`,mixin 喺 `changefix.mixins.json`,文字喺 `assets/changefix/lang`。
 - 三個入口:標題畫面嘅掣(`custommainmenu.json` 嘅 `workshop_button`,可以熄)、Custom Main Menu 設定頁嘅「工作坊」、
