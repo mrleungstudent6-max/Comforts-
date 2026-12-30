@@ -1,4 +1,4 @@
-# Modpack Change & Resolve 5-in-1 2.2.0 — Copyright notices / 版權頁
+# Modpack Change & Resolve 5-in-1 3.0.0 — Copyright notices / 版權頁
 
 Modpack Change & Resolve 5-in-1 puts five features in one mod: CraftTweaker (scripts), LootTweaker (loot table changes), TmCrashes
 (the mod conflict report), Custom Main Menu (your own title screen), and BMC Pale Garden Patcher (keeps blocks of old
@@ -35,6 +35,9 @@ LootTweaker, Custom Main Menu, or BMC Pale Garden Patcher. Please report problem
 - **BMC Pale Garden Patcher**: the tables of renamed IDs are by MuonR, with corrections; the code around them was written
   anew, in the package `com.modpackresolve.oldids`.
   改名對照表來自 MuonR，並作修正；其餘程式重新編寫，在 `com.modpackresolve.oldids`。
+- **Change & Fix 5-in-1** (the workshop with the mouse interface): written for this fork, in the package
+  `com.modpackresolve.workshop`, under the MIT license.
+  工作坊（滑鼠介面）為本 fork 編寫，在 `com.modpackresolve.workshop`，以 MIT 授權。
 - **TmCrashes**: an original mod, added by its own author. It is the package `com.tmcrashes` and
   `tmcrashes.mixins.json`. The MIT license does not cover this part.
   原創模組，由原作者放入；MIT 不適用於這部分。
