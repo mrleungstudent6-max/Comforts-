@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.modpackresolve.workshop.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CreateWorldScreenMixin",
+    "GameTabMixin",
+    "MinecraftMixin",
+    "PauseScreenMixin",
+    "SelectedGameModeAccessor",
+    "TitleScreenMixin",
+    "WorldCreationUiStateMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
