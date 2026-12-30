@@ -422,9 +422,13 @@ public final class MenuEditScreen extends WorkScreen {
 
     @Override
     protected void drawContent(Gfx gfx, int mouseX, int mouseY) {
+        // Text is a little nearer than the rest here, so the preview goes back to stay below the bar
+        gfx.push();
+        gfx.graphics.pose().translate(0, 0, -50);
         if (preview != null) preview.drawPreview(gfx);
         else gfx.fill(0, 0, width, height, 0xFF000000);
         gfx.graphics.flush();
+        gfx.pop();
         for (String section : new String[] {"images", "buttons", "labels"}) {
             if (!json.has(section)) continue;
             for (Map.Entry<String, JsonElement> entry : json.getAsJsonObject(section).entrySet()) {
