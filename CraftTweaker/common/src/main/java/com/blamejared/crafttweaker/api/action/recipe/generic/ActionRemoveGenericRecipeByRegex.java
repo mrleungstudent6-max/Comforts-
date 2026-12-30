@@ -23,7 +23,7 @@ public class ActionRemoveGenericRecipeByRegex extends ActionRemoveGenericRecipeB
     @Override
     protected boolean shouldRemove(RecipeHolder<?> holder) {
         
-        final String id = holder.id().toString();
+        final String id = holder.id().identifier().toString();
         return pattern.matcher(id).matches();
     }
     
